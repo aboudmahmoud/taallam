@@ -122,3 +122,16 @@ class ChatController(private val chat: ChatService, private val policies: Policy
     @RequiresPermission("chat:moderation:export")
     fun export(@RequestBody r: ExportRequestDto): ResponseEntity<JobView> = ResponseEntity.accepted().body(moderation.export(r))
 }
+
+/** Announcements of the office (M25). */
+@RestController
+@RequestMapping("/api/v1/announcements")
+class AnnouncementController(private val service: AnnouncementService) {
+    @GetMapping
+    @RequiresPermission("notifications:announcement:send")
+    fun list(): List<AnnouncementDto> = service.list()
+
+    @PostMapping
+    @RequiresPermission("notifications:announcement:send")
+    fun send(@RequestBody a: AnnouncementDto): ResponseEntity<JobView> = ResponseEntity.accepted().body(service.send(a))
+}

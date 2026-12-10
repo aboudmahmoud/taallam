@@ -4966,6 +4966,20 @@ paths:
               schema: { $ref: '#/components/schemas/NotificationTemplate' }
         default: { $ref: '#/components/responses/Problem' }
   /api/v1/announcements:
+    get:
+      tags: [notifications]
+      operationId: listAnnouncements
+      x-permission: notifications:announcement:send
+      description: Sent and scheduled announcements, newest first (at most 200). A sender limited to some branches sees their own.
+      responses:
+        '200':
+          description: Announcements
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Announcement' }
+        default: { $ref: '#/components/responses/Problem' }
     post:
       tags: [notifications]
       operationId: sendAnnouncement
@@ -7676,7 +7690,8 @@ paths:
     get:
       tags: [common]
       operationId: listPrivacyRequests
-      x-permission: common:privacy:view
+      x-permission: authenticated
+      description: 'With common:privacy:view every request of the institution, those to answer first; otherwise the requests the caller made.'
       responses:
         '200':
           description: Data-subject requests
@@ -7698,6 +7713,31 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PrivacyRequest' }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/privacy/requests/{id}:
+    patch:
+      tags: [common]
+      operationId: answerPrivacyRequest
+      x-permission: common:privacy:manage
+      description: Moves a request on. COMPLETED and REJECTED need a response, which the person who asked receives; resultFileId is a file the caller uploaded.
+      parameters: [{ $ref: '#/components/parameters/IdPath' }, { $ref: '#/components/parameters/IfMatch' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [VERIFYING, IN_PROGRESS, COMPLETED, REJECTED] }
+                response: { type: string, maxLength: 4000 }
+                resultFileId: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200':
+          description: Updated
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PrivacyRequest' }
@@ -10038,6 +10078,11 @@ components:
         critical: { type: boolean, default: false }
         scheduledAt: { type: string, format: date-time }
         postToConversationId: { $ref: '#/components/schemas/Id' }
+        id: { allOf: [{ $ref: '#/components/schemas/Id' }], readOnly: true }
+        sentAt: { type: string, format: date-time, readOnly: true }
+        recipients: { type: integer, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        createdByName: { type: string, readOnly: true }
 
     # ── tutoring
     TutoringOffering:
@@ -11009,5 +11054,12 @@ components:
         subjectUserId: { $ref: '#/components/schemas/Id' }
         details: { type: string }
         status: { type: string, enum: [RECEIVED, VERIFYING, IN_PROGRESS, COMPLETED, REJECTED], readOnly: true }
+        overdue: { type: boolean, readOnly: true }
+        response: { type: string, readOnly: true }
+        subjectName: { type: string, readOnly: true }
+        requestedBy: { allOf: [{ $ref: '#/components/schemas/Id' }], readOnly: true }
+        requestedByName: { type: string, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        version: { type: integer, format: int64, readOnly: true }
         dueAt: { type: string, format: date-time, readOnly: true }
         resultFileId: { $ref: '#/components/schemas/Id' }

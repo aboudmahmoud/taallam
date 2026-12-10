@@ -22,6 +22,8 @@ data class NotificationRequest(
     val deepLink: String? = null,
     val priority: NotificationPriority = NotificationPriority.NORMAL,
     val payload: Map<String, Any?> = emptyMap(),
+    /** Used in addition to the reader's own channels, when the sender asked for them. */
+    val extraChannels: Set<NotificationChannel> = emptySet(),
 )
 
 /** Public interface of the notification module (M25). Must be called inside a transaction of the tenant. */

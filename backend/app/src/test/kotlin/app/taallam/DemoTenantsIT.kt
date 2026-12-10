@@ -19,6 +19,7 @@ class DemoTenantsIT : PlatformTest() {
         operator() // the platform's own tenant exists already when other tests ran first
         val demo = DemoData(tenancy, identity, signup, tx, json, "http://localhost:$port", pause = ::drain)
         assertThat(demo.seed()).containsExactly("demo", "demo-nursery", "demo-center", "demo-university")
+        assertThat(demo.problems).isEmpty()
         assertThat(demo.seed()).isEmpty()
         drain()
 
@@ -26,12 +27,12 @@ class DemoTenantsIT : PlatformTest() {
         val children = call("GET", "/api/v1/students", token = father).expect(200).get("items").values()
         assertThat(children.map { it.get("fullName").get("ar").asString() }).containsExactlyInAnyOrder("ليلى طارق", "عمر طارق")
         val layla = children.first { it.get("fullName").get("ar").asString() == "ليلى طارق" }.get("id").asString()
-        assertThat(invoicesOf(father, layla)).hasSize(3)
+        assertThat(invoicesOf(father, layla)).hasSize(5) // three installments, the trip and the support group
         assertThat(call("GET", "/api/v1/addons/transport/routes", token = father).expect(200).get(0).get("stops").get(0).get("name").asString()).isEqualTo("ميدان تريومف")
         val driver = loginOtp("demo", "+201000000006").first
         assertThat(call("GET", "/api/v1/addons/transport/routes", token = driver).expect(200).get(0).get("canDrive").asBoolean()).isTrue()
         val teacher = loginOtp("demo", "+201000000001").first
-        assertThat(call("GET", "/api/v1/teaching-assignments", token = teacher).expect(200).values()).hasSize(1)
+        assertThat(call("GET", "/api/v1/teaching-assignments", token = teacher).expect(200).values()).hasSize(2)
 
         val mother = loginOtp("demo-nursery", "+201000000107").first
         val child = call("GET", "/api/v1/students", token = mother).expect(200).get("items").values().single().get("id").asString()
@@ -39,10 +40,21 @@ class DemoTenantsIT : PlatformTest() {
 
         val centerOwner = loginOtp("demo-center", "+201000000200").first
         val offerings = call("GET", "/api/v1/tutoring/offerings", token = centerOwner).expect(200)
-        assertThat(offerings.values()).hasSize(1)
+        assertThat(offerings.values()).hasSize(2)
 
         val karim = loginOtp("demo-university", "+201000000307").first
-        assertThat(call("GET", "/api/v1/university/courses", token = karim).expect(200).values()).hasSize(2)
+        assertThat(call("GET", "/api/v1/university/courses", token = karim).expect(200).values()).hasSize(4)
+
+        // The student app: an exam in every state, published results, homework marked and open, and a week of lessons.
+        val pupil = loginOtp("demo", "+201000000021").first
+        val exams = call("GET", "/api/v1/me/exams", token = pupil).expect(200).values()
+        assertThat(exams).hasSize(3)
+        assertThat(exams.filter { it.get("myAttemptId")?.isNull == false }).hasSize(1)
+        assertThat(call("GET", "/api/v1/results?studentId=$layla", token = pupil).expect(200).size()).isGreaterThanOrEqualTo(3)
+        assertThat(call("GET", "/api/v1/students/$layla/exams", token = father).expect(200).size()).isEqualTo(3)
+        assertThat(call("GET", "/api/v1/homework", token = pupil).expect(200).get("items").size()).isEqualTo(6)
+        assertThat(call("GET", "/api/v1/tickets", token = father).expect(200).get("items").size()).isEqualTo(2)
+        assertThat(call("GET", "/api/v1/appeals", token = father).expect(200).get("items").size()).isEqualTo(1)
 
         // Nothing leaks between them, even to an owner.
         assertThat(call("GET", "/api/v1/students/$layla", token = centerOwner).status).isEqualTo(404)

@@ -28,6 +28,9 @@ interface IdentityApi {
 
     /** Users holding one of [roleKeys] now, for the whole institution or (when [branchId] is given) for that branch. */
     fun usersWithRoles(roleKeys: Set<String>, branchId: UUID?): Set<UUID>
+
+    /** Users holding one of [roleKeys] now, whatever the role covers: their children, their classes, a branch or everything. */
+    fun usersHoldingRoles(roleKeys: Set<String>): Set<UUID>
 }
 
 data class ChatIdentity(val userId: UUID, val displayName: String, val roleKeys: Set<String>, val personType: PersonType?, val personId: UUID?)

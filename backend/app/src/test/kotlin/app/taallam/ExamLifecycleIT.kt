@@ -109,6 +109,12 @@ class ExamLifecycleIT : ExamTest() {
         // A G1-B class is not offered the sitting; paper-only exams cannot be scheduled online.
         assertThat(call("GET", "/api/v1/me/exams", token = c.studentTokens[0]).expect(200).values().map { it.get("id").asString() }).containsExactly(sittingId)
 
+        // The parent sees their child's exam, without a way into it; another family's child does not exist for them.
+        val child = call("GET", "/api/v1/students/${c.students[0]}/exams", token = c.parentToken).expect(200).single()
+        assertThat(child.get("id").asString()).isEqualTo(sittingId)
+        assertThat(child.get("myAttemptId")?.isNull ?: true).isTrue()
+        assertThat(call("GET", "/api/v1/students/${c.students[1]}/exams", token = c.parentToken).status).isEqualTo(404)
+
         // ── Student 1 on a phone (mobile client simulator).
         val phone = "android-7f3a"
         val paper = call("POST", "/api/v1/sittings/$sittingId/attempts", mapOf("deviceId" to phone, "clientTime" to now), c.studentTokens[0]).expect(201)

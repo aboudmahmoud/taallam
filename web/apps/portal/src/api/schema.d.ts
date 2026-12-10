@@ -20,6 +20,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/phone/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a code to a phone before the institution is known (ADR-0025). The answer is the same for a number nobody has. */
+        post: operations["requestPhoneCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/phone/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The accounts of a proven phone, over every institution. One of them is then opened with the phone grant. */
+        post: operations["listPhoneAccounts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/sign-in-mode": {
         parameters: {
             query?: never;
@@ -46,7 +80,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Issue tokens (ADR-0013). grantType password | otp | refresh_token, or quick in the stage mode (ADR-0024). */
+        /** Issue tokens (ADR-0013). grantType password | otp | refresh_token | phone, or quick in the stage mode (ADR-0024). */
         post: operations["issueToken"];
         delete?: never;
         options?: never;
@@ -2027,6 +2061,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/students/{studentId}/exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The online exams of the caller's child (or the caller), a week before they open until a week after they close */
+        get: operations["listStudentExams"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sittings/{id}/attempts": {
         parameters: {
             query?: never;
@@ -3246,7 +3297,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** @description Sent and scheduled announcements, newest first (at most 200). A sender limited to some branches sees their own. */
+        get: operations["listAnnouncements"];
         put?: never;
         post: operations["sendAnnouncement"];
         delete?: never;
@@ -5188,6 +5240,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** @description With common:privacy:view every request of the institution, those to answer first; otherwise the requests the caller made. */
         get: operations["listPrivacyRequests"];
         put?: never;
         post: operations["createPrivacyRequest"];
@@ -5195,6 +5248,23 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Moves a request on. COMPLETED and REJECTED need a response, which the person who asked receives; resultFileId is a file the caller uploaded. */
+        patch: operations["answerPrivacyRequest"];
         trace?: never;
     };
 }
@@ -5326,6 +5396,24 @@ export interface components {
             /** @description Empty outside the stage mode */
             accounts: components["schemas"]["QuickAccount"][];
         };
+        /**
+         * @description Whose app signs in; the session starts in that role
+         * @enum {string}
+         */
+        Audience: "STUDENT" | "PARENT";
+        PhoneCodeRequest: {
+            /** @description E.164 */
+            phone: string;
+            locale?: components["schemas"]["Locale"];
+        };
+        PhoneAccountsRequest: {
+            challengeId: components["schemas"]["Id"];
+            code: string;
+            audience?: components["schemas"]["Audience"];
+        };
+        PhoneAccounts: {
+            accounts: components["schemas"]["QuickAccount"][];
+        };
         QuickAccount: {
             tenantCode: string;
             tenantName: components["schemas"]["LocalizedText"];
@@ -5336,7 +5424,7 @@ export interface components {
         };
         TokenRequest: {
             /** @enum {string} */
-            grantType: "password" | "otp" | "refresh_token" | "quick";
+            grantType: "password" | "otp" | "refresh_token" | "phone" | "quick";
             tenantCode: string;
             /** @description password grant: E.164 phone, email or login code */
             login?: string;
@@ -5345,11 +5433,12 @@ export interface components {
             /** @description password grant, when MFA is enabled */
             totpCode?: string;
             challengeId?: components["schemas"]["Id"];
-            /** @description otp grant: the 6-digit code */
+            /** @description otp and phone grants: the 6-digit code */
             code?: string;
             refreshToken?: string;
-            /** @description quick grant: the demonstration account */
+            /** @description phone and quick grants: the account */
             userId?: components["schemas"]["Id"];
+            audience?: components["schemas"]["Audience"];
             deviceId?: string;
             deviceName?: string;
         };
@@ -7381,6 +7470,13 @@ export interface components {
             /** Format: date-time */
             scheduledAt?: string;
             postToConversationId?: components["schemas"]["Id"];
+            readonly id?: components["schemas"]["Id"];
+            /** Format: date-time */
+            readonly sentAt?: string;
+            readonly recipients?: number;
+            /** Format: date-time */
+            readonly createdAt?: string;
+            readonly createdByName?: string;
         };
         TutoringOffering: {
             id?: components["schemas"]["Id"];
@@ -8348,6 +8444,15 @@ export interface components {
             details?: string;
             /** @enum {string} */
             readonly status?: "RECEIVED" | "VERIFYING" | "IN_PROGRESS" | "COMPLETED" | "REJECTED";
+            readonly overdue?: boolean;
+            readonly response?: string;
+            readonly subjectName?: string;
+            readonly requestedBy?: components["schemas"]["Id"];
+            readonly requestedByName?: string;
+            /** Format: date-time */
+            readonly createdAt?: string;
+            /** Format: int64 */
+            readonly version?: number;
             /** Format: date-time */
             readonly dueAt?: string;
             resultFileId?: components["schemas"]["Id"];
@@ -8474,6 +8579,58 @@ export interface operations {
                 };
             };
             429: components["responses"]["TooManyRequests"];
+            default: components["responses"]["Problem"];
+        };
+    };
+    requestPhoneCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhoneCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Challenge created */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpChallenge"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+            default: components["responses"]["Problem"];
+        };
+    };
+    listPhoneAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhoneAccountsRequest"];
+            };
+        };
+        responses: {
+            /** @description The accounts; empty when the number has none this app serves */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhoneAccounts"];
+                };
+            };
+            401: components["responses"]["Problem"];
             default: components["responses"]["Problem"];
         };
     };
@@ -13269,6 +13426,29 @@ export interface operations {
             default: components["responses"]["Problem"];
         };
     };
+    listStudentExams: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: components["schemas"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sittings, with whether the student has handed in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamSitting"][];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
     startAttempt: {
         parameters: {
             query?: never;
@@ -15883,6 +16063,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NotificationTemplate"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    listAnnouncements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Announcements */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Announcement"][];
                 };
             };
             default: components["responses"]["Problem"];
@@ -20114,6 +20315,40 @@ export interface operations {
         responses: {
             /** @description Created */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyRequest"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    answerPrivacyRequest: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status: "VERIFYING" | "IN_PROGRESS" | "COMPLETED" | "REJECTED";
+                    response?: string;
+                    resultFileId?: components["schemas"]["Id"];
+                };
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

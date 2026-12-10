@@ -29,7 +29,7 @@ describe("step 2 screens", () => {
     renderApp("/", meWith(["people:student:view", "curriculum:assignment:view"], "teacher"), (_r, url) => common(url));
     const nav = await screen.findByRole("navigation", { name: "القائمة الرئيسية" });
     const links = within(nav).getAllByRole("link").map((a) => a.textContent);
-    expect(links).toEqual(["الرئيسية", "الطلاب", "إسناد المواد"]);
+    expect(links).toEqual(["الرئيسية", "الطلاب", "بياناتي الشخصية", "إسناد المواد"]);
   });
 
   it("a page the role may not open says so instead of failing", async () => {

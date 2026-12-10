@@ -96,12 +96,13 @@ class PeopleIT : SchoolTest() {
 
         val (status, pdf) = getBytes("/api/v1/students/$st/id-card?format=PDF", token)
         assertThat(status).isEqualTo(200)
+        // These are clean images, not photographs: the detector for photographs now and then mistakes data for a marker, so it stays out.
         val payload = Loader.loadPDF(pdf).use { doc ->
             val page = doc.getPage(0)
             val name = page.resources.xObjectNames.first()
             val image = (page.resources.getXObject(name) as PDImageXObject).image
             val pixels = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
-            QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(image.width, image.height, pixels))), mapOf(com.google.zxing.DecodeHintType.TRY_HARDER to true)).text
+            QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(image.width, image.height, pixels))), mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true)).text
         }
         assertThat(payload).startsWith("TA1.")
         // The image used by the mobile apps carries the same signed payload.
@@ -110,7 +111,7 @@ class PeopleIT : SchoolTest() {
         val img = javax.imageio.ImageIO.read(java.io.ByteArrayInputStream(png))
         val fromPng = QRCodeReader().decode(
             BinaryBitmap(HybridBinarizer(RGBLuminanceSource(img.width, img.height, img.getRGB(0, 0, img.width, img.height, null, 0, img.width)))),
-            mapOf(com.google.zxing.DecodeHintType.TRY_HARDER to true),
+            mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true),
         ).text
         // The PNG is signed when rendered, so its issue time may differ from [payload] by a second: it must verify as the same student.
         fun claims(p: String) = json.readTree(java.util.Base64.getUrlDecoder().decode(p.split(".")[1])).let { n -> listOf("t", "s", "c").map { n.get(it).asString() } }

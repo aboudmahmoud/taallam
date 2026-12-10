@@ -72,6 +72,7 @@ common:export:run
 common:file:view-any
 common:import:run
 common:job:view-any
+common:privacy:manage
 common:privacy:view
 common:report:create
 common:report:view

@@ -145,6 +145,13 @@ open class IdentityService(
     }
 
     @Transactional(readOnly = true)
+    override fun usersHoldingRoles(roleKeys: Set<String>): Set<UUID> {
+        val wanted = roleKeys.mapNotNull { roles.findByKeyAndDeletedAtIsNull(it) }.map { it.id }
+        val today = LocalDate.now()
+        return if (wanted.isEmpty()) emptySet() else assignments.findAllByRoleIdInAndDeletedAtIsNull(wanted).filter { it.isActiveOn(today) }.map { it.userId }.toSet()
+    }
+
+    @Transactional(readOnly = true)
     open fun searchUsers(q: String?): List<UserAccount> =
         q?.trim()?.takeIf { it.isNotEmpty() }?.let { users.search(it) } ?: users.findAllByDeletedAtIsNullOrderById()
 

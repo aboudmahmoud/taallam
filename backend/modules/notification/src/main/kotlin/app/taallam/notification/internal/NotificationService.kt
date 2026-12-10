@@ -77,7 +77,7 @@ class NotificationService(
             created++
 
             val prefs = preferencesOf(contact.userId)
-            val channels = prefs.categories[request.category.name]?.toSet() ?: defaultChannels(request.category)
+            val channels = (prefs.categories[request.category.name]?.toSet() ?: defaultChannels(request.category)) + request.extraChannels
             val notBefore = if (request.priority == NotificationPriority.CRITICAL) now else afterQuietHours(prefs.quietHours, now, zone)
             val devices = jdbc.queryForList("select id from notification.device where user_id = ?", UUID::class.java, contact.userId)
             if (NotificationChannel.PUSH in channels) devices.forEach { queue(tenant, id, NotificationChannel.PUSH, it, null, notBefore, now) }

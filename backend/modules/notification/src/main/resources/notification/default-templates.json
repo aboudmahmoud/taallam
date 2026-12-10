@@ -1,4 +1,12 @@
 [
+  {"eventKey":"announcement.sent","channel":"IN_APP","locale":"ar","subject":"{{title}}","body":"{{body}}"},
+  {"eventKey":"announcement.sent","channel":"IN_APP","locale":"en","subject":"{{title}}","body":"{{body}}"},
+  {"eventKey":"announcement.sent","channel":"SMS","locale":"ar","body":"{{title}}: {{body}}"},
+  {"eventKey":"announcement.sent","channel":"SMS","locale":"en","body":"{{title}}: {{body}}"},
+  {"eventKey":"privacy.request-created","channel":"IN_APP","locale":"ar","subject":"طلب بيانات شخصية","body":"قدّم {{name}} طلبًا بشأن بيانات شخصية. يلزم الرد قبل {{dueOn}}."},
+  {"eventKey":"privacy.request-created","channel":"IN_APP","locale":"en","subject":"Personal data request","body":"{{name}} made a request about personal data. Answer it by {{dueOn}}."},
+  {"eventKey":"privacy.request-answered","channel":"IN_APP","locale":"ar","subject":"الرد على طلب بياناتك","body":"{{response}}"},
+  {"eventKey":"privacy.request-answered","channel":"IN_APP","locale":"en","subject":"Your data request was answered","body":"{{response}}"},
   {"eventKey":"platform.support-requested","channel":"IN_APP","locale":"ar","subject":"طلب دخول من الدعم الفني","body":"يطلب {{operator}} الدخول إلى مؤسستك لمدة {{minutes}} دقيقة. السبب: {{reason}}. لن يدخل أحد قبل موافقتك."},
   {"eventKey":"platform.support-requested","channel":"IN_APP","locale":"en","subject":"Support access request","body":"{{operator}} asks to access your institution for {{minutes}} minutes. Reason: {{reason}}. Nobody gets in before you approve."},
   {"eventKey":"nursery.daily-report","channel":"IN_APP","locale":"ar","subject":"يوم {{student.name}}","body":"تقرير {{student.name}} ليوم {{date}} جاهز."},

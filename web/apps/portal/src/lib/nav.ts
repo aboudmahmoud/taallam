@@ -1,7 +1,7 @@
 import {
   Award, Baby, BadgeCheck, BookMarked, BookOpen, BriefcaseBusiness, Building2, Bus, CalendarDays, CalendarRange, ChartColumn, CircleHelp, ClipboardCheck,
-  DoorOpen, FileText, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, ListChecks, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
-  PlaneTakeoff, Scale, School, ShieldCheck, Ticket, TrendingUp, Upload, Users, UtensilsCrossed, Video, Wallet, type LucideIcon,
+  DoorOpen, FileText, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
+  PlaneTakeoff, Scale, School, ShieldCheck, UserLock, Ticket, TrendingUp, Upload, Users, UtensilsCrossed, Video, Wallet, type LucideIcon,
 } from "lucide-react";
 
 export interface NavPage {
@@ -65,9 +65,11 @@ export const AREAS: NavArea[] = [
   {
     key: "contact", icon: MessagesSquare, hue: 25, pages: [
       { to: "/chat", label: "nav.chat", icon: MessagesSquare, permission: "chat:conversation:view" },
+      { to: "/announcements", label: "nav.announcements", icon: Megaphone, permission: "notifications:announcement:send" },
       { to: "/support/tickets", label: "nav.tickets", icon: LifeBuoy, permission: "support:ticket:view" },
       { to: "/events", label: "nav.events", icon: Ticket, permission: "addons:events:view", feature: "events" },
       { to: "/forms", label: "nav.forms", icon: ListChecks, permission: "addons:forms:view", feature: "forms" },
+      { to: "/privacy", label: "nav.privacy", icon: UserLock, permission: null },
     ],
   },
   {
@@ -98,7 +100,7 @@ export const AREAS: NavArea[] = [
 /** What each role opens most, first on its home page. Roles not listed get the first pages they may see. */
 const DAILY: Record<string, string[]> = {
   owner: ["/platform", "/students", "/attendance", "/nursery", "/finance", "/analytics", "/calendar", "/chat", "/staff"],
-  "branch-manager": ["/attendance", "/students", "/calendar", "/analytics", "/support/tickets", "/staff"],
+  "branch-manager": ["/attendance", "/students", "/calendar", "/analytics", "/announcements", "/support/tickets"],
   supervisor: ["/attendance", "/calendar", "/teaching", "/analytics", "/grades", "/support/plans"],
   teacher: ["/attendance", "/nursery", "/calendar", "/homework", "/grades", "/exams", "/chat"],
   student: ["/calendar", "/homework", "/online-exams", "/results", "/library", "/chat"],

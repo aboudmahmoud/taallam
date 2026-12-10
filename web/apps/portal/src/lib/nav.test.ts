@@ -10,7 +10,7 @@ describe("navigation", () => {
     expect(paths).toHaveLength(AREAS.flatMap((a) => a.pages).length);
     expect(new Set(paths).size).toBe(paths.length);
     const parent = visibleAreas((p) => p === "homework:item:view" || p === "addons:transport:view", {});
-    expect(parent.flatMap((a) => a.pages.map((p) => p.to))).toEqual(["/homework"]);
+    expect(parent.flatMap((a) => a.pages.map((p) => p.to))).toEqual(["/homework", "/privacy"]);
   });
 
   it("puts a role's daily pages first and fills the rest", () => {

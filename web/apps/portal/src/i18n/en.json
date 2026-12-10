@@ -418,7 +418,9 @@
       "money": "Money and sales",
       "services": "Services",
       "admin": "Settings"
-    }
+    },
+    "announcements": "Announcements",
+    "privacy": "My personal data"
   },
   "gender": {
     "MALE": "Male",
@@ -2678,5 +2680,74 @@
   "account": {
     "menu": "{{name}}'s account",
     "actAs": "Work as {{role}}"
+  },
+  "announcements": {
+    "title": "Announcements",
+    "subject": "Title",
+    "subjectEn": "English title (optional)",
+    "body": "Text",
+    "bodyEn": "English text (optional)",
+    "who": "Who is it for?",
+    "classes": "Certain classes ({{count}})",
+    "classHint": "Reaches the students of the chosen classes and their parents.",
+    "everyoneHint": "With nothing chosen it reaches everyone you cover.",
+    "languageHint": "Everyone reads it in their language if you write both texts.",
+    "at": "Send at (empty = now)",
+    "sms": "Also text people without the app",
+    "critical": "Urgent: arrives during quiet hours too",
+    "send": "Send",
+    "schedule": "Schedule",
+    "sending": "Sending…",
+    "failed": "It could not be sent. Try again.",
+    "scheduled": "It will be sent at its time.",
+    "done": "Reached {{count}} people.",
+    "history": "Earlier announcements",
+    "none": "Nothing has been announced yet.",
+    "when": "When",
+    "waiting": "Waiting for {{at}}",
+    "count": "Reached",
+    "by": "Sent by",
+    "roles": {
+      "parent": "Parents",
+      "student": "Students",
+      "teacher": "Teachers",
+      "supervisor": "Supervisors",
+      "accountant": "Accounts",
+      "registrar": "Student affairs"
+    }
+  },
+  "privacy": {
+    "title": "My personal data",
+    "intro": "Ask for a copy of your or your child's data, or to have it corrected or deleted. The institution answers within six working days.",
+    "officeIntro": "People's requests about their data, the most urgent first.",
+    "none": "No requests.",
+    "about": "Whose data?",
+    "me": "Mine",
+    "kind": "Request",
+    "details": "Details",
+    "submit": "Send the request",
+    "overdue": "Past its date",
+    "meta": "Made by {{name}} on {{at}}, to answer by {{due}}",
+    "response": "Answer",
+    "file": "Download the file",
+    "answer": "Answer for the person who asked",
+    "attach": "File with the data (optional)",
+    "complete": "Done",
+    "reject": "Refuse, with the reason",
+    "start": "Start working on it",
+    "kinds": {
+      "ACCESS": "Copy of the data",
+      "CORRECTION": "Correction",
+      "DELETION": "Deletion",
+      "RESTRICTION": "Stop using it",
+      "PORTABILITY": "Data transfer"
+    },
+    "statuses": {
+      "RECEIVED": "New",
+      "VERIFYING": "Checking identity",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Done",
+      "REJECTED": "Refused"
+    }
   }
 }

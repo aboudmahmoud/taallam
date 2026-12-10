@@ -31,6 +31,8 @@ const AppealsPage = lazy(() => import("./pages/grades/AppealsPage").then((m) => 
 const ChatPage = lazy(() => import("./pages/chat/ChatPage").then((m) => ({ default: m.ChatPage })));
 const NotificationsPage = lazy(() => import("./pages/notifications/NotificationsPage").then((m) => ({ default: m.NotificationsPage })));
 const TicketsPage = lazy(() => import("./pages/support/TicketsPage").then((m) => ({ default: m.TicketsPage })));
+const AnnouncementsPage = lazy(() => import("./pages/notifications/AnnouncementsPage").then((m) => ({ default: m.AnnouncementsPage })));
+const PrivacyPage = lazy(() => import("./pages/support/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
 const PlansPage = lazy(() => import("./pages/support/PlansPage").then((m) => ({ default: m.PlansPage })));
 const TutoringPage = lazy(() => import("./pages/tutoring/TutoringPage").then((m) => ({ default: m.TutoringPage })));
 const CatalogPage = lazy(() => import("./pages/tutoring/CatalogPage").then((m) => ({ default: m.CatalogPage })));
@@ -84,6 +86,8 @@ export function AppRoutes() {
         <Route path="appeals" element={<Guard permission="grading:appeal:view"><Lazy><AppealsPage /></Lazy></Guard>} />
         <Route path="chat" element={<Guard permission="chat:conversation:view"><Lazy><ChatPage /></Lazy></Guard>} />
         <Route path="notifications" element={<Lazy><NotificationsPage /></Lazy>} />
+        <Route path="announcements" element={<Guard permission="notifications:announcement:send"><Lazy><AnnouncementsPage /></Lazy></Guard>} />
+        <Route path="privacy" element={<Lazy><PrivacyPage /></Lazy>} />
         <Route path="support/tickets" element={<Guard permission="support:ticket:view"><Lazy><TicketsPage /></Lazy></Guard>} />
         <Route path="support/tickets/:id" element={<Guard permission="support:ticket:view"><Lazy><TicketsPage /></Lazy></Guard>} />
         <Route path="support/plans" element={<Guard permission="support:improvement-plan:view"><Lazy><PlansPage /></Lazy></Guard>} />

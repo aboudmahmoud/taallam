@@ -106,7 +106,7 @@ object SystemRoles {
      */
     fun supportPermissions(catalog: Collection<String>): Set<String> = catalog.filterNot { p ->
         p.startsWith("platform:") || p.startsWith("chat:") || p.startsWith("people:medical:") || p.startsWith("identity:consent:") ||
-            p == "tenancy:support:consent" || p == "common:export:run" || p == "common:file:view-any" || p == "common:privacy:view" ||
+            p == "tenancy:support:consent" || p == "common:export:run" || p == "common:file:view-any" || p.startsWith("common:privacy:") ||
             (p.startsWith("identity:") && !p.endsWith(":view")) || (p.startsWith("finance:") && !p.endsWith(":view")) ||
             p in setOf("exams:attempt:take", "addons:pos:sell", "addons:canteen:sell")
     }.toSet()
