@@ -67,10 +67,12 @@ class GotenbergEngine(baseUrl: String, private val timeout: Duration = Duration.
  */
 class ChromiumCliEngine(private val binary: Path, private val timeout: Duration = Duration.ofSeconds(90)) : PdfEngine {
     private val slots = Semaphore(2)
+    private val log = LoggerFactory.getLogger(javaClass)
 
     override fun print(html: String): ByteArray {
         slots.acquire()
         val dir = Files.createTempDirectory("taallam-pdf")
+        val output = dir.resolve("chrome.log")
         try {
             val page = dir.resolve("index.html")
             Files.writeString(page, html)
@@ -79,12 +81,15 @@ class ChromiumCliEngine(private val binary: Path, private val timeout: Duration 
                 binary.toString(), "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
                 "--user-data-dir=${dir.resolve("profile")}", "--host-resolver-rules=MAP * ~NOTFOUND", "--no-pdf-header-footer",
                 "--run-all-compositor-stages-before-draw", "--virtual-time-budget=15000", "--print-to-pdf=$out", page.toUri().toString(),
-            ).redirectErrorStream(true).redirectOutput(dir.resolve("chrome.log").toFile()).start()
+            ).redirectErrorStream(true).redirectOutput(output.toFile()).start()
             if (!process.waitFor(timeout.toSeconds(), TimeUnit.SECONDS)) {
                 process.destroyForcibly()
                 throw DomainException("renderer-failed", "The PDF renderer timed out")
             }
-            if (!Files.exists(out) || Files.size(out) == 0L) throw DomainException("renderer-failed", "The PDF renderer produced no file")
+            if (!Files.exists(out) || Files.size(out) == 0L) {
+                log.error("{} ended with {} and no file: {}", binary, process.exitValue(), runCatching { output.toFile().readText().takeLast(2_000) }.getOrDefault(""))
+                throw DomainException("renderer-failed", "The PDF renderer produced no file")
+            }
             return Files.readAllBytes(out)
         } finally {
             slots.release()

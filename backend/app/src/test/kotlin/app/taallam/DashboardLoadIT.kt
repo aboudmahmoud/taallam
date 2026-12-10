@@ -59,6 +59,8 @@ class DashboardLoadIT : SchoolTest() {
             assertThat(marks).isEqualTo(320_000)
             assertThat(attendance).isEqualTo(600_000)
         }
+        // What autovacuum does on a live server; without statistics the planner guesses, and the result depends on when it ran.
+        analyze()
         val students = tx.asSystem(tenant) { jdbc.queryForList("select distinct student_id from analytics.mark_fact limit 200", String::class.java) }
 
         val mix: List<Pair<Double, () -> Pair<String, String>>> = listOf(

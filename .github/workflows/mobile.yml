@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - uses: android-actions/setup-android@v3
+        with: { packages: "platform-tools" } # the default also asks for "tools", which Google has removed
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew :shared:jvmTest :androidApp:assembleTaallamDebug
   ios:

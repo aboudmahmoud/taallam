@@ -124,9 +124,12 @@ class ChatRealtimeIT : ChatTest() {
         eventually { student.acks.size == 4 }
         assertThat(call("GET", "/api/v1/conversations/$id/messages", token = c.teacherToken).expect(200).values().toList()).hasSize(6)
 
-        // Read receipt from B reaches A (the teacher, who sent seq 6, has read up to it already); typing crosses both ways, never to the typist.
-        student.session.send("/app/chat.read", mapOf("conversationId" to id, "lastReadSeq" to 6))
-        eventually { teacher.chat.any { it.get("type").asString() == "read" && it.get("userId").asString() == c.studentUsers[0] && it.get("seq").asLong() == 6L } }
+        // Read receipt from B reaches A; typing crosses both ways, never to the typist. The teacher writes last, because sending
+        // counts as reading: had the student's own message been the newest, there would be nothing left for them to read.
+        call("POST", "/api/v1/conversations/$id/messages", mapOf("clientMsgId" to "t-4", "body" to "إجابة أخيرة"), c.teacherToken).expect(201)
+        eventually { messages(student).size == 7 }
+        student.session.send("/app/chat.read", mapOf("conversationId" to id, "lastReadSeq" to 7))
+        eventually { teacher.chat.any { it.get("type").asString() == "read" && it.get("userId").asString() == c.studentUsers[0] && it.get("seq").asLong() == 7L } }
         student.session.send("/app/chat.typing", mapOf("conversationId" to id))
         eventually { teacher.chat.any { it.get("type").asString() == "typing" && it.get("displayName").asString() == "أحمد محمود" } }
         teacher.session.send("/app/chat.typing", mapOf("conversationId" to id))

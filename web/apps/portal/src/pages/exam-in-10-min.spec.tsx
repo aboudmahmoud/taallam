@@ -78,7 +78,7 @@ function fakeServer() {
       return json({ id: "j1", kind: "assessment.print", status: "SUCCEEDED", progress: 100, resultFileId: "f1" });
     }
     if (p === "/api/v1/files/f1") return json({ id: "f1", fileName: "exam.pdf", mime: "application/pdf", status: "READY", downloadUrl: "http://localhost:3000/api/v1/files/f1/content?t=x&exp=9&sig=s" });
-    if (p === "/api/v1/files/f1/content") return new Response(new Blob(["%PDF-1.7"]), { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="exam-A.pdf"' } });
+    if (p === "/api/v1/files/f1/content") return new Response("%PDF-1.7", { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="exam-A.pdf"' } });
     return undefined;
   };
   return { state, handler };

@@ -196,23 +196,21 @@ class Dashboards(
         return Widget("distribution", "BAR", LocalizedText("توزيع المستويات", "Level distribution"), mapOf("unit" to "students", "points" to buckets))
     }
 
-    private fun attendanceRate(where: String, vararg args: Any?, period: Period): Double? {
-        val (all, present) = jdbc.query(
-            """select count(*) filter (where status <> 'EXCUSED'), count(*) filter (where status in ('PRESENT', 'LATE', 'EARLY_LEAVE'))
-               from analytics.attendance_fact where on_date between ? and ? and ($where)""",
-            { rs, _ -> rs.getInt(1) to rs.getInt(2) }, Date.valueOf(period.from), Date.valueOf(period.to), *args,
-        ).first()
-        return if (all == 0) null else Metrics.round2(100.0 * present / all)
-    }
+    private class Attendance(val rate: Double?, val trend: Widget)
 
-    private fun attendanceTrend(where: String, vararg args: Any?, period: Period): Widget {
-        val points = jdbc.query(
+    /** The rate of the whole period and its weekly trend, from one read of the records. */
+    private fun attendance(where: String, vararg args: Any?, period: Period): Attendance {
+        val weeks = jdbc.query(
             """select date_trunc('week', on_date)::date w, count(*) filter (where status <> 'EXCUSED'), count(*) filter (where status in ('PRESENT', 'LATE', 'EARLY_LEAVE'))
                from analytics.attendance_fact where on_date between ? and ? and ($where) group by 1 order by 1""",
-            { rs, _ -> mapOf("x" to rs.getDate(1).toLocalDate().toString(), "y" to rs.getInt(2).takeIf { it > 0 }?.let { n -> Metrics.round2(100.0 * rs.getInt(3) / n) }) },
-            Date.valueOf(period.from), Date.valueOf(period.to), *args,
+            { rs, _ -> Triple(rs.getDate(1).toLocalDate(), rs.getInt(2), rs.getInt(3)) }, Date.valueOf(period.from), Date.valueOf(period.to), *args,
         )
-        return Widget("attendance-trend", "LINE", LocalizedText("الحضور أسبوعيًا", "Weekly attendance"), mapOf("unit" to "percent", "points" to points))
+        fun rate(all: Int, present: Int) = if (all == 0) null else Metrics.round2(100.0 * present / all)
+        val points = weeks.map { (week, all, present) -> mapOf("x" to week.toString(), "y" to rate(all, present)) }
+        return Attendance(
+            rate(weeks.sumOf { it.second }, weeks.sumOf { it.third }),
+            Widget("attendance-trend", "LINE", LocalizedText("الحضور أسبوعيًا", "Weekly attendance"), mapOf("unit" to "percent", "points" to points)),
+        )
     }
 
     private fun warningList(studentIds: Set<UUID>?): Widget {
@@ -230,7 +228,7 @@ class Dashboards(
             access.requireStudent(student)
             val perf = students.subjects(student, period)
             val overall = Metrics.mean(perf.subjects.mapNotNull { it.percent })
-            val att = attendanceRate("student_id = ?", student, period = period)
+            val att = attendance("student_id = ?", student, period = period).rate
             listOf(
                 kpi("overall", "المستوى العام", "Overall level", overall, "percent"),
                 kpi("attendance", "نسبة الحضور", "Attendance", att, "percent"),
@@ -247,7 +245,7 @@ class Dashboards(
                 kpi("students", "طلابي", "My students", all.students),
                 kpi("average", "متوسط فصولي", "My classes' average", all.average, "percent"),
                 kpi("attendance", "حضور فصولي", "My classes' attendance",
-                    if (classes.isEmpty()) null else attendanceRate("class_section_id in (${marks(classes.size)})", *classes.toTypedArray(), period = period), "percent"),
+                    if (classes.isEmpty()) null else attendance("class_section_id in (${marks(classes.size)})", *classes.toTypedArray(), period = period).rate, "percent"),
                 distribution(all),
                 warningList(null),
             )
@@ -259,14 +257,15 @@ class Dashboards(
         access.requireClass(classId)
         val levels = facts.summarize(period, setOf(By.SUBJECT), "m.group_id = ?", classId)
         val roster = people.rosters(listOf(classId), calendar.today())[classId].orEmpty().toSet()
+        val attendance = attendance("class_section_id = ?", classId, period = period)
         return listOf(
             kpi("students", "عدد الطلاب", "Students", roster.size),
             kpi("average", "متوسط الفصل", "Class average", levels.overall.average, "percent"),
             kpi("pass-rate", "نسبة النجاح", "Pass rate", levels.overall.passRate, "percent"),
-            kpi("attendance", "نسبة الحضور", "Attendance", attendanceRate("class_section_id = ?", classId, period = period), "percent"),
+            kpi("attendance", "نسبة الحضور", "Attendance", attendance.rate, "percent"),
             subjectBars(levels),
             distribution(levels.overall),
-            attendanceTrend("class_section_id = ?", classId, period = period),
+            attendance.trend,
             warningList(roster),
         )
     }
@@ -304,14 +303,15 @@ class Dashboards(
         val warned = jdbc.queryForList("select student_id from analytics.early_warning where resolved_at is null", UUID::class.java).filterNotNull()
         val branchOf = people.studentBranches(warned.toSet())
         val open = warned.count { branchOf[it] == branchId }
+        val attendance = attendance("branch_id = ?", branchId, period = period)
         return listOf(
             kpi("students", "طلاب لهم نتائج", "Students with results", levels.overall.students),
             kpi("average", "متوسط الفرع", "Branch average", levels.overall.average, "percent"),
             kpi("pass-rate", "نسبة النجاح", "Pass rate", levels.overall.passRate, "percent"),
-            kpi("attendance", "نسبة الحضور", "Attendance", attendanceRate("branch_id = ?", branchId, period = period), "percent"),
+            kpi("attendance", "نسبة الحضور", "Attendance", attendance.rate, "percent"),
             kpi("warnings", "إنذارات مفتوحة", "Open warnings", open),
             subjectBars(levels),
-            attendanceTrend("branch_id = ?", branchId, period = period),
+            attendance.trend,
             distribution(levels.overall),
         )
     }
@@ -328,14 +328,15 @@ class Dashboards(
             mapOf("label" to (names[b] ?: LocalizedText(b.toString(), b.toString())), "refId" to b, "value" to l.average)
         }
         val attWhere = if (branches == null) "true" else if (branches.isEmpty()) "false" else "branch_id in (${marks(branches.size)})"
+        val attendance = attendance(attWhere, *(branches?.toTypedArray() ?: emptyArray()), period = period)
         return listOf(
             kpi("students", "طلاب لهم نتائج", "Students with results", levels.overall.students),
             kpi("average", "المتوسط العام", "Overall average", levels.overall.average, "percent"),
             kpi("pass-rate", "نسبة النجاح", "Pass rate", levels.overall.passRate, "percent"),
-            kpi("attendance", "نسبة الحضور", "Attendance", attendanceRate(attWhere, *(branches?.toTypedArray() ?: emptyArray()), period = period), "percent"),
+            kpi("attendance", "نسبة الحضور", "Attendance", attendance.rate, "percent"),
             Widget("branch-averages", "BAR", LocalizedText("متوسط الفروع", "Branch averages"), mapOf("unit" to "percent", "points" to byBranch)),
             subjectBars(levels),
-            attendanceTrend(attWhere, *(branches?.toTypedArray() ?: emptyArray()), period = period),
+            attendance.trend,
         )
     }
 

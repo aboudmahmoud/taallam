@@ -204,6 +204,9 @@ abstract class IntegrationTest {
         private val pg: EmbeddedPostgres by lazy { EmbeddedPostgres.builder().start() }
         const val APP_PASSWORD = "app-test-password"
 
+        /** Refreshes the planner's statistics after a bulk load, as autovacuum does on a live server. */
+        fun analyze() = pg.postgresDatabase.connection.use { c -> c.createStatement().use { it.execute("analyze") } }
+
         /** One signing key and field key for every instance started by the tests (a second instance must accept the first's tokens). */
         private val TEST_JWK: String = ECKeyGenerator(Curve.P_256).keyID("integration-tests").generate().toJSONString()
         private val TEST_FIELD_KEY: String = FieldEncryptor.generateKey()
@@ -240,7 +243,7 @@ abstract class IntegrationTest {
         val CHROMIUM: String? = (listOfNotNull(System.getenv("TAALLAM_TEST_CHROMIUM")) + listOf(
             "C:/Program Files/Google/Chrome/Application/chrome.exe",
             "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-            "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome",
+            "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         )).firstOrNull { java.io.File(it).canExecute() }
     }

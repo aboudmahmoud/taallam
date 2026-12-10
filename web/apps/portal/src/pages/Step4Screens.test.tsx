@@ -118,7 +118,7 @@ describe("step 4 finance screens", () => {
       if (url.pathname === "/api/v1/branches") return json([branch]);
       if (url.pathname === "/api/v1/finance/reports/daily-collections") {
         if (url.searchParams.get("format") === "XLSX") {
-          return new Response(new Blob(["xlsx"]), { headers: { "Content-Disposition": "attachment; filename=\"daily-collections.xlsx\"" } });
+          return new Response("xlsx", { headers: { "Content-Disposition": "attachment; filename=\"daily-collections.xlsx\"" } });
         }
         return json(report);
       }
