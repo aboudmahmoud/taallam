@@ -46,6 +46,10 @@ management:
         enabled: true
 
 taallam:
+  mode: ${TAALLAM_MODE:production} # stage, beta or production (ADR-0024)
+  demo-data: ${TAALLAM_DEMO_DATA:false}
+  stage:
+    tenants: demo,demo-nursery,demo-center,demo-university,taallam-platform # the only ones that open without credentials
   security:
     jwt:
       issuer: ${TAALLAM_JWT_ISSUER:https://taallam.app}

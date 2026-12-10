@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Guard, Layout } from "./components/Layout";
+import { DevicesPage } from "./pages/DevicesPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { SetupPage } from "./pages/setup/SetupPage";
@@ -61,6 +62,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="devices" element={<DevicesPage />} />
         <Route path="setup" element={<Guard permission="academic:structure:view"><SetupPage /></Guard>} />
         <Route path="students" element={<Guard permission="people:student:view"><StudentsPage /></Guard>} />
         <Route path="students/:id" element={<Guard permission="people:student:view"><StudentProfilePage /></Guard>} />

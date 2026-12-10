@@ -101,7 +101,7 @@ class PeopleIT : SchoolTest() {
             val name = page.resources.xObjectNames.first()
             val image = (page.resources.getXObject(name) as PDImageXObject).image
             val pixels = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
-            QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(image.width, image.height, pixels)))).text
+            QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(image.width, image.height, pixels))), mapOf(com.google.zxing.DecodeHintType.TRY_HARDER to true)).text
         }
         assertThat(payload).startsWith("TA1.")
         // The image used by the mobile apps carries the same signed payload.

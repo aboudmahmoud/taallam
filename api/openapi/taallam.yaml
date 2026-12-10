@@ -71,11 +71,25 @@ paths:
               schema: { $ref: '#/components/schemas/OtpChallenge' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/public/sign-in-mode:
+    get:
+      tags: [auth]
+      operationId: getSignInMode
+      summary: How this server guards the sign-in (ADR-0024)
+      security: []
+      x-permission: public
+      responses:
+        '200':
+          description: The mode, and in the stage mode the demonstration accounts that open without credentials
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignInMode' }
+        default: { $ref: '#/components/responses/Problem' }
   /api/v1/auth/token:
     post:
       tags: [auth]
       operationId: issueToken
-      summary: Issue tokens (ADR-0013). grantType password | otp | refresh_token.
+      summary: Issue tokens (ADR-0013). grantType password | otp | refresh_token, or quick in the stage mode (ADR-0024).
       security: []
       x-permission: public
       requestBody:
@@ -7836,11 +7850,28 @@ components:
         challengeId: { $ref: '#/components/schemas/Id' }
         expiresAt: { type: string, format: date-time }
         resendAfterSeconds: { type: integer }
+        code: { type: [string, 'null'], description: 'The code itself, outside production only (ADR-0024)' }
+    SignInMode:
+      type: object
+      required: [mode, accounts]
+      properties:
+        mode: { type: string, enum: [STAGE, BETA, PRODUCTION] }
+        accounts: { type: array, items: { $ref: '#/components/schemas/QuickAccount' }, description: 'Empty outside the stage mode' }
+    QuickAccount:
+      type: object
+      required: [tenantCode, tenantName, userId, displayName, roleKey, roleName]
+      properties:
+        tenantCode: { type: string }
+        tenantName: { $ref: '#/components/schemas/LocalizedText' }
+        userId: { $ref: '#/components/schemas/Id' }
+        displayName: { type: string }
+        roleKey: { type: string }
+        roleName: { $ref: '#/components/schemas/LocalizedText' }
     TokenRequest:
       type: object
       required: [grantType, tenantCode]
       properties:
-        grantType: { type: string, enum: [password, otp, refresh_token] }
+        grantType: { type: string, enum: [password, otp, refresh_token, quick] }
         tenantCode: { type: string }
         login: { type: string, description: "password grant: E.164 phone, email or login code" }
         password: { type: string, format: password }
@@ -7848,6 +7879,7 @@ components:
         challengeId: { $ref: '#/components/schemas/Id' }
         code: { type: string, description: "otp grant: the 6-digit code" }
         refreshToken: { type: string }
+        userId: { allOf: [{ $ref: '#/components/schemas/Id' }], description: 'quick grant: the demonstration account' }
         deviceId: { type: string }
         deviceName: { type: string }
     TokenResponse:

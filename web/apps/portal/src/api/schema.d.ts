@@ -20,6 +20,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/sign-in-mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How this server guards the sign-in (ADR-0024) */
+        get: operations["getSignInMode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/token": {
         parameters: {
             query?: never;
@@ -29,7 +46,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Issue tokens (ADR-0013). grantType password | otp | refresh_token. */
+        /** Issue tokens (ADR-0013). grantType password | otp | refresh_token, or quick in the stage mode (ADR-0024). */
         post: operations["issueToken"];
         delete?: never;
         options?: never;
@@ -5300,10 +5317,26 @@ export interface components {
             /** Format: date-time */
             expiresAt?: string;
             resendAfterSeconds?: number;
+            /** @description The code itself, outside production only (ADR-0024) */
+            code?: string | null;
+        };
+        SignInMode: {
+            /** @enum {string} */
+            mode: "STAGE" | "BETA" | "PRODUCTION";
+            /** @description Empty outside the stage mode */
+            accounts: components["schemas"]["QuickAccount"][];
+        };
+        QuickAccount: {
+            tenantCode: string;
+            tenantName: components["schemas"]["LocalizedText"];
+            userId: components["schemas"]["Id"];
+            displayName: string;
+            roleKey: string;
+            roleName: components["schemas"]["LocalizedText"];
         };
         TokenRequest: {
             /** @enum {string} */
-            grantType: "password" | "otp" | "refresh_token";
+            grantType: "password" | "otp" | "refresh_token" | "quick";
             tenantCode: string;
             /** @description password grant: E.164 phone, email or login code */
             login?: string;
@@ -5315,6 +5348,8 @@ export interface components {
             /** @description otp grant: the 6-digit code */
             code?: string;
             refreshToken?: string;
+            /** @description quick grant: the demonstration account */
+            userId?: components["schemas"]["Id"];
             deviceId?: string;
             deviceName?: string;
         };
@@ -8439,6 +8474,27 @@ export interface operations {
                 };
             };
             429: components["responses"]["TooManyRequests"];
+            default: components["responses"]["Problem"];
+        };
+    };
+    getSignInMode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The mode, and in the stage mode the demonstration accounts that open without credentials */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInMode"];
+                };
+            };
             default: components["responses"]["Problem"];
         };
     };

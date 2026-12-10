@@ -8,6 +8,7 @@ import type { TokenResponse } from "../auth/tokenStore";
 import { localized } from "../i18n";
 import { normalizePhone } from "../lib/phone";
 import { LanguageToggle } from "./LanguageToggle";
+import { StageEntry } from "./StageEntry";
 
 type Method = "otp" | "password";
 
@@ -37,6 +38,17 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Which sign-in this server offers (ADR-0024); one that does not answer is treated as the ordinary kind.
+  const mode = useQuery({
+    queryKey: ["sign-in-mode"],
+    retry: false,
+    staleTime: Infinity,
+    queryFn: async () => unwrap(await api.GET("/api/v1/public/sign-in-mode")),
+  });
+  const accounts = mode.data?.mode === "STAGE" ? (mode.data.accounts ?? []) : [];
+  const [ordinary, setOrdinary] = useState(false);
+  const beta = mode.data?.mode === "BETA";
+
   const branding = useQuery({
     queryKey: ["branding", tenantCode],
     enabled: tenantCode.length >= 3,
@@ -62,9 +74,21 @@ export function LoginPage() {
 
   const finish = (pair: TokenResponse) => signedIn(tenantCode, pair);
 
+  if (mode.isPending) return <AuthCard title={t("app.name")} subtitle={t("common.loading")}>{null}</AuthCard>;
+  if (accounts.length > 0 && !ordinary) {
+    return (
+      <AuthCard title={t("login.stageTitle")} subtitle={t("app.tagline")}>
+        <StageEntry accounts={accounts} busy={busy} run={run} onDone={signedIn} />
+        {error && <p role="alert" className="error">{t(`errors.${error}`, { defaultValue: t("errors.unknown") })}</p>}
+        <button type="button" className="link" onClick={() => setOrdinary(true)}>{t("login.ordinary")}</button>
+      </AuthCard>
+    );
+  }
+  const back = accounts.length > 0 && <button type="button" className="link" onClick={() => { setOrdinary(false); setError(null); }}>{t("login.back")}</button>;
+
   if (!branding.data) {
     return (
-      <AuthCard title={t("app.name")} subtitle={t("app.tagline")}>
+      <AuthCard title={t("app.name")} subtitle={t("login.title")} beta={beta}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -81,12 +105,13 @@ export function LoginPage() {
             {branding.isFetching ? t("common.loading") : t("login.continue")}
           </button>
         </form>
+        {back}
       </AuthCard>
     );
   }
 
   return (
-    <AuthCard title={localized(branding.data.name, i18n.language)} subtitle={t("login.title")}>
+    <AuthCard title={localized(branding.data.name, i18n.language)} subtitle={t("login.title")} beta={beta}>
       <div className="tabs" role="tablist">
         {(["otp", "password"] as const).map((m) => (
           <button key={m} role="tab" aria-selected={method === m} className={method === m ? "tab active" : "tab"} onClick={() => { setMethod(m); setError(null); }}>
@@ -103,6 +128,7 @@ export function LoginPage() {
       <button className="link" onClick={() => { setTenantCode(""); setTenantInput(""); }}>
         {t("login.changeTenant")}
       </button>
+      {back}
     </AuthCard>
   );
 }
@@ -117,14 +143,16 @@ interface FormProps {
 function OtpForm({ tenantCode, busy, run, onDone, onInvalidPhone }: FormProps & { onInvalidPhone: () => void }) {
   const { t, i18n } = useTranslation();
   const [phone, setPhone] = useState("");
-  const [challenge, setChallenge] = useState<{ id: string; destination: string } | null>(null);
+  const [challenge, setChallenge] = useState<{ id: string; destination: string; shown: boolean } | null>(null);
   const [code, setCode] = useState("");
   const [resendIn, setResendIn] = useCountdown(0);
 
   const send = (destination: string) =>
     run(async () => {
       const res = unwrap(await api.POST("/api/v1/auth/otp/request", { body: { tenantCode, destination, channel: "SMS", purpose: "LOGIN", locale: i18n.language as "ar" | "en" } }));
-      setChallenge({ id: res.challengeId!, destination });
+      // Outside production the server gives the code back, so nobody waits for a message (ADR-0024).
+      setChallenge({ id: res.challengeId!, destination, shown: !!res.code });
+      setCode(res.code ?? "");
       setResendIn(res.resendAfterSeconds ?? 60);
     });
 
@@ -155,7 +183,7 @@ function OtpForm({ tenantCode, busy, run, onDone, onInvalidPhone }: FormProps & 
   }
   return (
     <form onSubmit={onVerify}>
-      <p className="hint">{t("login.codeSentTo", { destination: challenge.destination })}</p>
+      <p className="hint">{challenge.shown ? t("login.betaCode") : t("login.codeSentTo", { destination: challenge.destination })}</p>
       <label className="field">
         <span>{t("login.code")}</span>
         <input inputMode="numeric" dir="ltr" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required autoFocus />
@@ -209,10 +237,17 @@ function PasswordForm({ tenantCode, busy, run, onDone, needsTotp }: FormProps & 
   );
 }
 
-function AuthCard({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+function AuthCard({ title, subtitle, beta = false, children }: { title: string; subtitle: string; beta?: boolean; children: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
     <main className="auth-page">
-      <section className="card auth-card">
+      <aside className="auth-art" aria-hidden>
+        <strong>{t("app.name")}</strong>
+        <p className="pitch">{t("login.pitch")}</p>
+        <p>{t("login.pitchMore")}</p>
+      </aside>
+      <section className="auth-card">
+        {beta && <p className="badge warn">{t("login.betaBadge")}</p>}
         <header>
           <h1>{title}</h1>
           <p className="muted">{subtitle}</p>

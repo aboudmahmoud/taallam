@@ -50,11 +50,12 @@ tasks.bootJar {
     archiveFileName.set("taallam-api.jar")
 }
 
-/** Development server on an embedded PostgreSQL: ./gradlew :app:devRun (API on http://localhost:8080). */
+/** Development server on an embedded PostgreSQL: ./gradlew :app:devRun (API on http://localhost:8080), -Pmode=stage|beta|production. */
 tasks.register<JavaExec>("devRun") {
     group = "application"
     description = "Runs the API with an embedded PostgreSQL and the demo tenant"
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("app.taallam.DevServerKt")
     workingDir = projectDir
+    args(providers.gradleProperty("mode").getOrElse("stage"))
 }

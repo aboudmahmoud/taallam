@@ -96,12 +96,12 @@ describe("step 4 finance screens", () => {
 
   it("shows finance only to roles that hold a finance permission", async () => {
     renderApp("/", meWith(["finance:report:view"], "accountant"), async (_r, url) => (url.pathname === "/api/v1/branches" ? json([branch]) : undefined));
-    expect(await screen.findByRole("link", { name: "الحسابات" })).toBeTruthy();
+    expect(await screen.findAllByRole("link", { name: "الحسابات" })).toBeTruthy();
   });
 
   it("hides finance from roles without a finance permission", async () => {
     renderApp("/", meWith(["attendance:record:view"], "teacher"), async () => undefined);
-    await screen.findByRole("link", { name: "الحضور والغياب" });
+    await screen.findAllByRole("link", { name: "الحضور والغياب" });
     expect(screen.queryByRole("link", { name: "الحسابات" })).toBeNull();
   });
 

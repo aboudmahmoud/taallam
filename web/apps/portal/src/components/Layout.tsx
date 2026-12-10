@@ -1,93 +1,171 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { ArrowLeftRight, Bell as BellIcon, ChevronDown, Languages, LogOut, Menu, MonitorSmartphone, Search, X } from "lucide-react";
 import { ChatSocketProvider } from "../lib/chatSocket";
 import { useUnreadNotifications } from "../lib/notifications";
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { applyTheme } from "../lib/theme";
-import { useAuth } from "../auth/AuthProvider";
+import { areaOf, canAny, HOME, visibleAreas, type NavArea, type NavPage } from "../lib/nav";
+import { useAuth, type Me } from "../auth/AuthProvider";
 import { localized } from "../i18n";
-import { LanguageToggle } from "../pages/LanguageToggle";
+import { CommandPalette } from "./CommandPalette";
 
-/** Navigation entries; each shows only when the active role holds its permission. */
-export const NAV: { to: string; label: string; permission: string | string[] | null; feature?: string }[] = [
-  { to: "/", label: "nav.home", permission: null },
-  { to: "/setup", label: "nav.setup", permission: "academic:structure:view" },
-  { to: "/students", label: "nav.students", permission: "people:student:view" },
-  { to: "/staff", label: "nav.staff", permission: "people:staff:view" },
-  { to: "/assignments", label: "nav.assignments", permission: "curriculum:assignment:view" },
-  { to: "/timetable", label: "nav.timetable", permission: "scheduling:timetable:update" },
-  { to: "/calendar", label: "nav.calendar", permission: "scheduling:timetable:view" },
-  { to: "/attendance", label: "nav.attendance", permission: "attendance:record:view" },
-  { to: "/teaching", label: "nav.teaching", permission: "curriculum:plan:view" },
-  { to: "/library", label: "nav.library", permission: "content:item:view" },
-  { to: "/homework", label: "nav.homework", permission: "homework:item:view" },
-  { to: "/questions", label: "nav.questions", permission: "questions:question:view" },
-  { to: "/exams", label: "nav.exams", permission: "exams:exam:view" },
-  { to: "/online-exams", label: "nav.onlineExams", permission: ["exams:attempt:take", "exams:sitting:view"] },
-  { to: "/grades", label: "nav.grades", permission: "grading:assessment:view" },
-  { to: "/results", label: "nav.results", permission: "grading:result:view" },
-  { to: "/appeals", label: "nav.appeals", permission: "grading:appeal:view" },
-  { to: "/chat", label: "nav.chat", permission: "chat:conversation:view" },
-  { to: "/support/tickets", label: "nav.tickets", permission: "support:ticket:view" },
-  { to: "/support/plans", label: "nav.plans", permission: "support:improvement-plan:view" },
-  { to: "/analytics", label: "nav.analytics", permission: ["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"] },
-  { to: "/tutoring", label: "nav.tutoring", permission: "tutoring:offering:view", feature: "tutoring" },
-  { to: "/nursery", label: "nav.nursery", permission: "nursery:daily-report:view", feature: "nursery" },
-  { to: "/pickup", label: "nav.pickup", permission: "nursery:pickup:verify", feature: "nursery" },
-  { to: "/university", label: "nav.university", permission: "university:course:view", feature: "university" },
-  { to: "/transport", label: "nav.transport", permission: "addons:transport:view", feature: "transport" },
-  { to: "/school-library", label: "nav.school-library", permission: "addons:library:view", feature: "library" },
-  { to: "/store", label: "nav.store", permission: "addons:inventory:view", feature: "inventory" },
-  { to: "/leave", label: "nav.leave", permission: "addons:hr:view", feature: "hr" },
-  { to: "/canteen", label: "nav.canteen", permission: "addons:canteen:view", feature: "canteen" },
-  { to: "/events", label: "nav.events", permission: "addons:events:view", feature: "events" },
-  { to: "/certificates", label: "nav.certificates", permission: "addons:certificates:view", feature: "certificates" },
-  { to: "/forms", label: "nav.forms", permission: "addons:forms:view", feature: "forms" },
-  { to: "/live", label: "nav.live", permission: "addons:liveclass:view", feature: "liveclass" },
-  { to: "/finance", label: "nav.finance", permission: "finance:*:view" },
-  { to: "/support-access", label: "nav.supportAccess", permission: "tenancy:support:consent" },
-  { to: "/platform", label: "nav.platform", permission: "platform:tenant:view" },
-  { to: "/imports", label: "nav.imports", permission: "common:import:run" },
-];
+/** With this many pages or fewer (parents, students), the menu lists them all instead of folding them into areas. */
+const FLAT_MENU = 9;
+
+export interface ShellContext {
+  openSearch: () => void;
+}
 
 export function Layout() {
   const { t, i18n } = useTranslation();
-  const { me, can, logout } = useAuth();
-  const navigate = useNavigate();
-  // Whoever signs in next starts at home, not on a page of this account.
-  const signOut = () => logout().then(() => navigate("/", { replace: true }));
+  const { me, can } = useAuth();
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
   const primary = me?.tenant.primaryColor;
   useEffect(() => applyTheme(primary), [primary]);
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") {
+        e.preventDefault();
+        setSearching(true);
+      } else if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   if (!me) return null;
+
+  const areas = visibleAreas(can, me.features);
+  const name = localized(me.tenant.name, i18n.language);
   const shell = (
     <div className="shell">
+      <aside className={menuOpen ? "side open" : "side"}>
+        <Link to="/" className="brand">
+          <span className="brand-mark" aria-hidden>{initialOf(name)}</span>
+          <span>
+            <strong>{name}</strong>
+            <small>{t(`institutionType.${me.tenant.institutionType}`)}</small>
+          </span>
+        </Link>
+        <SideMenu areas={areas} pathname={pathname} />
+      </aside>
+      {menuOpen && <div className="side-back" onClick={() => setMenuOpen(false)} />}
       <header className="topbar">
-        <div className="brand">
-          <strong>{localized(me.tenant.name, i18n.language)}</strong>
-          <span className="muted">{t(`institutionType.${me.tenant.institutionType}`)}</span>
-        </div>
-        <nav className="topbar-actions">
+        <button type="button" className="icon-button menu-button" aria-expanded={menuOpen} aria-label={t("nav.label")} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
+        <button type="button" className="search-button" onClick={() => setSearching(true)}>
+          <Search aria-hidden />
+          <span>{can("people:student:view") ? t("palette.open") : t("palette.openPages")}</span>
+          <kbd dir="ltr">Ctrl K</kbd>
+        </button>
+        <div className="topbar-actions">
           <Bell />
-          <LanguageToggle />
-          <button className="secondary" onClick={() => void signOut()}>{t("home.logout")}</button>
-        </nav>
+          <AccountMenu me={me} />
+        </div>
       </header>
-      <div className="frame">
-        <nav className="sidenav" aria-label={t("nav.label")}>
-          {NAV.filter((n) => (n.permission === null || canAny(can, n.permission)) && (!n.feature || me.features?.[n.feature])).map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => (isActive ? "active" : undefined)}>
-              {t(n.label)}
-            </NavLink>
-          ))}
-        </nav>
-        <main className="content">
-          <Outlet />
-        </main>
-      </div>
+      <main className="content">
+        <Outlet context={{ openSearch: () => setSearching(true) } satisfies ShellContext} />
+      </main>
+      {searching && <CommandPalette areas={areas} onClose={() => setSearching(false)} />}
     </div>
   );
   // One live chat connection while the app is open, for roles that may chat.
   return can("chat:conversation:view") ? <ChatSocketProvider>{shell}</ChatSocketProvider> : shell;
+}
+
+/** The letter that tells institutions apart: of the name itself, not of the word "school" before it. */
+export function initialOf(name: string): string {
+  const words = name.trim().split(/\s+/);
+  const own = /^(مدرسة|حضانة|جامعة|مركز|أكاديمية|معهد|al|the)$/i.test(words[0]) && words[1] ? words[1] : words[0];
+  return own.replace(/^ال(?=..)/, "").charAt(0).toUpperCase();
+}
+
+export function roleName(c: Me["activeContext"], t: (key: string, o: { defaultValue: string }) => string, lng: string): string {
+  return c ? t(`roles.${c.roleKey}`, { defaultValue: localized(c.roleName, lng) }) : "";
+}
+
+function SideMenu({ areas, pathname }: { areas: NavArea[]; pathname: string }) {
+  const { t } = useTranslation();
+  const here = areaOf(areas, pathname)?.key;
+  const [open, setOpen] = useState<string | undefined>(here);
+  useEffect(() => setOpen(here), [here]);
+  const flat = areas.reduce((n, a) => n + a.pages.length, 0) <= FLAT_MENU;
+  return (
+    <nav className="sidenav" aria-label={t("nav.label")}>
+      <PageLink page={HOME} hue={160} />
+      {areas.map((a) => {
+        if (flat || a.pages.length === 1) return a.pages.map((p) => <PageLink key={p.to} page={p} hue={a.hue} />);
+        const isOpen = open === a.key;
+        return (
+          <div key={a.key} className={isOpen ? "area open" : "area"} style={{ "--hue": a.hue } as CSSProperties}>
+            <button type="button" aria-expanded={isOpen} className={here === a.key ? "here" : undefined} onClick={() => setOpen(isOpen ? undefined : a.key)}>
+              <a.icon aria-hidden />
+              <span>{t(`nav.areas.${a.key}`)}</span>
+              <ChevronDown aria-hidden className="chevron" />
+            </button>
+            {isOpen && <div className="area-pages">{a.pages.map((p) => <PageLink key={p.to} page={p} hue={a.hue} />)}</div>}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+function PageLink({ page, hue }: { page: NavPage; hue: number }) {
+  const { t } = useTranslation();
+  return (
+    <NavLink to={page.to} end={page.to === "/"} className={({ isActive }) => (isActive ? "active" : undefined)} style={{ "--hue": hue } as CSSProperties}>
+      <page.icon aria-hidden />
+      <span>{t(page.label)}</span>
+    </NavLink>
+  );
+}
+
+/** The person's own corner: role, language, devices and signing out. */
+function AccountMenu({ me }: { me: Me }) {
+  const { t, i18n } = useTranslation();
+  const { logout, switchContext } = useAuth();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("mousedown", away);
+    window.addEventListener("keydown", away);
+    return () => {
+      window.removeEventListener("mousedown", away);
+      window.removeEventListener("keydown", away);
+    };
+  }, [open]);
+  const other = i18n.language === "ar" ? "en" : "ar";
+  return (
+    <div className="account" ref={box}>
+      <button type="button" className="avatar" aria-expanded={open} aria-label={t("account.menu", { name: me.user.displayName ?? "" })} onClick={() => setOpen(!open)}>
+        {(me.user.displayName ?? "").charAt(0)}
+      </button>
+      {open && (
+        <div className="account-menu">
+          <p><strong>{me.user.displayName}</strong><span className="muted small">{roleName(me.activeContext, t, i18n.language)}</span></p>
+          {me.contexts.filter((c) => c.assignmentId !== me.activeContext?.assignmentId).map((c) => (
+            <button type="button" key={c.assignmentId} onClick={() => { setOpen(false); void switchContext(c.assignmentId!); }}>
+              <ArrowLeftRight aria-hidden /> {t("account.actAs", { role: roleName(c, t, i18n.language) })}
+            </button>
+          ))}
+          <button type="button" lang={other} onClick={() => void i18n.changeLanguage(other)}><Languages aria-hidden /> {t("lang.switch")}</button>
+          <Link to="/devices" onClick={() => setOpen(false)}><MonitorSmartphone aria-hidden /> {t("home.sessions")}</Link>
+          {/* Whoever signs in next starts at home, not on a page of this account. */}
+          <button type="button" className="leave" onClick={() => void logout().then(() => navigate("/", { replace: true }))}><LogOut aria-hidden /> {t("home.logout")}</button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 /** The notification bell with the unread count (links to the notification center). */
@@ -96,19 +174,15 @@ function Bell() {
   const unread = useUnreadNotifications();
   const n = unread.data ?? 0;
   return (
-    <Link to="/notifications" className="bell" aria-label={t("notifications.bell", { count: n })}>
-      🔔{n > 0 && <span className="badge unread">{n > 99 ? "99+" : n}</span>}
+    <Link to="/notifications" className="icon-button" aria-label={t("notifications.bell", { count: n })}>
+      <BellIcon aria-hidden />
+      {n > 0 && <span className="badge unread">{n > 99 ? "99+" : n}</span>}
     </Link>
   );
 }
 
 /** Wraps a page that needs a permission, so a direct link shows a clear message instead of failing requests. */
-/** Whether any of the permissions is granted. */
-export function canAny(can: (p: string) => boolean, permission: string | string[]): boolean {
-  return (Array.isArray(permission) ? permission : [permission]).some(can);
-}
-
-export function Guard({ permission, children }: { permission: string | string[]; children: React.ReactNode }) {
+export function Guard({ permission, children }: { permission: string | string[]; children: ReactNode }) {
   const { t } = useTranslation();
   const { can } = useAuth();
   return canAny(can, permission) ? <>{children}</> : <section className="card"><p className="muted">{t("common.forbidden")}</p></section>;

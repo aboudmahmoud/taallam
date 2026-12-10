@@ -26,7 +26,18 @@
     "login": "Username, phone or email",
     "password": "Password",
     "totp": "Two-factor code",
-    "submit": "Sign in"
+    "submit": "Sign in",
+    "pitch": "Everything your institution needs, in one place",
+    "pitchMore": "Attendance, grades, fees and contact with parents, from one simple screen.",
+    "stageTitle": "Ready to try",
+    "stageHint": "Demonstration data. No phone number or password needed.",
+    "enterAs": "Or enter as someone else",
+    "institutions": "Institution",
+    "ordinary": "Sign in with a phone or password",
+    "back": "Back to one-tap sign-in",
+    "betaCode": "The code is filled in for you, press Verify.",
+    "betaBadge": "Beta: the sign-in is not protected",
+    "operator": "Platform administration"
   },
   "errors": {
     "already-booked": "This learner already has a seat in the session",
@@ -301,19 +312,21 @@
   },
   "home": {
     "welcome": "Welcome, {{name}}",
-    "activeRole": "Current role",
-    "switchRole": "Switch role",
     "noRole": "Your account has no role yet. Contact your institution's administration.",
-    "institution": "Institution",
     "sessions": "Signed-in devices",
     "thisDevice": "This device",
     "unknownDevice": "Unknown device",
     "lastSeen": "Last active",
     "signOutDevice": "Sign out device",
     "logout": "Sign out",
-    "permissions_one": "{{count}} permission",
-    "permissions_other": "{{count}} permissions",
-    "allPermissions": "All permissions"
+    "find": "What would you like to do?",
+    "daily": "Used most",
+    "everything": "All areas",
+    "today": "Your day",
+    "week": "Whole week",
+    "nothingToday": "Nothing on your schedule today",
+    "more_one": "and 1 more",
+    "more_other": "and {{count}} more"
   },
   "roles": {
     "owner": "Owner",
@@ -324,7 +337,8 @@
     "parent": "Parent",
     "accountant": "Accountant",
     "registrar": "Registrar",
-    "external-learner": "External learner"
+    "external-learner": "External learner",
+    "bus-driver": "Bus driver"
   },
   "institutionType": {
     "NURSERY": "Nursery",
@@ -394,7 +408,17 @@
     "events": "Events and trips",
     "certificates": "Certificates",
     "forms": "Forms and surveys",
-    "live": "Live classes"
+    "live": "Live classes",
+    "areas": {
+      "people": "Students and staff",
+      "learning": "Learning",
+      "exams": "Exams and grades",
+      "insight": "Follow-up and analytics",
+      "contact": "Communication",
+      "money": "Money and sales",
+      "services": "Services",
+      "admin": "Settings"
+    }
   },
   "gender": {
     "MALE": "Male",
@@ -2641,5 +2665,18 @@
     "dropped": "{{count}} were left out as unusable.",
     "review": "Review the questions",
     "failed": "The drafts could not be created. Try again."
+  },
+  "palette": {
+    "open": "Find a page or a student…",
+    "openPages": "Find a page…",
+    "title": "Quick search",
+    "placeholder": "Type a page or a student's name",
+    "placeholderPages": "Type a page name",
+    "results": "Results",
+    "none": "Nothing found. Try a shorter word."
+  },
+  "account": {
+    "menu": "{{name}}'s account",
+    "actAs": "Work as {{role}}"
   }
 }

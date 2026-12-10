@@ -5,18 +5,18 @@ import app.taallam.identity.IdentitySignup
 import app.taallam.platform.persistence.TenantTransactions
 import app.taallam.tenancy.TenancyApi
 import org.slf4j.LoggerFactory
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.boot.context.event.ApplicationReadyEvent
-import org.springframework.context.annotation.Profile
 import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Component
 import tools.jackson.databind.json.JsonMapper
 
 /**
- * Development only (profile `dev`): creates the demonstration institutions of [DemoData] once the server answers.
- * Sign in by phone; the development SMS gateway writes the one-time code to the log.
+ * With `taallam.demo-data=true` (the development server, or a stage server): creates the demonstration institutions of [DemoData] once the server answers.
+ * In the stage mode one tap signs in to them; otherwise sign in by phone, and the code is on the screen (beta) or in the log.
  */
 @Component
-@Profile("dev")
+@ConditionalOnProperty("taallam.demo-data", havingValue = "true")
 class DevSeed(private val tenancy: TenancyApi, private val identity: IdentityApi, private val signup: IdentitySignup, private val tx: TenantTransactions, private val json: JsonMapper) {
     private val log = LoggerFactory.getLogger(javaClass)
 

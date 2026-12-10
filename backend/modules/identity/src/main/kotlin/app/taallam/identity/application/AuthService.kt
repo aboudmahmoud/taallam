@@ -16,6 +16,8 @@ import app.taallam.identity.infrastructure.SessionRepository
 import app.taallam.identity.infrastructure.UserRepository
 import app.taallam.kernel.DomainException
 import app.taallam.kernel.Ids
+import app.taallam.kernel.LocalizedText
+import app.taallam.platform.RunMode
 import app.taallam.platform.audit.AuditTrail
 import app.taallam.platform.context.RequestContext
 import app.taallam.platform.context.TaallamContext
@@ -51,7 +53,11 @@ data class TokenPair(
     val mfaEnrollmentRequired: Boolean = false,
 )
 
-data class OtpIssued(val challengeId: UUID, val expiresAt: Instant, val resendAfterSeconds: Int)
+/** [code] is given back only outside production, where the screen shows it instead of a message to the phone. */
+data class OtpIssued(val challengeId: UUID, val expiresAt: Instant, val resendAfterSeconds: Int, val code: String? = null)
+
+/** An account of a demonstration institution that the stage mode signs in to without credentials. */
+data class QuickAccount(val tenantCode: String, val tenantName: LocalizedText, val userId: UUID, val displayName: String, val roleKey: String, val roleName: LocalizedText)
 
 /**
  * First-party token service (ADR-0013): password (+TOTP), phone OTP, rotating refresh tokens with reuse detection,
@@ -73,6 +79,9 @@ open class AuthService(
     private val clock: Clock,
     private val tx: TenantTransactions,
     private val activity: StudentActivity,
+    private val mode: RunMode,
+    /** Codes of the institutions [quickAccounts] may sign in to. */
+    private val stageTenants: List<String>,
     private val refreshTtl: Duration = Duration.ofDays(30),
 ) {
     private val random = SecureRandom()
@@ -114,15 +123,15 @@ open class AuthService(
                 passwordEncoder.matches(password, DUMMY_HASH) // equalize timing
                 throw AuthenticationFailed()
             }
-            if (user.status == UserStatus.DISABLED || user.isLocked(now)) throw AuthenticationFailed("account-locked", "Account is locked; try again later")
+            if (isBlocked(user, now)) throw AuthenticationFailed("account-locked", "Account is locked; try again later")
             if (user.passwordHash == null || !passwordEncoder.matches(password, user.passwordHash)) {
-                user.registerFailedLogin(now)
+                if (mode.guarded) user.registerFailedLogin(now)
                 users.save(user)
                 audit.record("auth.login-failed", "User", user.id)
                 throw AuthenticationFailed()
             }
             val amr = mutableListOf("pwd")
-            if (user.mfaEnabled) {
+            if (user.mfaEnabled && mode.guarded) {
                 if (totpCode.isNullOrBlank()) throw AuthenticationFailed("mfa-required", "Two-factor code required")
                 if (!totpVerifier.isValidCode(encryptor.decrypt(user.totpSecret), totpCode)) {
                     user.registerFailedLogin(now); users.save(user)
@@ -143,7 +152,7 @@ open class AuthService(
     open fun issueOtp(destination: String, purpose: OtpPurpose, locale: String): OtpIssued {
         val now = clock.instant()
         require(Regex("^\\+[1-9][0-9]{7,14}$").matches(destination) || destination.contains("@")) { "Destination must be an E.164 phone or an email" }
-        if (otps.countByDestinationAndCreatedAtAfter(destination, now.minus(Duration.ofHours(1))) >= OTP_PER_HOUR) {
+        if (mode.guarded && otps.countByDestinationAndCreatedAtAfter(destination, now.minus(Duration.ofHours(1))) >= OTP_PER_HOUR) {
             throw DomainException("rate-limited", "Too many codes requested; try again later")
         }
         val code = (random.nextInt(900_000) + 100_000).toString()
@@ -151,7 +160,38 @@ open class AuthService(
         // Login OTPs are sent only to known users, but the response is identical to avoid account enumeration.
         val known = purpose != OtpPurpose.LOGIN || findUserByLogin(destination) != null
         if (known) otpSender.send(destination, code, purpose.name, locale)
-        return OtpIssued(challenge.id, challenge.expiresAt, 60)
+        return if (mode.guarded) OtpIssued(challenge.id, challenge.expiresAt, RESEND_SECONDS) else OtpIssued(challenge.id, challenge.expiresAt, 0, code.takeIf { known })
+    }
+
+    /** A lock after wrong passwords counts in production only; an account closed by the institution stays closed everywhere. */
+    private fun isBlocked(user: UserAccount, now: Instant): Boolean =
+        user.status == UserStatus.DISABLED || user.status == UserStatus.LOCKED || (mode.guarded && user.isLocked(now))
+
+    /** The accounts the stage mode offers: everyone with a role in the demonstration institutions, owners first. Empty in the other modes. */
+    open fun quickAccounts(): List<QuickAccount> {
+        if (mode != RunMode.STAGE) return emptyList()
+        return stageTenants.flatMap { code ->
+            val tenantId = tenancy.findTenantIdByCode(code) ?: return@flatMap emptyList()
+            val name = tenancy.tenantInfo(tenantId)?.name ?: return@flatMap emptyList()
+            inTenantId(tenantId) {
+                users.findAllByDeletedAtIsNullOrderById().filterNot { isBlocked(it, clock.instant()) }.mapNotNull { u ->
+                    val role = defaultAssignment(u.id)?.let { roles.findById(it.roleId).orElse(null) } ?: return@mapNotNull null
+                    QuickAccount(code, name, u.id, u.displayName, role.key, role.name)
+                }.sortedByDescending { it.roleKey == "owner" }
+            }
+        }
+    }
+
+    /** Signs in without credentials: only in the stage mode, and only to [quickAccounts]. */
+    open fun loginQuick(tenantCode: String, userId: UUID, device: DeviceInfo): TokenPair {
+        if (mode != RunMode.STAGE || tenantCode !in stageTenants) throw AuthenticationFailed()
+        return inTenant(tenantCode) { tenantId ->
+            val now = clock.instant()
+            val user = users.findById(userId).orElse(null)?.takeIf { it.deletedAt == null && !isBlocked(it, now) } ?: throw AuthenticationFailed()
+            user.registerSuccessfulLogin(now)
+            users.save(user)
+            startSession(tenantId, user, device, listOf("stage"), now)
+        }
     }
 
     /** Verifies and consumes a code. Must run inside a tenant transaction (see [verifyOtpIn] for callers outside one). */
@@ -173,7 +213,7 @@ open class AuthService(
         val destination = verifyOtp(challengeId, code, OtpPurpose.LOGIN)
         val user = findUserByLogin(destination) ?: throw AuthenticationFailed()
         val now = clock.instant()
-        if (user.status == UserStatus.DISABLED || user.isLocked(now)) throw AuthenticationFailed("account-locked", "Account is locked; try again later")
+        if (isBlocked(user, now)) throw AuthenticationFailed("account-locked", "Account is locked; try again later")
         user.registerSuccessfulLogin(now)
         users.save(user)
         startSession(tenantId, user, device, listOf("otp"), now)
@@ -269,7 +309,7 @@ open class AuthService(
         val session = sessions.save(UserSession(user.id, device.deviceId, device.deviceName, device.ip, assignment?.id, now.plus(refreshTtl)))
         audit.record("auth.login", "User", user.id, after = mapOf("amr" to amr, "device" to device.deviceName))
         val pair = issuePair(tenantId, user, session, Ids.newId(), amr, now)
-        val needsMfa = !user.mfaEnabled && assignment != null && roles.findById(assignment.roleId).map { it.requiresMfa }.orElse(false)
+        val needsMfa = mode.guarded && !user.mfaEnabled && assignment != null && roles.findById(assignment.roleId).map { it.requiresMfa }.orElse(false)
         return pair.copy(mfaEnrollmentRequired = needsMfa)
     }
 
@@ -296,6 +336,7 @@ open class AuthService(
 
     companion object {
         private const val OTP_PER_HOUR = 5L
+        private const val RESEND_SECONDS = 60
         private val OTP_TTL: Duration = Duration.ofMinutes(5)
         private const val DUMMY_HASH = "\$argon2id\$v=19\$m=16384,t=2,p=1\$c29tZXNhbHRzb21lc2FsdA\$dGhpc2lzbm90YXJlYWxoYXNodGhpc2lzbm90YXJlYWw"
 

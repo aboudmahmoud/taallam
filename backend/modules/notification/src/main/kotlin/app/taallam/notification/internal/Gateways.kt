@@ -44,6 +44,15 @@ class LoggingSmsGateway : SmsGateway {
     }
 }
 
+/** Production without an SMS provider: nothing is sent, and the text (which may hold a one-time code) is not written anywhere. */
+class MissingSmsGateway : SmsGateway {
+    init {
+        LoggerFactory.getLogger(javaClass).error("No SMS provider is configured: nobody can sign in with a code, and guardians without the app get no messages")
+    }
+
+    override fun send(phoneE164: String, text: String): SendResult = SendResult.Failed("no SMS provider is configured")
+}
+
 /** One-time codes by SMS, through the same gateway as every other message. A code is worthless after minutes, so a failure is not retried: the person asks again. */
 class SmsOtpSender(private val sms: SmsGateway) : OtpSender {
     private val log = LoggerFactory.getLogger(javaClass)

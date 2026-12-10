@@ -4,11 +4,13 @@ import app.taallam.identity.application.AuthService
 import app.taallam.identity.application.DeviceInfo
 import app.taallam.identity.application.IdentityService
 import app.taallam.identity.application.OtpIssued
+import app.taallam.identity.application.QuickAccount
 import app.taallam.identity.application.TokenPair
 import app.taallam.identity.application.TokenService
 import app.taallam.identity.domain.OtpPurpose
 import app.taallam.identity.domain.UserSession
 import app.taallam.kernel.LocalizedText
+import app.taallam.platform.RunMode
 import app.taallam.platform.context.TaallamContext
 import app.taallam.platform.security.RequiresPermission
 import app.taallam.tenancy.TenancyApi
@@ -34,9 +36,9 @@ data class OtpRequestBody(
     val locale: String = "ar",
 )
 
-/** Token request (ADR-0013). grantType: password | otp | refresh_token. */
+/** Token request (ADR-0013). grantType: password | otp | refresh_token, and quick in the stage mode (ADR-0024). */
 data class TokenRequest(
-    @field:NotBlank @field:Pattern(regexp = "password|otp|refresh_token") val grantType: String,
+    @field:NotBlank @field:Pattern(regexp = "password|otp|refresh_token|quick") val grantType: String,
     @field:NotBlank val tenantCode: String,
     val login: String? = null,
     val password: String? = null,
@@ -44,9 +46,13 @@ data class TokenRequest(
     val challengeId: UUID? = null,
     val code: String? = null,
     val refreshToken: String? = null,
+    val userId: UUID? = null,
     val deviceId: String? = null,
     val deviceName: String? = null,
 )
+
+/** What the sign-in screen has to know about the server it talks to. */
+data class SignInMode(val mode: RunMode, val accounts: List<QuickAccount>)
 
 data class ContextView(val assignmentId: UUID, val roleKey: String, val roleName: LocalizedText, val scopeType: String, val scopeId: UUID?)
 
@@ -74,7 +80,12 @@ class AuthController(
     private val identity: IdentityService,
     private val tenancy: TenancyApi,
     private val tokens: TokenService,
+    private val mode: RunMode,
 ) {
+    @GetMapping("/api/v1/public/sign-in-mode")
+    @RequiresPermission(RequiresPermission.PUBLIC)
+    fun signInMode() = SignInMode(mode, auth.quickAccounts())
+
     @PostMapping("/api/v1/auth/otp/request")
     @ResponseStatus(HttpStatus.ACCEPTED)
     @RequiresPermission(RequiresPermission.PUBLIC)
@@ -87,6 +98,7 @@ class AuthController(
         return when (body.grantType) {
             "password" -> auth.loginWithPassword(body.tenantCode, requireNotNull(body.login) { "login is required" }, requireNotNull(body.password) { "password is required" }, body.totpCode, device)
             "otp" -> auth.loginWithOtp(body.tenantCode, requireNotNull(body.challengeId) { "challengeId is required" }, requireNotNull(body.code) { "code is required" }, device)
+            "quick" -> auth.loginQuick(body.tenantCode, requireNotNull(body.userId) { "userId is required" }, device)
             else -> auth.refresh(body.tenantCode, requireNotNull(body.refreshToken) { "refreshToken is required" })
         }
     }

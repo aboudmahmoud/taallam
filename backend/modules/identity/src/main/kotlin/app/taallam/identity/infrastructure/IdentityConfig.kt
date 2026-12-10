@@ -8,6 +8,7 @@ import app.taallam.identity.ScopeDataProvider
 import app.taallam.identity.application.TenantProvisioningListener
 import app.taallam.identity.application.StudentActivity
 import app.taallam.identity.application.TokenService
+import app.taallam.platform.RunMode
 import app.taallam.platform.audit.AuditTrail
 import app.taallam.platform.crypto.FieldEncryptor
 import app.taallam.platform.outbox.ConsumedEvents
@@ -36,7 +37,11 @@ class IdentityConfig {
         @Value("\${taallam.security.jwt.jwk:}") jwk: String,
         @Value("\${taallam.security.jwt.issuer:https://taallam.app}") issuer: String,
         @Value("\${taallam.security.jwt.access-ttl:PT10M}") ttl: Duration,
-    ) = TokenService(jwk, issuer, ttl)
+        mode: RunMode,
+    ): TokenService {
+        check(jwk.isNotBlank() || !mode.guarded) { "Set TAALLAM_JWT_JWK to an EC P-256 private key (JWK): without it, everyone is signed out at each restart" }
+        return TokenService(jwk, issuer, ttl)
+    }
 
     @Bean
     fun jwtDecoder(tokens: TokenService): JwtDecoder = tokens.decoder
@@ -58,10 +63,10 @@ class IdentityConfig {
         tenancy: TenancyApi, users: UserRepository, roles: RoleRepository, assignments: RoleAssignmentRepository,
         sessions: SessionRepository, refresh: RefreshTokenRepository, otps: OtpRepository, encoder: PasswordEncoder,
         tokens: TokenService, otpSender: OtpSender, audit: AuditTrail, encryptor: FieldEncryptor, clock: Clock,
-        tx: TenantTransactions, activity: StudentActivity,
+        tx: TenantTransactions, activity: StudentActivity, mode: RunMode, @Value("\${taallam.stage.tenants:}") stageTenants: List<String>,
     ) = AuthService(
         tenancy, users, roles, assignments, sessions, refresh, otps, encoder, tokens,
-        otpSender, audit, encryptor, clock, tx, activity,
+        otpSender, audit, encryptor, clock, tx, activity, mode, stageTenants,
     )
 
     @Bean
