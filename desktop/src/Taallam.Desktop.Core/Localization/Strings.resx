@@ -350,4 +350,16 @@
   <data name="Error.already-voided" xml:space="preserve"><value>This sale was already cancelled</value></data>
   <data name="Error.feature-disabled" xml:space="preserve"><value>This service is not switched on</value></data>
   <data name="Error.sale-in-progress" xml:space="preserve"><value>This sale is being recorded; try again in a moment</value></data>
+  <data name="Pitch" xml:space="preserve"><value>Everything your institution needs, in one place</value></data>
+  <data name="PitchMore" xml:space="preserve"><value>The till, admissions, attendance and printing from one simple screen.</value></data>
+  <data name="StageTitle" xml:space="preserve"><value>Ready to try</value></data>
+  <data name="StageHint" xml:space="preserve"><value>Demonstration data. No phone number or password needed.</value></data>
+  <data name="Institution" xml:space="preserve"><value>Institution</value></data>
+  <data name="EnterAs" xml:space="preserve"><value>Or enter as someone else</value></data>
+  <data name="OrdinarySignIn" xml:space="preserve"><value>Sign in with a phone or password</value></data>
+  <data name="BackToStage" xml:space="preserve"><value>Back to one-tap sign-in</value></data>
+  <data name="BetaBadge" xml:space="preserve"><value>Beta: the sign-in is not protected</value></data>
+  <data name="CodeFilledIn" xml:space="preserve"><value>The code is filled in for you, press Verify.</value></data>
+  <data name="OpenSection" xml:space="preserve"><value>What would you like to do?</value></data>
+  <data name="Role.bus-driver" xml:space="preserve"><value>Bus driver</value></data>
 </root>

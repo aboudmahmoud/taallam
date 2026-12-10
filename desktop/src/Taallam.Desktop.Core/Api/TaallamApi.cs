@@ -18,6 +18,9 @@ public sealed class TaallamApi(HttpClient http, TokenStore tokens, Localizer loc
     public Task<Branding> GetBrandingAsync(string tenantCode, CancellationToken ct = default) =>
         SendAsync<Branding>(HttpMethod.Get, $"api/v1/public/tenants/{Uri.EscapeDataString(tenantCode)}/branding", null, authenticated: false, ct);
 
+    public Task<SignInMode> GetSignInModeAsync(CancellationToken ct = default) =>
+        SendAsync<SignInMode>(HttpMethod.Get, "api/v1/public/sign-in-mode", null, authenticated: false, ct);
+
     public Task<OtpChallenge> RequestOtpAsync(string tenantCode, string phone, CancellationToken ct = default) =>
         SendAsync<OtpChallenge>(HttpMethod.Post, "api/v1/auth/otp/request", new OtpRequest(tenantCode, phone, "SMS", "LOGIN", localizer.Language), authenticated: false, ct);
 

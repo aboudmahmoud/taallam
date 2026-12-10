@@ -114,4 +114,56 @@ public sealed class LoginFlowTests
         Assert.False(shell.L.IsRightToLeft);
         Assert.Equal("Institution code", shell.L["TenantCode"]);
     }
+
+    private const string Stage = """
+        {"mode":"STAGE","accounts":[
+          {"tenantCode":"demo","tenantName":{"ar":"مدرسة النور"},"userId":"8d0c1a51-0001-4a6b-9c1d-0d5f0f3c7a01","displayName":"سارة","roleKey":"owner","roleName":{"ar":"المالك"}},
+          {"tenantCode":"demo","tenantName":{"ar":"مدرسة النور"},"userId":"8d0c1a51-0002-4a6b-9c1d-0d5f0f3c7a01","displayName":"هدى","roleKey":"accountant","roleName":{"ar":"محاسب"}},
+          {"tenantCode":"demo","tenantName":{"ar":"مدرسة النور"},"userId":"8d0c1a51-0003-4a6b-9c1d-0d5f0f3c7a01","displayName":"علي","roleKey":"accountant","roleName":{"ar":"محاسب"}},
+          {"tenantCode":"demo-nursery","tenantName":{"ar":"حضانة البراعم"},"userId":"8d0c1a51-0004-4a6b-9c1d-0d5f0f3c7a01","displayName":"منى","roleKey":"owner","roleName":{"ar":"المالك"}}]}
+        """;
+
+    [Fact]
+    public async Task Stage_signs_in_with_one_button_and_offers_one_account_per_role()
+    {
+        var http = new FakeHttp()
+            .On("GET /api/v1/public/sign-in-mode", (_, _) => FakeHttp.Json(Stage))
+            .On("POST /api/v1/auth/token", (_, _) => FakeHttp.Json(Tokens))
+            .On("GET /api/v1/auth/me", (_, _) => FakeHttp.Json(Me))
+            .On("GET /api/v1/auth/sessions", (_, _) => FakeHttp.Json("[]"));
+        var (shell, _, tokens) = Create(http);
+        var login = (LoginViewModel)shell.Current;
+        await login.LoadModeAsync();
+        Assert.True(login.IsStageStep);
+        Assert.Equal(["مدرسة النور", "حضانة البراعم"], login.StageTenants.Select(t => t.Name));
+        Assert.Equal("هدى", Assert.Single(login.StageRoles).Person);
+
+        login.SelectedStageTenant = login.StageTenants[1];
+        Assert.Empty(login.StageRoles);
+        await login.EnterCommand.ExecuteAsync(null);
+        Assert.IsType<HomeViewModel>(shell.Current);
+        Assert.Equal("demo-nursery", tokens.TenantCode);
+        var body = http.Requests.Single(r => r.Request.RequestUri!.AbsolutePath.EndsWith("auth/token")).Body!;
+        Assert.Contains("\"grantType\":\"quick\"", body);
+        Assert.Contains("8d0c1a51-0004", body);
+    }
+
+    [Fact]
+    public async Task Beta_fills_in_the_code_it_was_given()
+    {
+        var http = new FakeHttp()
+            .On("GET /api/v1/public/sign-in-mode", (_, _) => FakeHttp.Json("""{"mode":"BETA","accounts":[]}"""))
+            .On("GET /api/v1/public/tenants/demo/branding", (_, _) => FakeHttp.Json(Branding))
+            .On("POST /api/v1/auth/otp/request", (_, _) => FakeHttp.Json("""{"challengeId":"8d0c1a51-3333-4a6b-9c1d-0d5f0f3c7a01","expiresAt":"2030-01-01T00:00:00Z","resendAfterSeconds":0,"code":"482913"}""", HttpStatusCode.Accepted));
+        var (shell, _, _) = Create(http);
+        var login = (LoginViewModel)shell.Current;
+        await login.LoadModeAsync();
+        Assert.True(login.IsBeta);
+        Assert.True(login.IsTenantStep);
+        login.TenantCode = "demo";
+        await login.ContinueCommand.ExecuteAsync(null);
+        login.Phone = "01012345678";
+        await login.SendCodeCommand.ExecuteAsync(null);
+        Assert.Equal("482913", login.Code);
+    }
 }

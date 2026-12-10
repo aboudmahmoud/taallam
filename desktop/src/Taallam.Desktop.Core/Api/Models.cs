@@ -11,7 +11,13 @@ public sealed record Branding(string TenantCode, LocalizedText Name, string? Pri
 
 public sealed record OtpRequest(string TenantCode, string Destination, string Channel, string Purpose, string Locale);
 
-public sealed record OtpChallenge(Guid ChallengeId, DateTimeOffset ExpiresAt, int ResendAfterSeconds);
+/// <summary>Code is given back only by a server outside production (ADR-0024), so the screen fills it in.</summary>
+public sealed record OtpChallenge(Guid ChallengeId, DateTimeOffset ExpiresAt, int ResendAfterSeconds, string? Code = null);
+
+/// <summary>How the server guards the sign-in: STAGE, BETA or PRODUCTION, and the accounts the stage mode opens without credentials.</summary>
+public sealed record SignInMode(string Mode, List<QuickAccount> Accounts);
+
+public sealed record QuickAccount(string TenantCode, LocalizedText TenantName, Guid UserId, string DisplayName, string RoleKey, LocalizedText RoleName);
 
 public sealed record TokenRequest(
     string GrantType,
@@ -23,7 +29,8 @@ public sealed record TokenRequest(
     string? Code = null,
     string? RefreshToken = null,
     string? DeviceId = null,
-    string? DeviceName = null);
+    string? DeviceName = null,
+    Guid? UserId = null);
 
 public sealed record TokenResponse(string AccessToken, string RefreshToken, int ExpiresIn, string TokenType, Guid? ActiveAssignmentId, bool MfaEnrollmentRequired);
 

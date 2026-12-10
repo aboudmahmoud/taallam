@@ -5,26 +5,111 @@
              x:Class="Taallam.Desktop.Views.HomeView"
              x:DataType="vm:HomeViewModel">
   <DockPanel>
-    <Border DockPanel.Dock="Top" Padding="20,10" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+    <Border DockPanel.Dock="Top" Padding="20,10" Background="{DynamicResource SurfaceBrush}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource LineBrush}">
       <DockPanel>
-        <Button DockPanel.Dock="Right" Content="{Binding L[Logout]}" Command="{Binding LogoutCommand}" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+          <Button Content="{Binding L[SwitchLanguage]}" Command="{Binding $parent[Window].((vm:ShellViewModel)DataContext).ToggleLanguageCommand}" />
+          <Button Content="{Binding L[Logout]}" Command="{Binding LogoutCommand}" />
+        </StackPanel>
         <StackPanel>
           <TextBlock Classes="h2" Text="{Binding Institution}" />
           <TextBlock Classes="muted" Text="{Binding InstitutionType}" />
         </StackPanel>
       </DockPanel>
     </Border>
-    <TabControl Padding="0">
-      <TabItem Header="{Binding L[Tab.Home]}">
+    <TabControl Classes="side" TabStripPlacement="Left" Padding="0">
+      <TabItem x:Name="HomeTab" Tag="{StaticResource Icon.House}" Header="{Binding L[Tab.Home]}">
     <ScrollViewer>
-      <StackPanel MaxWidth="900" Margin="20" Spacing="16">
-        <TextBlock Classes="h1" Text="{Binding Welcome}" />
+      <StackPanel MaxWidth="1100" Margin="24" Spacing="16">
+        <Border CornerRadius="20" Padding="26" MinHeight="130">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%"><GradientStop Offset="0" Color="#0A4B3B" /><GradientStop Offset="1" Color="#14805F" /></LinearGradientBrush>
+          </Border.Background>
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <TextBlock FontSize="28" FontWeight="SemiBold" Foreground="White" Text="{Binding Welcome}" />
+            <TextBlock Foreground="#D6EFE6" IsVisible="{Binding HasRole}" Text="{Binding RoleSummary}" />
+          </StackPanel>
+        </Border>
         <TextBlock Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />
-        <Border Classes="card">
+        <TextBlock Classes="h2" Margin="0,8,0,0" IsVisible="{Binding HasRole}" Text="{Binding L[OpenSection]}" />
+        <UniformGrid Columns="4" Margin="-6,0">
+            <Button Classes="tile" Tag="{Binding #CashierTab}" Click="OpenSection" IsVisible="{Binding Cashier, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.Wallet}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Cashier]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #StudentsTab}" Click="OpenSection" IsVisible="{Binding Students, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.Users}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Students]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #GateTab}" Click="OpenSection" IsVisible="{Binding Gate, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.ScanLine}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Gate]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #AdmissionsTab}" Click="OpenSection" IsVisible="{Binding Admissions, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.UserPlus}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Admissions]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #PickupTab}" Click="OpenSection" IsVisible="{Binding Pickup, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.DoorOpen}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Pickup]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #TutoringTab}" Click="OpenSection" IsVisible="{Binding Tutoring, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.GraduationCap}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Tutoring]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #StoreTab}" Click="OpenSection" IsVisible="{Binding Store, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.ShoppingBag}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Store]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #CanteenTab}" Click="OpenSection" IsVisible="{Binding Canteen, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.UtensilsCrossed}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Canteen]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #GradesTab}" Click="OpenSection" IsVisible="{Binding Grades, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.PencilLine}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Grades]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #ExamPrintingTab}" Click="OpenSection" IsVisible="{Binding ExamPrinting, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.Printer}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.ExamPrinting]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #ReportCardsTab}" Click="OpenSection" IsVisible="{Binding ReportCards, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.Award}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.ReportCards]}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tile" Tag="{Binding #StaffTab}" Click="OpenSection" IsVisible="{Binding StaffAttendance, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="18">
+                <Border Classes="tint"><Path Classes="icon" Data="{StaticResource Icon.ClipboardCheck}" /></Border>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding L[Tab.Staff]}" />
+              </StackPanel>
+            </Button>
+        </UniformGrid>
+        <Border Classes="card" IsVisible="{Binding ShowsRoleCard}">
           <StackPanel Spacing="10">
             <TextBlock Classes="h2" Text="{Binding L[ActiveRole]}" />
             <TextBlock IsVisible="{Binding !HasRole}" Classes="muted" TextWrapping="Wrap" Text="{Binding L[NoRole]}" />
-            <TextBlock IsVisible="{Binding HasRole}" Text="{Binding RoleSummary}" />
             <StackPanel IsVisible="{Binding CanSwitchRole}" Spacing="6">
               <TextBlock Text="{Binding L[SwitchRole]}" />
               <ComboBox ItemsSource="{Binding Contexts}" SelectedItem="{Binding SelectedContext}" MinWidth="260">
@@ -58,62 +143,62 @@
       </StackPanel>
     </ScrollViewer>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Students]}" IsVisible="{Binding Students, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="StudentsTab" Tag="{StaticResource Icon.Users}" Header="{Binding L[Tab.Students]}" IsVisible="{Binding Students, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Students}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:StudentsViewModel"><views:StudentsView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Admissions]}" IsVisible="{Binding Admissions, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="AdmissionsTab" Tag="{StaticResource Icon.UserPlus}" Header="{Binding L[Tab.Admissions]}" IsVisible="{Binding Admissions, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Admissions}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:AdmissionsViewModel"><views:AdmissionsView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Gate]}" IsVisible="{Binding Gate, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="GateTab" Tag="{StaticResource Icon.ScanLine}" Header="{Binding L[Tab.Gate]}" IsVisible="{Binding Gate, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Gate}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:GateKioskViewModel"><views:GateKioskView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Pickup]}" IsVisible="{Binding Pickup, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="PickupTab" Tag="{StaticResource Icon.DoorOpen}" Header="{Binding L[Tab.Pickup]}" IsVisible="{Binding Pickup, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Pickup}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:PickupViewModel"><views:PickupView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Tutoring]}" IsVisible="{Binding Tutoring, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="TutoringTab" Tag="{StaticResource Icon.GraduationCap}" Header="{Binding L[Tab.Tutoring]}" IsVisible="{Binding Tutoring, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Tutoring}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:TutoringDeskViewModel"><views:TutoringDeskView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Cashier]}" IsSelected="{Binding CashierOpen, Mode=TwoWay}" IsVisible="{Binding Cashier, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="CashierTab" Tag="{StaticResource Icon.Wallet}" Header="{Binding L[Tab.Cashier]}" IsSelected="{Binding CashierOpen, Mode=TwoWay}" IsVisible="{Binding Cashier, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Cashier}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:CashierViewModel"><views:CashierView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Store]}" IsVisible="{Binding Store, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="StoreTab" Tag="{StaticResource Icon.ShoppingBag}" Header="{Binding L[Tab.Store]}" IsVisible="{Binding Store, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Store}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:TillViewModel"><views:TillView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Canteen]}" IsVisible="{Binding Canteen, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="CanteenTab" Tag="{StaticResource Icon.UtensilsCrossed}" Header="{Binding L[Tab.Canteen]}" IsVisible="{Binding Canteen, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Canteen}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:TillViewModel"><views:TillView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Staff]}" IsVisible="{Binding StaffAttendance, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="StaffTab" Tag="{StaticResource Icon.ClipboardCheck}" Header="{Binding L[Tab.Staff]}" IsVisible="{Binding StaffAttendance, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding StaffAttendance}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:StaffAttendanceViewModel"><views:StaffAttendanceView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.ExamPrinting]}" IsVisible="{Binding ExamPrinting, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="ExamPrintingTab" Tag="{StaticResource Icon.Printer}" Header="{Binding L[Tab.ExamPrinting]}" IsVisible="{Binding ExamPrinting, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding ExamPrinting}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:ExamPrintingViewModel"><views:ExamPrintingView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.Grades]}" IsVisible="{Binding Grades, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="GradesTab" Tag="{StaticResource Icon.PencilLine}" Header="{Binding L[Tab.Grades]}" IsVisible="{Binding Grades, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding Grades}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:GradeEntryViewModel"><views:GradeEntryView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>
       </TabItem>
-      <TabItem Header="{Binding L[Tab.ReportCards]}" IsVisible="{Binding ReportCards, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabItem x:Name="ReportCardsTab" Tag="{StaticResource Icon.Award}" Header="{Binding L[Tab.ReportCards]}" IsVisible="{Binding ReportCards, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding ReportCards}">
           <ContentControl.DataTemplates><DataTemplate DataType="vm:ReportCardsViewModel"><views:ReportCardsView /></DataTemplate></ContentControl.DataTemplates>
         </ContentControl>

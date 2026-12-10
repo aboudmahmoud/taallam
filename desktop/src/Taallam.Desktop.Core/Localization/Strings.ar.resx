@@ -350,4 +350,16 @@
   <data name="Error.already-voided" xml:space="preserve"><value>أُلغيت هذه العملية من قبل</value></data>
   <data name="Error.feature-disabled" xml:space="preserve"><value>هذه الخدمة غير مفعّلة</value></data>
   <data name="Error.sale-in-progress" xml:space="preserve"><value>يُسجَّل هذا البيع الآن؛ أعد المحاولة بعد لحظة</value></data>
+  <data name="Pitch" xml:space="preserve"><value>كل ما تحتاجه مؤسستك التعليمية في مكان واحد</value></data>
+  <data name="PitchMore" xml:space="preserve"><value>الخزينة والقبول والحضور والطباعة من شاشة واحدة سهلة.</value></data>
+  <data name="StageTitle" xml:space="preserve"><value>جاهز للتجربة</value></data>
+  <data name="StageHint" xml:space="preserve"><value>بيانات تجريبية. لا تحتاج إلى رقم أو كلمة مرور.</value></data>
+  <data name="Institution" xml:space="preserve"><value>المؤسسة</value></data>
+  <data name="EnterAs" xml:space="preserve"><value>أو ادخل بدور آخر</value></data>
+  <data name="OrdinarySignIn" xml:space="preserve"><value>الدخول برقم الهاتف أو كلمة المرور</value></data>
+  <data name="BackToStage" xml:space="preserve"><value>العودة إلى الدخول المباشر</value></data>
+  <data name="BetaBadge" xml:space="preserve"><value>نسخة تجريبية: الدخول بلا حماية</value></data>
+  <data name="CodeFilledIn" xml:space="preserve"><value>كتبنا لك الرمز، اضغط تأكيد.</value></data>
+  <data name="OpenSection" xml:space="preserve"><value>ماذا تريد أن تفعل؟</value></data>
+  <data name="Role.bus-driver" xml:space="preserve"><value>سائق باص</value></data>
 </root>

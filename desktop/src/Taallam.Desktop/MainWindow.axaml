@@ -6,17 +6,13 @@
         x:Class="Taallam.Desktop.MainWindow"
         x:DataType="vm:ShellViewModel"
         Title="{Binding L[AppName]}"
-        Width="1100" Height="720" MinWidth="720" MinHeight="560"
+        Background="{DynamicResource PageBrush}"
+        Width="1280" Height="800" MinWidth="720" MinHeight="560"
         FlowDirection="{Binding L.IsRightToLeft, Converter={x:Static local:FlowDirectionConverter.Instance}}">
-  <DockPanel>
-    <Border DockPanel.Dock="Top" Padding="12,6">
-      <Button HorizontalAlignment="Right" Content="{Binding L[SwitchLanguage]}" Command="{Binding ToggleLanguageCommand}" />
-    </Border>
     <ContentControl Content="{Binding Current}">
       <ContentControl.DataTemplates>
         <DataTemplate DataType="vm:LoginViewModel"><views:LoginView /></DataTemplate>
         <DataTemplate DataType="vm:HomeViewModel"><views:HomeView /></DataTemplate>
       </ContentControl.DataTemplates>
     </ContentControl>
-  </DockPanel>
 </Window>

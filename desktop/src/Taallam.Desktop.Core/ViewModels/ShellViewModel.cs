@@ -34,7 +34,12 @@ public sealed partial class ShellViewModel : ObservableObject
     [RelayCommand]
     private void ToggleLanguage() => L.Toggle();
 
-    private LoginViewModel NewLogin() => new(_api, _tokens, L, OnSignedInAsync);
+    private LoginViewModel NewLogin()
+    {
+        var login = new LoginViewModel(_api, _tokens, L, OnSignedInAsync);
+        _ = login.LoadModeAsync();
+        return login;
+    }
 
     private async Task OnSignedInAsync()
     {

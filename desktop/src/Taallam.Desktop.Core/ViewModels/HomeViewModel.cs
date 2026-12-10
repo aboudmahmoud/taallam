@@ -50,13 +50,16 @@ public sealed partial class HomeViewModel(TaallamApi api, TokenStore tokens, Loc
     [ObservableProperty] private string _institution = "";
     [ObservableProperty] private string _institutionType = "";
     [ObservableProperty] private string _roleSummary = "";
-    [ObservableProperty] private bool _hasRole;
-    [ObservableProperty] private bool _canSwitchRole;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowsRoleCard))] private bool _hasRole;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(ShowsRoleCard))] private bool _canSwitchRole;
     [ObservableProperty] private ContextItem? _selectedContext;
     [ObservableProperty] private string? _error;
 
     public ObservableCollection<ContextItem> Contexts { get; } = [];
     public ObservableCollection<SessionItem> Sessions { get; } = [];
+
+    /// <summary>There is something to say or choose about roles: none yet, or more than one.</summary>
+    public bool ShowsRoleCard => !HasRole || CanSwitchRole;
 
     private bool _loading;
 
