@@ -307,6 +307,7 @@
     <string name="error_ticket_closed">التذكرة مغلقة؛ أعد فتحها أولًا.</string>
     <string name="error_version_conflict">تغيّرت البيانات؛ حدّث الصفحة وحاول مرة أخرى.</string>
     <string name="analytics_title">مستواي</string>
+    <string name="analytics_children_title">مستوى الأبناء</string>
     <string name="analytics_class_average">متوسط الفصل</string>
     <string name="analytics_no_data">لا توجد بيانات بعد.</string>
     <string name="analytics_range_QUARTER">آخر 3 أشهر</string>

@@ -5,10 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -17,7 +14,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -35,7 +31,6 @@ import app.taallam.mobile.feature.fees.FeesIntent
 import app.taallam.mobile.feature.fees.FeesStore
 import app.taallam.mobile.feature.fees.PayOption
 import app.taallam.mobile.resources.Res
-import app.taallam.mobile.resources.back
 import app.taallam.mobile.resources.fees_balance
 import app.taallam.mobile.resources.fees_due_on
 import app.taallam.mobile.resources.fees_kiosk_reference
@@ -78,12 +73,7 @@ fun FeesScreen(store: FeesStore, onBack: () -> Unit) {
     val uri = LocalUriHandler.current
     LaunchedEffect(store) { store.dispatch(FeesIntent.Load) }
 
-    Column(
-        Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        TextButton(onClick = onBack) { Text(stringResource(Res.string.back)) }
-        Text(stringResource(Res.string.fees_title), style = MaterialTheme.typography.headlineSmall)
+    ScreenColumn(stringResource(Res.string.fees_title), onBack) {
         state.error?.let { Text(stringResource(errorText(it)), color = MaterialTheme.colorScheme.error) }
 
         if (state.children.size > 1) {

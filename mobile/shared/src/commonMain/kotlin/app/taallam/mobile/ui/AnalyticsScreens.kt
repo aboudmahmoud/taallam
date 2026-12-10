@@ -49,7 +49,6 @@ import app.taallam.mobile.resources.analytics_class_average
 import app.taallam.mobile.resources.analytics_no_data
 import app.taallam.mobile.resources.analytics_range_QUARTER
 import app.taallam.mobile.resources.analytics_range_YEAR
-import app.taallam.mobile.resources.analytics_title
 import app.taallam.mobile.resources.loading
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -68,11 +67,11 @@ private fun format(v: Double?, unit: String?): String = when {
 
 /** My dashboard (R30): levels against the class average, attendance and engagement; parents pick the child. */
 @Composable
-fun AnalyticsScreen(store: AnalyticsStore, onBack: () -> Unit) {
+fun AnalyticsScreen(store: AnalyticsStore, title: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(AnalyticsIntent.Load) }
     val language = Locale.current.language
-    ScreenColumn(stringResource(Res.string.analytics_title), onBack) {
+    ScreenColumn(title, onBack) {
         if (state.children.size > 1) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 state.children.forEach { c ->

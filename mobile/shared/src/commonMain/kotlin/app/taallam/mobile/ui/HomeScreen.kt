@@ -71,7 +71,7 @@ fun homeTiles(me: Me): List<HomeTile> {
         tile(may("content:item:view"), Screen.LIBRARY, Res.string.library_title, IconPaths.BookOpen, HomeGroup.LEARNING)
         tile(role == "student" && has("university") && may("university:registration:view"), Screen.UNIVERSITY, Res.string.university_title, IconPaths.Landmark, HomeGroup.LEARNING)
         tile(family && may("grading:result:view"), Screen.RESULTS, Res.string.results_title, IconPaths.Award, HomeGroup.FOLLOW_UP)
-        tile((family || role == "teacher") && may("analytics:dashboard:view"), Screen.ANALYTICS, Res.string.analytics_title, IconPaths.TrendingUp, HomeGroup.FOLLOW_UP)
+        tile((family || role == "teacher") && may("analytics:dashboard:view"), Screen.ANALYTICS, progressTitle(role), IconPaths.TrendingUp, HomeGroup.FOLLOW_UP)
         tile(family && may("attendance:record:view"), Screen.PRESENCE, Res.string.presence_title, IconPaths.ClipboardCheck, HomeGroup.FOLLOW_UP)
         tile(role == "parent" && has("nursery") && may("nursery:daily-report:view"), Screen.NURSERY, Res.string.nursery_title, IconPaths.Baby, HomeGroup.FOLLOW_UP)
         tile(may("people:student:view"), Screen.STUDENTS, studentsTitle(role), if (family) IconPaths.UserRound else IconPaths.GraduationCap, HomeGroup.FOLLOW_UP)

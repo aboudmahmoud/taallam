@@ -111,7 +111,7 @@ internal fun ScreenColumn(title: String, onBack: () -> Unit, content: @Composabl
 
 /** The weekly timetable from the device's copy; works without a connection (R8.5). */
 @Composable
-fun TimetableScreen(store: TimetableStore, onBack: () -> Unit) {
+fun TimetableScreen(store: TimetableStore, timeZone: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(TimetableIntent.Load) }
     val language = Locale.current.language
@@ -121,7 +121,7 @@ fun TimetableScreen(store: TimetableStore, onBack: () -> Unit) {
             if (state.loading) CircularProgressIndicator()
         }
         if (state.offline) Text(stringResource(Res.string.offline_copy), color = MaterialTheme.colorScheme.tertiary)
-        state.syncedAt?.let { Text(stringResource(Res.string.synced_at, it.take(16).replace('T', ' ')), style = MaterialTheme.typography.bodySmall) }
+        state.syncedAt?.let { Text(stringResource(Res.string.synced_at, schoolTime(it, timeZone)), style = MaterialTheme.typography.bodySmall) }
         state.error?.let { Text(stringResource(errorText(it)), color = MaterialTheme.colorScheme.error) }
         if (state.days.isEmpty() && !state.loading) Text(stringResource(Res.string.no_lessons))
         state.days.forEach { (day, lessons) ->

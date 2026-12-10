@@ -162,20 +162,28 @@ Last updated: 2026-12-10
   - The chat client could open two sockets when it was restarted before its token arrived.
   - After signing out, the next person landed on the last page of the previous account.
 
-- **Last full runs (2026-12-10)** — backend 419 tests (two complete runs in a row), web 105 (under the Cairo, New York and Dubai device zones), desktop 73; mobile JVM tests and the Taallam and Demo debug builds.
+- **After Step 12** (2026-12-10)
+  - **Run modes** (ADR-0024): `taallam.mode` is stage (one tap), beta (production's sign-in without its guards) or production (the default). Isolation, permissions, encryption and audit are the same in all three.
+  - **New look** on web, desktop and mobile: a home page in a grid, search over pages and students (`Ctrl K` on web), shared Lucide icons (`tools/icons.mjs`), light and dark.
+  - **Student and parent apps** (ADR-0025): sign-in by phone without naming the institution, the session kept in the Keystore or Keychain, a home page with today's lessons, homework, attendance and the next exam, and the exam dates of a parent's children (`GET /students/{id}/exams`). Looked at on an Android emulator in Arabic, light and dark: sign-in by one tap and by phone (a student of two institutions), timetable, homework, starting an exam, results, level, attendance, chat list, fees, bus, canteen and tickets.
+  - **Announcements** (`/announcements`, module `communication`) and **personal data requests** (`/privacy/requests`, module `support`, Law 151/2020) were in the contract without an implementation; both are built with a web page. Requests fall due after six working days; counsel should confirm that period. Email and WhatsApp announcements answer `channel-not-available`.
+  - **Demonstration data for every feature**: `DemoSchool`, `DemoInstitutions`. Each part is filled through the public API; a part that fails is logged and the rest goes on. `DemoTenantsIT` requires that none fails.
+  - Fixed: the QR check in `PeopleIT` failed now and then (it failed on GitHub) because it used the detector meant for photographs on a generated image.
+
+- **Last full runs (2026-12-10)** — backend 430 tests, web 117, desktop 75, mobile 61 JVM tests, and the debug builds of the three Taallam and three Demo apps.
 
 ## In progress
 - Nothing. Steps 1–12 are built; what is left needs outside input, devices or a Mac (see Next).
 
 ## Next
+0. In the contract but not served by the API: `/question-pools` (2 operations), `/search`, `/exports`, `/document-templates` (3) and the report builder `/reports` (4). Build them or take them out of the contract.
 1. Phase exit: run all acceptance tests in CI on the release branch. The repository is public at https://github.com/aboudmahmoud/taallam; see its Actions tab for the state of the workflows.
 2. Step 1 follow-ups:
-   - Persist the mobile refresh token (Android Keystore, iOS Keychain).
    - Create the iOS Xcode host project (needs macOS).
    - Route OTP codes through the notification SMS gateway once the vendor is chosen (Q3); dev builds write OTPs to the log.
 3. Step 3 follow-ups:
    - Mobile camera QR scanning and receiving push messages need the CameraX/ML Kit and Firebase Messaging (APNs on iOS) SDKs and a Firebase project; until then the gate is scanned at the desktop kiosk and the mobile app shows alerts in its inbox. The device registration API (`POST /devices`) and server-side FCM sending are in place.
-   - Persist the mobile session so offline attendance also works after the app is restarted without a connection (same task as the refresh-token item above).
+   - Check on a device that offline attendance works after the app is restarted without a connection (the session is kept now).
    - Add the RabbitMQ outbox transport.
 4. Step 4 follow-ups:
    - Merchant accounts for Paymob and Fawry (Q2), then a test against each sandbox; refunds through the gateway APIs.
@@ -217,7 +225,7 @@ Last updated: 2026-12-10
    - Marks published before Step 9 carry no marks in their event, so analytics starts empty for them; republish those batches or add a one-off backfill for tenants that were live earlier.
 
 10. Steps 11 and 12 follow-ups:
-   - Nothing was run on a phone, an emulator or iOS, and the desktop tills, tutoring desk and pickup screens were not looked at on screen.
+   - Only the student and parent apps were run, on an emulator; the teacher's app, the branded apps, iOS and the desktop tutoring desk and pickup screens were not looked at on screen.
    - AI was tested with a fake model only; a call to Claude needs a key. The Zoom adapter was tested against a local stand-in for its API (`MeetingProvidersTest`), never against Zoom.
    - iOS: following the bus works in shared code, reporting its position needs the Xcode host project. Branded iOS apps need a Mac and Q10.
    - Give each branded app its own payment-return scheme before two of them can be on one phone (ADR-0022).
@@ -235,7 +243,7 @@ Last updated: 2026-12-10
 - Integration tests use embedded PostgreSQL (zonky) because Docker is not available; Testcontainers can replace it in CI without changing the tests.
 - Mobile: one `shared` KMP module plus `androidApp`, because AGP 9 does not allow the KMP plugin in an application module. The planned `core/*` and `feature/*` split happens as features arrive.
 - Desktop: `Taallam.Desktop.Core` currently also holds the API client and localization; `ApiClient`, `Data` and `Devices` projects are split out when offline sync and printing arrive (Steps 6 and 8).
-- Desktop and mobile shells keep tokens in memory only (desktop on purpose, for shared front-office PCs).
+- The desktop shell keeps tokens in memory only, on purpose, for shared front-office PCs. Mobile keeps the session in the Keystore or Keychain (ADR-0025).
 - Step 3 additions to the contract: `GET /calendar/ical` and `allDay` on `CalendarOccurrence`. Domain and conflict problems now carry extra properties (for example `conflicts` on 409 `schedule-conflict`).
 - Delayed events (`platform.delayed_event`) were added for the absence alert delay; the notification module was pulled forward from Step 8 because Step 3 needs it (ADR-0014).
 - Staff QR badges are not supported yet: `POST /staff-attendance` with a QR payload answers 422 `staff-badge-unsupported`; staff check in from their own account or at the office.
@@ -266,7 +274,7 @@ Last updated: 2026-12-10
   ./gradlew test
   ```
 
-- Development API on an embedded database with the demo institutions below (the sign-in code is printed in the log after `[sms]`):
+- Development API on an embedded database with the demo institutions below. It starts in the stage mode (one tap signs in); `-Pmode=beta` or `-Pmode=production` ask for phone and code (in production the code is in the log after `[sms]`):
 
   ```
   cd backend
@@ -275,17 +283,17 @@ Last updated: 2026-12-10
 
   | Code | Institution | Phones (sign in by SMS code) |
   |---|---|---|
-  | `demo` | School | owner +201000000000, teachers …001 and …002, accountant …003, registrar …004, branch manager …005, bus driver …006, father …007 |
+  | `demo` | School | owner +201000000000, teachers …001 and …002, accountant …003, registrar …004, branch manager …005, bus driver …006, father …007, science teacher and parent …008, parents …009 to …011, students …021 to …023 |
   | `demo-nursery` | Nursery | owner +201000000100, teacher …101, mother …107 |
-  | `demo-center` | Tutoring center | owner +201000000200, teacher …201; public catalog at `/catalog?tenant=demo-center` |
-  | `demo-university` | University | owner +201000000300, lecturer …301, student …307 |
+  | `demo-center` | Tutoring center | owner +201000000200, teachers …201 and …202, student …203, parent …207; public catalog at `/catalog?tenant=demo-center` |
+  | `demo-university` | University | owner +201000000300, lecturer …301, students …307 and …308 |
   | `taallam-platform` | Platform console | operator +201000000900 |
 
-  The data lives in `backend/app/build/dev-pg`; delete `dev-pg`, `dev-files`, `dev-pg.app-password` and `dev-pg.field-key` together to start again.
+  The data lives in `backend/app/build/dev-pg`; delete `dev-pg`, `dev-files`, `dev-pg.app-password`, `dev-pg.field-key` and `dev-pg.jwk` together to start again.
 
 - AI question drafts: on a server set `TAALLAM_AI_API_KEY`. On a developer's machine run `ant auth login` and start with `taallam.ai.use-environment=true`. The owner then accepts the terms in the question bank.
 
-- Live classes: set `TAALLAM_JITSI_URL`, or `TAALLAM_ZOOM_ACCOUNT_ID`, `TAALLAM_ZOOM_CLIENT_ID` and `TAALLAM_ZOOM_CLIENT_SECRET`. The demo institutions have the module off; the platform operator can switch it on.
+- Live classes: set `TAALLAM_JITSI_URL`, or `TAALLAM_ZOOM_ACCOUNT_ID`, `TAALLAM_ZOOM_CLIENT_ID` and `TAALLAM_ZOOM_CLIENT_SECRET`. Only the demo school has the module on; the platform operator can switch it on for the others.
 
 - Web:
 
@@ -313,7 +321,7 @@ Last updated: 2026-12-10
 
   ```
   cd mobile
-  ./gradlew :shared:jvmTest :androidApp:assembleDebug
+  ./gradlew :shared:jvmTest :androidApp:assembleTaallamStudentDebug :androidApp:assembleTaallamParentDebug :androidApp:assembleTaallamAllDebug
   ```
 
   The emulator reaches the dev API at `10.0.2.2:8080`.

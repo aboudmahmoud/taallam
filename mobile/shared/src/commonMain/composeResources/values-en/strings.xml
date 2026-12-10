@@ -307,6 +307,7 @@
     <string name="error_ticket_closed">The ticket is closed; reopen it first.</string>
     <string name="error_version_conflict">It changed meanwhile; reload and try again.</string>
     <string name="analytics_title">My progress</string>
+    <string name="analytics_children_title">Children's progress</string>
     <string name="analytics_class_average">Class average</string>
     <string name="analytics_no_data">No data yet.</string>
     <string name="analytics_range_QUARTER">Last 3 months</string>

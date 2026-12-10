@@ -235,7 +235,8 @@ fun HomeworkScreen(store: HomeworkStore, timeZone: String, onBack: () -> Unit) {
                         Text(h.title.resolve(language), style = MaterialTheme.typography.titleSmall)
                         Text(stringResource(Res.string.due_at, schoolTime(h.dueAt, timeZone)), style = MaterialTheme.typography.bodySmall)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            AssistChip(onClick = {}, label = { Text(stringResource(homeworkStatusText(h.status))) })
+                            // How near the deadline is matters only until the work is handed in.
+                            if (h.mySubmissionStatus !in setOf("SUBMITTED", "GRADED")) AssistChip(onClick = {}, label = { Text(stringResource(homeworkStatusText(h.status))) })
                             AssistChip(onClick = {}, label = { Text(stringResource(mineText(h.mySubmissionStatus))) })
                         }
                     }

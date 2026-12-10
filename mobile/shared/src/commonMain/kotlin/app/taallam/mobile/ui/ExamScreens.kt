@@ -158,8 +158,6 @@ fun ExamsScreen(store: ExamStore, timeZone: String, onBack: () -> Unit) {
                                     Button(onClick = { store.dispatch(ExamIntent.Resume(s.myAttemptId)) }) { Text(stringResource(Res.string.exam_resume)) }
                                 (s.myAttemptStatus == null || s.myAttemptStatus == "NOT_STARTED") && open ->
                                     Button(onClick = { store.dispatch(ExamIntent.Start(s.id)) }) { Text(stringResource(Res.string.exam_start)) }
-                                s.myAttemptId != null ->
-                                    OutlinedButton(onClick = { store.dispatch(ExamIntent.Resume(s.myAttemptId)) }) { Text(stringResource(attemptText(s.myAttemptStatus))) }
                             }
                         }
                     }

@@ -124,7 +124,7 @@ fun LoginScreen(state: LoginState, kind: AppKind = AppKind.ALL, dispatch: (Login
                 else TextButton(onClick = { dispatch(LoginIntent.UseInstitution) }, modifier = wide) { Text(stringResource(Res.string.method_institution)) }
             }
             LoginStep.CODE -> {
-                Text(stringResource(Res.string.code_sent_to, state.destination))
+                Text(stringResource(Res.string.code_sent_to, "\u2066${state.destination}\u2069"))
                 if (state.beta) Text(stringResource(Res.string.beta_code_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedTextField(
                     value = state.code, onValueChange = { dispatch(LoginIntent.CodeChanged(it)) }, singleLine = true,

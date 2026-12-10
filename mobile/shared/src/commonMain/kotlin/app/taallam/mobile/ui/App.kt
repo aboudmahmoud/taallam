@@ -58,6 +58,8 @@ import app.taallam.mobile.offline.LocalStore
 import app.taallam.mobile.offline.MemoryLocalStore
 import app.taallam.mobile.offline.OpQueue
 import app.taallam.mobile.resources.Res
+import app.taallam.mobile.resources.analytics_children_title
+import app.taallam.mobile.resources.analytics_title
 import app.taallam.mobile.resources.home_title
 import app.taallam.mobile.resources.my_card
 import app.taallam.mobile.resources.my_children
@@ -155,7 +157,7 @@ private fun SignedIn(baseUrl: String, api: TaallamApi, localStore: LocalStore, l
                     onBack = home,
                 )
                 Screen.CLASSES -> ClassesScreen(remember { ClassesStore(api, scope) }, stringResource(Res.string.my_classes), home)
-                Screen.TIMETABLE -> TimetableScreen(remember { TimetableStore(api, localStore, scope) }, home)
+                Screen.TIMETABLE -> TimetableScreen(remember { TimetableStore(api, localStore, scope) }, zone, home)
                 Screen.ATTENDANCE -> AttendanceScreen(remember { AttendanceStore(api, localStore, OpQueue(localStore, api::pushOps), scope) }, home)
                 Screen.NOTIFICATIONS -> NotificationsScreen(remember { NotificationsStore(api, scope) }, zone, home)
                 Screen.FEES -> FeesScreen(remember { FeesStore(api, scope) }, home)
@@ -168,7 +170,7 @@ private fun SignedIn(baseUrl: String, api: TaallamApi, localStore: LocalStore, l
                     DisposableEffect(realtime) { onDispose { realtime.stop() } }
                     ChatScreen(remember { ChatStore(api, { me?.user?.id }, scope, realtime) }, me?.user?.id, home)
                 }
-                Screen.ANALYTICS -> AnalyticsScreen(remember { AnalyticsStore(api, { context?.roleKey }, scope, subject = { subject }) }, home)
+                Screen.ANALYTICS -> AnalyticsScreen(remember { AnalyticsStore(api, { context?.roleKey }, scope, subject = { subject }) }, stringResource(progressTitle(context?.roleKey)), home)
                 Screen.TUTORING -> TutoringScreen(remember { TutoringStore(api, { context?.roleKey }, scope) }, zone, home)
                 Screen.NURSERY -> {
                     val clock = runCatching { TimeZone.of(zone) }.getOrDefault(TimeZone.UTC)
@@ -195,6 +197,8 @@ private fun SignedIn(baseUrl: String, api: TaallamApi, localStore: LocalStore, l
 enum class Screen { HOME, STUDENTS, CLASSES, TIMETABLE, ATTENDANCE, NOTIFICATIONS, FEES, PLANS, LIBRARY, HOMEWORK, EXAMS, RESULTS, CHAT, TICKETS, ANALYTICS, TUTORING, NURSERY, UNIVERSITY, BUS, CANTEEN, WEEK, PRESENCE, EXAM_PLAN }
 
 /** Parents see "my children", students "my card", staff "students". */
+fun progressTitle(roleKey: String?): StringResource = if (roleKey == "parent") Res.string.analytics_children_title else Res.string.analytics_title
+
 fun studentsTitle(roleKey: String?): StringResource = when (roleKey) {
     "parent" -> Res.string.my_children
     "student" -> Res.string.my_card
