@@ -1,0 +1,14 @@
+name: desktop
+on:
+  push: { paths: ["desktop/**", ".github/workflows/desktop.yml"] }
+  pull_request: { paths: ["desktop/**", ".github/workflows/desktop.yml"] }
+jobs:
+  test:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: desktop/global.json }
+      - run: dotnet build Taallam.Desktop.sln -c Release
+      - run: dotnet test --solution Taallam.Desktop.sln -c Release --no-build

@@ -1,0 +1,19 @@
+# Local development dependencies. Values come from ../../.env (copy .env.example); nothing secret is committed.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: taallam
+      POSTGRES_USER: ${TAALLAM_DB_OWNER_USER:-taallam_owner}
+      POSTGRES_PASSWORD: ${TAALLAM_DB_OWNER_PASSWORD:?set TAALLAM_DB_OWNER_PASSWORD in .env}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d taallam"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+volumes:
+  pgdata: {}

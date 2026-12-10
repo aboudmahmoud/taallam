@@ -1,0 +1,34 @@
+# ADR-0019 Chat: STOMP per user queue, fan-out over PostgreSQL NOTIFY, policy checked at send time
+
+- Status: Accepted · 2026-12-10
+- Deviates from: ADR-0008 (STOMP relayed through RabbitMQ). The STOMP protocol, destinations and client code of ADR-0008 stay; only the way instances share events changes.
+- Context: Step 8 adds chat (M23) with its safety rules (M24) and notification triggers (M25). The hard parts are:
+  - A message must reach every member in the same order, whichever API instance each member is connected to (AT-8.1).
+  - A school decides who may write to whom and when; a student must not reach a classmate in private, nor a teacher outside the allowed hours; some chats are watched by a supervisor (AT-8.2, Law 151/2020 on minors' data).
+  - People who are offline must still learn about new messages.
+- Decision:
+  - **Ordering by a per-conversation sequence.** `send` runs `update communication.conversation set next_seq = next_seq + 1 … returning next_seq` in the same transaction as the insert. The row lock serializes senders of one conversation, so sequence order equals commit order. Clients sort by `seq`, page with `beforeSeq` / `afterSeq`, and fill gaps after a reconnect with `afterSeq`. `(conversation_id, sender_id, client_msg_id)` is unique, so a resend after a lost acknowledgement returns the first message.
+  - **Fan-out through PostgreSQL `NOTIFY` instead of a RabbitMQ relay.**
+    - `ChatFanout` calls `pg_notify('taallam_chat', …)` inside the sending transaction. PostgreSQL delivers the notification only when the transaction commits, so a rolled-back message is never announced. Notifications from one session arrive in commit order.
+    - Every instance holds one dedicated `LISTEN` connection (`ChatListener`, a virtual thread that reconnects after an outage). It loads the event's message and members, then delivers to the members connected to that instance.
+    - Payloads carry only ids (tenant, conversation, message or user, seq), well under the 8 KB `NOTIFY` limit, and nothing personal.
+    - Why: there is no RabbitMQ or Redis in this environment. The database already lies between every two instances, and chat volume (a school's messages, not a broker-sized stream) fits one notification channel. If a deployment outgrows it, `ChatFanout` and `ChatListener` are the only two classes to replace with ADR-0008's broker relay; clients do not change.
+  - **Per-user queues only.** Clients subscribe to `/user/queue/chat`, `/user/queue/acks` and `/user/queue/errors`; any other SUBSCRIBE is refused. Delivery is decided per event from the current member list, so a removed member stops receiving at once, and there is no topic a non-member could subscribe to.
+  - **Same authentication as REST.** The STOMP CONNECT frame carries `Authorization: Bearer <access token>`. The interceptor decodes it with the API's `JwtDecoder` and resolves the role context exactly like the HTTP filter, keeping it in the session. Each inbound frame runs in that context, and a frame after the token's expiry is refused, so the client reconnects with a fresh token.
+  - **Policy at send time.**
+    - The policy is a JSON document per tenant (`communication.policy`, saved with `If-Match`). It holds the rules (sender role → recipient role: allowed, direct allowed, supervised, time window), quiet hours per role, profanity terms and action, retention, and the supervisor roles.
+    - `PolicyEngine` is pure and unit-tested. Windows may cross midnight. With no matching rule the answer is no.
+    - Direct chats are checked when they are opened and again on every send (hours pass; blocks happen). Group posts are checked against quiet hours.
+    - The defaults: students cannot open private chats with classmates; student → teacher is allowed 07:00–21:00 and supervised; quiet hours for students run 22:00–06:00.
+  - **Supervision.** A supervised direct chat gets the supervisors of the student's branch (or school-wide supervisors) as `OBSERVER` participants. Observers read, receive events and appear in the member list; they cannot write and receive no pushes.
+  - **Profanity** is matched on whole words after Arabic normalization (tashkeel, tatweel, alef forms, ى/ي, ة/ه, repeated letters, attached particles و ف ب ل and لل). The school's policy chooses BLOCK (422 `message-blocked`), MASK, or FLAG; FLAG keeps the message and opens a PROFANITY report.
+  - **Moderation and retention.**
+    - Reports are visible to moderators of the conversation's branch. ACTIONED hides the message for members but keeps the row.
+    - Exports for investigation are jobs (JSON, plus PDF when the renderer is available). They are audited with a mandatory reason and downloadable only by the person who asked.
+    - A sweep deletes messages older than the retention period (at least 30 days), except those under an open report, and none while an export is running.
+  - **Presence and offline push.** Each WebSocket session has a `communication.presence` row, refreshed every 30 s. A user is online while a row was seen within 90 s, so a crashed instance's rows expire on their own. Members who are offline and have not muted the conversation (mentions override mute) get the `chat.message` notification through M25: in-app plus push, with a dedup key per message.
+  - **Search** uses a generated `tsvector` over `communication.normalize(body)` with a GIN index, so spelling variants and tashkeel match.
+- Consequences:
+  - One extra database connection per instance (the listener). Delivery latency is a commit plus a notification round trip, a few milliseconds on one host.
+  - Typing events also go through `NOTIFY`. They are small and not stored.
+  - `ChatRealtimeIT` starts a second application instance on the same database and checks order, acknowledgements, read receipts, typing, errors and offline notifications across instances. `ChatPolicyIT` covers AT-8.2.

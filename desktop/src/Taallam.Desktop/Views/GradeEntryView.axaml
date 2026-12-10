@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.GradeEntryView"
+             x:DataType="vm:GradeEntryViewModel">
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Top" Spacing="10">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{Binding L[Refresh]}" Command="{Binding LoadCommand}" IsEnabled="{Binding !Busy}" />
+        <TextBlock Classes="h2" Text="{Binding L[Grades.Title]}" />
+      </DockPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center" Text="{Binding L[Grades.Assessment]}" />
+        <ComboBox MinWidth="420" ItemsSource="{Binding Assessments}" SelectedItem="{Binding Selected}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:AssessmentChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock VerticalAlignment="Center" Classes="muted" Text="{Binding SheetStatus}" />
+      </StackPanel>
+      <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding L[Grades.Hint]}" />
+      <TextBlock Classes="muted" Text="{Binding L[Grades.ReadOnly]}" IsVisible="{Binding !CanEdit}" />
+      <TextBlock Text="{Binding Summary}" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+      <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding CanEdit}">
+        <TextBox Grid.Column="0" AcceptsReturn="True" Height="70" PlaceholderText="{Binding L[Grades.PasteHere]}" Text="{Binding PasteText}" />
+        <Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Top" Content="{Binding L[Grades.PasteHere]}" Command="{Binding FillPastedCommand}" />
+      </Grid>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="accent" Content="{Binding SaveLabel}" Command="{Binding SaveCommand}" IsEnabled="{Binding CanEdit}" />
+        <Button Content="{Binding L[Grades.Submit]}" Command="{Binding SubmitCommand}" IsEnabled="{Binding CanEdit}" />
+        <TextBlock VerticalAlignment="Center" Text="{Binding Status}" />
+      </StackPanel>
+      <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding Cells}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:MarkCell">
+            <Grid ColumnDefinitions="3*,Auto,120,2*,3*" Margin="0,2">
+              <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding StudentName}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="1" VerticalAlignment="Center" Classes="muted" Margin="8,0" Text="{Binding StudentCode}" FlowDirection="LeftToRight" />
+              <TextBox Grid.Column="2" Classes="mark" Text="{Binding Text}" HorizontalContentAlignment="Center"
+                       IsReadOnly="{Binding !$parent[ItemsControl].((vm:GradeEntryViewModel)DataContext).CanEdit}"
+                       KeyDown="OnMarkKeyDown" GotFocus="OnMarkFocused" />
+              <TextBox Grid.Column="3" Margin="8,0,0,0" Text="{Binding Comment}" IsTabStop="False" PlaceholderText="{Binding $parent[ItemsControl].((vm:GradeEntryViewModel)DataContext).L[Grades.Comment]}"
+                       IsReadOnly="{Binding !$parent[ItemsControl].((vm:GradeEntryViewModel)DataContext).CanEdit}" />
+              <TextBlock Grid.Column="4" Margin="8,0,0,0" VerticalAlignment="Center" Classes="error" TextWrapping="Wrap" Text="{Binding Problem}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

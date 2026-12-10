@@ -1,0 +1,160 @@
+{
+  "institutionType": "UNIVERSITY",
+  "name": {
+    "ar": "جامعة بنظام الساعات المعتمدة",
+    "en": "Credit-hour university"
+  },
+  "summary": {
+    "ar": "كليات وأقسام، ومقررات بمتطلبات سابقة، وتسجيل ومعدل تراكمي",
+    "en": "Faculties, prerequisites, registration and GPA"
+  },
+  "academic": {
+    "nodeTypes": [
+      {
+        "key": "FACULTY",
+        "label": {
+          "ar": "كلية",
+          "en": "Faculty"
+        },
+        "depth": 0
+      },
+      {
+        "key": "DEPARTMENT",
+        "label": {
+          "ar": "قسم",
+          "en": "Department"
+        },
+        "depth": 1
+      }
+    ],
+    "yearStartMonth": 9,
+    "terms": [
+      {
+        "ar": "فصل الخريف",
+        "en": "Fall"
+      },
+      {
+        "ar": "فصل الربيع",
+        "en": "Spring"
+      },
+      {
+        "ar": "الفصل الصيفي",
+        "en": "Summer"
+      }
+    ],
+    "subjects": [],
+    "classesPerGrade": [],
+    "rooms": [
+      {
+        "code": "H1",
+        "name": {
+          "ar": "مدرج 1",
+          "en": "Hall 1"
+        },
+        "kind": "HALL",
+        "capacity": 200
+      },
+      {
+        "code": "H2",
+        "name": {
+          "ar": "مدرج 2",
+          "en": "Hall 2"
+        },
+        "kind": "HALL",
+        "capacity": 120
+      },
+      {
+        "code": "L1",
+        "name": {
+          "ar": "معمل 1",
+          "en": "Lab 1"
+        },
+        "kind": "LAB",
+        "capacity": 30
+      }
+    ],
+    "nodes": [
+      {
+        "type": "FACULTY",
+        "code": "SCI",
+        "name": {
+          "ar": "كلية العلوم",
+          "en": "Faculty of Science"
+        },
+        "children": [
+          {
+            "type": "DEPARTMENT",
+            "code": "MATH",
+            "name": {
+              "ar": "قسم الرياضيات",
+              "en": "Mathematics"
+            },
+            "offersSubjects": false
+          },
+          {
+            "type": "DEPARTMENT",
+            "code": "CS",
+            "name": {
+              "ar": "قسم علوم الحاسب",
+              "en": "Computer Science"
+            },
+            "offersSubjects": false
+          }
+        ]
+      },
+      {
+        "type": "FACULTY",
+        "code": "BUS",
+        "name": {
+          "ar": "كلية التجارة",
+          "en": "Faculty of Business"
+        },
+        "children": [
+          {
+            "type": "DEPARTMENT",
+            "code": "ACC",
+            "name": {
+              "ar": "قسم المحاسبة",
+              "en": "Accounting"
+            },
+            "offersSubjects": false
+          },
+          {
+            "type": "DEPARTMENT",
+            "code": "MGT",
+            "name": {
+              "ar": "قسم إدارة الأعمال",
+              "en": "Management"
+            },
+            "offersSubjects": false
+          }
+        ]
+      }
+    ]
+  },
+  "finance": {
+    "feeItems": [
+      {
+        "code": "CREDIT",
+        "kind": "TUITION",
+        "name": {
+          "ar": "رسوم الساعة المعتمدة",
+          "en": "Credit hour fee"
+        },
+        "optional": false
+      },
+      {
+        "code": "REG",
+        "kind": "REGISTRATION",
+        "name": {
+          "ar": "رسوم التسجيل",
+          "en": "Registration"
+        },
+        "optional": false
+      }
+    ]
+  },
+  "university": {
+    "rules": {}
+  }
+}

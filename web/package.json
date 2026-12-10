@@ -1,0 +1,12 @@
+{
+  "name": "taallam-web",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @taallam/portal",
+    "build": "npm run build -w @taallam/portal",
+    "test": "npm run test -w @taallam/portal",
+    "typecheck": "npm run typecheck -w @taallam/portal",
+    "gen:api": "npm run gen:api -w @taallam/portal"
+  }
+}

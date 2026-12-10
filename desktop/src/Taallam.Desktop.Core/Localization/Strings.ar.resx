@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>تعلّم</value></data>
+  <data name="Tagline" xml:space="preserve"><value>منصة إدارة التعليم</value></data>
+  <data name="SwitchLanguage" xml:space="preserve"><value>English</value></data>
+  <data name="TenantCode" xml:space="preserve"><value>رمز المؤسسة</value></data>
+  <data name="TenantHint" xml:space="preserve"><value>اطلب الرمز من إدارة المدرسة</value></data>
+  <data name="Continue" xml:space="preserve"><value>متابعة</value></data>
+  <data name="ChangeTenant" xml:space="preserve"><value>تغيير المؤسسة</value></data>
+  <data name="MethodOtp" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="MethodPassword" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Phone" xml:space="preserve"><value>رقم الهاتف المحمول</value></data>
+  <data name="SendCode" xml:space="preserve"><value>إرسال الرمز</value></data>
+  <data name="Code" xml:space="preserve"><value>رمز التحقق</value></data>
+  <data name="CodeSentTo" xml:space="preserve"><value>أرسلنا رمزًا مكوّنًا من 6 أرقام إلى {0}</value></data>
+  <data name="Verify" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Resend" xml:space="preserve"><value>إعادة الإرسال</value></data>
+  <data name="Login" xml:space="preserve"><value>اسم المستخدم أو الهاتف أو البريد</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Totp" xml:space="preserve"><value>رمز المصادقة الثنائية</value></data>
+  <data name="SignIn" xml:space="preserve"><value>دخول</value></data>
+  <data name="SignInTitle" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Welcome" xml:space="preserve"><value>مرحبًا، {0}</value></data>
+  <data name="ActiveRole" xml:space="preserve"><value>الدور الحالي</value></data>
+  <data name="SwitchRole" xml:space="preserve"><value>تبديل الدور</value></data>
+  <data name="NoRole" xml:space="preserve"><value>لا يوجد دور مُسند لحسابك بعد. تواصل مع إدارة المؤسسة.</value></data>
+  <data name="Sessions" xml:space="preserve"><value>الأجهزة المتصلة</value></data>
+  <data name="ThisDevice" xml:space="preserve"><value>هذا الجهاز</value></data>
+  <data name="UnknownDevice" xml:space="preserve"><value>جهاز غير معروف</value></data>
+  <data name="LastSeen" xml:space="preserve"><value>آخر نشاط: {0}</value></data>
+  <data name="SignOutDevice" xml:space="preserve"><value>تسجيل الخروج من الجهاز</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="AllPermissions" xml:space="preserve"><value>كل الصلاحيات</value></data>
+  <data name="PermissionCount" xml:space="preserve"><value>{0} صلاحية</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Error.invalid-phone" xml:space="preserve"><value>رقم الهاتف غير صحيح</value></data>
+  <data name="Error.invalid-credentials" xml:space="preserve"><value>بيانات الدخول غير صحيحة</value></data>
+  <data name="Error.account-locked" xml:space="preserve"><value>الحساب مقفل مؤقتًا، حاول لاحقًا</value></data>
+  <data name="Error.otp-invalid" xml:space="preserve"><value>الرمز غير صحيح أو انتهت صلاحيته</value></data>
+  <data name="Error.mfa-required" xml:space="preserve"><value>أدخل رمز المصادقة الثنائية</value></data>
+  <data name="Error.mfa-invalid" xml:space="preserve"><value>رمز المصادقة الثنائية غير صحيح</value></data>
+  <data name="Error.rate-limited" xml:space="preserve"><value>طلبات كثيرة، حاول بعد قليل</value></data>
+  <data name="Error.not-found" xml:space="preserve"><value>لا توجد مؤسسة بهذا الرمز</value></data>
+  <data name="Error.network" xml:space="preserve"><value>تعذّر الاتصال بالخادم</value></data>
+  <data name="Error.unknown" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
+  <data name="Role.owner" xml:space="preserve"><value>مالك المؤسسة</value></data>
+  <data name="Role.branch-manager" xml:space="preserve"><value>مدير فرع</value></data>
+  <data name="Role.supervisor" xml:space="preserve"><value>مشرف</value></data>
+  <data name="Role.teacher" xml:space="preserve"><value>معلّم</value></data>
+  <data name="Role.student" xml:space="preserve"><value>طالب</value></data>
+  <data name="Role.parent" xml:space="preserve"><value>ولي أمر</value></data>
+  <data name="Role.accountant" xml:space="preserve"><value>محاسب</value></data>
+  <data name="Role.registrar" xml:space="preserve"><value>مسؤول قبول</value></data>
+  <data name="Role.external-learner" xml:space="preserve"><value>متعلّم خارجي</value></data>
+  <data name="Institution.NURSERY" xml:space="preserve"><value>حضانة</value></data>
+  <data name="Institution.SCHOOL" xml:space="preserve"><value>مدرسة</value></data>
+  <data name="Institution.TUTORING" xml:space="preserve"><value>مركز دروس</value></data>
+  <data name="Institution.UNIVERSITY" xml:space="preserve"><value>جامعة</value></data>
+  <data name="Tab.Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Tab.Students" xml:space="preserve"><value>الطلاب</value></data>
+  <data name="Tab.Admissions" xml:space="preserve"><value>القبول</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>الاسم أو الكود أو آخر 4 أرقام من الرقم القومي</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Class" xml:space="preserve"><value>الفصل</value></data>
+  <data name="NoClass" xml:space="preserve"><value>غير مقيد بفصل</value></data>
+  <data name="NoStudents" xml:space="preserve"><value>لا يوجد طلاب مطابقون</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="NationalId" xml:space="preserve"><value>الرقم القومي</value></data>
+  <data name="Guardians" xml:space="preserve"><value>أولياء الأمور</value></data>
+  <data name="PrintCard" xml:space="preserve"><value>طباعة بطاقة الطالب</value></data>
+  <data name="CardSent" xml:space="preserve"><value>فُتحت البطاقة في عارض PDF؛ اطبعها من هناك.</value></data>
+  <data name="MedicalAlert" xml:space="preserve"><value>تنبيه طبي</value></data>
+  <data name="Relation.FATHER" xml:space="preserve"><value>أب</value></data>
+  <data name="Relation.MOTHER" xml:space="preserve"><value>أم</value></data>
+  <data name="Relation.GRANDPARENT" xml:space="preserve"><value>جد / جدة</value></data>
+  <data name="Relation.SIBLING" xml:space="preserve"><value>أخ / أخت</value></data>
+  <data name="Relation.UNCLE" xml:space="preserve"><value>عم / خال</value></data>
+  <data name="Relation.AUNT" xml:space="preserve"><value>عمة / خالة</value></data>
+  <data name="Relation.LEGAL_GUARDIAN" xml:space="preserve"><value>وصي قانوني</value></data>
+  <data name="Relation.OTHER" xml:space="preserve"><value>أخرى</value></data>
+  <data name="NoYear" xml:space="preserve"><value>لا يوجد عام دراسي لهذا الفرع بعد.</value></data>
+  <data name="NewApplication" xml:space="preserve"><value>طلب التحاق جديد</value></data>
+  <data name="ApplicantName" xml:space="preserve"><value>اسم المتقدم بالعربية</value></data>
+  <data name="Female" xml:space="preserve"><value>أنثى</value></data>
+  <data name="GuardianName" xml:space="preserve"><value>اسم ولي الأمر</value></data>
+  <data name="GuardianPhone" xml:space="preserve"><value>هاتف ولي الأمر المحمول</value></data>
+  <data name="PreviousSchool" xml:space="preserve"><value>المدرسة السابقة</value></data>
+  <data name="Grade" xml:space="preserve"><value>الصف المطلوب</value></data>
+  <data name="Submit" xml:space="preserve"><value>تسجيل الطلب</value></data>
+  <data name="FillRequired" xml:space="preserve"><value>أدخل الاسم وتاريخ الميلاد والصف وهاتف ولي الأمر.</value></data>
+  <data name="ApplicationCreated" xml:space="preserve"><value>تم تسجيل الطلب رقم {0}.</value></data>
+  <data name="Applications" xml:space="preserve"><value>طلبات الالتحاق</value></data>
+  <data name="Stage" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="AllStages" xml:space="preserve"><value>كل المراحل</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Number" xml:space="preserve"><value>الرقم</value></data>
+  <data name="Applicant" xml:space="preserve"><value>المتقدم</value></data>
+  <data name="Accept" xml:space="preserve"><value>قبول</value></data>
+  <data name="TargetClass" xml:space="preserve"><value>الفصل</value></data>
+  <data name="Enroll" xml:space="preserve"><value>قيد الطالب</value></data>
+  <data name="Enrolled" xml:space="preserve"><value>تم قيد {0} بالكود {1}.</value></data>
+  <data name="Error.class-full" xml:space="preserve"><value>الفصل مكتمل العدد</value></data>
+  <data name="Error.not-accepted" xml:space="preserve"><value>اقبل الطلب أولًا قبل القيد</value></data>
+  <data name="Error.invalid-national-id" xml:space="preserve"><value>رقم قومي غير صحيح</value></data>
+  <data name="Error.duplicate-national-id" xml:space="preserve"><value>الرقم القومي مسجل لطالب آخر</value></data>
+  <data name="Error.use-enroll" xml:space="preserve"><value>استخدم «قيد الطالب» لإتمام القبول</value></data>
+  <data name="Error.application-closed" xml:space="preserve"><value>الطلب مغلق</value></data>
+  <data name="Error.forbidden" xml:space="preserve"><value>ليس لديك صلاحية لهذا الإجراء</value></data>
+  <data name="Tab.Gate" xml:space="preserve"><value>بوابة الحضور</value></data>
+  <data name="Tab.Staff" xml:space="preserve"><value>حضور العاملين</value></data>
+  <data name="Gate.Title" xml:space="preserve"><value>تسجيل الحضور بالبطاقة</value></data>
+  <data name="Gate.Hint" xml:space="preserve"><value>امسح رمز QR في بطاقة الطالب بالماسح الضوئي. تُحفظ عمليات المسح عند انقطاع الاتصال وتُرسل لاحقًا بوقتها الأصلي.</value></data>
+  <data name="Gate.Arrival" xml:space="preserve"><value>وصول</value></data>
+  <data name="Gate.Departure" xml:space="preserve"><value>انصراف</value></data>
+  <data name="Gate.Scan" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="Gate.Placeholder" xml:space="preserve"><value>امسح البطاقة…</value></data>
+  <data name="Gate.Repeated" xml:space="preserve"><value>مُسحت هذه البطاقة للتو</value></data>
+  <data name="Gate.Queued" xml:space="preserve"><value>محفوظ — سيُرسل عند عودة الاتصال</value></data>
+  <data name="Gate.LateBy" xml:space="preserve"><value>متأخر {0} دقيقة</value></data>
+  <data name="Gate.Retry" xml:space="preserve"><value>إرسال الآن</value></data>
+  <data name="Gate.Pending" xml:space="preserve"><value>{0} بانتظار الإرسال</value></data>
+  <data name="Attendance.PRESENT" xml:space="preserve"><value>حاضر</value></data>
+  <data name="Attendance.LATE" xml:space="preserve"><value>متأخر</value></data>
+  <data name="Attendance.ABSENT" xml:space="preserve"><value>غائب</value></data>
+  <data name="Attendance.EXCUSED" xml:space="preserve"><value>بعذر</value></data>
+  <data name="Attendance.EARLY_LEAVE" xml:space="preserve"><value>انصراف مبكر</value></data>
+  <data name="Staff.Title" xml:space="preserve"><value>حضور العاملين</value></data>
+  <data name="Staff.CheckIn" xml:space="preserve"><value>تسجيل الحضور</value></data>
+  <data name="Staff.CheckOut" xml:space="preserve"><value>تسجيل الانصراف</value></data>
+  <data name="Staff.CheckedIn" xml:space="preserve"><value>تم تسجيل حضورك {0}</value></data>
+  <data name="Staff.CheckedOut" xml:space="preserve"><value>تم تسجيل انصرافك {0}</value></data>
+  <data name="Staff.Today" xml:space="preserve"><value>حضور اليوم</value></data>
+  <data name="Staff.Status.PRESENT" xml:space="preserve"><value>حاضر</value></data>
+  <data name="Staff.Status.LATE" xml:space="preserve"><value>متأخر</value></data>
+  <data name="Staff.Status.ABSENT" xml:space="preserve"><value>غائب</value></data>
+  <data name="Staff.Status.ON_LEAVE" xml:space="preserve"><value>إجازة</value></data>
+  <data name="Error.invalid-card" xml:space="preserve"><value>بطاقة غير صالحة</value></data>
+  <data name="Error.staff-badge-unsupported" xml:space="preserve"><value>بطاقات العاملين غير مدعومة؛ سجّل الحضور من حسابك</value></data>
+  <data name="Tab.Cashier" xml:space="preserve"><value>الخزينة</value></data>
+  <data name="Cashier.Title" xml:space="preserve"><value>خزينة التحصيل</value></data>
+  <data name="Cashier.NoShift" xml:space="preserve"><value>لا توجد وردية مفتوحة</value></data>
+  <data name="Cashier.ShiftOpen" xml:space="preserve"><value>الوردية مفتوحة · العهدة {0} · النقدية المتوقعة {1}</value></data>
+  <data name="Cashier.Float" xml:space="preserve"><value>العهدة الافتتاحية</value></data>
+  <data name="Cashier.OpenShift" xml:space="preserve"><value>فتح وردية</value></data>
+  <data name="Cashier.CloseShift" xml:space="preserve"><value>إغلاق الوردية</value></data>
+  <data name="Cashier.CountDrawer" xml:space="preserve"><value>عدّ النقدية في الدرج</value></data>
+  <data name="Cashier.Counted" xml:space="preserve"><value>المعدود {0} · الفرق {1}</value></data>
+  <data name="Cashier.Closed" xml:space="preserve"><value>أُغلقت الوردية: المتوقع {0}، المعدود {1}، الفرق {2}</value></data>
+  <data name="Cashier.SyncBeforeClose" xml:space="preserve"><value>أرسل المدفوعات المسجلة دون اتصال قبل إغلاق الوردية</value></data>
+  <data name="Cashier.Search" xml:space="preserve"><value>بحث بالاسم أو الكود</value></data>
+  <data name="Cashier.Balance" xml:space="preserve"><value>الرصيد</value></data>
+  <data name="Cashier.Overdue" xml:space="preserve"><value>المتأخر</value></data>
+  <data name="Cashier.Invoice" xml:space="preserve"><value>الفاتورة</value></data>
+  <data name="Cashier.DueOn" xml:space="preserve"><value>الاستحقاق</value></data>
+  <data name="Cashier.Remaining" xml:space="preserve"><value>المتبقي</value></data>
+  <data name="Cashier.Amount" xml:space="preserve"><value>المبلغ</value></data>
+  <data name="Cashier.Method" xml:space="preserve"><value>طريقة السداد</value></data>
+  <data name="Cashier.Reference" xml:space="preserve"><value>المرجع</value></data>
+  <data name="Cashier.Collect" xml:space="preserve"><value>تحصيل وطباعة الإيصال</value></data>
+  <data name="Cashier.InvalidAmount" xml:space="preserve"><value>أدخل مبلغًا صحيحًا</value></data>
+  <data name="Cashier.Collected" xml:space="preserve"><value>تم التحصيل: إيصال {0} بمبلغ {1}</value></data>
+  <data name="Cashier.CollectedOffline" xml:space="preserve"><value>سُجّل دون اتصال: إيصال {0} بمبلغ {1} — سيُرسل عند عودة الاتصال</value></data>
+  <data name="Cashier.NoNumbers" xml:space="preserve"><value>لا توجد أرقام إيصالات محجوزة لهذا الجهاز؛ لا يمكن التحصيل دون اتصال</value></data>
+  <data name="Cashier.ReceiptTitle" xml:space="preserve"><value>إيصال استلام نقدية</value></data>
+  <data name="Cashier.OfflineNote" xml:space="preserve"><value>إيصال مسجل دون اتصال — يُرحّل تلقائيًا</value></data>
+  <data name="Cashier.PrintFailed" xml:space="preserve"><value>تم التحصيل لكن تعذرت طباعة الإيصال {0}؛ أعد الطباعة</value></data>
+  <data name="Cashier.PrintA4" xml:space="preserve"><value>طباعة A4</value></data>
+  <data name="Cashier.Reprint" xml:space="preserve"><value>إعادة الطباعة</value></data>
+  <data name="Cashier.Reserve" xml:space="preserve"><value>حجز أرقام إيصالات</value></data>
+  <data name="Cashier.Sync" xml:space="preserve"><value>إرسال المعلّق</value></data>
+  <data name="Cashier.Synced" xml:space="preserve"><value>أُرسل {0}، رُفض {1} للمراجعة، متبقٍ {2}</value></data>
+  <data name="Cashier.Offline" xml:space="preserve"><value>أرقام محجوزة: {0} · معلّق للإرسال: {1}</value></data>
+  <data name="Method.CASH" xml:space="preserve"><value>نقدي</value></data>
+  <data name="Method.CARD" xml:space="preserve"><value>بطاقة</value></data>
+  <data name="Method.TRANSFER" xml:space="preserve"><value>تحويل بنكي</value></data>
+  <data name="Method.WALLET" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="Method.CHEQUE" xml:space="preserve"><value>شيك</value></data>
+  <data name="Error.reference-required" xml:space="preserve"><value>أدخل مرجع العملية</value></data>
+  <data name="Error.overpayment" xml:space="preserve"><value>المبلغ أكبر من المستحق على الطالب</value></data>
+  <data name="Error.shift-required" xml:space="preserve"><value>افتح وردية أولًا</value></data>
+  <data name="Error.shift-already-open" xml:space="preserve"><value>لديك وردية مفتوحة بالفعل</value></data>
+  <data name="Error.shift-closed" xml:space="preserve"><value>الوردية مغلقة</value></data>
+  <data name="Error.allocation-exceeds-balance" xml:space="preserve"><value>المبلغ أكبر من متبقي الفاتورة</value></data>
+  <data name="Tab.ExamPrinting" xml:space="preserve"><value>طباعة الامتحانات</value></data>
+  <data name="Print.Title" xml:space="preserve"><value>طباعة الامتحانات المعتمدة</value></data>
+  <data name="Print.Exams" xml:space="preserve"><value>الامتحانات</value></data>
+  <data name="Print.Documents" xml:space="preserve"><value>المستندات</value></data>
+  <data name="Print.Classes" xml:space="preserve"><value>الفصول (لأوراق الإجابة والجلوس)</value></data>
+  <data name="Print.Rooms" xml:space="preserve"><value>قاعات الامتحان</value></data>
+  <data name="Print.MixClasses" xml:space="preserve"><value>الفصل بين طلاب الفصل الواحد</value></data>
+  <data name="Print.BlankSheets" xml:space="preserve"><value>أوراق إجابة بلا أسماء لكل نموذج</value></data>
+  <data name="Print.Start" xml:space="preserve"><value>طباعة المحدد</value></data>
+  <data name="Print.RetryFailed" xml:space="preserve"><value>إعادة المحاولة للفاشل</value></data>
+  <data name="Print.Cancel" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Print.Queue" xml:space="preserve"><value>قائمة الطباعة</value></data>
+  <data name="Print.ExamInfo" xml:space="preserve"><value>{0} سؤال · {1} نموذج</value></data>
+  <data name="Print.Seats" xml:space="preserve"><value>{0} مقعد</value></data>
+  <data name="Print.NoCapacity" xml:space="preserve"><value>بلا سعة محددة</value></data>
+  <data name="Print.ChooseSomething" xml:space="preserve"><value>اختر امتحانًا ومستندًا واحدًا على الأقل</value></data>
+  <data name="Print.NeedsClasses" xml:space="preserve"><value>لم يُختر فصل من صف هذا الامتحان</value></data>
+  <data name="Print.NeedsRooms" xml:space="preserve"><value>اختر قاعة امتحان واحدة على الأقل</value></data>
+  <data name="Print.Rendering" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Print.Sent" xml:space="preserve"><value>فُتح للطباعة</value></data>
+  <data name="Print.Cancelled" xml:space="preserve"><value>أُوقف</value></data>
+  <data name="Print.TimedOut" xml:space="preserve"><value>استغرق الإنشاء وقتًا طويلًا؛ أعد المحاولة</value></data>
+  <data name="Print.Summary" xml:space="preserve"><value>تم {0} من {1}</value></data>
+  <data name="Print.FailedN" xml:space="preserve"><value>فشل {0}</value></data>
+  <data name="Print.Doc.EXAM" xml:space="preserve"><value>ورقة الأسئلة</value></data>
+  <data name="Print.Doc.ANSWER_KEY" xml:space="preserve"><value>نموذج الإجابة</value></data>
+  <data name="Print.Doc.RUBRIC" xml:space="preserve"><value>سلّم التقدير</value></data>
+  <data name="Print.Doc.BUBBLE_SHEETS" xml:space="preserve"><value>أوراق الإجابة (التظليل)</value></data>
+  <data name="Print.Doc.SEATING_PLAN" xml:space="preserve"><value>خريطة الجلوس</value></data>
+  <data name="Print.Doc.HALL_LIST" xml:space="preserve"><value>كشوف اللجان</value></data>
+  <data name="Print.State.Waiting" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="Print.State.Rendering" xml:space="preserve"><value>قيد الإنشاء</value></data>
+  <data name="Print.State.Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Print.State.Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="Print.State.Skipped" xml:space="preserve"><value>تُخطّي</value></data>
+  <data name="Error.print-not-allowed" xml:space="preserve"><value>يمكن طباعة الامتحان بعد اعتماده فقط</value></data>
+  <data name="Error.renderer-unavailable" xml:space="preserve"><value>خدمة إنشاء ملفات PDF غير متاحة حاليًا</value></data>
+  <data name="Error.renderer-failed" xml:space="preserve"><value>تعذّر إنشاء الملف؛ حاول مرة أخرى</value></data>
+  <data name="Error.not-enough-seats" xml:space="preserve"><value>مقاعد القاعات المختارة لا تكفي الطلاب</value></data>
+  <data name="Error.room-capacity-missing" xml:space="preserve"><value>حدد سعة القاعة أولًا</value></data>
+  <data name="Error.classes-required" xml:space="preserve"><value>اختر فصلًا واحدًا على الأقل</value></data>
+  <data name="Error.rooms-required" xml:space="preserve"><value>اختر قاعة واحدة على الأقل</value></data>
+  <data name="Tab.Grades" xml:space="preserve"><value>رصد الدرجات</value></data>
+  <data name="Tab.ReportCards" xml:space="preserve"><value>طباعة الشهادات</value></data>
+  <data name="Grades.Title" xml:space="preserve"><value>رصد الدرجات</value></data>
+  <data name="Grades.Assessment" xml:space="preserve"><value>التقييم</value></data>
+  <data name="Grades.Student" xml:space="preserve"><value>الطالب</value></data>
+  <data name="Grades.Mark" xml:space="preserve"><value>الدرجة</value></data>
+  <data name="Grades.Comment" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="Grades.Max" xml:space="preserve"><value>من {0}</value></data>
+  <data name="Grades.Hint" xml:space="preserve"><value>اكتب الدرجة أو غ (غائب) أو ع (معذور) أو غش. للصق عمود من Excel: اختر صفًا ثم الصق.</value></data>
+  <data name="Grades.Save" xml:space="preserve"><value>حفظ ({0})</value></data>
+  <data name="Grades.Submit" xml:space="preserve"><value>إرسال للمراجعة</value></data>
+  <data name="Grades.PasteHere" xml:space="preserve"><value>لصق من هنا</value></data>
+  <data name="Grades.Entered" xml:space="preserve"><value>رُصد {0} من {1}</value></data>
+  <data name="Grades.Stats" xml:space="preserve"><value>المتوسط {0} · الأدنى {1} · الأعلى {2} · النجاح {3}%</value></data>
+  <data name="Grades.OverMax" xml:space="preserve"><value>أكبر من الدرجة العظمى {0}</value></data>
+  <data name="Grades.NotAMark" xml:space="preserve"><value>ليست درجة صحيحة</value></data>
+  <data name="Grades.Pasted" xml:space="preserve"><value>لُصقت {0} درجة</value></data>
+  <data name="Grades.NothingChanged" xml:space="preserve"><value>لا توجد تغييرات</value></data>
+  <data name="Grades.FixFirst" xml:space="preserve"><value>صحح الدرجات المميزة أولًا</value></data>
+  <data name="Grades.Saved" xml:space="preserve"><value>حُفظت {0} درجة</value></data>
+  <data name="Grades.Conflict" xml:space="preserve"><value>حفظ شخص آخر درجات هذا التقييم في الوقت نفسه. أعيد التحميل مع إبقاء تعديلاتك؛ راجع الصفوف المميزة ثم احفظ.</value></data>
+  <data name="Grades.ChangedElsewhere" xml:space="preserve"><value>عُدلت من جهاز آخر؛ كانت قيمتك {0}</value></data>
+  <data name="Grades.Submitted" xml:space="preserve"><value>أُرسلت الدرجات للمراجعة</value></data>
+  <data name="Grades.ReadOnly" xml:space="preserve"><value>الدرجات مقفلة في هذه المرحلة</value></data>
+  <data name="Grades.Status.DRAFT" xml:space="preserve"><value>مسودة</value></data>
+  <data name="Grades.Status.SUBMITTED" xml:space="preserve"><value>قيد المراجعة</value></data>
+  <data name="Grades.Status.APPROVED" xml:space="preserve"><value>معتمدة</value></data>
+  <data name="Grades.Status.RETURNED" xml:space="preserve"><value>مُعادة للتعديل</value></data>
+  <data name="Grades.Status.PUBLISHED" xml:space="preserve"><value>منشورة</value></data>
+  <data name="Grades.Special.ABS" xml:space="preserve"><value>غ</value></data>
+  <data name="Grades.Special.EXC" xml:space="preserve"><value>ع</value></data>
+  <data name="Grades.Special.CHEAT" xml:space="preserve"><value>غش</value></data>
+  <data name="Cards.Title" xml:space="preserve"><value>طباعة الشهادات</value></data>
+  <data name="Cards.Period" xml:space="preserve"><value>الفترة</value></data>
+  <data name="Cards.Classes" xml:space="preserve"><value>الفصول</value></data>
+  <data name="Cards.IssueFirst" xml:space="preserve"><value>إصدار الشهادات أولًا (إصدار جديد بالنتائج الحالية)</value></data>
+  <data name="Cards.English" xml:space="preserve"><value>بالإنجليزية</value></data>
+  <data name="Cards.Start" xml:space="preserve"><value>طباعة</value></data>
+  <data name="Cards.Issuing" xml:space="preserve"><value>جارٍ الإصدار</value></data>
+  <data name="Cards.ChooseSomething" xml:space="preserve"><value>اختر الفترة وفصلًا واحدًا على الأقل</value></data>
+  <data name="Cards.NotIssued" xml:space="preserve"><value>لم تُصدر الشهادات</value></data>
+  <data name="Cards.FilePrefix" xml:space="preserve"><value>شهادات</value></data>
+  <data name="Error.mark-conflict" xml:space="preserve"><value>عدّل شخص آخر هذه الدرجة</value></data>
+  <data name="Error.stale-version" xml:space="preserve"><value>تغيرت البيانات منذ فتحها</value></data>
+  <data name="Error.batch-locked" xml:space="preserve"><value>الدرجات مقفلة في هذه المرحلة</value></data>
+  <data name="Error.invalid-marks" xml:space="preserve"><value>بعض الدرجات غير صحيحة</value></data>
+  <data name="Error.no-report-cards" xml:space="preserve"><value>لم تُصدر شهادات لهذا الفصل في هذه الفترة</value></data>
+  <data name="Error.marks-incomplete" xml:space="preserve"><value>لم تُرصد كل الدرجات</value></data>
+  <data name="Error.students-required" xml:space="preserve"><value>لا يوجد طلاب في الفصول المختارة</value></data>
+  <data name="Tab.Tutoring" xml:space="preserve"><value>الحصص الخاصة</value></data>
+  <data name="Tutoring.Title" xml:space="preserve"><value>تسجيل حضور الحصص</value></data>
+  <data name="Tutoring.Hint" xml:space="preserve"><value>امسح رمز الحجز من هاتف المتعلم، أو سجّل حضوره من القائمة.</value></data>
+  <data name="Tutoring.Scan" xml:space="preserve"><value>رمز الحجز</value></data>
+  <data name="Tutoring.CheckIn" xml:space="preserve"><value>تسجيل الحضور</value></data>
+  <data name="Tutoring.Session" xml:space="preserve"><value>الحصة</value></data>
+  <data name="Tutoring.Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Tutoring.Collect" xml:space="preserve"><value>تحصيل في الخزينة</value></data>
+  <data name="Tutoring.Paid" xml:space="preserve"><value>مدفوع</value></data>
+  <data name="Tutoring.Owes" xml:space="preserve"><value>المطلوب: {0}</value></data>
+  <data name="Tutoring.CheckedIn" xml:space="preserve"><value>تم تسجيل حضور {0}</value></data>
+  <data name="Booking.HELD" xml:space="preserve"><value>بانتظار الدفع</value></data>
+  <data name="Booking.CONFIRMED" xml:space="preserve"><value>مؤكد</value></data>
+  <data name="Booking.WAITLISTED" xml:space="preserve"><value>قائمة الانتظار</value></data>
+  <data name="Booking.ATTENDED" xml:space="preserve"><value>حضر</value></data>
+  <data name="Booking.NO_SHOW" xml:space="preserve"><value>لم يحضر</value></data>
+  <data name="Error.payment-due" xml:space="preserve"><value>لم تُدفع قيمة الحجز؛ حصّلها في الخزينة ثم أعد المسح</value></data>
+  <data name="Error.invalid-qr" xml:space="preserve"><value>رمز الحجز غير صالح</value></data>
+  <data name="Error.outside-session" xml:space="preserve"><value>يُفتح تسجيل الحضور قبل الحصة بساعة وحتى نهايتها</value></data>
+  <data name="Error.not-checkable" xml:space="preserve"><value>لا يمكن تسجيل حضور هذا الحجز</value></data>
+  <data name="Tab.Pickup" xml:space="preserve"><value>استلام الأطفال</value></data>
+  <data name="Pickup.WhoCame" xml:space="preserve"><value>من حضر لاستلام الطفل؟</value></data>
+  <data name="Pickup.Nobody" xml:space="preserve"><value>لا يوجد شخص مصرح له باستلام هذا الطفل. اتصل بالأهل.</value></data>
+  <data name="Pickup.PhotoMatches" xml:space="preserve"><value>الشخص يطابق الصورة — تسليم</value></data>
+  <data name="Pickup.SendCode" xml:space="preserve"><value>إرسال رمز إلى هاتفه</value></data>
+  <data name="Pickup.CodeSent" xml:space="preserve"><value>أُرسل الرمز إلى هاتف الشخص المصرح له</value></data>
+  <data name="Pickup.Code" xml:space="preserve"><value>رمز الاستلام</value></data>
+  <data name="Pickup.Verify" xml:space="preserve"><value>تحقق وتسليم</value></data>
+  <data name="Pickup.Released" xml:space="preserve"><value>تم تسليم {0} إلى {1}</value></data>
+  <data name="Pickup.Today" xml:space="preserve"><value>تم استلامهم اليوم</value></data>
+  <data name="Error.not-authorized" xml:space="preserve"><value>هذا الشخص غير مصرح له باستلام الطفل. لا تسلّم الطفل.</value></data>
+  <data name="Error.wrong-code" xml:space="preserve"><value>الرمز غير صحيح. لا تسلّم الطفل.</value></data>
+  <data name="Error.code-expired" xml:space="preserve"><value>لا يوجد رمز صالح؛ أرسل رمزًا جديدًا.</value></data>
+  <data name="Error.code-locked" xml:space="preserve"><value>محاولات خاطئة كثيرة؛ أرسل رمزًا جديدًا.</value></data>
+  <data name="Error.already-picked-up" xml:space="preserve"><value>تم استلام الطفل اليوم بالفعل.</value></data>
+  <data name="Error.too-many-codes" xml:space="preserve"><value>طُلبت رموز كثيرة؛ حاول بعد قليل.</value></data>
+  <data name="Error.no-photo" xml:space="preserve"><value>لا توجد صورة لهذا الشخص؛ استخدم الرمز.</value></data>
+  <data name="Error.tenant-suspended" xml:space="preserve"><value>دخول هذه المؤسسة موقوف. تواصل مع الإدارة.</value></data>
+  <data name="Tab.Store" xml:space="preserve"><value>المتجر</value></data>
+  <data name="Tab.Canteen" xml:space="preserve"><value>المقصف</value></data>
+  <data name="Till.Scan" xml:space="preserve"><value>امسح الباركود أو اكتب اسم المنتج</value></data>
+  <data name="Till.Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Till.Stock" xml:space="preserve"><value>المتاح {0}</value></data>
+  <data name="Till.Unknown" xml:space="preserve"><value>لا يوجد منتج برمز {0}</value></data>
+  <data name="Till.Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Till.Sell" xml:space="preserve"><value>إتمام البيع</value></data>
+  <data name="Till.Student" xml:space="preserve"><value>الطالب (اختياري): الكود أو الاسم</value></data>
+  <data name="Till.NoStudent" xml:space="preserve"><value>لا يوجد طالب بهذا البحث</value></data>
+  <data name="Till.ManyStudents" xml:space="preserve"><value>أكثر من طالب؛ اكتب الكود</value></data>
+  <data name="Till.OnAccount" xml:space="preserve"><value>على حساب الطالب</value></data>
+  <data name="Till.AccountNeedsStudent" xml:space="preserve"><value>اختر الطالب أولًا</value></data>
+  <data name="Till.Sold" xml:space="preserve"><value>تم البيع. إيصال {0} بمبلغ {1}</value></data>
+  <data name="Till.SoldOnAccount" xml:space="preserve"><value>أُضيف {0} إلى حساب الطالب</value></data>
+  <data name="Till.PrintFailed" xml:space="preserve"><value>تم البيع لكن إيصال {0} لم يُطبع</value></data>
+  <data name="Till.NoAnswer" xml:space="preserve"><value>انقطع الاتصال. اضغط «إتمام البيع» مرة أخرى؛ لن يُحتسب البيع مرتين.</value></data>
+  <data name="Till.Card" xml:space="preserve"><value>امسح بطاقة الطالب</value></data>
+  <data name="Till.Wallet" xml:space="preserve"><value>الرصيد {0}</value></data>
+  <data name="Till.WalletLimited" xml:space="preserve"><value>الرصيد {0} · المتبقي من حد اليوم {1}</value></data>
+  <data name="Till.Allergies" xml:space="preserve"><value>حساسية من: {0}</value></data>
+  <data name="Till.Charged" xml:space="preserve"><value>خُصم {0} من {1}. الرصيد {2}</value></data>
+  <data name="Till.CancelReason" xml:space="preserve"><value>سبب إلغاء آخر عملية</value></data>
+  <data name="Till.Cancel" xml:space="preserve"><value>إلغاء آخر عملية</value></data>
+  <data name="Till.Cancelled" xml:space="preserve"><value>أُلغيت العملية وعادت البضاعة إلى المخزون</value></data>
+  <data name="Error.out-of-stock" xml:space="preserve"><value>الكمية غير متاحة في المخزون</value></data>
+  <data name="Error.price-changed" xml:space="preserve"><value>تغيّر السعر؛ راجع الإجمالي ثم أتمّ البيع</value></data>
+  <data name="Error.insufficient-balance" xml:space="preserve"><value>الرصيد لا يكفي</value></data>
+  <data name="Error.daily-limit" xml:space="preserve"><value>يتجاوز هذا الحد اليومي الذي حددته الأسرة</value></data>
+  <data name="Error.allergy-block" xml:space="preserve"><value>لدى الطالب حساسية من هذا المنتج</value></data>
+  <data name="Error.product-blocked" xml:space="preserve"><value>الأسرة لا تسمح بهذا المنتج</value></data>
+  <data name="Error.sale-paid" xml:space="preserve"><value>سُددت الفاتورة؛ استخدم رد المبلغ</value></data>
+  <data name="Error.already-voided" xml:space="preserve"><value>أُلغيت هذه العملية من قبل</value></data>
+  <data name="Error.feature-disabled" xml:space="preserve"><value>هذه الخدمة غير مفعّلة</value></data>
+  <data name="Error.sale-in-progress" xml:space="preserve"><value>يُسجَّل هذا البيع الآن؛ أعد المحاولة بعد لحظة</value></data>
+</root>

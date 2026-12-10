@@ -1,0 +1,29 @@
+extends: ["spectral:oas"]
+rules:
+  operation-operationId: error
+  operation-tags: error
+  operation-description: off
+  info-contact: off
+  taallam-permission-declared:
+    description: Every operation declares x-permission.
+    given: "$.paths[*][get,put,post,patch,delete]"
+    severity: error
+    then:
+      field: x-permission
+      function: truthy
+  taallam-versioned-path:
+    description: All routes are under /api/v1.
+    given: "$.paths"
+    severity: error
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions:
+        match: "^/api/v1/"
+  taallam-problem-default:
+    description: Every operation documents an error response.
+    given: "$.paths[*][get,put,post,patch,delete].responses"
+    severity: warn
+    then:
+      field: default
+      function: truthy

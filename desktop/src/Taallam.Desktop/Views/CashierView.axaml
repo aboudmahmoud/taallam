@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             xmlns:api="using:Taallam.Desktop.Core.Api"
+             x:Class="Taallam.Desktop.Views.CashierView"
+             x:DataType="vm:CashierViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="12">
+      <TextBlock Classes="h2" Text="{Binding L[Cashier.Title]}" />
+
+      <!-- Shift -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock FontWeight="SemiBold" Text="{Binding ShiftText}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !ShiftOpen}">
+            <TextBlock VerticalAlignment="Center" Text="{Binding L[Cashier.Float]}" />
+            <TextBox Width="140" FlowDirection="LeftToRight" Text="{Binding OpeningFloat}" />
+            <Button Content="{Binding L[Cashier.OpenShift]}" Command="{Binding OpenShiftCommand}" />
+          </StackPanel>
+          <Expander Header="{Binding L[Cashier.CountDrawer]}" IsVisible="{Binding ShiftOpen}">
+            <StackPanel Spacing="8">
+              <ItemsControl ItemsSource="{Binding Drawer}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:DenominationRow">
+                    <StackPanel Margin="0,0,12,8" Width="120">
+                      <TextBlock Classes="muted" Text="{Binding Label}" />
+                      <TextBox FlowDirection="LeftToRight" Text="{Binding Count}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock FontWeight="SemiBold" Text="{Binding CountedText}" />
+              <Button Content="{Binding L[Cashier.CloseShift]}" Command="{Binding CloseShiftCommand}" />
+            </StackPanel>
+          </Expander>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding OfflineEnabled}">
+            <TextBlock VerticalAlignment="Center" Classes="muted" Text="{Binding OfflineText}" />
+            <Button Content="{Binding L[Cashier.Reserve]}" Command="{Binding ReserveNumbersCommand}" IsVisible="{Binding ShiftOpen}" />
+            <Button Content="{Binding L[Cashier.Sync]}" Command="{Binding SyncCommand}" IsVisible="{Binding HasPending}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Student -->
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Cashier.Search]}" Command="{Binding SearchCommand}" />
+        <TextBox x:Name="SearchBox" Text="{Binding Query}" PlaceholderText="{Binding L[Cashier.Search]}" />
+      </DockPanel>
+      <ListBox ItemsSource="{Binding Results}" MaxHeight="180" x:Name="ResultsList">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="api:StudentSummary">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock FlowDirection="LeftToRight" Text="{Binding StudentCode}" />
+              <TextBlock FontWeight="SemiBold" Text="{Binding FullName.Ar}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Border Classes="card" IsVisible="{Binding Student, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Student.FullName.Ar}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding L[Cashier.Balance]}" />
+            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Balance}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding L[Cashier.Overdue]}" />
+            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#B3261E" Text="{Binding Overdue}" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Invoices}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:InvoiceRow">
+                <Grid ColumnDefinitions="Auto,2*,*,*" Margin="0,2">
+                  <CheckBox Grid.Column="0" IsChecked="{Binding Selected}" />
+                  <TextBlock Grid.Column="1" VerticalAlignment="Center" FlowDirection="LeftToRight" Text="{Binding Number}" />
+                  <TextBlock Grid.Column="2" VerticalAlignment="Center" FlowDirection="LeftToRight" Text="{Binding DueOn}" />
+                  <TextBlock Grid.Column="3" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Balance}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <WrapPanel>
+            <StackPanel Margin="0,0,12,0" Width="160">
+              <TextBlock Classes="muted" Text="{Binding L[Cashier.Method]}" />
+              <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding MethodLabels}" SelectedIndex="{Binding MethodIndex}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0" Width="160">
+              <TextBlock Classes="muted" Text="{Binding L[Cashier.Amount]}" />
+              <TextBox x:Name="AmountBox" FlowDirection="LeftToRight" FontSize="18" Text="{Binding Amount}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0" Width="200" IsVisible="{Binding NeedsReference}">
+              <TextBlock Classes="muted" Text="{Binding L[Cashier.Reference]}" />
+              <TextBox FlowDirection="LeftToRight" Text="{Binding Reference}" />
+            </StackPanel>
+            <Button VerticalAlignment="Bottom" Classes="accent" Content="{Binding L[Cashier.Collect]}" Command="{Binding CollectCommand}" HotKey="F9" />
+          </WrapPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding LastPayment, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Button Content="{Binding L[Cashier.Reprint]}" Command="{Binding ReprintCommand}" />
+            <Button Content="{Binding L[Cashier.PrintA4]}" Command="{Binding PrintA4Command}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock TextWrapping="Wrap" Foreground="#B3261E" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

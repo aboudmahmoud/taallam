@@ -1,0 +1,51 @@
+# ADR-0018 Online exams and grades: PostgreSQL journal autosave, immutable published marks, appeals
+
+- Status: Accepted · 2026-12-10
+- Supersedes: the Redis Streams design of ADR-0007 (autosave). The goals of ADR-0007 still hold: no lost answers and fast saves.
+- Context: Step 7 adds online exams (M14), grade entry and its workflow (M15), the grade calculation and results (M16), report cards (M17) and appeals (M18). The hard parts are:
+  - No answer may be lost when a phone drops its connection, is restarted mid-exam, or its clock is wrong (AT-7.3).
+  - One student must not take the same attempt on two devices at once.
+  - A published mark must not change except through an audited amendment (AT-7.4).
+  - An appeal must run from the parent's request to a corrected result and a new report card revision, with a fee where the school charges one (AT-7.2).
+- Decision:
+  - **Answers are journalled on the client and upserted by sequence on the server; there is no Redis stream.**
+    - Each client (web `lib/grading.ts`, mobile `ExamJournal`) writes every answer to a local journal first, with a per-attempt sequence number that only increases. The journal lives in `localStorage` on the web and in the app's private store on the phone, so it survives a reload, a crash or a reboot. Unacknowledged entries are sent every 3 seconds, on reconnect and on submit.
+    - The server upserts into `assessment.attempt_answer` with `on conflict … do update … where client_seq < excluded.client_seq`. A replayed or reordered batch can therefore never overwrite a newer answer. The response returns the sequence the server holds per question, and clients mark entries acknowledged only up to that value.
+    - Why not Redis: no Redis instance in this environment, and the database round trip is already short. A single conditional upsert also gives idempotence without a drainer that could fall behind. If AT-7.3 shows PostgreSQL cannot keep p95 < 150 ms at 5,000 submitters, the stream from ADR-0007 can sit in front of the same upsert without changing the clients.
+  - **Time is the server's.**
+    - The deadline is fixed when the attempt starts: the duration plus any accommodation minutes, capped by the window end. Every response carries `serverTime`, and clients count down with their offset from it.
+    - A save stamped up to 30 s after the deadline still counts (a device clock may run slow).
+    - A sweeper (`taallam.exams.auto-submit-interval-ms`, default 30 s) submits every attempt still open after its deadline plus the sitting's offline grace (default 120 s, at most 1 h). A phone that was offline at the deadline can send its journal during the grace.
+  - **One active device per attempt.**
+    - Clients send `X-Device-Id`, a stable per-install id. A save or submit from another device gets 409 `attempt-active-elsewhere`.
+    - Another device may take over after 2 minutes without traffic from the first; the first then gets 409 `session-superseded`.
+    - Integrity events (focus lost, app backgrounded, offline) are logged for supervisors but never close an attempt by themselves.
+  - **Auto-grading and the essay queue.**
+    - Objective types are marked on submit from the frozen variant's answer key (ADR-0017).
+    - Essays and short answers that need a person go to a rubric queue. The attempt is GRADED when the queue is empty.
+    - Online results feed the gradebook as an assessment whose source is ONLINE.
+  - **Marks have a batch workflow; published marks are immutable in the database.**
+    - An assessment's marks move DRAFT → SUBMITTED → APPROVED | RETURNED → PUBLISHED. Submitting, approving and publishing are done by different people (`reviewer-only`, `publisher-only`). Publishing can set a release date.
+    - Saving takes `If-Match` with the sheet's version and a `baseVersion` per row. A concurrent change gives 409 (`stale-version` or `mark-conflict`), and the clients reload while keeping the user's non-colliding edits.
+    - The trigger `mark_published_guard` rejects UPDATE and DELETE on a published mark unless the transaction-local setting `taallam.mark_amendment` is on. Only the amendment service sets it, with `set_config(…, true)`, so the setting ends with the transaction.
+    - A teacher's amendment is PENDING until someone else approves it (four eyes). An amendment by the owner or office applies at once. Every amendment keeps a revision history and is audited.
+  - **The calculator is pure** (`GradeCalculator`):
+    - Its inputs are a scheme version and the marks. Its output is per-subject percentages, letters, pass/fail and ranks.
+    - It covers weights, best-of-N, drop-lowest, absent and excused policies, rounding and tie-aware ranks. AT-7.1 runs 74 table-driven cases.
+    - Schemes are versioned. A result records the scheme version it was computed with, and a new version never changes published results until they are recomputed.
+    - Results are materialized in `grading.result` and become visible to learners from their release date.
+  - **Report cards are files with revisions.**
+    - Issuing is a background job that stores one PDF per student and period.
+    - An amendment or an accepted appeal issues revision n+1 with its reason. Earlier revisions are kept, never overwritten.
+    - Printing a class merges the latest revision of each student into one PDF with PDFBox's `PDFMergerUtility` (`GET /report-cards/print`), so the office prints a class as one job.
+  - **Appeals** go SUBMITTED | AWAITING_PAYMENT → UNDER_REVIEW → REMARKED → ACCEPTED | REJECTED, or WITHDRAWN:
+    - Only the student or a guardian files an appeal, within the school's window (default 7 days after release). There is at most one open appeal per mark.
+    - A school fee creates a finance invoice (fee kind APPEAL), and the appeal waits for `finance.invoice-paid`.
+    - The remarker must not be one of the original graders (`remarker-is-grader`). The decision is taken by someone other than the remarker.
+    - ACCEPTED amends the mark through the same immutable path, which recomputes the results and issues a new report card revision.
+  - **Migration numbering** continues ADR-0017: online exams use V1410 in `assessment`, and the new `grading` module starts at V1500.
+- Consequences:
+  - AT-7.3 (`load/k6/exam-5000.js`, seeded by `load/k6/seed-exam.mjs`) is written but has not been run, because k6 is not installed in this environment. Run it before go-live; the thresholds are 0 lost answers, 0 rejected saves, p95 autosave < 150 ms and p95 submit < 1 s.
+  - The seeding script takes the students' password from `LOAD_STUDENT_PASSWORD`; no credential is stored in the repository.
+  - Clients must keep their journal until the server acknowledges it. Clearing site data on the web, or the app's data on the phone, during an exam loses whatever was not yet sent; the UI shows the count of unsent answers.
+  - Direct SQL fixes to published marks are impossible by design. Support uses the amendment API.

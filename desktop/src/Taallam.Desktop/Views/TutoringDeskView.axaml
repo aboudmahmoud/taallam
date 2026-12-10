@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.TutoringDeskView"
+             x:DataType="vm:TutoringDeskViewModel">
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Top" Spacing="12">
+      <TextBlock Classes="h2" Text="{Binding L[Tutoring.Title]}" />
+      <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding L[Tutoring.Hint]}" />
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Tutoring.CheckIn]}" Command="{Binding ScanCommand}" IsDefault="True" />
+        <!-- The scanner types the booking code and Enter here; the box keeps focus between scans. -->
+        <TextBox x:Name="ScanBox" FontSize="20" FlowDirection="LeftToRight" Text="{Binding Input}" PlaceholderText="{Binding L[Tutoring.Scan]}" />
+      </DockPanel>
+      <TextBlock FontSize="18" FontWeight="SemiBold" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Status}" />
+      <TextBlock Classes="error" FontSize="18" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center" Text="{Binding L[Tutoring.Session]}" />
+        <ComboBox ItemsSource="{Binding Sessions}" SelectedItem="{Binding Session}" MinWidth="340">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:SessionChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Content="{Binding L[Tutoring.Refresh]}" Command="{Binding LoadCommand}" />
+      </StackPanel>
+    </StackPanel>
+    <ListBox Margin="0,12,0,0" ItemsSource="{Binding Seats}">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="vm:SeatRow">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+              <Button IsVisible="{Binding CanCheckIn}"
+                      Content="{Binding $parent[UserControl].((vm:TutoringDeskViewModel)DataContext).L[Tutoring.CheckIn]}"
+                      Command="{Binding $parent[UserControl].((vm:TutoringDeskViewModel)DataContext).CheckInSeatCommand}" CommandParameter="{Binding}" />
+              <Button IsVisible="{Binding CanCollect}"
+                      Content="{Binding $parent[UserControl].((vm:TutoringDeskViewModel)DataContext).L[Tutoring.Collect]}"
+                      Command="{Binding $parent[UserControl].((vm:TutoringDeskViewModel)DataContext).CollectCommand}" CommandParameter="{Binding}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+              <TextBlock Text="{Binding Status}" />
+              <TextBlock Classes="muted" Text="{Binding Payment}" />
+            </StackPanel>
+          </DockPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

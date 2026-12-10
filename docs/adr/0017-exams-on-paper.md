@@ -1,0 +1,40 @@
+# ADR-0017 Exams on paper: question versions, deterministic variants, rendering and bubble sheets
+
+- Status: Accepted · 2026-12-10
+- Context: Step 6 adds the question bank (M11), the exam builder (M12) and printing (M13). The hard parts are:
+  - An exam that does not change when the bank changes, and a question bank that teachers keep editing.
+  - Several variants (A, B, C…) whose answer keys are always right for their own shuffle (AT-6.1).
+  - Arabic exam papers with equations that print correctly, page by page, without a question split across pages (AT-6.2).
+  - Bubble sheets that later scanning (Step 7) can tie to an exam, variant and student without trusting the paper.
+- Decision:
+  - **Questions are versioned and versions are immutable.**
+    - `assessment.question` holds the status and classification; `assessment.question_version` holds the content (stem, options as jsonb, answer spec, rubric). The application role may only select and insert versions.
+    - Changing the content of a question creates version n+1. An APPROVED question goes back to DRAFT and needs approval again. Tags and classification change in place.
+    - An exam question points at a **version**, so an approved exam never changes under its printed copies. The builder shows when the bank has a newer version.
+    - Nobody approves their own question or exam (`self-approval`). A teacher sees their own questions plus the APPROVED questions of subjects they teach; office roles see their scope.
+    - A question used by any exam cannot be deleted (409 `question-in-use`); it is retired instead.
+  - **Variants are computed from seeds, not stored shuffles.**
+    - Each exam has a random 64-bit seed. Variant `L`'s seed is SplitMix64(examSeed xor (index(L)+1) × 0x2545F4914F6CDD1D); its permutations come from SplitMix64 with bounded draws by rejection and a Fisher–Yates shuffle. The algorithm is fully specified, so the same seed gives the same variant on any machine; the unit test pins the reference output.
+    - Questions are shuffled within their section; sections keep their order. Options are shuffled except those marked `fixed` (such as "none of the above"). Matching and ordering items are shuffled on every variant, A included, because printing them in answer order would give the answer away.
+    - Variant A keeps the author's question and option order.
+    - The answer key is derived from the same permutation in the same pass: for choice questions it lists the printed positions of the author's correct options; for matching, the printed letter of each left item's pair; for ordering, the printed items in the right order.
+    - While an exam is a draft the variants are a preview. Approval freezes them into `assessment.exam_variant` (labels, seeds, permutations and keys), which is what printing uses from then on.
+  - **Blueprints** draw approved questions per rule (unit, lesson, type, difficulty, count, marks) from the exam's subject, ordered deterministically from the given seed, one section per question type with standard Arabic headings. A rule the bank cannot fill fails as a whole (`blueprint-short`).
+  - **Rendering** follows ADR-0009 with two engines behind one interface:
+    - Production uses Gotenberg (`taallam.documents.gotenberg-url`). Development and CI use a local Chrome, Chromium or Edge (`taallam.documents.chromium-path`) run headless with a throw-away profile, no network (`--host-resolver-rules=MAP * ~NOTFOUND`), at most two at a time and a 90-second limit.
+    - Pages are plain HTML and CSS: A4 `@page` rules with "صفحة n من m" in the bottom margin, `break-inside: avoid` on each question, the exam's Arabic fonts, and images inlined as data URIs (the renderer never fetches anything).
+    - Equations are typeset in the page by a vendored KaTeX with its fonts inlined; the page sets `window.status = 'ready'` after typesetting, and both engines wait for it.
+    - Printing runs as a background job (`assessment.print`); the PDF or DOCX is stored as a generated file and fetched through a signed link. Teachers print only APPROVED exams. Reviewers can print drafts, which carry a DRAFT watermark.
+    - Word export (Apache POI) covers the question paper, the answer key and hall lists, right-to-left, with equations as LaTeX `\( … \)` text; bubble sheets, seating plans and rubrics are PDF only.
+  - **Bubble sheets** carry four solid corner marks (7 mm squares 8 mm from each edge) for alignment and a QR code `TB1.<base64url(json)>.<base64url(HMAC-SHA256)>`. The JSON names the tenant, exam, variant and student. The key is derived from the tenant data key with the label `bubble-sheet` (`FieldEncryptor.derivedKey`), so a sheet cannot be forged or moved to another tenant. The QR is drawn with whole-pixel modules and a 4-module quiet zone so it stays sharp when printed.
+  - **Seating** fills the chosen rooms in order up to their capacity. Students are sorted by name with an Arabic collator; with `mixClasses` they are taken from each class in turn, and variants alternate by seat. Rooms without a capacity and too few seats are refused (`room-capacity-missing`, `not-enough-seats`).
+  - **Imports**:
+    - Excel/CSV through the import engine, entity `QUESTIONS`: one row per question, up to six options (A–F) with the correct letter(s), Arabic letters and type names accepted.
+    - Word through a template whose paragraph styles mark the parts of a question (`TaallamQuestion`, `TaallamMeta`, `TaallamOption`, `TaallamCorrect`, `TaallamAnswer`). Every problem is reported by question number, and a file saves all or nothing.
+    - In both, `$…$` becomes an inline equation and unit and lesson codes resolve against the subject's newest syllabus.
+  - **Migration numbering** continues ADR-0016: assessment uses V1400.
+- Consequences:
+  - Rebuilding a variant from its seed and the exam's question list must give the stored variant; the property test checks keys against permutations for 1,000 seeds.
+  - A frozen variant survives later changes to the code that shuffles, because approval stores the permutations and keys, not only the seeds.
+  - PDF tests need a local Chrome or Edge (found automatically, or `TAALLAM_TEST_CHROMIUM`); without one they are skipped, not failed. The page-1 snapshot is recorded on the first run on a machine (`app/src/test/resources/golden/exam-page1.png`) and compared within 3 % of pixels afterwards.
+  - Word copies are for editing; the PDF is the reference for printing.

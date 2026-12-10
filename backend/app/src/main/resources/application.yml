@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: taallam
+  threads:
+    virtual:
+      # Off: on JDK 21.0.13 the JVM died with an access violation in 4 of 6 full test runs with virtual threads, 0 of 10 without.
+      enabled: ${TAALLAM_VIRTUAL_THREADS:false}
+  datasource:
+    url: ${TAALLAM_DB_URL:jdbc:postgresql://localhost:5432/taallam}
+    username: ${TAALLAM_DB_APP_USER:taallam_app}
+    password: ${TAALLAM_DB_APP_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${TAALLAM_DB_POOL:20}
+  flyway:
+    url: ${TAALLAM_DB_URL:jdbc:postgresql://localhost:5432/taallam}
+    user: ${TAALLAM_DB_OWNER_USER:taallam_owner}
+    password: ${TAALLAM_DB_OWNER_PASSWORD:}
+    locations: classpath:db/migration
+    placeholders:
+      app_db_password: ${TAALLAM_DB_APP_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+taallam:
+  security:
+    jwt:
+      issuer: ${TAALLAM_JWT_ISSUER:https://taallam.app}
+      jwk: ${TAALLAM_JWT_JWK:}
+      access-ttl: PT10M
+    field-key: ${TAALLAM_FIELD_KEY:}
+  cors:
+    allowed-origins: ${TAALLAM_CORS_ORIGINS:http://localhost:5173}
+  outbox:
+    poll-interval-ms: 500
+  web:
+    base-url: ${TAALLAM_WEB_URL:http://localhost:5173} # printed on certificates
+  ai: # off until a key is set; each institution also has to accept the terms
+    api-key: ${TAALLAM_AI_API_KEY:}
+    model: ${TAALLAM_AI_MODEL:claude-opus-5-5}
+  liveclass: # a provider is offered once its settings are there
+    jitsi:
+      base-url: ${TAALLAM_JITSI_URL:}
+    zoom:
+      account-id: ${TAALLAM_ZOOM_ACCOUNT_ID:}
+      client-id: ${TAALLAM_ZOOM_CLIENT_ID:}
+      client-secret: ${TAALLAM_ZOOM_CLIENT_SECRET:}
+
+logging:
+  pattern:
+    correlation: "[%X{tenantId:-}|%X{requestId:-}] "

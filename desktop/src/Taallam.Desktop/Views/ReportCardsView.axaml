@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.ReportCardsView"
+             x:DataType="vm:ReportCardsViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:PickItem">
+      <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="12">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{Binding L[Refresh]}" Command="{Binding LoadCommand}" IsEnabled="{Binding !Busy}" />
+        <TextBlock Classes="h2" Text="{Binding L[Cards.Title]}" />
+      </DockPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center" Text="{Binding L[Cards.Period]}" />
+        <ComboBox MinWidth="360" ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:PeriodChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <TextBlock FontWeight="SemiBold" Text="{Binding L[Cards.Classes]}" />
+      <ItemsControl ItemsSource="{Binding Classes}" />
+      <StackPanel Spacing="4" IsVisible="{Binding CanIssue}">
+        <CheckBox IsChecked="{Binding IssueFirst}" Content="{Binding L[Cards.IssueFirst]}" />
+        <CheckBox IsChecked="{Binding English}" Content="{Binding L[Cards.English]}" IsEnabled="{Binding IssueFirst}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="accent" Content="{Binding L[Cards.Start]}" Command="{Binding PrintCommand}" IsEnabled="{Binding !Busy}" />
+        <Button Content="{Binding L[Print.RetryFailed]}" Command="{Binding RetryFailedCommand}" IsEnabled="{Binding !Busy}" />
+        <Button Content="{Binding L[Print.Cancel]}" Command="{Binding CancelCommand}" IsVisible="{Binding Busy}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Busy}">
+        <TextBlock VerticalAlignment="Center" Text="{Binding L[Cards.Issuing]}" />
+        <ProgressBar Width="240" Minimum="0" Maximum="100" Value="{Binding IssueProgress}" />
+      </StackPanel>
+      <TextBlock Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <ItemsControl ItemsSource="{Binding Queue}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:ReportCardRow">
+            <Grid ColumnDefinitions="2*,3*" Margin="0,4">
+              <TextBlock Grid.Column="0" Text="{Binding ClassName}" />
+              <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Message}" TextWrapping="Wrap" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

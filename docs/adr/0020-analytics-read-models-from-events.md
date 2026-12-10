@@ -1,0 +1,42 @@
+# ADR-0020 Analytics: read models projected from domain events, rebuilt by replaying the outbox
+
+- Status: Accepted · 2026-12-10
+- Context: Step 9 adds analytics (M27–M30): a student's level by subject and its trend against the class, mastery by unit, lesson and objective, engagement, early warnings, teacher evaluation, subject analytics, item analysis and dashboards. Every report takes a common period filter (EXAM, MONTH, TERM, YEAR, RANGE).
+  - The facts live in five modules: grading (published marks), attendance, content (homework), assessment (online answers) and finance (payments).
+  - Reading their tables directly would tie analytics to five schemas and break the module rules (`ArchitectureTest`).
+  - The domain model (03-domain-model §3.16) already names read models as the target.
+- Decision:
+  - **Analytics is a downstream conformist.** It consumes events and owns its tables (`analytics.*`). It reads no other module's tables. The only exceptions are calls through public APIs for labels and live inputs (subject names, lessons and objectives, curriculum coverage, staff attendance), which are not facts that belong in history.
+  - **Events carry the facts.** The source events were enriched so that a read model can be built from the event alone:
+    - `grading.grades-published` carries every published mark (value or ABS/EXC/CHEAT), the assessment's maximum, category, day held, class or elective group, branch, year, exam, and the submit and publish times.
+    - `grading.grade-amended` carries the new special mark.
+    - A new `attendance.recorded` event holds a session's current records and replaces them as a whole.
+    - `homework.assigned` carries the subject, teacher, class and maximum; a new `homework.submitted` event was added.
+    - `assessment.attempt-graded` carries one item per exam question: the question, unit, lesson and objective, earned and possible marks, and the options chosen (mapped back through the variant's permutation to authored order).
+    - All new fields have defaults, so earlier payloads still deserialize.
+  - **Idempotent upserts keyed by the source's ids.** Each fact table is keyed by the ids of what it records: (assessment, student), (session, student), (homework, student), (attempt, exam question), payment, reversal. Receiving an event twice gives the same rows. An event that replaces a set (a published batch, an attendance session, a graded attempt) deletes its previous rows first.
+  - **Rebuild by replaying the outbox.** The outbox keeps published events, so `POST /analytics/rebuild` starts a job that empties the tenant's fact tables and replays its analytics events in `(occurred_at, id)` order through the same projector, 500 at a time, then re-evaluates the early warnings. Only tenant-wide roles may run it. Read models are a cache that can always be thrown away. `AnalyticsFilterIT` checks that a rebuild gives the same numbers.
+  - **A projection failure does not block other consumers.** The listener logs the failure and lets the event go on to the other modules. A rebuild repairs the read models.
+  - **One arithmetic for every report** (`Metrics`, pure and unit-tested):
+    - Level = Σ earned / Σ possible over counted marks. ABS and CHEAT count as 0 of the maximum; EXC and unmarked rows are left out.
+    - Class average = mean of the per-student levels.
+    - Pass = 50 % or more.
+    - Item analysis: p = mean item score; D = p(top 27 %) − p(bottom 27 %) by total score (Kelley, at least one student per group). Flags: negative D first, then too easy (p > 0.9), too hard (p < 0.2), low discrimination (D < 0.2).
+    - Teacher composite = weighted mean of the components that have data (results, results trend, coverage, punctuality, grading turnaround, surveys from 5 responses, observations); missing components drop out rather than count as zero.
+  - **Period filter.** EXAM is one assessment. MONTH, TERM and YEAR take a grading period's dates; a term or academic year id is also accepted. RANGE is from/to, defaulting to the last 365 days. A mark falls in a period by the day the assessment was held, else its release day.
+  - **Early warnings** are evaluated for the students an event touched, and daily for everyone:
+    - attendance below 85 % in 30 days;
+    - a failing subject;
+    - a drop of 15 points between the last 45 days and the 90 before;
+    - 3 or more missed homework in 30 days.
+    - Each student has at most one open alert per rule and subject. The alert escalates in place and resolves when the condition clears.
+    - They notify the homeroom teacher and the branch's supervisors and managers, never the family. Students and families get an empty list: staff decide how to follow up (Law 151/2020 on minors' data).
+  - **Surveys are anonymous in effect.** Responses are stored per respondent only to prevent duplicates. They are shown only as an aggregate of at least five.
+- Consequences:
+  - Analytics lags the source by one outbox relay cycle (seconds). Reports say what was published, never drafts.
+  - Events published before the enrichment carry no marks, so they are skipped. The read models fill as new events arrive, and a rebuild cannot recover them. Tenants live before Step 9 need their batches republished, or a one-off backfill.
+  - Engagement weighs attendance 32, homework 24, exams 24, content read 12 and app use 8; components without data drop out.
+    - `content.viewed` records only the first time a student opens a published item. `identity.student-active` records only the day. How long or how often a child reads is deliberately not stored (Law 151/2020), so the drafted `appMinutes` became `appActiveDays`.
+    - Both are measured from the student's own first day in the app. Someone who never signed in is not measured rather than scored zero.
+  - The letter beside a subject level is the level put through the bands of the class's grading scheme (`GradingApi.letters`). It is indicative: the official letter is the one in the published results.
+  - Dashboards aggregate in SQL (`MarkFacts.summarize`). Aggregating in the application was tried first and ran out of heap at 5,000 students. `DashboardLoadIT` now measures AT-9.3 on every test run: 50 concurrent users, 320,000 marks, 600,000 attendance rows; the slowest report was the branch dashboard at p95 1.26 s against the 2 s target. This is one development machine with the test's embedded database, not production hardware.

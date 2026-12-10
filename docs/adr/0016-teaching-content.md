@@ -1,0 +1,53 @@
+# ADR-0016 Teaching: syllabus coverage, content versions, rich documents and file access
+
+- Status: Accepted · 2026-12-10
+- Context: Step 5 adds syllabi, teaching plans and coverage (M5), learning content (M6) and homework (M7). The hard parts are:
+  - A coverage status that heads of department can trust (AT-5.1).
+  - Marking lessons taught from a classroom with no signal (R5.3).
+  - Published lessons that students can read offline, and that never change under them (R6.3).
+  - Rich text with equations that cannot carry script into another user's browser.
+  - Files attached to content and homework that only the right people can open.
+- Decision:
+  - **Coverage** is computed on read, never stored. For a plan and a school-local date `asOf`:
+    - *planned* is the number of plan items whose `weekStart ≤ asOf`.
+    - *taught* is the number of distinct planned lessons with a delivery on or before `asOf`.
+    - *pace* is items ÷ weeks in the term.
+    - `weeksDelta = (taught − planned) / pace`, rounded to one decimal.
+    - The status is `BEHIND` when `weeksDelta ≤ −tolerance`, `AHEAD` when `weeksDelta ≥ tolerance`, and `ON_TRACK` otherwise.
+    - The tolerance is a tenant setting (`curriculum.setting.coverage_tolerance_weeks`, default 1.0).
+    - With 12 lessons over 6 weeks, 4 taught by week 3 is −1.0 → `BEHIND`; 6 taught is 0 → `ON_TRACK`.
+  - **Mark taught** is idempotent in two ways:
+    - Online, the web sends an `Idempotency-Key` with each attempt.
+    - Offline, the mobile app queues a `curriculum.mark-taught` sync op (ADR-0006). The op id is stored on the delivery (`client_op_id`, unique), so a replay answers `DUPLICATE`.
+    - A delivery dated after the school's today (tenant time zone) is refused (`taught-in-future`). So is a lesson outside the plan's syllabus.
+    - A lesson that is planned or taught cannot be removed from the syllabus (409 `lesson-in-use`).
+  - **Content versions are immutable**:
+    - `content.item` holds the editable draft.
+    - Publishing copies it into `content.item_version`, where the application role has only select and insert, and records which version each class sees.
+    - Students and parents only ever see the published version, for their own classes, after `visibleFrom`.
+    - Owners and office staff see the draft. Shared teachers see it read-only, and copy it only with a COPY share.
+    - The offline package is built from the published version. It lists each file with its size, SHA-256 and a signed link valid for 5 minutes.
+  - **RichDoc** is the stored format for lesson bodies, homework tasks and feedback:
+    - It is a TipTap/ProseMirror JSON document, validated on the server against an allow-list of node and mark types.
+    - Links may only be `http`, `https` or `mailto`.
+    - Images reference a stored file by `fileId`, never by URL.
+    - Equations are `mathInline` / `mathBlock` with a `latex` attribute (at most 4000 characters).
+    - Size and depth are limited. Anything else is rejected with `invalid-document`.
+    - Clients render the JSON themselves and never inject HTML. The web uses KaTeX with `throwOnError: false` and builds link elements itself. Mobile renders natively and shows equations as their LaTeX source until a typesetter is available in Compose Multiplatform.
+  - **File access** goes through `FileAccessResolver`:
+    - A file uploaded for `CONTENT` or `SUBMISSION` is readable if the caller may read something that references it.
+    - The resolvers find that content item or homework with jsonb queries on the document and attachment columns.
+    - Downloads use short-lived signed links, so offline packages and mobile downloads never send the bearer token to the file endpoint.
+    - The mobile app checks every file's size and SHA-256 before saving a lesson. A mismatch discards the download.
+  - **Homework late policy**:
+    - `ACCEPT` marks a submission late.
+    - `PENALTY` takes `ceil(days late) × pct` percent off the raw mark, capped at 100. The raw mark, the final mark and the penalty are all stored.
+    - `REJECT` closes the homework at its deadline.
+    - A teacher can return a submission for revision. The next submission is a new attempt.
+    - Parents can view but not hand in work: the permission matrix gives `homework:submission:create` to learners only.
+  - **Migration numbering**: Flyway runs migrations of all modules in one ordered history. A new module's migrations must be numbered above the highest one already applied anywhere (currently V1200), or existing databases fail validation. Curriculum Step 5 uses V1300 and content uses V1310. Each later step takes the next hundred.
+- Consequences:
+  - Coverage costs one query per plan when read; it is cheap at school scale and always consistent with edits to the plan.
+  - Republishing creates a new version. Saved offline copies are replaced when the app sees a newer published version.
+  - Equations on mobile are readable but not typeset.
+  - Large files (over 15 MB) are read online only on mobile.

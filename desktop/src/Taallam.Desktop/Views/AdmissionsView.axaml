@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.AdmissionsView"
+             x:DataType="vm:AdmissionsViewModel">
+  <Grid ColumnDefinitions="3*,2*" Margin="20">
+    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Content="{Binding L[Refresh]}" Command="{Binding RefreshCommand}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="h2" VerticalAlignment="Center" Text="{Binding L[Applications]}" />
+          <ComboBox ItemsSource="{Binding Stages}" SelectedItem="{Binding StageFilter}" PlaceholderText="{Binding L[AllStages]}" MinWidth="180">
+            <ComboBox.ItemTemplate><DataTemplate DataType="vm:Choice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+      </DockPanel>
+      <Border DockPanel.Dock="Bottom" Classes="card" Margin="0,8,0,0" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{Binding L[Accept]}" Command="{Binding AcceptCommand}" IsVisible="{Binding CanAccept}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding CanEnroll}">
+            <ComboBox ItemsSource="{Binding Classes}" SelectedItem="{Binding TargetClass}" PlaceholderText="{Binding L[TargetClass]}" MinWidth="200">
+              <ComboBox.ItemTemplate><DataTemplate DataType="vm:Choice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Content="{Binding L[Enroll]}" Command="{Binding EnrollCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <ListBox ItemsSource="{Binding Applications}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="vm:ApplicationRow">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Stage}" />
+              <StackPanel>
+                <TextBlock FontWeight="SemiBold"><Run Text="{Binding Applicant}" /><Run Text=" · " /><Run Text="{Binding Grade}" /></TextBlock>
+                <TextBlock Classes="muted"><Run Text="{Binding Number}" /><Run Text=" · " /><Run Text="{Binding Phone}" /></TextBlock>
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Border Classes="card" IsEnabled="{Binding Ready}">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="{Binding L[NewApplication]}" />
+            <TextBlock Text="{Binding L[ApplicantName]}" />
+            <TextBox Text="{Binding ApplicantName}" />
+            <TextBlock Text="{Binding L[BirthDate]}" />
+            <DatePicker SelectedDate="{Binding BirthDate}" />
+            <CheckBox Content="{Binding L[Female]}" IsChecked="{Binding Female}" />
+            <TextBlock Text="{Binding L[NationalId]}" />
+            <TextBox Text="{Binding NationalId}" FlowDirection="LeftToRight" MaxLength="14" />
+            <TextBlock Text="{Binding L[Grade]}" />
+            <ComboBox ItemsSource="{Binding Grades}" SelectedItem="{Binding Grade}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate DataType="vm:Choice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Text="{Binding L[GuardianName]}" />
+            <TextBox Text="{Binding GuardianName}" />
+            <TextBlock Text="{Binding L[GuardianPhone]}" />
+            <TextBox Text="{Binding GuardianPhone}" FlowDirection="LeftToRight" PlaceholderText="01xxxxxxxxx" />
+            <TextBlock Text="{Binding L[PreviousSchool]}" />
+            <TextBox Text="{Binding PreviousSchool}" />
+            <Button Classes="accent" Content="{Binding L[Submit]}" Command="{Binding SubmitCommand}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

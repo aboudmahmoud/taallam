@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+  <Border Classes="card" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel Spacing="12">
+      <StackPanel IsVisible="{Binding IsTenantStep}" Spacing="12">
+        <TextBlock Classes="h1" HorizontalAlignment="Center" Text="{Binding L[AppName]}" />
+        <TextBlock Classes="muted" HorizontalAlignment="Center" Text="{Binding L[Tagline]}" />
+        <TextBlock Text="{Binding L[TenantCode]}" />
+        <TextBox Text="{Binding TenantCode}" FlowDirection="LeftToRight" />
+        <TextBlock Classes="muted" FontSize="12" Text="{Binding L[TenantHint]}" />
+        <Button Classes="primary" IsDefault="{Binding IsTenantStep}" Content="{Binding L[Continue]}" Command="{Binding ContinueCommand}" />
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding HasTenant}" Spacing="4">
+        <TextBlock Classes="h1" HorizontalAlignment="Center" Text="{Binding InstitutionName}" />
+        <TextBlock Classes="muted" HorizontalAlignment="Center" Text="{Binding L[SignInTitle]}" />
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding IsPhoneStep}" Spacing="12">
+        <TextBlock Text="{Binding L[Phone]}" />
+        <TextBox Text="{Binding Phone}" PlaceholderText="01xxxxxxxxx" FlowDirection="LeftToRight" />
+        <Button Classes="primary" IsDefault="{Binding IsPhoneStep}" Content="{Binding L[SendCode]}" Command="{Binding SendCodeCommand}" />
+        <Button Content="{Binding L[MethodPassword]}" Command="{Binding UsePasswordCommand}" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding IsCodeStep}" Spacing="12">
+        <TextBlock TextWrapping="Wrap" Text="{Binding CodeSentMessage}" />
+        <TextBlock Text="{Binding L[Code]}" />
+        <TextBox Text="{Binding Code}" MaxLength="6" FlowDirection="LeftToRight" />
+        <Button Classes="primary" IsDefault="{Binding IsCodeStep}" Content="{Binding L[Verify]}" Command="{Binding VerifyCommand}" />
+        <Button Content="{Binding L[Resend]}" Command="{Binding SendCodeCommand}" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding IsPasswordStep}" Spacing="12">
+        <TextBlock Text="{Binding L[Login]}" />
+        <TextBox Text="{Binding Login}" FlowDirection="LeftToRight" />
+        <TextBlock Text="{Binding L[Password]}" />
+        <TextBox Text="{Binding Password}" PasswordChar="●" FlowDirection="LeftToRight" />
+        <TextBlock IsVisible="{Binding TotpRequired}" Text="{Binding L[Totp]}" />
+        <TextBox IsVisible="{Binding TotpRequired}" Text="{Binding TotpCode}" MaxLength="6" FlowDirection="LeftToRight" />
+        <Button Classes="primary" IsDefault="{Binding IsPasswordStep}" Content="{Binding L[SignIn]}" Command="{Binding SignInCommand}" />
+        <Button Content="{Binding L[MethodOtp]}" Command="{Binding UsePhoneCommand}" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <TextBlock Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding Busy}" />
+      <Button IsVisible="{Binding HasTenant}" Content="{Binding L[ChangeTenant]}" Command="{Binding ChangeTenantCommand}" HorizontalAlignment="Center" />
+    </StackPanel>
+  </Border>
+</UserControl>

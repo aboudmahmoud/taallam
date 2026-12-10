@@ -1,0 +1,238 @@
+{
+  "institutionType": "NURSERY",
+  "name": {
+    "ar": "حضانة",
+    "en": "Nursery"
+  },
+  "summary": {
+    "ar": "فئات عمرية وفصول، وتقارير يومية، ومهارات نمو، واستلام آمن",
+    "en": "Age groups, daily reports, milestones and safe pickup"
+  },
+  "academic": {
+    "nodeTypes": [
+      {
+        "key": "AGE_GROUP",
+        "label": {
+          "ar": "فئة عمرية",
+          "en": "Age group"
+        },
+        "depth": 0
+      }
+    ],
+    "yearStartMonth": 9,
+    "terms": [
+      {
+        "ar": "النصف الأول",
+        "en": "First half"
+      },
+      {
+        "ar": "النصف الثاني",
+        "en": "Second half"
+      }
+    ],
+    "subjects": [],
+    "classesPerGrade": [
+      "1"
+    ],
+    "classCapacity": 15,
+    "rooms": [],
+    "nodes": [
+      {
+        "type": "AGE_GROUP",
+        "code": "BABY",
+        "name": {
+          "ar": "الرضّع",
+          "en": "Babies"
+        }
+      },
+      {
+        "type": "AGE_GROUP",
+        "code": "TODDLER",
+        "name": {
+          "ar": "الصغار",
+          "en": "Toddlers"
+        }
+      },
+      {
+        "type": "AGE_GROUP",
+        "code": "PRESCHOOL",
+        "name": {
+          "ar": "ما قبل الروضة",
+          "en": "Preschool"
+        }
+      }
+    ]
+  },
+  "finance": {
+    "feeItems": [
+      {
+        "code": "MONTHLY",
+        "kind": "TUITION",
+        "name": {
+          "ar": "الاشتراك الشهري",
+          "en": "Monthly fee"
+        },
+        "optional": false
+      },
+      {
+        "code": "REG",
+        "kind": "REGISTRATION",
+        "name": {
+          "ar": "رسوم التسجيل",
+          "en": "Registration"
+        },
+        "optional": false
+      },
+      {
+        "code": "MEALS",
+        "kind": "OTHER",
+        "name": {
+          "ar": "الوجبات",
+          "en": "Meals"
+        },
+        "optional": true
+      }
+    ]
+  },
+  "nursery": {
+    "sendAt": "15:00",
+    "skillAreas": [
+      {
+        "name": {
+          "ar": "الحركة",
+          "en": "Movement"
+        },
+        "milestones": [
+          {
+            "description": {
+              "ar": "يجلس دون مساعدة",
+              "en": "Sits without support"
+            },
+            "from": 4,
+            "to": 9
+          },
+          {
+            "description": {
+              "ar": "يمشي وحده",
+              "en": "Walks alone"
+            },
+            "from": 9,
+            "to": 18
+          },
+          {
+            "description": {
+              "ar": "يركل الكرة",
+              "en": "Kicks a ball"
+            },
+            "from": 18,
+            "to": 30
+          },
+          {
+            "description": {
+              "ar": "يقف على قدم واحدة لحظات",
+              "en": "Stands on one foot briefly"
+            },
+            "from": 30,
+            "to": 48
+          }
+        ]
+      },
+      {
+        "name": {
+          "ar": "اللغة",
+          "en": "Language"
+        },
+        "milestones": [
+          {
+            "description": {
+              "ar": "يقول كلمات مفردة",
+              "en": "Says single words"
+            },
+            "from": 9,
+            "to": 18
+          },
+          {
+            "description": {
+              "ar": "يركّب جملة من كلمتين",
+              "en": "Joins two words"
+            },
+            "from": 18,
+            "to": 30
+          },
+          {
+            "description": {
+              "ar": "يحكي قصة قصيرة",
+              "en": "Tells a short story"
+            },
+            "from": 36,
+            "to": 60
+          }
+        ]
+      },
+      {
+        "name": {
+          "ar": "المهارات الاجتماعية",
+          "en": "Social skills"
+        },
+        "milestones": [
+          {
+            "description": {
+              "ar": "يلعب بجوار الأطفال",
+              "en": "Plays next to other children"
+            },
+            "from": 12,
+            "to": 30
+          },
+          {
+            "description": {
+              "ar": "يشارك ألعابه",
+              "en": "Shares toys"
+            },
+            "from": 30,
+            "to": 48
+          },
+          {
+            "description": {
+              "ar": "ينتظر دوره",
+              "en": "Waits for a turn"
+            },
+            "from": 36,
+            "to": 60
+          }
+        ]
+      },
+      {
+        "name": {
+          "ar": "الاعتماد على النفس",
+          "en": "Self-care"
+        },
+        "milestones": [
+          {
+            "description": {
+              "ar": "يأكل بالملعقة",
+              "en": "Eats with a spoon"
+            },
+            "from": 12,
+            "to": 24
+          },
+          {
+            "description": {
+              "ar": "يغسل يديه",
+              "en": "Washes hands"
+            },
+            "from": 24,
+            "to": 42
+          },
+          {
+            "description": {
+              "ar": "يرتدي ملابسه بمساعدة بسيطة",
+              "en": "Dresses with little help"
+            },
+            "from": 36,
+            "to": 60
+          }
+        ]
+      }
+    ]
+  }
+}

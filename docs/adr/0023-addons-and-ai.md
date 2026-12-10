@@ -1,0 +1,24 @@
+# ADR-0023 Add-ons in one module with a schema each, money through finance's counter, AI behind a port and the institution's agreement
+
+- Status: Accepted · 2026-12-10
+- Context: Step 12 adds nine small add-ons (transport, library, inventory and point of sale, HR, canteen, events, certificates, forms, live classes) and AI question drafts. Each must be switchable per institution. Together they touch money, children's location, health data and an outside AI service.
+- Decision:
+  - **One Gradle module, `addons`, with one database schema and one feature flag per add-on.** The add-ons share the same scope rules (`AddonAccess`), and each is too small to justify a module of its own. A switched-off add-on answers 404. The only exception is the public page that confirms a certificate: a certificate already issued stays verifiable.
+  - **Money at a counter belongs to finance.** A paid shop sale, or cash put into a canteen wallet, is a `finance.counter_sale` in the cashier's open shift, with a receipt number. A sale on account, a library fine, an event fee and an online wallet top-up are ordinary invoices. Add-ons keep no ledger of their own money.
+  - **Stock moves only through movements** and never goes below zero. Products of a sale are locked in one order, so two tills cannot block each other. A price that changed after the till showed it stops the sale.
+  - **The canteen wallet holds what was really paid.** It follows the invoice when a payment is reversed. The seller sees balance, limits and the allergy that blocks a product, never the medical file. Allergen names are matched in Arabic and English by a fixed list. This helps the seller; it does not replace the school's own care.
+  - **Bus positions come only from a phone whose user asked for it.** Starting a trip, or pressing "report from this phone", begins reporting; opening the bus screen does not. A phone without a connection keeps its positions and sends them in order. Families see their own children's stops and bus only, never who else rides. Positions are deleted after seven days.
+  - **Anonymous forms stay anonymous for us too.** Who took part is stored as a keyed hash, an answer has no person or time, and results appear from five answers on.
+  - **Live classes** go through a `MeetingProvider` port with Jitsi and Zoom. Each exists only when its settings are in the environment.
+  - **HR** covers leave and approval, and gives payroll the approved days. Tax and social insurance wait for Q6.
+  - **AI sits in its own module behind `AiApi`,** with Claude as the adapter (Anthropic's Java SDK, model from `taallam.ai.model`) and a fake in tests.
+    - Nothing is sent unless the server has a key, the institution's owner accepted the current terms, and the daily limit is not used up. A change of terms needs a new acceptance.
+    - The request is built from the lesson's titles and objectives only. A scrubber then removes e-mail addresses, phone numbers and national IDs, in case someone typed one into a lesson. It cannot recognise names, which is why no text about people may be passed to the port at all.
+    - The answer must follow a JSON schema, and every question is then checked by the same rules as a typed one; invalid ones are dropped. What remains is a `DRAFT` with source `AI`. It cannot enter an exam, not even by its author, until someone with the approval permission accepts it.
+    - The log keeps purpose, user, model, status and token counts, not the text.
+  - **One till on the desktop** (`TillViewModel`) serves the store and the canteen, because both are a basket, a shift and a receipt.
+- Consequences:
+  - Arrival times are estimates from straight-line distance and recent speed. No map service is involved, so no child's position leaves the server.
+  - iOS can follow a bus but cannot report one until the Xcode host project exists.
+  - Google Meet and Microsoft Teams are not implemented. They would be new adapters of `MeetingProvider`.
+  - If an add-on outgrows the module, its schema can move with it without a data migration.

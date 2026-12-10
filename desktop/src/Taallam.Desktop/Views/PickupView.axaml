@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             xmlns:app="using:Taallam.Desktop"
+             x:Class="Taallam.Desktop.Views.PickupView"
+             x:DataType="vm:PickupViewModel">
+  <Grid ColumnDefinitions="2*,3*" Margin="20">
+    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Search]}" Command="{Binding SearchCommand}" IsDefault="True" />
+        <TextBox Text="{Binding Query}" PlaceholderText="{Binding L[SearchHint]}" />
+      </DockPanel>
+      <ListBox ItemsSource="{Binding Children}" SelectedItem="{Binding Child}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="vm:StudentSummaryRow">
+            <StackPanel><TextBlock FontWeight="SemiBold" Text="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding ClassName}" /></StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="error" FontSize="18" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Classes="h2" TextWrapping="Wrap" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Border Classes="card" IsVisible="{Binding Child, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{Binding L[Pickup.WhoCame]}" />
+            <TextBlock Classes="error" Text="{Binding L[Pickup.Nobody]}" IsVisible="{Binding Nobody}" />
+            <ListBox ItemsSource="{Binding People}" SelectedItem="{Binding Person}">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:PersonRow">
+                  <DockPanel><TextBlock DockPanel.Dock="Right" FlowDirection="LeftToRight" Text="{Binding Phone}" /><TextBlock Text="{Binding Name}" /></DockPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Spacing="8" IsVisible="{Binding Photo, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <Image MaxWidth="280" HorizontalAlignment="Left" Source="{Binding Photo, Converter={x:Static app:PhotoConverter.Instance}}" />
+              <Button Content="{Binding L[Pickup.PhotoMatches]}" Command="{Binding ConfirmPhotoCommand}" />
+            </StackPanel>
+            <StackPanel Spacing="8" IsVisible="{Binding Person, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <Button Content="{Binding L[Pickup.SendCode]}" Command="{Binding SendCodeCommand}" />
+              <TextBox Text="{Binding Code}" MaxLength="6" FlowDirection="LeftToRight" PlaceholderText="{Binding L[Pickup.Code]}" />
+              <Button Classes="primary" Content="{Binding L[Pickup.Verify]}" Command="{Binding VerifyCodeCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="h2" Text="{Binding L[Pickup.Today]}" />
+        <ItemsControl ItemsSource="{Binding Today}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:PickupRow">
+              <TextBlock Margin="0,2"><Run Text="{Binding Time}" /><Run Text=" · " /><Run Text="{Binding Child}" /><Run Text=" ← " /><Run Text="{Binding Person}" /></TextBlock>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

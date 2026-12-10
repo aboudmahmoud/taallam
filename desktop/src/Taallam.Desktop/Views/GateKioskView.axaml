@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.GateKioskView"
+             x:DataType="vm:GateKioskViewModel">
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Top" Spacing="12">
+      <TextBlock Classes="h2" Text="{Binding L[Gate.Title]}" />
+      <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding L[Gate.Hint]}" />
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <RadioButton GroupName="direction" Content="{Binding L[Gate.Arrival]}" IsChecked="{Binding !Departure}" />
+        <RadioButton GroupName="direction" Content="{Binding L[Gate.Departure]}" IsChecked="{Binding Departure}" />
+      </StackPanel>
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Gate.Scan]}" Command="{Binding ScanCommand}" IsDefault="True" />
+        <!-- The scanner types the card text and Enter here; the box keeps focus between scans. -->
+        <TextBox x:Name="ScanBox" FontSize="20" FlowDirection="LeftToRight" Text="{Binding Input}" PlaceholderText="{Binding L[Gate.Placeholder]}" />
+      </DockPanel>
+      <Border Classes="card" IsVisible="{Binding Last, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="4">
+          <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding Last.Name}" />
+          <TextBlock FontSize="18" Text="{Binding Last.Result}" />
+        </StackPanel>
+      </Border>
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasPending}">
+        <TextBlock VerticalAlignment="Center" Text="{Binding PendingText}" />
+        <Button Content="{Binding L[Gate.Retry]}" Command="{Binding RetryCommand}" />
+      </StackPanel>
+    </StackPanel>
+    <ListBox Margin="0,12,0,0" ItemsSource="{Binding Recent}">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="vm:ScanRow">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Classes="muted" FlowDirection="LeftToRight" Text="{Binding Time}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+              <TextBlock Text="{Binding Result}" />
+            </StackPanel>
+          </DockPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

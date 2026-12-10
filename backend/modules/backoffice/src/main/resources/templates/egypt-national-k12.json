@@ -1,0 +1,424 @@
+{
+  "institutionType": "SCHOOL",
+  "name": {
+    "ar": "مدرسة وطنية (مصر)",
+    "en": "National school (Egypt)"
+  },
+  "summary": {
+    "ar": "المراحل من رياض الأطفال إلى الثانوي، وفصلان دراسيان، وأعمال سنة وامتحانات",
+    "en": "KG to secondary, two terms, coursework and exams"
+  },
+  "academic": {
+    "nodeTypes": [
+      {
+        "key": "STAGE",
+        "label": {
+          "ar": "مرحلة",
+          "en": "Stage"
+        },
+        "depth": 0
+      },
+      {
+        "key": "GRADE",
+        "label": {
+          "ar": "صف",
+          "en": "Grade"
+        },
+        "depth": 1
+      }
+    ],
+    "yearStartMonth": 9,
+    "terms": [
+      {
+        "ar": "الفصل الدراسي الأول",
+        "en": "Term 1"
+      },
+      {
+        "ar": "الفصل الدراسي الثاني",
+        "en": "Term 2"
+      }
+    ],
+    "subjects": [
+      {
+        "code": "AR",
+        "name": {
+          "ar": "اللغة العربية",
+          "en": "Arabic"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "EN",
+        "name": {
+          "ar": "اللغة الإنجليزية",
+          "en": "English"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "MATH",
+        "name": {
+          "ar": "الرياضيات",
+          "en": "Mathematics"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "SCI",
+        "name": {
+          "ar": "العلوم",
+          "en": "Science"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "SOC",
+        "name": {
+          "ar": "الدراسات الاجتماعية",
+          "en": "Social studies"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "REL",
+        "name": {
+          "ar": "التربية الدينية",
+          "en": "Religious education"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "ICT",
+        "name": {
+          "ar": "تكنولوجيا المعلومات",
+          "en": "ICT"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "PE",
+        "name": {
+          "ar": "التربية الرياضية",
+          "en": "Physical education"
+        },
+        "category": "ACTIVITY"
+      },
+      {
+        "code": "ART",
+        "name": {
+          "ar": "التربية الفنية",
+          "en": "Art"
+        },
+        "category": "ACTIVITY"
+      }
+    ],
+    "weeklyPeriods": 4,
+    "classesPerGrade": [
+      "A",
+      "B"
+    ],
+    "classCapacity": 40,
+    "rooms": [],
+    "nodes": [
+      {
+        "type": "STAGE",
+        "code": "KG",
+        "name": {
+          "ar": "رياض الأطفال",
+          "en": "Kindergarten"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "KG1",
+            "name": {
+              "ar": "رياض أطفال 1",
+              "en": "KG 1"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "KG2",
+            "name": {
+              "ar": "رياض أطفال 2",
+              "en": "KG 2"
+            }
+          }
+        ]
+      },
+      {
+        "type": "STAGE",
+        "code": "PRI",
+        "name": {
+          "ar": "المرحلة الابتدائية",
+          "en": "Primary"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "G1",
+            "name": {
+              "ar": "الصف الأول الابتدائي",
+              "en": "Grade 1"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G2",
+            "name": {
+              "ar": "الصف الثاني الابتدائي",
+              "en": "Grade 2"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G3",
+            "name": {
+              "ar": "الصف الثالث الابتدائي",
+              "en": "Grade 3"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G4",
+            "name": {
+              "ar": "الصف الرابع الابتدائي",
+              "en": "Grade 4"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G5",
+            "name": {
+              "ar": "الصف الخامس الابتدائي",
+              "en": "Grade 5"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G6",
+            "name": {
+              "ar": "الصف السادس الابتدائي",
+              "en": "Grade 6"
+            }
+          }
+        ]
+      },
+      {
+        "type": "STAGE",
+        "code": "PREP",
+        "name": {
+          "ar": "المرحلة الإعدادية",
+          "en": "Preparatory"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "G7",
+            "name": {
+              "ar": "الصف الأول الإعدادي",
+              "en": "Grade 7"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G8",
+            "name": {
+              "ar": "الصف الثاني الإعدادي",
+              "en": "Grade 8"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G9",
+            "name": {
+              "ar": "الصف الثالث الإعدادي",
+              "en": "Grade 9"
+            }
+          }
+        ]
+      },
+      {
+        "type": "STAGE",
+        "code": "SEC",
+        "name": {
+          "ar": "المرحلة الثانوية",
+          "en": "Secondary"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "G10",
+            "name": {
+              "ar": "الصف الأول الثانوي",
+              "en": "Grade 10"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G11",
+            "name": {
+              "ar": "الصف الثاني الثانوي",
+              "en": "Grade 11"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G12",
+            "name": {
+              "ar": "الصف الثالث الثانوي",
+              "en": "Grade 12"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "grading": {
+    "scaleKind": "LETTER",
+    "passThreshold": 50,
+    "categories": [
+      {
+        "key": "CLASSWORK",
+        "name": {
+          "ar": "أعمال السنة",
+          "en": "Classwork"
+        },
+        "weight": 10,
+        "aggregation": "AVERAGE"
+      },
+      {
+        "key": "HOMEWORK",
+        "name": {
+          "ar": "الواجبات",
+          "en": "Homework"
+        },
+        "weight": 10,
+        "aggregation": "AVERAGE"
+      },
+      {
+        "key": "MONTHLY",
+        "name": {
+          "ar": "الاختبارات الشهرية",
+          "en": "Monthly tests"
+        },
+        "weight": 20,
+        "aggregation": "AVERAGE"
+      },
+      {
+        "key": "MIDTERM",
+        "name": {
+          "ar": "منتصف الفصل",
+          "en": "Midterm"
+        },
+        "weight": 20,
+        "aggregation": "AVERAGE"
+      },
+      {
+        "key": "FINAL",
+        "name": {
+          "ar": "نهاية الفصل",
+          "en": "Final"
+        },
+        "weight": 40,
+        "aggregation": "AVERAGE"
+      }
+    ],
+    "bands": [
+      {
+        "minPct": 0,
+        "maxPct": 49.99,
+        "letter": "F",
+        "label": {
+          "ar": "دون المستوى",
+          "en": "Below standard"
+        }
+      },
+      {
+        "minPct": 50,
+        "maxPct": 64.99,
+        "letter": "D",
+        "label": {
+          "ar": "مقبول",
+          "en": "Pass"
+        }
+      },
+      {
+        "minPct": 65,
+        "maxPct": 74.99,
+        "letter": "C",
+        "label": {
+          "ar": "جيد",
+          "en": "Good"
+        }
+      },
+      {
+        "minPct": 75,
+        "maxPct": 84.99,
+        "letter": "B",
+        "label": {
+          "ar": "جيد جدًا",
+          "en": "Very good"
+        }
+      },
+      {
+        "minPct": 85,
+        "maxPct": 100,
+        "letter": "A",
+        "label": {
+          "ar": "ممتاز",
+          "en": "Excellent"
+        }
+      }
+    ]
+  },
+  "finance": {
+    "feeItems": [
+      {
+        "code": "TUITION",
+        "kind": "TUITION",
+        "name": {
+          "ar": "المصروفات الدراسية",
+          "en": "Tuition"
+        },
+        "optional": false
+      },
+      {
+        "code": "REG",
+        "kind": "REGISTRATION",
+        "name": {
+          "ar": "رسوم التسجيل",
+          "en": "Registration"
+        },
+        "optional": false
+      },
+      {
+        "code": "BOOKS",
+        "kind": "BOOKS",
+        "name": {
+          "ar": "الكتب",
+          "en": "Books"
+        },
+        "optional": false
+      },
+      {
+        "code": "UNIFORM",
+        "kind": "UNIFORM",
+        "name": {
+          "ar": "الزي المدرسي",
+          "en": "Uniform"
+        },
+        "optional": true
+      },
+      {
+        "code": "BUS",
+        "kind": "BUS",
+        "name": {
+          "ar": "الباص",
+          "en": "Bus"
+        },
+        "optional": true
+      }
+    ]
+  }
+}

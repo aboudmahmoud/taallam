@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.StaffAttendanceView"
+             x:DataType="vm:StaffAttendanceViewModel">
+  <StackPanel Margin="20" Spacing="12">
+    <TextBlock Classes="h2" Text="{Binding L[Staff.Title]}" />
+    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding CanCheck}">
+      <Button Content="{Binding L[Staff.CheckIn]}" Command="{Binding CheckInCommand}" IsEnabled="{Binding !Busy}" />
+      <Button Content="{Binding L[Staff.CheckOut]}" Command="{Binding CheckOutCommand}" IsEnabled="{Binding !Busy}" />
+    </StackPanel>
+    <TextBlock Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <StackPanel Spacing="6" IsVisible="{Binding CanViewAll}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{Binding L[Refresh]}" Command="{Binding LoadCommand}" />
+        <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding L[Staff.Today]}" />
+      </DockPanel>
+      <ItemsControl ItemsSource="{Binding Today}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:StaffDayRow">
+            <Grid ColumnDefinitions="3*,*,*,2*" Margin="0,4">
+              <TextBlock Grid.Column="0" Text="{Binding Name}" />
+              <TextBlock Grid.Column="1" FlowDirection="LeftToRight" Text="{Binding CheckIn}" />
+              <TextBlock Grid.Column="2" FlowDirection="LeftToRight" Text="{Binding CheckOut}" />
+              <TextBlock Grid.Column="3" Classes="muted" Text="{Binding Status}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

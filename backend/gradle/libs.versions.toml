@@ -1,0 +1,39 @@
+[versions]
+# Resolved from Maven Central / services.gradle.org on 2026-12-09.
+kotlin = "2.4.21"            # matches the version managed by Spring Boot 4.2.0
+spring-boot = "4.2.0"
+spring-dependency-management = "1.1.7"
+spring-modulith = "2.2.0"
+uuid-creator = "6.1.1"
+bouncycastle = "1.87"
+mockk = "1.14.13"
+archunit = "1.5.1"
+embedded-postgres = "2.2.3"
+embedded-postgres-binaries = "19.0.0"
+poi = "6.0.0"
+totp = "1.7.1"
+zxing = "3.5.4"
+pdfbox = "3.0.8"
+anthropic = "3.19.0"
+
+[libraries]
+spring-modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "spring-modulith" }
+uuid-creator = { module = "com.github.f4b6a3:uuid-creator", version.ref = "uuid-creator" }
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+archunit = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+embedded-postgres = { module = "io.zonky.test:embedded-postgres", version.ref = "embedded-postgres" }
+embedded-postgres-binaries-bom = { module = "io.zonky.test.postgres:embedded-postgres-binaries-bom", version.ref = "embedded-postgres-binaries" }
+poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
+totp = { module = "dev.samstevens.totp:totp", version.ref = "totp" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+
+anthropic-java = { module = "com.anthropic:anthropic-java", version.ref = "anthropic" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+kotlin-jpa = { id = "org.jetbrains.kotlin.plugin.jpa", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }

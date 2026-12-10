@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Ta'allam</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Education management platform</value></data>
+  <data name="SwitchLanguage" xml:space="preserve"><value>العربية</value></data>
+  <data name="TenantCode" xml:space="preserve"><value>Institution code</value></data>
+  <data name="TenantHint" xml:space="preserve"><value>Ask your school administration for the code</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="ChangeTenant" xml:space="preserve"><value>Change institution</value></data>
+  <data name="MethodOtp" xml:space="preserve"><value>Phone</value></data>
+  <data name="MethodPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="Phone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="SendCode" xml:space="preserve"><value>Send code</value></data>
+  <data name="Code" xml:space="preserve"><value>Verification code</value></data>
+  <data name="CodeSentTo" xml:space="preserve"><value>We sent a 6-digit code to {0}</value></data>
+  <data name="Verify" xml:space="preserve"><value>Verify</value></data>
+  <data name="Resend" xml:space="preserve"><value>Resend</value></data>
+  <data name="Login" xml:space="preserve"><value>Username, phone or email</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Totp" xml:space="preserve"><value>Two-factor code</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="SignInTitle" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Welcome, {0}</value></data>
+  <data name="ActiveRole" xml:space="preserve"><value>Current role</value></data>
+  <data name="SwitchRole" xml:space="preserve"><value>Switch role</value></data>
+  <data name="NoRole" xml:space="preserve"><value>Your account has no role yet. Contact your institution's administration.</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Signed-in devices</value></data>
+  <data name="ThisDevice" xml:space="preserve"><value>This device</value></data>
+  <data name="UnknownDevice" xml:space="preserve"><value>Unknown device</value></data>
+  <data name="LastSeen" xml:space="preserve"><value>Last active: {0}</value></data>
+  <data name="SignOutDevice" xml:space="preserve"><value>Sign out device</value></data>
+  <data name="Logout" xml:space="preserve"><value>Sign out</value></data>
+  <data name="AllPermissions" xml:space="preserve"><value>All permissions</value></data>
+  <data name="PermissionCount" xml:space="preserve"><value>{0} permissions</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Error.invalid-phone" xml:space="preserve"><value>The phone number is not valid</value></data>
+  <data name="Error.invalid-credentials" xml:space="preserve"><value>The sign-in details are not correct</value></data>
+  <data name="Error.account-locked" xml:space="preserve"><value>The account is temporarily locked; try again later</value></data>
+  <data name="Error.otp-invalid" xml:space="preserve"><value>The code is wrong or has expired</value></data>
+  <data name="Error.mfa-required" xml:space="preserve"><value>Enter your two-factor code</value></data>
+  <data name="Error.mfa-invalid" xml:space="preserve"><value>The two-factor code is not correct</value></data>
+  <data name="Error.rate-limited" xml:space="preserve"><value>Too many requests; try again shortly</value></data>
+  <data name="Error.not-found" xml:space="preserve"><value>No institution has this code</value></data>
+  <data name="Error.network" xml:space="preserve"><value>Could not reach the server</value></data>
+  <data name="Error.unknown" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Role.owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Role.branch-manager" xml:space="preserve"><value>Branch manager</value></data>
+  <data name="Role.supervisor" xml:space="preserve"><value>Supervisor</value></data>
+  <data name="Role.teacher" xml:space="preserve"><value>Teacher</value></data>
+  <data name="Role.student" xml:space="preserve"><value>Student</value></data>
+  <data name="Role.parent" xml:space="preserve"><value>Parent</value></data>
+  <data name="Role.accountant" xml:space="preserve"><value>Accountant</value></data>
+  <data name="Role.registrar" xml:space="preserve"><value>Registrar</value></data>
+  <data name="Role.external-learner" xml:space="preserve"><value>External learner</value></data>
+  <data name="Institution.NURSERY" xml:space="preserve"><value>Nursery</value></data>
+  <data name="Institution.SCHOOL" xml:space="preserve"><value>School</value></data>
+  <data name="Institution.TUTORING" xml:space="preserve"><value>Tutoring center</value></data>
+  <data name="Institution.UNIVERSITY" xml:space="preserve"><value>University</value></data>
+  <data name="Tab.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Tab.Students" xml:space="preserve"><value>Students</value></data>
+  <data name="Tab.Admissions" xml:space="preserve"><value>Admissions</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Name, code or last 4 digits of the national ID</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Class" xml:space="preserve"><value>Class</value></data>
+  <data name="NoClass" xml:space="preserve"><value>Not in a class</value></data>
+  <data name="NoStudents" xml:space="preserve"><value>No matching students</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="NationalId" xml:space="preserve"><value>National ID</value></data>
+  <data name="Guardians" xml:space="preserve"><value>Guardians</value></data>
+  <data name="PrintCard" xml:space="preserve"><value>Print ID card</value></data>
+  <data name="CardSent" xml:space="preserve"><value>The card opened in the PDF viewer; print it from there.</value></data>
+  <data name="MedicalAlert" xml:space="preserve"><value>Medical alert</value></data>
+  <data name="Relation.FATHER" xml:space="preserve"><value>Father</value></data>
+  <data name="Relation.MOTHER" xml:space="preserve"><value>Mother</value></data>
+  <data name="Relation.GRANDPARENT" xml:space="preserve"><value>Grandparent</value></data>
+  <data name="Relation.SIBLING" xml:space="preserve"><value>Sibling</value></data>
+  <data name="Relation.UNCLE" xml:space="preserve"><value>Uncle</value></data>
+  <data name="Relation.AUNT" xml:space="preserve"><value>Aunt</value></data>
+  <data name="Relation.LEGAL_GUARDIAN" xml:space="preserve"><value>Legal guardian</value></data>
+  <data name="Relation.OTHER" xml:space="preserve"><value>Other</value></data>
+  <data name="NoYear" xml:space="preserve"><value>This branch has no academic year yet.</value></data>
+  <data name="NewApplication" xml:space="preserve"><value>New application</value></data>
+  <data name="ApplicantName" xml:space="preserve"><value>Applicant name (Arabic)</value></data>
+  <data name="Female" xml:space="preserve"><value>Female</value></data>
+  <data name="GuardianName" xml:space="preserve"><value>Guardian name</value></data>
+  <data name="GuardianPhone" xml:space="preserve"><value>Guardian mobile</value></data>
+  <data name="PreviousSchool" xml:space="preserve"><value>Previous school</value></data>
+  <data name="Grade" xml:space="preserve"><value>Grade applied for</value></data>
+  <data name="Submit" xml:space="preserve"><value>Register application</value></data>
+  <data name="FillRequired" xml:space="preserve"><value>Fill in the name, date of birth, grade and guardian mobile.</value></data>
+  <data name="ApplicationCreated" xml:space="preserve"><value>Application {0} registered.</value></data>
+  <data name="Applications" xml:space="preserve"><value>Applications</value></data>
+  <data name="Stage" xml:space="preserve"><value>Stage</value></data>
+  <data name="AllStages" xml:space="preserve"><value>All stages</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Number" xml:space="preserve"><value>No.</value></data>
+  <data name="Applicant" xml:space="preserve"><value>Applicant</value></data>
+  <data name="Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="TargetClass" xml:space="preserve"><value>Class</value></data>
+  <data name="Enroll" xml:space="preserve"><value>Enroll</value></data>
+  <data name="Enrolled" xml:space="preserve"><value>{0} enrolled with code {1}.</value></data>
+  <data name="Error.class-full" xml:space="preserve"><value>The class is full</value></data>
+  <data name="Error.not-accepted" xml:space="preserve"><value>Accept the application before enrolling</value></data>
+  <data name="Error.invalid-national-id" xml:space="preserve"><value>Invalid national ID</value></data>
+  <data name="Error.duplicate-national-id" xml:space="preserve"><value>The national ID belongs to another student</value></data>
+  <data name="Error.use-enroll" xml:space="preserve"><value>Use Enroll to complete the admission</value></data>
+  <data name="Error.application-closed" xml:space="preserve"><value>The application is closed</value></data>
+  <data name="Error.forbidden" xml:space="preserve"><value>You do not have permission for this action</value></data>
+  <data name="Tab.Gate" xml:space="preserve"><value>Gate</value></data>
+  <data name="Tab.Staff" xml:space="preserve"><value>Staff attendance</value></data>
+  <data name="Gate.Title" xml:space="preserve"><value>Card attendance</value></data>
+  <data name="Gate.Hint" xml:space="preserve"><value>Scan the QR code on the student card. Scans made while offline are kept and sent later with their original time.</value></data>
+  <data name="Gate.Arrival" xml:space="preserve"><value>Arrival</value></data>
+  <data name="Gate.Departure" xml:space="preserve"><value>Departure</value></data>
+  <data name="Gate.Scan" xml:space="preserve"><value>Record</value></data>
+  <data name="Gate.Placeholder" xml:space="preserve"><value>Scan a card…</value></data>
+  <data name="Gate.Repeated" xml:space="preserve"><value>This card was just scanned</value></data>
+  <data name="Gate.Queued" xml:space="preserve"><value>Saved — will be sent when back online</value></data>
+  <data name="Gate.LateBy" xml:space="preserve"><value>Late by {0} min</value></data>
+  <data name="Gate.Retry" xml:space="preserve"><value>Send now</value></data>
+  <data name="Gate.Pending" xml:space="preserve"><value>{0} waiting to be sent</value></data>
+  <data name="Attendance.PRESENT" xml:space="preserve"><value>Present</value></data>
+  <data name="Attendance.LATE" xml:space="preserve"><value>Late</value></data>
+  <data name="Attendance.ABSENT" xml:space="preserve"><value>Absent</value></data>
+  <data name="Attendance.EXCUSED" xml:space="preserve"><value>Excused</value></data>
+  <data name="Attendance.EARLY_LEAVE" xml:space="preserve"><value>Left early</value></data>
+  <data name="Staff.Title" xml:space="preserve"><value>Staff attendance</value></data>
+  <data name="Staff.CheckIn" xml:space="preserve"><value>Check in</value></data>
+  <data name="Staff.CheckOut" xml:space="preserve"><value>Check out</value></data>
+  <data name="Staff.CheckedIn" xml:space="preserve"><value>Checked in at {0}</value></data>
+  <data name="Staff.CheckedOut" xml:space="preserve"><value>Checked out at {0}</value></data>
+  <data name="Staff.Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Staff.Status.PRESENT" xml:space="preserve"><value>Present</value></data>
+  <data name="Staff.Status.LATE" xml:space="preserve"><value>Late</value></data>
+  <data name="Staff.Status.ABSENT" xml:space="preserve"><value>Absent</value></data>
+  <data name="Staff.Status.ON_LEAVE" xml:space="preserve"><value>On leave</value></data>
+  <data name="Error.invalid-card" xml:space="preserve"><value>Invalid card</value></data>
+  <data name="Error.staff-badge-unsupported" xml:space="preserve"><value>Staff badges are not supported; check in from your account</value></data>
+  <data name="Tab.Cashier" xml:space="preserve"><value>Cashier</value></data>
+  <data name="Cashier.Title" xml:space="preserve"><value>Cashier counter</value></data>
+  <data name="Cashier.NoShift" xml:space="preserve"><value>No open shift</value></data>
+  <data name="Cashier.ShiftOpen" xml:space="preserve"><value>Shift open · float {0} · expected cash {1}</value></data>
+  <data name="Cashier.Float" xml:space="preserve"><value>Opening float</value></data>
+  <data name="Cashier.OpenShift" xml:space="preserve"><value>Open shift</value></data>
+  <data name="Cashier.CloseShift" xml:space="preserve"><value>Close shift</value></data>
+  <data name="Cashier.CountDrawer" xml:space="preserve"><value>Count the drawer</value></data>
+  <data name="Cashier.Counted" xml:space="preserve"><value>Counted {0} · variance {1}</value></data>
+  <data name="Cashier.Closed" xml:space="preserve"><value>Shift closed: expected {0}, counted {1}, variance {2}</value></data>
+  <data name="Cashier.SyncBeforeClose" xml:space="preserve"><value>Send the payments taken offline before closing the shift</value></data>
+  <data name="Cashier.Search" xml:space="preserve"><value>Search by name or code</value></data>
+  <data name="Cashier.Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Cashier.Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Cashier.Invoice" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Cashier.DueOn" xml:space="preserve"><value>Due</value></data>
+  <data name="Cashier.Remaining" xml:space="preserve"><value>Balance</value></data>
+  <data name="Cashier.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Cashier.Method" xml:space="preserve"><value>Method</value></data>
+  <data name="Cashier.Reference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Cashier.Collect" xml:space="preserve"><value>Collect and print receipt</value></data>
+  <data name="Cashier.InvalidAmount" xml:space="preserve"><value>Enter a valid amount</value></data>
+  <data name="Cashier.Collected" xml:space="preserve"><value>Collected: receipt {0} for {1}</value></data>
+  <data name="Cashier.CollectedOffline" xml:space="preserve"><value>Taken offline: receipt {0} for {1} — it will be sent when the connection returns</value></data>
+  <data name="Cashier.NoNumbers" xml:space="preserve"><value>No receipt numbers are reserved on this PC; cash cannot be taken offline</value></data>
+  <data name="Cashier.ReceiptTitle" xml:space="preserve"><value>Cash receipt</value></data>
+  <data name="Cashier.OfflineNote" xml:space="preserve"><value>Recorded offline — posted automatically</value></data>
+  <data name="Cashier.PrintFailed" xml:space="preserve"><value>Collected, but receipt {0} did not print; reprint it</value></data>
+  <data name="Cashier.PrintA4" xml:space="preserve"><value>Print A4</value></data>
+  <data name="Cashier.Reprint" xml:space="preserve"><value>Reprint</value></data>
+  <data name="Cashier.Reserve" xml:space="preserve"><value>Reserve receipt numbers</value></data>
+  <data name="Cashier.Sync" xml:space="preserve"><value>Send pending</value></data>
+  <data name="Cashier.Synced" xml:space="preserve"><value>Sent {0}, {1} refused for review, {2} left</value></data>
+  <data name="Cashier.Offline" xml:space="preserve"><value>Reserved numbers: {0} · waiting to send: {1}</value></data>
+  <data name="Method.CASH" xml:space="preserve"><value>Cash</value></data>
+  <data name="Method.CARD" xml:space="preserve"><value>Card</value></data>
+  <data name="Method.TRANSFER" xml:space="preserve"><value>Bank transfer</value></data>
+  <data name="Method.WALLET" xml:space="preserve"><value>Mobile wallet</value></data>
+  <data name="Method.CHEQUE" xml:space="preserve"><value>Cheque</value></data>
+  <data name="Error.reference-required" xml:space="preserve"><value>Enter the transaction reference</value></data>
+  <data name="Error.overpayment" xml:space="preserve"><value>The amount is more than the student owes</value></data>
+  <data name="Error.shift-required" xml:space="preserve"><value>Open a shift first</value></data>
+  <data name="Error.shift-already-open" xml:space="preserve"><value>You already have an open shift</value></data>
+  <data name="Error.shift-closed" xml:space="preserve"><value>The shift is closed</value></data>
+  <data name="Error.allocation-exceeds-balance" xml:space="preserve"><value>The amount exceeds the invoice balance</value></data>
+  <data name="Tab.ExamPrinting" xml:space="preserve"><value>Exam printing</value></data>
+  <data name="Print.Title" xml:space="preserve"><value>Print approved exams</value></data>
+  <data name="Print.Exams" xml:space="preserve"><value>Exams</value></data>
+  <data name="Print.Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="Print.Classes" xml:space="preserve"><value>Classes (answer sheets and seating)</value></data>
+  <data name="Print.Rooms" xml:space="preserve"><value>Exam rooms</value></data>
+  <data name="Print.MixClasses" xml:space="preserve"><value>Seat classmates apart</value></data>
+  <data name="Print.BlankSheets" xml:space="preserve"><value>Unnamed answer sheets per variant</value></data>
+  <data name="Print.Start" xml:space="preserve"><value>Print selected</value></data>
+  <data name="Print.RetryFailed" xml:space="preserve"><value>Retry failed</value></data>
+  <data name="Print.Cancel" xml:space="preserve"><value>Stop</value></data>
+  <data name="Print.Queue" xml:space="preserve"><value>Print queue</value></data>
+  <data name="Print.ExamInfo" xml:space="preserve"><value>{0} questions · {1} variants</value></data>
+  <data name="Print.Seats" xml:space="preserve"><value>{0} seats</value></data>
+  <data name="Print.NoCapacity" xml:space="preserve"><value>no capacity set</value></data>
+  <data name="Print.ChooseSomething" xml:space="preserve"><value>Choose at least one exam and one document</value></data>
+  <data name="Print.NeedsClasses" xml:space="preserve"><value>No class of this exam's grade is chosen</value></data>
+  <data name="Print.NeedsRooms" xml:space="preserve"><value>Choose at least one exam room</value></data>
+  <data name="Print.Rendering" xml:space="preserve"><value>Rendering…</value></data>
+  <data name="Print.Sent" xml:space="preserve"><value>Opened for printing</value></data>
+  <data name="Print.Cancelled" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Print.TimedOut" xml:space="preserve"><value>Rendering took too long; retry</value></data>
+  <data name="Print.Summary" xml:space="preserve"><value>{0} of {1} done</value></data>
+  <data name="Print.FailedN" xml:space="preserve"><value>{0} failed</value></data>
+  <data name="Print.Doc.EXAM" xml:space="preserve"><value>Question paper</value></data>
+  <data name="Print.Doc.ANSWER_KEY" xml:space="preserve"><value>Answer key</value></data>
+  <data name="Print.Doc.RUBRIC" xml:space="preserve"><value>Rubric</value></data>
+  <data name="Print.Doc.BUBBLE_SHEETS" xml:space="preserve"><value>Bubble answer sheets</value></data>
+  <data name="Print.Doc.SEATING_PLAN" xml:space="preserve"><value>Seating plan</value></data>
+  <data name="Print.Doc.HALL_LIST" xml:space="preserve"><value>Hall lists</value></data>
+  <data name="Print.State.Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Print.State.Rendering" xml:space="preserve"><value>Rendering</value></data>
+  <data name="Print.State.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Print.State.Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Print.State.Skipped" xml:space="preserve"><value>Skipped</value></data>
+  <data name="Error.print-not-allowed" xml:space="preserve"><value>The exam can be printed once it is approved</value></data>
+  <data name="Error.renderer-unavailable" xml:space="preserve"><value>PDF rendering is unavailable right now</value></data>
+  <data name="Error.renderer-failed" xml:space="preserve"><value>The file could not be rendered; try again</value></data>
+  <data name="Error.not-enough-seats" xml:space="preserve"><value>The chosen rooms do not have enough seats</value></data>
+  <data name="Error.room-capacity-missing" xml:space="preserve"><value>Set the room's capacity first</value></data>
+  <data name="Error.classes-required" xml:space="preserve"><value>Choose at least one class</value></data>
+  <data name="Error.rooms-required" xml:space="preserve"><value>Choose at least one room</value></data>
+  <data name="Tab.Grades" xml:space="preserve"><value>Grade entry</value></data>
+  <data name="Tab.ReportCards" xml:space="preserve"><value>Report cards</value></data>
+  <data name="Grades.Title" xml:space="preserve"><value>Grade entry</value></data>
+  <data name="Grades.Assessment" xml:space="preserve"><value>Assessment</value></data>
+  <data name="Grades.Student" xml:space="preserve"><value>Student</value></data>
+  <data name="Grades.Mark" xml:space="preserve"><value>Mark</value></data>
+  <data name="Grades.Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Grades.Max" xml:space="preserve"><value>out of {0}</value></data>
+  <data name="Grades.Hint" xml:space="preserve"><value>Type a mark, ABS (absent), EXC (excused) or CHEAT. To paste a column from Excel, select a row and paste.</value></data>
+  <data name="Grades.Save" xml:space="preserve"><value>Save ({0})</value></data>
+  <data name="Grades.Submit" xml:space="preserve"><value>Submit for review</value></data>
+  <data name="Grades.PasteHere" xml:space="preserve"><value>Paste from here</value></data>
+  <data name="Grades.Entered" xml:space="preserve"><value>{0} of {1} entered</value></data>
+  <data name="Grades.Stats" xml:space="preserve"><value>Average {0} · min {1} · max {2} · pass {3}%</value></data>
+  <data name="Grades.OverMax" xml:space="preserve"><value>Above the maximum {0}</value></data>
+  <data name="Grades.NotAMark" xml:space="preserve"><value>Not a valid mark</value></data>
+  <data name="Grades.Pasted" xml:space="preserve"><value>Pasted {0} marks</value></data>
+  <data name="Grades.NothingChanged" xml:space="preserve"><value>Nothing changed</value></data>
+  <data name="Grades.FixFirst" xml:space="preserve"><value>Fix the highlighted marks first</value></data>
+  <data name="Grades.Saved" xml:space="preserve"><value>Saved {0} marks</value></data>
+  <data name="Grades.Conflict" xml:space="preserve"><value>Someone else saved marks for this assessment meanwhile. The grid was reloaded with your edits kept; check the highlighted rows and save again.</value></data>
+  <data name="Grades.ChangedElsewhere" xml:space="preserve"><value>Changed elsewhere; your value was {0}</value></data>
+  <data name="Grades.Submitted" xml:space="preserve"><value>Marks sent for review</value></data>
+  <data name="Grades.ReadOnly" xml:space="preserve"><value>These marks are locked at this stage</value></data>
+  <data name="Grades.Status.DRAFT" xml:space="preserve"><value>Draft</value></data>
+  <data name="Grades.Status.SUBMITTED" xml:space="preserve"><value>Submitted</value></data>
+  <data name="Grades.Status.APPROVED" xml:space="preserve"><value>Approved</value></data>
+  <data name="Grades.Status.RETURNED" xml:space="preserve"><value>Returned</value></data>
+  <data name="Grades.Status.PUBLISHED" xml:space="preserve"><value>Published</value></data>
+  <data name="Grades.Special.ABS" xml:space="preserve"><value>ABS</value></data>
+  <data name="Grades.Special.EXC" xml:space="preserve"><value>EXC</value></data>
+  <data name="Grades.Special.CHEAT" xml:space="preserve"><value>CHEAT</value></data>
+  <data name="Cards.Title" xml:space="preserve"><value>Report card printing</value></data>
+  <data name="Cards.Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Cards.Classes" xml:space="preserve"><value>Classes</value></data>
+  <data name="Cards.IssueFirst" xml:space="preserve"><value>Issue the cards first (a new revision from current results)</value></data>
+  <data name="Cards.English" xml:space="preserve"><value>In English</value></data>
+  <data name="Cards.Start" xml:space="preserve"><value>Print</value></data>
+  <data name="Cards.Issuing" xml:space="preserve"><value>Issuing</value></data>
+  <data name="Cards.ChooseSomething" xml:space="preserve"><value>Choose the period and at least one class</value></data>
+  <data name="Cards.NotIssued" xml:space="preserve"><value>Cards were not issued</value></data>
+  <data name="Cards.FilePrefix" xml:space="preserve"><value>report-cards</value></data>
+  <data name="Error.mark-conflict" xml:space="preserve"><value>Someone else changed this mark</value></data>
+  <data name="Error.stale-version" xml:space="preserve"><value>The data changed since it was opened</value></data>
+  <data name="Error.batch-locked" xml:space="preserve"><value>These marks are locked at this stage</value></data>
+  <data name="Error.invalid-marks" xml:space="preserve"><value>Some marks are not valid</value></data>
+  <data name="Error.no-report-cards" xml:space="preserve"><value>No report cards have been issued for this class and period</value></data>
+  <data name="Error.marks-incomplete" xml:space="preserve"><value>Not every mark is entered</value></data>
+  <data name="Error.students-required" xml:space="preserve"><value>The chosen classes have no students</value></data>
+  <data name="Tab.Tutoring" xml:space="preserve"><value>Tutoring</value></data>
+  <data name="Tutoring.Title" xml:space="preserve"><value>Session check-in</value></data>
+  <data name="Tutoring.Hint" xml:space="preserve"><value>Scan the booking code on the learner's phone, or check the learner in from the list.</value></data>
+  <data name="Tutoring.Scan" xml:space="preserve"><value>Booking code</value></data>
+  <data name="Tutoring.CheckIn" xml:space="preserve"><value>Check in</value></data>
+  <data name="Tutoring.Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Tutoring.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Tutoring.Collect" xml:space="preserve"><value>Collect at the counter</value></data>
+  <data name="Tutoring.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Tutoring.Owes" xml:space="preserve"><value>Due: {0}</value></data>
+  <data name="Tutoring.CheckedIn" xml:space="preserve"><value>{0} is checked in</value></data>
+  <data name="Booking.HELD" xml:space="preserve"><value>Awaiting payment</value></data>
+  <data name="Booking.CONFIRMED" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Booking.WAITLISTED" xml:space="preserve"><value>Waitlisted</value></data>
+  <data name="Booking.ATTENDED" xml:space="preserve"><value>Attended</value></data>
+  <data name="Booking.NO_SHOW" xml:space="preserve"><value>No show</value></data>
+  <data name="Error.payment-due" xml:space="preserve"><value>The seat is not paid; collect it at the counter, then scan again</value></data>
+  <data name="Error.invalid-qr" xml:space="preserve"><value>The booking code is not valid</value></data>
+  <data name="Error.outside-session" xml:space="preserve"><value>Check-in opens one hour before the session and closes when it ends</value></data>
+  <data name="Error.not-checkable" xml:space="preserve"><value>This booking cannot be checked in</value></data>
+  <data name="Tab.Pickup" xml:space="preserve"><value>Pickup</value></data>
+  <data name="Pickup.WhoCame" xml:space="preserve"><value>Who came for the child?</value></data>
+  <data name="Pickup.Nobody" xml:space="preserve"><value>Nobody is authorized to collect this child. Call the family.</value></data>
+  <data name="Pickup.PhotoMatches" xml:space="preserve"><value>The person matches the photo — release</value></data>
+  <data name="Pickup.SendCode" xml:space="preserve"><value>Send a code to their phone</value></data>
+  <data name="Pickup.CodeSent" xml:space="preserve"><value>The code was sent to the authorized person's phone</value></data>
+  <data name="Pickup.Code" xml:space="preserve"><value>Pickup code</value></data>
+  <data name="Pickup.Verify" xml:space="preserve"><value>Check and release</value></data>
+  <data name="Pickup.Released" xml:space="preserve"><value>{0} was released to {1}</value></data>
+  <data name="Pickup.Today" xml:space="preserve"><value>Collected today</value></data>
+  <data name="Error.not-authorized" xml:space="preserve"><value>This person is not authorized. Do not release the child.</value></data>
+  <data name="Error.wrong-code" xml:space="preserve"><value>The code is not correct. Do not release the child.</value></data>
+  <data name="Error.code-expired" xml:space="preserve"><value>There is no valid code; send a new one.</value></data>
+  <data name="Error.code-locked" xml:space="preserve"><value>Too many wrong codes; send a new one.</value></data>
+  <data name="Error.already-picked-up" xml:space="preserve"><value>The child was already collected today.</value></data>
+  <data name="Error.too-many-codes" xml:space="preserve"><value>Too many codes; try again later.</value></data>
+  <data name="Error.no-photo" xml:space="preserve"><value>There is no photo of this person; use a code.</value></data>
+  <data name="Error.tenant-suspended" xml:space="preserve"><value>This institution's access is suspended.</value></data>
+  <data name="Tab.Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Tab.Canteen" xml:space="preserve"><value>Canteen</value></data>
+  <data name="Till.Scan" xml:space="preserve"><value>Scan a barcode or type a product name</value></data>
+  <data name="Till.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Till.Stock" xml:space="preserve"><value>{0} in stock</value></data>
+  <data name="Till.Unknown" xml:space="preserve"><value>No product matches {0}</value></data>
+  <data name="Till.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Till.Sell" xml:space="preserve"><value>Complete sale</value></data>
+  <data name="Till.Student" xml:space="preserve"><value>Student (optional): code or name</value></data>
+  <data name="Till.NoStudent" xml:space="preserve"><value>No student matches</value></data>
+  <data name="Till.ManyStudents" xml:space="preserve"><value>More than one student matches; type the code</value></data>
+  <data name="Till.OnAccount" xml:space="preserve"><value>Charge to the student's account</value></data>
+  <data name="Till.AccountNeedsStudent" xml:space="preserve"><value>Choose the student first</value></data>
+  <data name="Till.Sold" xml:space="preserve"><value>Sold. Receipt {0}, {1}</value></data>
+  <data name="Till.SoldOnAccount" xml:space="preserve"><value>{0} was added to the student's account</value></data>
+  <data name="Till.PrintFailed" xml:space="preserve"><value>Sold, but receipt {0} did not print</value></data>
+  <data name="Till.NoAnswer" xml:space="preserve"><value>The connection was lost. Press Complete sale again; it will not be counted twice.</value></data>
+  <data name="Till.Card" xml:space="preserve"><value>Scan the student's card</value></data>
+  <data name="Till.Wallet" xml:space="preserve"><value>Balance {0}</value></data>
+  <data name="Till.WalletLimited" xml:space="preserve"><value>Balance {0} · left of today's limit {1}</value></data>
+  <data name="Till.Allergies" xml:space="preserve"><value>Allergic to: {0}</value></data>
+  <data name="Till.Charged" xml:space="preserve"><value>Charged {0} to {1}. Balance {2}</value></data>
+  <data name="Till.CancelReason" xml:space="preserve"><value>Why the last sale is cancelled</value></data>
+  <data name="Till.Cancel" xml:space="preserve"><value>Cancel the last sale</value></data>
+  <data name="Till.Cancelled" xml:space="preserve"><value>The sale was cancelled and the goods are back in stock</value></data>
+  <data name="Error.out-of-stock" xml:space="preserve"><value>There is not enough stock</value></data>
+  <data name="Error.price-changed" xml:space="preserve"><value>The price has changed; check the total, then complete the sale</value></data>
+  <data name="Error.insufficient-balance" xml:space="preserve"><value>The balance is not enough</value></data>
+  <data name="Error.daily-limit" xml:space="preserve"><value>This is over the daily limit set by the family</value></data>
+  <data name="Error.allergy-block" xml:space="preserve"><value>The student is allergic to this product</value></data>
+  <data name="Error.product-blocked" xml:space="preserve"><value>The family does not allow this product</value></data>
+  <data name="Error.sale-paid" xml:space="preserve"><value>The invoice was paid; refund the payment instead</value></data>
+  <data name="Error.already-voided" xml:space="preserve"><value>This sale was already cancelled</value></data>
+  <data name="Error.feature-disabled" xml:space="preserve"><value>This service is not switched on</value></data>
+  <data name="Error.sale-in-progress" xml:space="preserve"><value>This sale is being recorded; try again in a moment</value></data>
+</root>

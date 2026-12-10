@@ -1,0 +1,47 @@
+name: white-label
+# Builds the store bundle of each institution's own app (mobile/brands/*.properties), or of one chosen by name.
+on:
+  workflow_dispatch:
+    inputs:
+      brand: { description: "Brand file name without .properties (empty: all)", required: false, type: string }
+  pull_request: { paths: ["mobile/brands/**", "mobile/androidApp/**", ".github/workflows/white-label.yml"] }
+permissions: { contents: read }
+jobs:
+  brands:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.list.outputs.list }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env: { ONE: "${{ inputs.brand }}" }
+        run: |
+          cd mobile/brands
+          if [ -n "$ONE" ]; then test -f "$ONE.properties"; names="$ONE"; else names=$(ls *.properties | sed 's/\.properties$//'); fi
+          echo "list=$(printf '%s\n' $names | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  android:
+    needs: brands
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { brand: "${{ fromJson(needs.brands.outputs.list) }}" } }
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the bundle
+        env:
+          BRAND: "${{ matrix.brand }}"
+          KEYSTORE: "${{ secrets.ANDROID_KEYSTORE_BASE64 }}"
+          ANDROID_KEYSTORE_PASSWORD: "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
+          ANDROID_KEY_ALIAS: "${{ secrets.ANDROID_KEY_ALIAS }}"
+          ANDROID_KEY_PASSWORD: "${{ secrets.ANDROID_KEY_PASSWORD }}"
+          VERSION_CODE: "${{ github.run_number }}"
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          fi
+          ./gradlew ":androidApp:bundle${BRAND^}Release"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.brand }}", path: "mobile/androidApp/build/outputs/bundle/**/*.aab", if-no-files-found: error }

@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.StudentsView"
+             x:DataType="vm:StudentsViewModel">
+  <Grid ColumnDefinitions="2*,3*" Margin="20">
+    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Search]}" Command="{Binding SearchCommand}" IsDefault="True" />
+        <TextBox Text="{Binding Query}" PlaceholderText="{Binding L[SearchHint]}" />
+      </DockPanel>
+      <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <ListBox ItemsSource="{Binding Results}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="vm:StudentRow">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Classes="muted" FlowDirection="LeftToRight" Text="{Binding Code}" />
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                  <TextBlock Classes="error" Text="⚕" IsVisible="{Binding MedicalAlert}" />
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{Binding ClassName}" />
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Border Classes="card" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{Binding DetailName}" />
+            <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding DetailFacts}" />
+            <TextBlock FontWeight="SemiBold" Text="{Binding L[Guardians]}" />
+            <ItemsControl ItemsSource="{Binding Guardians}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:GuardianRow">
+                  <DockPanel Margin="0,2">
+                    <TextBlock DockPanel.Dock="Right" FlowDirection="LeftToRight" Text="{Binding Phone}" />
+                    <TextBlock><Run Text="{Binding Name}" /><Run Text=" · " /><Run Text="{Binding Relation}" /></TextBlock>
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Content="{Binding L[PrintCard]}" Command="{Binding PrintCardCommand}" IsEnabled="{Binding !Busy}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

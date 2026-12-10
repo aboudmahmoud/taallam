@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             x:Class="Taallam.Desktop.Views.TillView"
+             x:DataType="vm:TillViewModel"
+             x:Name="Root">
+  <Grid ColumnDefinitions="3*,2*" Margin="20">
+    <DockPanel Grid.Column="0" Margin="0,0,16,0">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Till.Add]}" Command="{Binding AddScannedCommand}" />
+        <TextBox Text="{Binding Scan}" PlaceholderText="{Binding L[Till.Scan]}">
+          <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding AddScannedCommand}" /></TextBox.KeyBindings>
+        </TextBox>
+      </DockPanel>
+      <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Products}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:ProductRow">
+              <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,2"
+                      Command="{Binding #Root.((vm:TillViewModel)DataContext).AddProductCommand}" CommandParameter="{Binding}">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold" Text="{Binding Price}" />
+                  <StackPanel><TextBlock Text="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding Stock}" /></StackPanel>
+                </DockPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="error" FontSize="18" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Classes="h2" TextWrapping="Wrap" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <StackPanel Spacing="8" IsVisible="{Binding IsCanteen}">
+          <TextBox Text="{Binding Card}" FlowDirection="LeftToRight" PlaceholderText="{Binding L[Till.Card]}">
+            <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding ReadCardCommand}" /></TextBox.KeyBindings>
+          </TextBox>
+          <Border Classes="card" IsVisible="{Binding Wallet, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="h2" Text="{Binding WalletName}" />
+              <TextBlock TextWrapping="Wrap" Text="{Binding WalletText}" />
+              <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding AllergyText}" IsVisible="{Binding AllergyText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Lines}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:TillLine">
+              <DockPanel Margin="0,2">
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="−" AutomationProperties.Name="{Binding Name}"
+                        Command="{Binding #Root.((vm:TillViewModel)DataContext).TakeOneCommand}" CommandParameter="{Binding}" />
+                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding Total}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap"><Run Text="{Binding Quantity}" /><Run Text=" × " /><Run Text="{Binding Name}" /></TextBlock>
+              </DockPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Classes="h2" Text="{Binding TotalText}" />
+          <TextBlock Classes="h2" Text="{Binding L[Till.Total]}" />
+        </DockPanel>
+        <StackPanel Spacing="8" IsVisible="{Binding IsStore}">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{Binding L[Search]}" Command="{Binding FindStudentCommand}" />
+            <TextBox Text="{Binding StudentQuery}" PlaceholderText="{Binding L[Till.Student]}">
+              <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding FindStudentCommand}" /></TextBox.KeyBindings>
+            </TextBox>
+          </DockPanel>
+          <TextBlock Text="{Binding StudentName}" IsVisible="{Binding Student, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <CheckBox Content="{Binding L[Till.OnAccount]}" IsChecked="{Binding OnAccount}" />
+          <ComboBox ItemsSource="{Binding MethodLabels}" SelectedIndex="{Binding MethodIndex}" IsVisible="{Binding !OnAccount}" HorizontalAlignment="Stretch" />
+          <TextBox Text="{Binding Reference}" FlowDirection="LeftToRight" PlaceholderText="{Binding L[Cashier.Reference]}" IsVisible="{Binding NeedsReference}" />
+        </StackPanel>
+        <Button Classes="primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="{Binding L[Till.Sell]}" Command="{Binding SellCommand}" />
+        <StackPanel Spacing="8" IsVisible="{Binding LastSale, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBox Text="{Binding CancelReason}" PlaceholderText="{Binding L[Till.CancelReason]}" />
+          <Button Content="{Binding L[Till.Cancel]}" Command="{Binding CancelSaleCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

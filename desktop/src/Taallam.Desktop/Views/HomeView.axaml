@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Taallam.Desktop.Core.ViewModels"
+             xmlns:views="using:Taallam.Desktop.Views"
+             x:Class="Taallam.Desktop.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="20,10" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{Binding L[Logout]}" Command="{Binding LogoutCommand}" />
+        <StackPanel>
+          <TextBlock Classes="h2" Text="{Binding Institution}" />
+          <TextBlock Classes="muted" Text="{Binding InstitutionType}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <TabControl Padding="0">
+      <TabItem Header="{Binding L[Tab.Home]}">
+    <ScrollViewer>
+      <StackPanel MaxWidth="900" Margin="20" Spacing="16">
+        <TextBlock Classes="h1" Text="{Binding Welcome}" />
+        <TextBlock Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{Binding L[ActiveRole]}" />
+            <TextBlock IsVisible="{Binding !HasRole}" Classes="muted" TextWrapping="Wrap" Text="{Binding L[NoRole]}" />
+            <TextBlock IsVisible="{Binding HasRole}" Text="{Binding RoleSummary}" />
+            <StackPanel IsVisible="{Binding CanSwitchRole}" Spacing="6">
+              <TextBlock Text="{Binding L[SwitchRole]}" />
+              <ComboBox ItemsSource="{Binding Contexts}" SelectedItem="{Binding SelectedContext}" MinWidth="260">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="vm:ContextItem"><TextBlock Text="{Binding Label}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{Binding L[Sessions]}" />
+            <ItemsControl ItemsSource="{Binding Sessions}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:SessionItem">
+                  <DockPanel Margin="0,6">
+                    <Button DockPanel.Dock="Right" IsVisible="{Binding CanRevoke}"
+                            Content="{Binding $parent[UserControl].((vm:HomeViewModel)DataContext).L[SignOutDevice]}"
+                            Command="{Binding RevokeCommand}" CommandParameter="{Binding}" />
+                    <StackPanel>
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
+                      <TextBlock Classes="muted" Text="{Binding LastSeen}" />
+                    </StackPanel>
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Students]}" IsVisible="{Binding Students, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Students}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:StudentsViewModel"><views:StudentsView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Admissions]}" IsVisible="{Binding Admissions, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Admissions}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:AdmissionsViewModel"><views:AdmissionsView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Gate]}" IsVisible="{Binding Gate, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Gate}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:GateKioskViewModel"><views:GateKioskView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Pickup]}" IsVisible="{Binding Pickup, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Pickup}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:PickupViewModel"><views:PickupView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Tutoring]}" IsVisible="{Binding Tutoring, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Tutoring}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:TutoringDeskViewModel"><views:TutoringDeskView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Cashier]}" IsSelected="{Binding CashierOpen, Mode=TwoWay}" IsVisible="{Binding Cashier, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Cashier}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:CashierViewModel"><views:CashierView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Store]}" IsVisible="{Binding Store, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Store}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:TillViewModel"><views:TillView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Canteen]}" IsVisible="{Binding Canteen, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Canteen}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:TillViewModel"><views:TillView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Staff]}" IsVisible="{Binding StaffAttendance, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding StaffAttendance}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:StaffAttendanceViewModel"><views:StaffAttendanceView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.ExamPrinting]}" IsVisible="{Binding ExamPrinting, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding ExamPrinting}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:ExamPrintingViewModel"><views:ExamPrintingView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.Grades]}" IsVisible="{Binding Grades, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding Grades}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:GradeEntryViewModel"><views:GradeEntryView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+      <TabItem Header="{Binding L[Tab.ReportCards]}" IsVisible="{Binding ReportCards, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding ReportCards}">
+          <ContentControl.DataTemplates><DataTemplate DataType="vm:ReportCardsViewModel"><views:ReportCardsView /></DataTemplate></ContentControl.DataTemplates>
+        </ContentControl>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>
