@@ -71,6 +71,46 @@ paths:
               schema: { $ref: '#/components/schemas/OtpChallenge' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/auth/phone/request:
+    post:
+      tags: [auth]
+      operationId: requestPhoneCode
+      summary: Send a code to a phone before the institution is known (ADR-0025). The answer is the same for a number nobody has.
+      security: []
+      x-permission: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PhoneCodeRequest' }
+      responses:
+        '202':
+          description: Challenge created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OtpChallenge' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/auth/phone/accounts:
+    post:
+      tags: [auth]
+      operationId: listPhoneAccounts
+      summary: The accounts of a proven phone, over every institution. One of them is then opened with the phone grant.
+      security: []
+      x-permission: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PhoneAccountsRequest' }
+      responses:
+        '200':
+          description: The accounts; empty when the number has none this app serves
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhoneAccounts' }
+        '401': { $ref: '#/components/responses/Problem' }
+        default: { $ref: '#/components/responses/Problem' }
   /api/v1/public/sign-in-mode:
     get:
       tags: [auth]
@@ -89,7 +129,7 @@ paths:
     post:
       tags: [auth]
       operationId: issueToken
-      summary: Issue tokens (ADR-0013). grantType password | otp | refresh_token, or quick in the stage mode (ADR-0024).
+      summary: Issue tokens (ADR-0013). grantType password | otp | refresh_token | phone, or quick in the stage mode (ADR-0024).
       security: []
       x-permission: public
       requestBody:
@@ -7857,6 +7897,25 @@ components:
       properties:
         mode: { type: string, enum: [STAGE, BETA, PRODUCTION] }
         accounts: { type: array, items: { $ref: '#/components/schemas/QuickAccount' }, description: 'Empty outside the stage mode' }
+    Audience: { type: string, enum: [STUDENT, PARENT], description: "Whose app signs in; the session starts in that role" }
+    PhoneCodeRequest:
+      type: object
+      required: [phone]
+      properties:
+        phone: { type: string, description: E.164 }
+        locale: { $ref: '#/components/schemas/Locale' }
+    PhoneAccountsRequest:
+      type: object
+      required: [challengeId, code]
+      properties:
+        challengeId: { $ref: '#/components/schemas/Id' }
+        code: { type: string }
+        audience: { $ref: '#/components/schemas/Audience' }
+    PhoneAccounts:
+      type: object
+      required: [accounts]
+      properties:
+        accounts: { type: array, items: { $ref: '#/components/schemas/QuickAccount' } }
     QuickAccount:
       type: object
       required: [tenantCode, tenantName, userId, displayName, roleKey, roleName]
@@ -7871,15 +7930,16 @@ components:
       type: object
       required: [grantType, tenantCode]
       properties:
-        grantType: { type: string, enum: [password, otp, refresh_token, quick] }
+        grantType: { type: string, enum: [password, otp, refresh_token, phone, quick] }
         tenantCode: { type: string }
         login: { type: string, description: "password grant: E.164 phone, email or login code" }
         password: { type: string, format: password }
         totpCode: { type: string, description: "password grant, when MFA is enabled" }
         challengeId: { $ref: '#/components/schemas/Id' }
-        code: { type: string, description: "otp grant: the 6-digit code" }
+        code: { type: string, description: "otp and phone grants: the 6-digit code" }
         refreshToken: { type: string }
-        userId: { allOf: [{ $ref: '#/components/schemas/Id' }], description: 'quick grant: the demonstration account' }
+        userId: { allOf: [{ $ref: '#/components/schemas/Id' }], description: 'phone and quick grants: the account' }
+        audience: { $ref: '#/components/schemas/Audience' }
         deviceId: { type: string }
         deviceName: { type: string }
     TokenResponse:

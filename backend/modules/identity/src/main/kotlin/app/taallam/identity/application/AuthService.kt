@@ -194,6 +194,25 @@ open class AuthService(
         }
     }
 
+    /** The account as a choice on the sign-in screen, or null when it is closed or has no role [audience]'s app serves. */
+    open fun accountIn(tenantId: UUID, userId: UUID, audience: Audience?): QuickAccount? = inTenantId(tenantId) {
+        val tenant = tenancy.tenantInfo(tenantId) ?: return@inTenantId null
+        val user = users.findById(userId).orElse(null)?.takeIf { it.deletedAt == null && !isBlocked(it, clock.instant()) } ?: return@inTenantId null
+        val role = defaultAssignment(user.id, audience)?.let { roles.findById(it.roleId).orElse(null) } ?: return@inTenantId null
+        QuickAccount(tenant.code, tenant.name, user.id, user.displayName, role.key, role.name)
+    }
+
+    /** Signs in a user whose phone [PhoneSignIn] has just proven, in the role [audience]'s app is for. */
+    open fun loginProven(tenantCode: String, userId: UUID, audience: Audience?, device: DeviceInfo): TokenPair = inTenant(tenantCode) { tenantId ->
+        val now = clock.instant()
+        val user = users.findById(userId).orElse(null)?.takeIf { it.deletedAt == null } ?: throw AuthenticationFailed()
+        if (isBlocked(user, now)) throw AuthenticationFailed("account-locked", "Account is locked; try again later")
+        if (audience != null && defaultAssignment(user.id, audience) == null) throw AuthenticationFailed()
+        user.registerSuccessfulLogin(now)
+        users.save(user)
+        startSession(tenantId, user, device, listOf("otp"), now, audience)
+    }
+
     /** Verifies and consumes a code. Must run inside a tenant transaction (see [verifyOtpIn] for callers outside one). */
     open fun verifyOtp(challengeId: UUID, code: String, purpose: OtpPurpose): String {
         val now = clock.instant()
@@ -304,8 +323,8 @@ open class AuthService(
         audit.record("auth.password-changed", "User", user.id)
     }
 
-    private fun startSession(tenantId: UUID, user: UserAccount, device: DeviceInfo, amr: List<String>, now: Instant): TokenPair {
-        val assignment = defaultAssignment(user.id)
+    private fun startSession(tenantId: UUID, user: UserAccount, device: DeviceInfo, amr: List<String>, now: Instant, audience: Audience? = null): TokenPair {
+        val assignment = defaultAssignment(user.id, audience)
         val session = sessions.save(UserSession(user.id, device.deviceId, device.deviceName, device.ip, assignment?.id, now.plus(refreshTtl)))
         audit.record("auth.login", "User", user.id, after = mapOf("amr" to amr, "device" to device.deviceName))
         val pair = issuePair(tenantId, user, session, Ids.newId(), amr, now)
@@ -325,13 +344,13 @@ open class AuthService(
         return TokenPair(access.value, refresh, access.expiresInSeconds, activeAssignmentId = session.activeAssignmentId)
     }
 
-    private fun defaultAssignment(userId: UUID): RoleAssignment? {
+    private fun defaultAssignment(userId: UUID, audience: Audience? = null): RoleAssignment? {
         val today = LocalDate.now(clock)
         val active = assignments.findAllByUserIdAndDeletedAtIsNull(userId).filter { it.isActiveOn(today) }
         if (active.isEmpty()) return null
         val priority = listOf("owner", "branch-manager", "supervisor", "accountant", "registrar", "teacher", "parent", "student", "external-learner")
         val roleKeys = roles.findAllById(active.map { it.roleId }).associate { it.id to it.key }
-        return active.minBy { priority.indexOf(roleKeys[it.roleId]).let { i -> if (i < 0) priority.size else i } }
+        return active.filter { audience == null || roleKeys[it.roleId] in audience.roleKeys }.minByOrNull { priority.indexOf(roleKeys[it.roleId]).let { i -> if (i < 0) priority.size else i } }
     }
 
     companion object {

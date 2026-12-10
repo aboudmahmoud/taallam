@@ -6,6 +6,7 @@ import app.taallam.identity.application.IdentityService
 import app.taallam.identity.OtpSender
 import app.taallam.identity.ScopeDataProvider
 import app.taallam.identity.application.TenantProvisioningListener
+import app.taallam.identity.application.PhoneSignIn
 import app.taallam.identity.application.StudentActivity
 import app.taallam.identity.application.TokenService
 import app.taallam.platform.RunMode
@@ -68,6 +69,10 @@ class IdentityConfig {
         tenancy, users, roles, assignments, sessions, refresh, otps, encoder, tokens,
         otpSender, audit, encryptor, clock, tx, activity, mode, stageTenants,
     )
+
+    @Bean
+    fun phoneSignIn(auth: AuthService, tenancy: TenancyApi, jdbc: JdbcTemplate, tx: TenantTransactions, sender: OtpSender, clock: Clock, mode: RunMode) =
+        PhoneSignIn(auth, tenancy, jdbc, tx, sender, clock, mode)
 
     @Bean
     fun studentActivity(jdbc: JdbcTemplate, outbox: OutboxWriter, tenancy: TenancyApi) = StudentActivity(jdbc, outbox, tenancy)

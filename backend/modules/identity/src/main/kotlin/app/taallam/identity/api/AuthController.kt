@@ -1,9 +1,11 @@
 package app.taallam.identity.api
 
+import app.taallam.identity.application.Audience
 import app.taallam.identity.application.AuthService
 import app.taallam.identity.application.DeviceInfo
 import app.taallam.identity.application.IdentityService
 import app.taallam.identity.application.OtpIssued
+import app.taallam.identity.application.PhoneSignIn
 import app.taallam.identity.application.QuickAccount
 import app.taallam.identity.application.TokenPair
 import app.taallam.identity.application.TokenService
@@ -36,9 +38,15 @@ data class OtpRequestBody(
     val locale: String = "ar",
 )
 
-/** Token request (ADR-0013). grantType: password | otp | refresh_token, and quick in the stage mode (ADR-0024). */
+data class PhoneCodeBody(@field:NotBlank val phone: String, val locale: String = "ar")
+
+data class PhoneAccountsBody(val challengeId: UUID, @field:NotBlank val code: String, val audience: Audience? = null)
+
+data class PhoneAccounts(val accounts: List<QuickAccount>)
+
+/** Token request (ADR-0013). grantType: password | otp | refresh_token, phone (ADR-0025), and quick in the stage mode (ADR-0024). */
 data class TokenRequest(
-    @field:NotBlank @field:Pattern(regexp = "password|otp|refresh_token|quick") val grantType: String,
+    @field:NotBlank @field:Pattern(regexp = "password|otp|refresh_token|phone|quick") val grantType: String,
     @field:NotBlank val tenantCode: String,
     val login: String? = null,
     val password: String? = null,
@@ -47,6 +55,7 @@ data class TokenRequest(
     val code: String? = null,
     val refreshToken: String? = null,
     val userId: UUID? = null,
+    val audience: Audience? = null,
     val deviceId: String? = null,
     val deviceName: String? = null,
 )
@@ -81,6 +90,7 @@ class AuthController(
     private val tenancy: TenancyApi,
     private val tokens: TokenService,
     private val mode: RunMode,
+    private val phones: PhoneSignIn,
 ) {
     @GetMapping("/api/v1/public/sign-in-mode")
     @RequiresPermission(RequiresPermission.PUBLIC)
@@ -91,6 +101,15 @@ class AuthController(
     @RequiresPermission(RequiresPermission.PUBLIC)
     fun requestOtp(@Valid @RequestBody body: OtpRequestBody): OtpIssued = auth.requestOtp(body.tenantCode, body.destination, body.purpose, body.locale)
 
+    @PostMapping("/api/v1/auth/phone/request")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @RequiresPermission(RequiresPermission.PUBLIC)
+    fun requestPhoneCode(@Valid @RequestBody body: PhoneCodeBody): OtpIssued = phones.requestCode(body.phone, body.locale)
+
+    @PostMapping("/api/v1/auth/phone/accounts")
+    @RequiresPermission(RequiresPermission.PUBLIC)
+    fun phoneAccounts(@Valid @RequestBody body: PhoneAccountsBody) = PhoneAccounts(phones.accounts(body.challengeId, body.code, body.audience))
+
     @PostMapping("/api/v1/auth/token")
     @RequiresPermission(RequiresPermission.PUBLIC)
     fun token(@Valid @RequestBody body: TokenRequest, request: HttpServletRequest): TokenPair {
@@ -98,6 +117,10 @@ class AuthController(
         return when (body.grantType) {
             "password" -> auth.loginWithPassword(body.tenantCode, requireNotNull(body.login) { "login is required" }, requireNotNull(body.password) { "password is required" }, body.totpCode, device)
             "otp" -> auth.loginWithOtp(body.tenantCode, requireNotNull(body.challengeId) { "challengeId is required" }, requireNotNull(body.code) { "code is required" }, device)
+            "phone" -> phones.signIn(
+                requireNotNull(body.challengeId) { "challengeId is required" }, requireNotNull(body.code) { "code is required" },
+                body.tenantCode, requireNotNull(body.userId) { "userId is required" }, body.audience, device,
+            )
             "quick" -> auth.loginQuick(body.tenantCode, requireNotNull(body.userId) { "userId is required" }, device)
             else -> auth.refresh(body.tenantCode, requireNotNull(body.refreshToken) { "refreshToken is required" })
         }
