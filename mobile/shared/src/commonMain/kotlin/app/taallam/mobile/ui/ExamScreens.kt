@@ -98,12 +98,13 @@ import app.taallam.mobile.resources.appeal_status_REMARKED
 import app.taallam.mobile.resources.appeal_status_SUBMITTED
 import app.taallam.mobile.resources.appeal_status_UNDER_REVIEW
 import app.taallam.mobile.resources.appeal_status_WITHDRAWN
+import app.taallam.mobile.resources.exam_paper_download
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-private fun attemptText(status: String?): StringResource = when (status) {
+internal fun attemptText(status: String?): StringResource = when (status) {
     "IN_PROGRESS" -> Res.string.attempt_IN_PROGRESS
     "SUBMITTED" -> Res.string.attempt_SUBMITTED
     "AUTO_SUBMITTED" -> Res.string.attempt_AUTO_SUBMITTED
@@ -132,7 +133,7 @@ private fun num(v: Double): String = if (v == v.toLong().toDouble()) v.toLong().
 
 /** Online exams for a student: the list, then the player (M14). */
 @Composable
-fun ExamsScreen(store: ExamStore, onBack: () -> Unit) {
+fun ExamsScreen(store: ExamStore, timeZone: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(ExamIntent.Load) }
     val language = Locale.current.language
@@ -149,7 +150,7 @@ fun ExamsScreen(store: ExamStore, onBack: () -> Unit) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(s.title?.resolve(language).orEmpty(), style = MaterialTheme.typography.titleSmall)
-                            Text("${s.windowStart.replace('T', ' ').take(16)} – ${s.windowEnd.replace('T', ' ').take(16)}", style = MaterialTheme.typography.bodySmall)
+                            Text("${schoolTime(s.windowStart, timeZone)} – ${schoolTime(s.windowEnd, timeZone)}", style = MaterialTheme.typography.bodySmall)
                             Text(stringResource(Res.string.exam_minutes, s.durationMinutes ?: 0), style = MaterialTheme.typography.bodySmall)
                             AssistChip(onClick = {}, label = { Text(stringResource(attemptText(s.myAttemptStatus))) })
                             when {
@@ -304,6 +305,12 @@ fun ResultsScreen(store: ResultsStore, canAppeal: Boolean, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(ResultsIntent.Load) }
     val language = Locale.current.language
+    val savePdf = rememberPdfSaver()
+    LaunchedEffect(state.paper) {
+        val pdf = state.paper ?: return@LaunchedEffect
+        savePdf?.invoke("exam-result.pdf", pdf)
+        store.dispatch(ResultsIntent.PaperOpened)
+    }
     ScreenColumn(stringResource(Res.string.results_title), onBack = onBack) {
         state.error?.let { Text(stringResource(errorText(it)), color = MaterialTheme.colorScheme.error) }
         if (state.loading && state.results.isEmpty()) Text(stringResource(Res.string.loading))
@@ -316,6 +323,12 @@ fun ResultsScreen(store: ResultsStore, canAppeal: Boolean, onBack: () -> Unit) {
                     r.letter?.let { Text(it) } ?: r.passed?.let { Text(stringResource(if (it) Res.string.result_passed else Res.string.result_failed)) }
                     r.classRank?.let { Text(stringResource(Res.string.rank_of, it, r.classSize), style = MaterialTheme.typography.bodySmall) }
                     r.classAverage?.let { Text(stringResource(Res.string.class_average, num(it) + "%"), style = MaterialTheme.typography.bodySmall) }
+                    if (savePdf != null && r.periodKind == "EXAM" && r.periodRef != null) {
+                        TextButton(onClick = { store.dispatch(ResultsIntent.Paper(r)) }, enabled = state.fetching == null) {
+                            LineIcon(IconPaths.Download, null, Modifier.padding(end = 8.dp), size = 18.dp)
+                            Text(stringResource(Res.string.exam_paper_download))
+                        }
+                    }
                     if (canAppeal && r.periodKind == "EXAM" && r.periodRef != null) {
                         TextButton(onClick = { store.dispatch(ResultsIntent.OpenAppeal(r)) }) { Text(stringResource(Res.string.appeal_file)) }
                     }

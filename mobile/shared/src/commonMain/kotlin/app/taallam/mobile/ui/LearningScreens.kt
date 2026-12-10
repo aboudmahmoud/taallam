@@ -214,14 +214,11 @@ private fun mineText(s: String?): StringResource = when (s) {
     else -> Res.string.mine_NOT_SUBMITTED
 }
 
-/** "2026-12-10T14:00:00Z" → "2026-12-10 14:00" (the server already sends school-local deadlines as instants). */
-private fun shortTime(iso: String): String = iso.replace('T', ' ').take(16)
-
 private fun marks(v: Double): String = if (v == v.toLong().toDouble()) v.toLong().toString() else v.toString()
 
 /** A learner's homework: the list, the task and handing in text and photos (R7.2). */
 @Composable
-fun HomeworkScreen(store: HomeworkStore, onBack: () -> Unit) {
+fun HomeworkScreen(store: HomeworkStore, timeZone: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(HomeworkIntent.Load) }
     val language = Locale.current.language
@@ -236,7 +233,7 @@ fun HomeworkScreen(store: HomeworkStore, onBack: () -> Unit) {
                 Card(Modifier.fillMaxWidth().clickable(role = Role.Button) { store.dispatch(HomeworkIntent.Open(h.id)) }) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(h.title.resolve(language), style = MaterialTheme.typography.titleSmall)
-                        Text(stringResource(Res.string.due_at, shortTime(h.dueAt)), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(Res.string.due_at, schoolTime(h.dueAt, timeZone)), style = MaterialTheme.typography.bodySmall)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             AssistChip(onClick = {}, label = { Text(stringResource(homeworkStatusText(h.status))) })
                             AssistChip(onClick = {}, label = { Text(stringResource(mineText(h.mySubmissionStatus))) })
@@ -245,7 +242,7 @@ fun HomeworkScreen(store: HomeworkStore, onBack: () -> Unit) {
                 }
             }
         } else {
-            Text(stringResource(Res.string.due_at, shortTime(open.dueAt)))
+            Text(stringResource(Res.string.due_at, schoolTime(open.dueAt, timeZone)))
             if (open.latePolicy == "REJECT") Text(stringResource(Res.string.late_rule_reject), style = MaterialTheme.typography.bodySmall)
             RichDocView(open.body, emptyMap(), Modifier.fillMaxWidth())
             open.attachments.orEmpty().takeIf { it.isNotEmpty() }?.let { files ->

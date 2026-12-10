@@ -1,3 +1,4 @@
+import com.android.build.api.variant.BuildConfigField
 import java.util.Properties
 
 plugins {
@@ -8,7 +9,8 @@ plugins {
 /**
  * White-label builds (Q10): every brands/<name>.properties is a product flavour with its own application id, name,
  * institution and colour. An icon or other resources go in src/<name>/res. "taallam" is the platform's own app, which
- * asks for the institution's code. Build one with :androidApp:bundle<Name>Release.
+ * asks for the institution's code. Build one with
+ * :androidApp:bundle<Name>AllRelease, or StudentRelease or ParentRelease for its app for students or parents.
  */
 val brands = rootDir.resolve("brands").listFiles { f -> f.extension == "properties" }.orEmpty().sortedBy { it.name }.associate { file ->
     val name = file.nameWithoutExtension
@@ -39,12 +41,11 @@ android {
         compose = true
         buildConfig = true
     }
-    flavorDimensions += "brand"
+    flavorDimensions += listOf("brand", "audience")
     productFlavors {
         create("taallam") {
             dimension = "brand"
             isDefault = true
-            manifestPlaceholders["appLabel"] = "@string/app_label"
             buildConfigField("String", "TENANT_CODE", "null")
             buildConfigField("String", "PRIMARY_COLOR", "null")
         }
@@ -52,10 +53,24 @@ android {
             create(name) {
                 dimension = "brand"
                 applicationId = b.getValue("applicationId")
-                manifestPlaceholders["appLabel"] = b.getValue("appName")
                 buildConfigField("String", "TENANT_CODE", "\"${b.getValue("tenantCode")}\"")
                 buildConfigField("String", "PRIMARY_COLOR", "\"${b.getValue("primaryColor")}\"")
             }
+        }
+    }
+    // Who the app is for (ADR-0025): the student and parent apps sign in by phone alone, with no institution to choose.
+    productFlavors {
+        create("all") {
+            dimension = "audience"
+            isDefault = true
+        }
+        create("student") {
+            dimension = "audience"
+            applicationIdSuffix = ".student"
+        }
+        create("parent") {
+            dimension = "audience"
+            applicationIdSuffix = ".parent"
         }
     }
     // The signing key is given to the build by CI secrets; without it, release bundles are unsigned.
@@ -72,6 +87,21 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val flavors = variant.productFlavors.toMap()
+        val audience = flavors.getValue("audience")
+        variant.buildConfigFields?.put("AUDIENCE", BuildConfigField("String", "\"${audience.uppercase()}\"", null))
+        val suffix = when (audience) {
+            "student" -> " · الطالب"
+            "parent" -> " · ولي الأمر"
+            else -> ""
+        }
+        val own = if (audience == "all") "@string/app_label" else "@string/app_label_$audience"
+        variant.manifestPlaceholders.put("appLabel", brands[flavors.getValue("brand")]?.let { it.getValue("appName") + suffix } ?: own)
     }
 }
 

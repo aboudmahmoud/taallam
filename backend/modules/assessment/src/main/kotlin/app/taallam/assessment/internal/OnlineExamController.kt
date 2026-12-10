@@ -40,6 +40,10 @@ class OnlineExamController(private val online: OnlineExamService) {
     @RequiresPermission("exams:attempt:take")
     fun mine() = online.mine()
 
+    @GetMapping("/students/{studentId}/exams")
+    @RequiresPermission("grading:result:view")
+    fun ofStudent(@PathVariable studentId: UUID) = online.ofStudent(studentId)
+
     @PostMapping("/sittings/{id}/attempts")
     @ResponseStatus(HttpStatus.CREATED)
     @RequiresPermission("exams:attempt:take")

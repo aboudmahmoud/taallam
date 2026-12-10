@@ -43,6 +43,6 @@ jobs:
             echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
             export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
           fi
-          ./gradlew ":androidApp:bundle${BRAND^}Release"
+          ./gradlew ":androidApp:bundle${BRAND^}AllRelease" ":androidApp:bundle${BRAND^}StudentRelease" ":androidApp:bundle${BRAND^}ParentRelease"
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.brand }}", path: "mobile/androidApp/build/outputs/bundle/**/*.aab", if-no-files-found: error }

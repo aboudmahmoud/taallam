@@ -27,11 +27,14 @@ data class HomeworkState(
     val submitting: Boolean = false,
     val submitted: Boolean = false,
     val error: String? = null,
+    /** A parent reads their child's homework; the student hands it in. */
+    val readOnly: Boolean = false,
 ) {
     /** Whether a (re)submission is possible now; the server enforces the same rules. */
     val canSubmit: Boolean
         get() {
             val h = open ?: return false
+            if (readOnly) return false
             if (h.status == "CLOSED") return false
             return when (h.mySubmissionStatus) {
                 null, "NOT_SUBMITTED", "RETURNED" -> true
@@ -57,8 +60,8 @@ sealed interface HomeworkIntent {
  * neither uploads twice nor submits twice.
  */
 @OptIn(ExperimentalUuidApi::class)
-class HomeworkStore(private val api: TaallamApi, private val scope: CoroutineScope) {
-    private val _state = MutableStateFlow(HomeworkState())
+class HomeworkStore(private val api: TaallamApi, private val scope: CoroutineScope, private val studentId: String? = null, readOnly: Boolean = false) {
+    private val _state = MutableStateFlow(HomeworkState(readOnly = readOnly))
     val state: StateFlow<HomeworkState> = _state
 
     private var attemptKey: String? = null
@@ -69,7 +72,7 @@ class HomeworkStore(private val api: TaallamApi, private val scope: CoroutineSco
             HomeworkIntent.Load -> {
                 _state.update { it.copy(loading = true, error = null) }
                 scope.launch {
-                    guard { _state.update { it.copy(items = api.homework().items) } }
+                    guard { _state.update { it.copy(items = api.homework(studentId = studentId).items) } }
                     _state.update { it.copy(loading = false) }
                 }
             }
@@ -78,7 +81,7 @@ class HomeworkStore(private val api: TaallamApi, private val scope: CoroutineSco
                 _state.update { it.copy(open = it.items.firstOrNull { h -> h.id == intent.id }, mine = null, text = "", files = emptyList(), submitted = false, error = null) }
                 guard {
                     val h = api.homeworkItem(intent.id)
-                    val mine = api.submissions(intent.id).firstOrNull()
+                    val mine = api.submissions(intent.id).firstOrNull { studentId == null || it.studentId == null || it.studentId == studentId }
                     _state.update { it.copy(open = h, mine = mine) }
                 }
             }

@@ -3198,6 +3198,22 @@ paths:
                 type: array
                 items: { $ref: '#/components/schemas/ExamSitting' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/students/{studentId}/exams:
+    get:
+      tags: [exams]
+      operationId: listStudentExams
+      summary: The online exams of the caller's child (or the caller), a week before they open until a week after they close
+      x-permission: grading:result:view
+      parameters: [{ name: studentId, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }]
+      responses:
+        '200':
+          description: Sittings, with whether the student has handed in
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ExamSitting' }
+        default: { $ref: '#/components/responses/Problem' }
   /api/v1/sittings/{id}/attempts:
     post:
       tags: [exams]

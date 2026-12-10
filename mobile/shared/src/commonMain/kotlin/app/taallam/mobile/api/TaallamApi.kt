@@ -45,6 +45,15 @@ class TaallamApi(
     suspend fun requestOtp(tenantCode: String, phone: String): OtpChallenge =
         read(http.post("api/v1/auth/otp/request") { lang(); json(OtpRequest(tenantCode, phone, locale = language())) })
 
+    suspend fun signInMode(): SignInMode = read(http.get("api/v1/public/sign-in-mode") { lang() })
+
+    /** Sends a code to a phone before the institution is known. */
+    suspend fun requestPhoneCode(phone: String): OtpChallenge = read(http.post("api/v1/auth/phone/request") { lang(); json(PhoneCodeRequest(phone, language())) })
+
+    /** The accounts of the phone just proven, in every institution, that [audience]'s app may open. */
+    suspend fun phoneAccounts(challengeId: String, code: String, audience: String): List<QuickAccount> =
+        read<PhoneAccounts>(http.post("api/v1/auth/phone/accounts") { lang(); json(PhoneAccountsRequest(challengeId, code, audience)) }).accounts
+
     suspend fun token(request: TokenRequest): TokenResponse = read(http.post("api/v1/auth/token") { lang(); json(request) })
 
     suspend fun me(): Me = authed { http.get("api/v1/auth/me") { it() } }
@@ -120,6 +129,15 @@ class TaallamApi(
         http.get("api/v1/coverage") { it(); parameter("classId", classId); parameter("subjectId", subjectId) }
     }
 
+    /** Everything on one student's calendar between two days (at most 62 apart). */
+    suspend fun studentCalendar(studentId: String, from: String, to: String): List<Occurrence> = authed {
+        http.get("api/v1/calendar/view") { it(); parameter("ownerType", "STUDENT"); parameter("ownerId", studentId); parameter("from", from); parameter("to", to) }
+    }
+
+    suspend fun attendanceSummary(studentId: String, from: String, to: String): AttendanceSummary? = authed<List<AttendanceSummary>> {
+        http.get("api/v1/attendance/summary") { it(); parameter("studentId", studentId); parameter("from", from); parameter("to", to) }
+    }.firstOrNull()
+
     /** Published lessons for a student or parent; a teacher's own and shared items. */
     suspend fun content(query: String? = null, limit: Int = 100): ContentPage = authed {
         http.get("api/v1/content") { it(); parameter("limit", limit); query?.takeIf { q -> q.isNotBlank() }?.let { q -> parameter("q", q) } }
@@ -134,8 +152,8 @@ class TaallamApi(
     /** Downloads a signed link (the signature authorizes it; no token is sent with it). */
     suspend fun download(url: String): ByteArray = read(http.get(url))
 
-    suspend fun homework(status: String? = null): HomeworkPage = authed {
-        http.get("api/v1/homework") { it(); parameter("limit", 100); status?.let { s -> parameter("status", s) } }
+    suspend fun homework(status: String? = null, studentId: String? = null): HomeworkPage = authed {
+        http.get("api/v1/homework") { it(); parameter("limit", 100); studentId?.let { s -> parameter("studentId", s) }; status?.let { s -> parameter("status", s) } }
     }
 
     suspend fun homeworkItem(id: String): Homework = authed { http.get("api/v1/homework/${id.encodeURLPathPart()}") { it() } }
@@ -151,6 +169,14 @@ class TaallamApi(
     // ── online exams (M14) ──
 
     suspend fun myExams(): List<ExamSitting> = authed { http.get("api/v1/me/exams") { it() } }
+
+    /** The online exams of a guardian's child (or of the caller): when, and whether they were handed in. */
+    suspend fun studentExams(studentId: String): List<ExamSitting> = authed { http.get("api/v1/students/${studentId.encodeURLPathPart()}/exams") { it() } }
+
+    /** A published exam's paper with the student's marks, as a PDF. */
+    suspend fun examPaper(assessmentId: String, studentId: String): ByteArray = authed {
+        http.get("api/v1/results/exams/${assessmentId.encodeURLPathPart()}/students/${studentId.encodeURLPathPart()}/paper") { it(); parameter("lang", language()) }
+    }
 
     /** Starts (or rejoins) the attempt on this device; the server refuses a second device while the first is active. */
     suspend fun startAttempt(sittingId: String, body: StartAttempt): AttemptPaper =
@@ -230,7 +256,13 @@ class TaallamApi(
     suspend fun fileInfo(id: String): FileInfo = authed { http.get("api/v1/files/${id.encodeURLPathPart()}") { it() } }
 
     /** A current access token for the live chat connection (refreshed when close to expiry). */
-    suspend fun liveToken(): String? = tokens.accessToken(refreshCall)
+    suspend fun liveToken(): String? = try {
+        tokens.accessToken(refreshCall)
+    } catch (_: ApiException) {
+        null
+    } catch (_: kotlinx.io.IOException) {
+        null
+    }
 
     // ── tutoring (M26) ──
 
@@ -368,7 +400,12 @@ class TaallamApi(
     }
 
     private val refreshCall: suspend (String, String) -> TokenResponse? = { tenant, rt ->
-        runCatching { token(TokenRequest("refresh_token", tenant, refreshToken = rt)) }.getOrNull()
+        // Only the server's refusal ends the session: without a connection the person stays signed in and sees the saved copies.
+        try {
+            token(TokenRequest("refresh_token", tenant, refreshToken = rt))
+        } catch (e: ApiException) {
+            if (e.status in 400..499 && e.status != 429) null else throw e
+        }
     }
 
     private suspend inline fun <reified T> authed(send: (HttpRequestBuilder.() -> Unit) -> HttpResponse): T {

@@ -23,6 +23,9 @@ data class ResultsState(
     val reason: String = "",
     val sending: Boolean = false,
     val filed: Appeal? = null,
+    /** A downloaded paper, waiting to be opened. */
+    val paper: ByteArray? = null,
+    val fetching: ComputedResult? = null,
     val error: String? = null,
 )
 
@@ -32,11 +35,13 @@ sealed interface ResultsIntent {
     data class Reason(val value: String) : ResultsIntent
     data object SendAppeal : ResultsIntent
     data object CloseAppeal : ResultsIntent
+    data class Paper(val result: ComputedResult) : ResultsIntent
+    data object PaperOpened : ResultsIntent
     data class Withdraw(val appealId: String) : ResultsIntent
 }
 
 /** Published results for a student or a parent's children (M16), and their appeals (M18). */
-class ResultsStore(private val api: TaallamApi, private val scope: CoroutineScope) {
+class ResultsStore(private val api: TaallamApi, private val scope: CoroutineScope, private val studentId: String? = null) {
     private val _state = MutableStateFlow(ResultsState())
     val state: StateFlow<ResultsState> = _state
 
@@ -46,9 +51,9 @@ class ResultsStore(private val api: TaallamApi, private val scope: CoroutineScop
                 _state.update { it.copy(loading = true, error = null) }
                 scope.launch {
                     guard {
-                        val results = api.results()
+                        val results = api.results(studentId)
                         val subjects = runCatching { api.subjects() }.getOrDefault(emptyList()).associate { it.id to it.name }
-                        val appeals = api.appeals().items
+                        val appeals = api.appeals().items.filter { studentId == null || it.studentId == null || it.studentId == studentId }
                         _state.update { it.copy(results = sorted(results), subjects = subjects, appeals = appeals) }
                     }
                     _state.update { it.copy(loading = false) }
@@ -57,6 +62,14 @@ class ResultsStore(private val api: TaallamApi, private val scope: CoroutineScop
             is ResultsIntent.OpenAppeal -> _state.update { it.copy(appealing = intent.result, reason = "", filed = null, error = null) }
             is ResultsIntent.Reason -> _state.update { it.copy(reason = intent.value) }
             ResultsIntent.CloseAppeal -> _state.update { it.copy(appealing = null, reason = "", filed = null) }
+            is ResultsIntent.Paper -> if (_state.value.fetching == null) {
+                _state.update { it.copy(fetching = intent.result, error = null) }
+                scope.launch {
+                    guard { val pdf = api.examPaper(intent.result.periodRef!!, intent.result.studentId); _state.update { it.copy(paper = pdf) } }
+                    _state.update { it.copy(fetching = null) }
+                }
+            }
+            ResultsIntent.PaperOpened -> _state.update { it.copy(paper = null) }
             ResultsIntent.SendAppeal -> scope.launch { send() }
             is ResultsIntent.Withdraw -> scope.launch {
                 guard {

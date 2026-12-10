@@ -55,7 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /** Complaints, suggestions and requests (R10.3): raise one, follow its status and SLA, comment, rate the resolution. */
 @Composable
-fun TicketsScreen(store: TicketsStore, me: String?, onBack: () -> Unit) {
+fun TicketsScreen(store: TicketsStore, me: String?, timeZone: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(TicketsIntent.Load) }
     var creating by remember { mutableStateOf(false) }
@@ -78,7 +78,7 @@ fun TicketsScreen(store: TicketsStore, me: String?, onBack: () -> Unit) {
                     AssistChip(onClick = {}, label = { Text(stringResource(kindText(open.kind))) })
                     if (open.overdue) AssistChip(onClick = {}, label = { Text(stringResource(Res.string.ticket_overdue)) })
                 }
-                Text(stringResource(Res.string.ticket_due, open.slaDueAt.take(10)), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(Res.string.ticket_due, schoolTime(open.slaDueAt, timeZone)), style = MaterialTheme.typography.bodySmall)
                 open.assigneeName?.let { Text(stringResource(Res.string.ticket_assignee, it), style = MaterialTheme.typography.bodySmall) }
                 open.satisfaction?.let { Text("★".repeat(it)) }
                 if (open.raisedBy == me && open.status == "RESOLVED") {
@@ -94,7 +94,7 @@ fun TicketsScreen(store: TicketsStore, me: String?, onBack: () -> Unit) {
                         Column(Modifier.padding(12.dp)) {
                             Text(c.authorName.orEmpty(), style = MaterialTheme.typography.labelMedium)
                             Text(c.body)
-                            Text(c.createdAt.replace('T', ' ').take(16), style = MaterialTheme.typography.labelSmall)
+                            Text(schoolTime(c.createdAt, timeZone), style = MaterialTheme.typography.labelSmall)
                         }
                     }
                 }

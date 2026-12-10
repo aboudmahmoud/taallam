@@ -69,6 +69,8 @@ import app.taallam.mobile.resources.error_drop_closed
 import app.taallam.mobile.resources.error_suspended
 import app.taallam.mobile.resources.error_already_registered
 import app.taallam.mobile.resources.error_too_many_codes
+import app.taallam.mobile.resources.error_no_parent_account
+import app.taallam.mobile.resources.error_no_student_account
 import app.taallam.mobile.resources.error_tenant_suspended
 import org.jetbrains.compose.resources.StringResource
 
@@ -133,6 +135,8 @@ fun errorText(code: String): StringResource = when (code) {
     "trip-ended" -> Res.string.error_trip_ended
     "top-up-part-paid" -> Res.string.error_top_up_part_paid
     "feature-disabled" -> Res.string.error_feature_disabled
+    "no-student-account" -> Res.string.error_no_student_account
+    "no-parent-account" -> Res.string.error_no_parent_account
     else -> Res.string.error_unknown
 }
 

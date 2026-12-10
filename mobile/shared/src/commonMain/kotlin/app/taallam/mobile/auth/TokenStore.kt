@@ -9,11 +9,19 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
+/** Where a device keeps the session between openings of the app: encrypted by the Android Keystore, or in the iOS Keychain. */
+interface SessionVault {
+    fun load(): String?
+
+    /** Null forgets it. */
+    fun save(value: String?)
+}
+
 /**
  * Session tokens (ADR-0013). Refresh is single-flight because refresh tokens are single-use and reuse revokes the session.
- * Tokens live in memory; persisting the refresh token in Android Keystore / iOS Keychain is a later task.
+ * The access token stays in memory; the refresh token is kept in [vault], so the person signs in once per device.
  */
-class TokenStore(private val clock: Clock = Clock.System) {
+class TokenStore(private val clock: Clock = Clock.System, private val vault: SessionVault? = null) {
     private val mutex = Mutex()
     private var accessToken: String? = null
     private var refreshToken: String? = null
@@ -25,17 +33,27 @@ class TokenStore(private val clock: Clock = Clock.System) {
 
     val signedIn: StateFlow<Boolean> = _signedIn
 
+    init {
+        vault?.load()?.split('\n')?.takeIf { it.size == 2 }?.let { (tenant, refresh) ->
+            tenantCode = tenant
+            refreshToken = refresh
+            _signedIn.value = true
+        }
+    }
+
     fun save(tenant: String, tokens: TokenResponse) {
         tenantCode = tenant
         accessToken = tokens.accessToken
         refreshToken = tokens.refreshToken
         expiresAt = clock.now() + (tokens.expiresIn - 30).seconds
+        vault?.save("$tenant\n${tokens.refreshToken}")
         _signedIn.value = true
     }
 
     fun clear() {
         accessToken = null
         refreshToken = null
+        vault?.save(null)
         _signedIn.value = false
     }
 

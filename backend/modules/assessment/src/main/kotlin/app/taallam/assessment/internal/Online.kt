@@ -307,8 +307,21 @@ class OnlineExamService(
 
     /** Sittings the calling student can see: their class's, from a week before the window until a week after it closes. */
     @Transactional(readOnly = true)
-    fun mine(): List<SittingDto> {
-        val student = callerStudent()
+    fun mine(): List<SittingDto> = visibleTo(callerStudent())
+
+    /** The same list for a guardian about their child: when the exams are and whether they were handed in, not the attempts themselves. */
+    @Transactional(readOnly = true)
+    fun ofStudent(studentId: UUID): List<SittingDto> {
+        val allowed = when (val scope = TaallamContext.require().scope) {
+            is AccessScope.Children -> studentId in scope.studentIds
+            is AccessScope.Self -> scope.personId == studentId
+            else -> false
+        }
+        if (!allowed) throw NotFoundException("Student", studentId)
+        return visibleTo(studentId).map { it.copy(myAttemptId = null) }
+    }
+
+    private fun visibleTo(student: UUID): List<SittingDto> {
         val classId = people.currentClasses(listOf(student))[student] ?: return emptyList()
         val now = access.now()
         val rows = jdbc.queryForList(

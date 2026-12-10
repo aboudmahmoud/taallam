@@ -96,12 +96,13 @@ private fun statusText(s: AttendanceStatus): StringResource = when (s) {
 
 @Composable
 internal fun ScreenColumn(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
+    OnBack(action = onBack)
     Column(
         Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(title, style = MaterialTheme.typography.headlineSmall)
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
             TextButton(onClick = onBack) { Text(stringResource(Res.string.back)) }
         }
         content()
@@ -224,7 +225,7 @@ fun AttendanceScreen(store: AttendanceStore, onBack: () -> Unit) {
 
 /** The in-app inbox: absence alerts for parents, cover lessons for teachers (R10.3). */
 @Composable
-fun NotificationsScreen(store: NotificationsStore, onBack: () -> Unit) {
+fun NotificationsScreen(store: NotificationsStore, timeZone: String, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     LaunchedEffect(store) { store.dispatch(NotificationsIntent.Load) }
     ScreenColumn(stringResource(Res.string.notifications_title), onBack) {
@@ -237,7 +238,7 @@ fun NotificationsScreen(store: NotificationsStore, onBack: () -> Unit) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(n.title, fontWeight = if (n.readAt == null) FontWeight.Bold else FontWeight.Normal)
                     Text(n.body, style = MaterialTheme.typography.bodyMedium)
-                    Text(n.createdAt.take(16).replace('T', ' '), style = MaterialTheme.typography.bodySmall)
+                    Text(schoolTime(n.createdAt, timeZone), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

@@ -63,6 +63,8 @@ class AnalyticsStore(
     private val role: () -> String?,
     private val scope: CoroutineScope,
     private val clock: Clock = Clock.System,
+    /** The student the app is about: themself, or the child a parent has chosen. */
+    private val subject: () -> String? = { null },
 ) {
     private val _state = MutableStateFlow(AnalyticsState())
     val state: StateFlow<AnalyticsState> = _state
@@ -71,8 +73,9 @@ class AnalyticsStore(
         when (intent) {
             AnalyticsIntent.Load -> guard {
                 _state.update { it.copy(loading = true, error = null) }
-                val children = if (role() in setOf("parent", "student")) api.students(limit = 50).items else emptyList()
-                _state.update { it.copy(children = children, selected = it.selected ?: children.firstOrNull()?.id) }
+                // A student may not list students, not even themself.
+                val children = if (role() == "parent") api.students(limit = 50).items else emptyList()
+                _state.update { it.copy(children = children, selected = it.selected ?: subject() ?: children.firstOrNull()?.id) }
                 refresh()
             }
             is AnalyticsIntent.SelectChild -> {

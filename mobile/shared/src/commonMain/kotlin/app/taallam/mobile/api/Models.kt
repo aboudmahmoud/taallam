@@ -26,7 +26,7 @@ data class Branding(
 data class OtpRequest(val tenantCode: String, val destination: String, val channel: String = "SMS", val purpose: String = "LOGIN", val locale: String)
 
 @Serializable
-data class OtpChallenge(val challengeId: String, val expiresAt: String? = null, val resendAfterSeconds: Int = 60)
+data class OtpChallenge(val challengeId: String, val expiresAt: String? = null, val resendAfterSeconds: Int = 60, /** Given back only outside production (ADR-0024). */ val code: String? = null)
 
 @Serializable
 data class TokenRequest(
@@ -39,7 +39,36 @@ data class TokenRequest(
     val code: String? = null,
     val refreshToken: String? = null,
     val deviceName: String? = null,
+    val userId: String? = null,
+    val audience: String? = null,
 )
+
+/** How the server guards the sign-in, and the demonstration accounts a stage server opens without credentials (ADR-0024). */
+@Serializable
+data class SignInMode(val mode: String, val accounts: List<QuickAccount> = emptyList())
+
+@Serializable
+data class QuickAccount(
+    val tenantCode: String, val tenantName: LocalizedText, val userId: String, val displayName: String, val roleKey: String, val roleName: LocalizedText,
+)
+
+// Sign-in by phone without naming the institution (ADR-0025).
+
+@Serializable
+data class PhoneCodeRequest(val phone: String, val locale: String)
+
+@Serializable
+data class PhoneAccountsRequest(val challengeId: String, val code: String, val audience: String? = null)
+
+@Serializable
+data class PhoneAccounts(val accounts: List<QuickAccount> = emptyList())
+
+/** A lesson, exam, event or holiday of one student's calendar; startsAt and endsAt are instants. */
+@Serializable
+data class Occurrence(val kind: String, val title: LocalizedText, val startsAt: String, val endsAt: String, val allDay: Boolean = false, val onlineUrl: String? = null)
+
+@Serializable
+data class AttendanceSummary(val studentId: String, val present: Int = 0, val absent: Int = 0, val late: Int = 0, val excused: Int = 0, val attendanceRate: Double? = null)
 
 @Serializable
 data class TokenResponse(val accessToken: String, val refreshToken: String, val expiresIn: Int, val tokenType: String = "Bearer")
@@ -345,6 +374,7 @@ data class SubmissionWrite(val text: String? = null, val fileIds: List<String> =
 data class Submission(
     val id: String,
     val homeworkId: String? = null,
+    val studentId: String? = null,
     val text: String? = null,
     val submittedAt: String,
     val late: Boolean = false,

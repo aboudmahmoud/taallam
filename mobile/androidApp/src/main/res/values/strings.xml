@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_label">تعلّم</string>
+    <string name="app_label_student">تعلّم للطالب</string>
+    <string name="app_label_parent">تعلّم لولي الأمر</string>
     <!-- Production API; debug builds override it in src/debug. -->
     <string name="api_base_url" translatable="false">https://api.taallam.app/</string>
 </resources>

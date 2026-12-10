@@ -13,7 +13,7 @@ jobs:
       - uses: android-actions/setup-android@v3
         with: { packages: "platform-tools" } # the default also asks for "tools", which Google has removed
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :shared:jvmTest :androidApp:assembleTaallamDebug
+      - run: ./gradlew :shared:jvmTest :androidApp:assembleTaallamAllDebug :androidApp:assembleTaallamStudentDebug :androidApp:assembleTaallamParentDebug
   ios:
     runs-on: macos-latest
     defaults: { run: { working-directory: mobile } }
