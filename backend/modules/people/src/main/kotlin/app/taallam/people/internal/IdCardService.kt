@@ -1,6 +1,10 @@
 package app.taallam.people.internal
 
 import app.taallam.academic.AcademicApi
+import app.taallam.documents.BuiltInPage
+import app.taallam.documents.DocumentKind
+import app.taallam.documents.DocumentTemplatesApi
+import app.taallam.documents.DocumentsApi
 import app.taallam.files.FilesApi
 import app.taallam.kernel.NotFoundException
 import app.taallam.people.StudentSummary
@@ -36,6 +40,8 @@ class IdCardService(
     private val files: FilesApi,
     private val signer: IdCardSigner,
     private val renderer: IdCardRenderer,
+    private val documents: DocumentsApi,
+    private val templates: DocumentTemplatesApi,
     private val scopes: StudentScopes,
     private val audit: AuditTrail,
     private val clock: Clock,
@@ -55,7 +61,19 @@ class IdCardService(
     }
 
     @Transactional // printing is audited
-    fun pdf(studentId: UUID, locale: String): ByteArray = renderer.pdf(content(studentId, locale, "people.id-card.print"))
+    fun pdf(studentId: UUID, locale: String): ByteArray {
+        val lang = if (locale.startsWith("en")) "en" else "ar"
+        val c = content(studentId, locale, "people.id-card.print")
+        if (!documents.available || !templates.hasTemplate(DocumentKind.ID_CARD, lang)) return renderer.pdf(c)
+        val fields = mapOf(
+            "branch" to c.branchName, "studentName" to if (lang == "en") c.studentNameEn ?: c.studentName else c.studentName, "studentNameEn" to c.studentNameEn, "studentCode" to c.studentCode, "className" to c.className,
+            "validUntil" to data(studentId).validUntil, "photo" to c.photo?.let(::dataUri), "qr" to dataUri(renderer.qr(c.qrPayload)),
+        )
+        return documents.renderPdf(templates.page(DocumentKind.ID_CARD, c.studentCode, lang, BuiltInPage(""), listOf(fields)))
+    }
+
+    private fun dataUri(img: java.awt.image.BufferedImage): String =
+        "data:image/png;base64," + java.util.Base64.getEncoder().encodeToString(java.io.ByteArrayOutputStream().also { javax.imageio.ImageIO.write(img, "png", it) }.toByteArray())
 
     /** The card as an image, for the digital card shown in the mobile apps. */
     @Transactional // viewing the card is audited

@@ -2920,6 +2920,44 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/QuestionPool' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/question-pools/{id}:
+    get:
+      tags: [questions]
+      operationId: getQuestionPool
+      x-permission: questions:question:view
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: QuestionPool
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuestionPool' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [questions]
+      operationId: updateQuestionPool
+      x-permission: questions:question:create
+      parameters: [{ $ref: '#/components/parameters/IdPath' }, { $ref: '#/components/parameters/IfMatch' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuestionPool' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuestionPool' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [questions]
+      operationId: deleteQuestionPool
+      x-permission: questions:question:create
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '204': { description: Deleted }
+        default: { $ref: '#/components/responses/Problem' }
 
   # ───────────────────────── exams (M12–M14) ─────────────────────────
   /api/v1/exams:
@@ -7487,12 +7525,27 @@ paths:
               type: object
               required: [entity, format]
               properties:
-                entity: { type: string }
-                filter: { type: object, additionalProperties: true }
+                entity: { type: string, description: 'Key of a source from /exports/sources' }
+                filter: { type: object, additionalProperties: true, description: 'field → value, list of values, or { op, value } with the comparisons of ReportDefinition' }
                 format: { type: string, enum: [XLSX, CSV, PDF] }
                 columns: { type: array, items: { type: string } }
       responses:
         '202': { $ref: '#/components/responses/JobAccepted' }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/exports/sources:
+    get:
+      tags: [common]
+      operationId: listExportSources
+      x-permission: common:export:run
+      description: The lists this caller can export, with their columns and filters.
+      responses:
+        '200':
+          description: Sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ReportSource' }
         default: { $ref: '#/components/responses/Problem' }
   /api/v1/audit-events:
     get:
@@ -7565,6 +7618,77 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/DocumentTemplate' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/document-templates/kinds:
+    get:
+      tags: [common]
+      operationId: listDocumentTemplateKinds
+      x-permission: common:template:view
+      description: 'What each kind of paper offers a template: its fields and a layout to start from. A kind that cannot be laid out says why.'
+      responses:
+        '200':
+          description: Kinds
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/DocumentTemplateKind' }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/document-templates/preview:
+    post:
+      tags: [common]
+      operationId: previewDocumentTemplateDraft
+      x-permission: common:template:view
+      description: Prints a template that is not saved, with example values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DocumentTemplate' }
+      responses:
+        '200':
+          description: PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/document-templates/{id}:
+    get:
+      tags: [common]
+      operationId: getDocumentTemplate
+      x-permission: common:template:view
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: DocumentTemplate
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentTemplate' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [common]
+      operationId: updateDocumentTemplate
+      x-permission: common:template:update
+      parameters: [{ $ref: '#/components/parameters/IdPath' }, { $ref: '#/components/parameters/IfMatch' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DocumentTemplate' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentTemplate' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [common]
+      operationId: deleteDocumentTemplate
+      x-permission: common:template:update
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '204': { description: Deleted }
+        default: { $ref: '#/components/responses/Problem' }
   /api/v1/document-templates/{id}/preview:
     post:
       tags: [common]
@@ -7626,6 +7750,62 @@ paths:
                 type: array
                 items: { $ref: '#/components/schemas/ReportSource' }
         default: { $ref: '#/components/responses/Problem' }
+  /api/v1/reports/preview:
+    post:
+      tags: [common]
+      operationId: previewReport
+      x-permission: common:report:view
+      description: Runs a definition that is not saved; at most 100 rows.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReportDefinition' }
+      responses:
+        '200':
+          description: Rows
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TabularReport' }
+        default: { $ref: '#/components/responses/Problem' }
+  /api/v1/reports/{id}:
+    get:
+      tags: [common]
+      operationId: getReportDefinition
+      x-permission: common:report:view
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: ReportDefinition
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReportDefinition' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [common]
+      operationId: updateReportDefinition
+      x-permission: common:report:create
+      parameters: [{ $ref: '#/components/parameters/IdPath' }, { $ref: '#/components/parameters/IfMatch' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReportDefinition' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReportDefinition' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [common]
+      operationId: deleteReportDefinition
+      x-permission: common:report:create
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '204': { description: Deleted }
+        default: { $ref: '#/components/responses/Problem' }
   /api/v1/reports/{id}/run:
     post:
       tags: [common]
@@ -7635,7 +7815,7 @@ paths:
       requestBody:
         content:
           application/json:
-            schema: { type: object, additionalProperties: true, description: 'Runtime filter overrides' }
+            schema: { type: object, additionalProperties: true, description: 'Runtime filter overrides: field → value, list of values, or { op, value }; they replace the saved filters on the field, and null removes them' }
       responses:
         '200':
           description: Rows
@@ -7929,6 +8109,10 @@ components:
         rows: { type: array, items: { type: object, additionalProperties: true } }
         totals: { type: object, additionalProperties: true }
         currency: { type: string, description: 'Currency of MONEY cells, which are minor units' }
+        totalRows: { type: integer, description: 'Rows of the whole report when only the first are sent' }
+        truncated: { type: boolean }
+        from: { type: [string, 'null'], format: date }
+        to: { type: [string, 'null'], format: date }
 
     # ── auth / identity
     OtpRequest:
@@ -9133,7 +9317,10 @@ components:
         id: { $ref: '#/components/schemas/Id' }
         subjectId: { $ref: '#/components/schemas/Id' }
         name: { $ref: '#/components/schemas/LocalizedText' }
-        questionIds: { type: array, items: { $ref: '#/components/schemas/Id' } }
+        questionIds: { type: array, maxItems: 500, items: { $ref: '#/components/schemas/Id' }, description: 'The questions of the pool the caller may see' }
+        approved: { type: integer, readOnly: true, description: 'How many an exam can draw' }
+        canEdit: { type: boolean, readOnly: true }
+        version: { type: integer, format: int64, readOnly: true }
     ExamStatus: { type: string, enum: [DRAFT, SUBMITTED, APPROVED, ARCHIVED] }
     BlueprintRule:
       type: object
@@ -9145,6 +9332,7 @@ components:
         difficulty: { type: integer, minimum: 1, maximum: 5 }
         count: { type: integer, minimum: 1, maximum: 100 }
         marks: { type: number, exclusiveMinimum: 0, description: 'Marks of each drawn question; the question''s default when omitted.' }
+        poolId: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }], description: 'Draw only from this question pool' }
     ExamBlueprint:
       type: object
       required: [rules]
@@ -10971,12 +11159,39 @@ components:
         html: { type: string }
         css: { type: string }
         isDefault: { type: boolean }
-        templateVersion: { type: integer, readOnly: true }
+        templateVersion: { type: integer, readOnly: true, description: 'Goes up with every change; If-Match of the update' }
+    DocumentTemplateField:
+      type: object
+      required: [key, label]
+      properties:
+        key: { type: string }
+        label: { $ref: '#/components/schemas/LocalizedText' }
+        fields: { type: [array, 'null'], items: { $ref: '#/components/schemas/DocumentTemplateField' }, description: 'The columns of a repeated part' }
+    DocumentTemplateKind:
+      type: object
+      required: [kind, label, supported, fields, starters]
+      properties:
+        kind: { $ref: '#/components/schemas/DocumentKind' }
+        label: { $ref: '#/components/schemas/LocalizedText' }
+        supported: { type: boolean }
+        reason: { oneOf: [{ $ref: '#/components/schemas/LocalizedText' }, { type: 'null' }], description: 'Why the kind has no template' }
+        fields: { type: array, items: { $ref: '#/components/schemas/DocumentTemplateField' } }
+        starters:
+          type: object
+          description: 'A layout to start from, by language'
+          additionalProperties:
+            type: object
+            required: [html, css]
+            properties:
+              html: { type: string }
+              css: { type: string }
     ReportSource:
       type: object
       properties:
         key: { type: string }
         label: { $ref: '#/components/schemas/LocalizedText' }
+        dateField: { type: [string, 'null'], description: 'The field whose filter sets the period that is read' }
+        defaultDays: { type: [integer, 'null'], description: 'Days read when no period is given' }
         fields:
           type: array
           items:
@@ -10988,6 +11203,15 @@ components:
               filterable: { type: boolean }
               groupable: { type: boolean }
               aggregations: { type: array, items: { type: string, enum: [COUNT, SUM, AVG, MIN, MAX] } }
+              options:
+                type: [array, 'null']
+                description: Values of an ENUM field
+                items:
+                  type: object
+                  required: [value, label]
+                  properties:
+                    value: { type: string }
+                    label: { $ref: '#/components/schemas/LocalizedText' }
     ReportDefinition:
       type: object
       required: [name, source, columns]
@@ -11001,7 +11225,7 @@ components:
             type: object
             properties:
               field: { type: string }
-              aggregation: { type: string }
+              aggregation: { type: [string, 'null'], enum: [COUNT, SUM, AVG, MIN, MAX, null] }
         filters:
           type: array
           items:
@@ -11018,7 +11242,10 @@ components:
             properties:
               field: { type: string }
               dir: { type: string, enum: [ASC, DESC] }
-        sharedWithRoles: { type: array, items: { type: string } }
+        sharedWithRoles: { type: array, items: { type: string }, description: 'Role keys; sharing hands over the layout, rows are read with the scope of whoever runs it' }
+        mine: { type: boolean, readOnly: true }
+        ownerName: { type: [string, 'null'], readOnly: true }
+        version: { type: integer, format: int64, readOnly: true }
     SyncPage:
       type: object
       properties:

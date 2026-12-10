@@ -1861,6 +1861,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/question-pools/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getQuestionPool"];
+        put: operations["updateQuestionPool"];
+        post?: never;
+        delete: operations["deleteQuestionPool"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exams": {
         parameters: {
             query?: never;
@@ -5088,6 +5104,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/exports/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The lists this caller can export, with their columns and filters. */
+        get: operations["listExportSources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/audit-events": {
         parameters: {
             query?: never;
@@ -5136,6 +5169,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/document-templates/kinds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description What each kind of paper offers a template: its fields and a layout to start from. A kind that cannot be laid out says why. */
+        get: operations["listDocumentTemplateKinds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/document-templates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Prints a template that is not saved, with example values. */
+        post: operations["previewDocumentTemplateDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/document-templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDocumentTemplate"];
+        put: operations["updateDocumentTemplate"];
+        post?: never;
+        delete: operations["deleteDocumentTemplate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/document-templates/{id}/preview": {
         parameters: {
             query?: never;
@@ -5179,6 +5262,39 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Runs a definition that is not saved; at most 100 rows. */
+        post: operations["previewReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getReportDefinition"];
+        put: operations["updateReportDefinition"];
+        post?: never;
+        delete: operations["deleteReportDefinition"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5368,6 +5484,13 @@ export interface components {
             };
             /** @description Currency of MONEY cells, which are minor units */
             currency?: string;
+            /** @description Rows of the whole report when only the first are sent */
+            totalRows?: number;
+            truncated?: boolean;
+            /** Format: date */
+            from?: string | null;
+            /** Format: date */
+            to?: string | null;
         };
         OtpRequest: {
             tenantCode: string;
@@ -6534,7 +6657,13 @@ export interface components {
             id?: components["schemas"]["Id"];
             subjectId: components["schemas"]["Id"];
             name: components["schemas"]["LocalizedText"];
+            /** @description The questions of the pool the caller may see */
             questionIds?: components["schemas"]["Id"][];
+            /** @description How many an exam can draw */
+            readonly approved?: number;
+            readonly canEdit?: boolean;
+            /** Format: int64 */
+            readonly version?: number;
         };
         /** @enum {string} */
         ExamStatus: "DRAFT" | "SUBMITTED" | "APPROVED" | "ARCHIVED";
@@ -6546,6 +6675,8 @@ export interface components {
             count: number;
             /** @description Marks of each drawn question; the question's default when omitted. */
             marks?: number;
+            /** @description Draw only from this question pool */
+            poolId?: components["schemas"]["Id"] | null;
         };
         ExamBlueprint: {
             rules: components["schemas"]["BlueprintRule"][];
@@ -8367,11 +8498,37 @@ export interface components {
             html: string;
             css?: string;
             isDefault?: boolean;
+            /** @description Goes up with every change; If-Match of the update */
             readonly templateVersion?: number;
+        };
+        DocumentTemplateField: {
+            key: string;
+            label: components["schemas"]["LocalizedText"];
+            /** @description The columns of a repeated part */
+            fields?: components["schemas"]["DocumentTemplateField"][] | null;
+        };
+        DocumentTemplateKind: {
+            kind: components["schemas"]["DocumentKind"];
+            label: components["schemas"]["LocalizedText"];
+            supported: boolean;
+            /** @description Why the kind has no template */
+            reason?: components["schemas"]["LocalizedText"] | null;
+            fields: components["schemas"]["DocumentTemplateField"][];
+            /** @description A layout to start from, by language */
+            starters: {
+                [key: string]: {
+                    html: string;
+                    css: string;
+                };
+            };
         };
         ReportSource: {
             key?: string;
             label?: components["schemas"]["LocalizedText"];
+            /** @description The field whose filter sets the period that is read */
+            dateField?: string | null;
+            /** @description Days read when no period is given */
+            defaultDays?: number | null;
             fields?: {
                 key?: string;
                 label?: components["schemas"]["LocalizedText"];
@@ -8380,6 +8537,11 @@ export interface components {
                 filterable?: boolean;
                 groupable?: boolean;
                 aggregations?: ("COUNT" | "SUM" | "AVG" | "MIN" | "MAX")[];
+                /** @description Values of an ENUM field */
+                options?: {
+                    value: string;
+                    label: components["schemas"]["LocalizedText"];
+                }[] | null;
             }[];
         };
         ReportDefinition: {
@@ -8388,7 +8550,8 @@ export interface components {
             source: string;
             columns: {
                 field?: string;
-                aggregation?: string;
+                /** @enum {string|null} */
+                aggregation?: "COUNT" | "SUM" | "AVG" | "MIN" | "MAX" | null;
             }[];
             filters?: {
                 field?: string;
@@ -8402,7 +8565,12 @@ export interface components {
                 /** @enum {string} */
                 dir?: "ASC" | "DESC";
             }[];
+            /** @description Role keys; sharing hands over the layout, rows are read with the scope of whoever runs it */
             sharedWithRoles?: string[];
+            readonly mine?: boolean;
+            readonly ownerName?: string | null;
+            /** Format: int64 */
+            readonly version?: number;
         };
         SyncPage: {
             items?: {
@@ -13008,6 +13176,79 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["QuestionPool"];
                 };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getQuestionPool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description QuestionPool */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionPool"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    updateQuestionPool: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionPool"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionPool"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    deleteQuestionPool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["Problem"];
         };
@@ -19979,7 +20220,9 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    /** @description Key of a source from /exports/sources */
                     entity: string;
+                    /** @description field → value, list of values, or { op, value } with the comparisons of ReportDefinition */
                     filter?: {
                         [key: string]: unknown;
                     };
@@ -19991,6 +20234,27 @@ export interface operations {
         };
         responses: {
             202: components["responses"]["JobAccepted"];
+            default: components["responses"]["Problem"];
+        };
+    };
+    listExportSources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sources */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSource"][];
+                };
+            };
             default: components["responses"]["Problem"];
         };
     };
@@ -20100,6 +20364,125 @@ export interface operations {
             default: components["responses"]["Problem"];
         };
     };
+    listDocumentTemplateKinds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kinds */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentTemplateKind"][];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    previewDocumentTemplateDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentTemplate"];
+            };
+        };
+        responses: {
+            /** @description PDF */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getDocumentTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DocumentTemplate */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentTemplate"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    updateDocumentTemplate: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentTemplate"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentTemplate"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    deleteDocumentTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
     previewDocumentTemplate: {
         parameters: {
             query?: never;
@@ -20192,6 +20575,104 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReportSource"][];
                 };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    previewReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDefinition"];
+            };
+        };
+        responses: {
+            /** @description Rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TabularReport"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getReportDefinition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ReportDefinition */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDefinition"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    updateReportDefinition: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDefinition"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDefinition"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    deleteReportDefinition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["IdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["Problem"];
         };

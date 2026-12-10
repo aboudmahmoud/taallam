@@ -87,6 +87,14 @@ class IdCardRenderer {
         }
     }
 
+    /** The card's code as an image of its own, for an institution's template. */
+    fun qr(payload: String): BufferedImage {
+        val m = QRCodeWriter().encode(payload, BarcodeFormat.QR_CODE, 400, 400, mapOf(EncodeHintType.MARGIN to 1, EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M))
+        val img = BufferedImage(m.width, m.height, BufferedImage.TYPE_BYTE_BINARY)
+        for (x in 0 until m.width) for (y in 0 until m.height) img.setRGB(x, y, if (m.get(x, y)) 0x000000 else 0xFFFFFF)
+        return img
+    }
+
     private fun mmToPt(mm: Float) = mm / 25.4f * 72f
 
     private fun render(card: CardContent): BufferedImage {

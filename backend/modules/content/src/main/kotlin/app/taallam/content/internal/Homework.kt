@@ -96,6 +96,7 @@ class Submission(
 }
 
 interface HomeworkRepository : JpaRepository<Homework, UUID> {
+    fun findAllByDueAtGreaterThanEqualAndDueAtLessThanAndDeletedAtIsNullOrderByDueAt(from: Instant, to: Instant): List<Homework>
     fun findAllByDeletedAtIsNull(): List<Homework>
     fun findAllByTeacherIdAndDeletedAtIsNull(teacherId: UUID): List<Homework>
     fun findAllByClassSectionIdInAndDeletedAtIsNull(classIds: Collection<UUID>): List<Homework>
@@ -104,6 +105,7 @@ interface HomeworkRepository : JpaRepository<Homework, UUID> {
 
 interface SubmissionRepository : JpaRepository<Submission, UUID> {
     fun findAllByHomeworkIdAndDeletedAtIsNull(homeworkId: UUID): List<Submission>
+    fun findAllByHomeworkIdInAndDeletedAtIsNull(homeworkIds: Collection<UUID>): List<Submission>
     fun findAllByHomeworkIdInAndStudentIdInAndDeletedAtIsNull(homeworkIds: Collection<UUID>, studentIds: Collection<UUID>): List<Submission>
     fun findByHomeworkIdAndStudentIdAndDeletedAtIsNull(homeworkId: UUID, studentId: UUID): Submission?
 }
@@ -500,6 +502,24 @@ class HomeworkService(
         }
         val names = people.studentSummaries(list.map { it.studentId }).associate { it.id to it.fullName }
         return list.sortedBy { it.submittedAt }.map { subDto(it, names[it.studentId]) }
+    }
+
+    /** A student a homework was set for, with what they handed in. */
+    data class Target(val homework: Homework, val studentId: UUID, val submission: Submission?)
+
+    /** Every target of the homework due in [from, to) that the caller may see, for reports; stops after [max]. */
+    @Transactional(readOnly = true)
+    fun targetsForReport(from: Instant, to: Instant, max: Int): List<Target> {
+        val due = homework.findAllByDueAtGreaterThanEqualAndDueAtLessThanAndDeletedAtIsNullOrderByDueAt(from, to)
+        val mine = access.callerStudents()?.let(::forStudents)
+        val visible = due.filter { h -> if (mine != null) h.id in mine else canManage(h) }
+        val handedIn = submissions.findAllByHomeworkIdInAndDeletedAtIsNull(visible.map { it.id }).groupBy { it.homeworkId }
+        return visible.asSequence().flatMap { h ->
+            val bySubmitter = handedIn[h.id].orEmpty().associateBy { it.studentId }
+            // A student who handed in and has since left the class still counts.
+            val who = mine?.getValue(h.id) ?: (targets(h) + bySubmitter.keys).distinct()
+            who.asSequence().map { Target(h, it, bySubmitter[it]) }
+        }.take(max).toList()
     }
 
     /** R7.3: marks within the maximum, the late penalty applied on the raw marks, or a return for revision. */

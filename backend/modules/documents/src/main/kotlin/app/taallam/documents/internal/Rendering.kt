@@ -135,7 +135,7 @@ class DocumentsService(
         val footer = if (!pageNumbers) "" else if (lang == "ar") """@bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 9pt $FONTS; }"""
         else """@bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt $FONTS; }"""
         return """<!DOCTYPE html>
-<html lang="${Html.esc(lang)}" dir="$dir"><head><meta charset="utf-8"><title>${Html.esc(title)}</title>
+<html lang="${Html.esc(lang)}" dir="$dir"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="$CSP"><title>${Html.esc(title)}</title>
 <style>${Katex.css}</style>
 <style>
 @page { size: A4${if (landscape) " landscape" else ""}; margin: 14mm 14mm 16mm 14mm; $footer }
@@ -165,6 +165,8 @@ $body
     override fun renderPdf(html: String): ByteArray = (engine ?: throw RendererUnavailableException()).print(html)
 
     companion object {
+        /** A second lock besides the escaping: the page can show inline images and fonts, and reach nothing. */
+        const val CSP = "default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
         const val FONTS = "\"Noto Naskh Arabic\", \"Amiri\", \"Segoe UI\", Tahoma, Arial, sans-serif"
     }
 }

@@ -1,8 +1,12 @@
 package app.taallam.addons.internal
 
+import app.taallam.documents.BuiltInPage
+import app.taallam.documents.DocumentKind
+import app.taallam.documents.DocumentTemplatesApi
 import app.taallam.documents.DocumentsApi
 import app.taallam.documents.Html
 import app.taallam.documents.RendererUnavailableException
+import app.taallam.documents.TrustedHtml
 import app.taallam.files.FileAccessResolver
 import app.taallam.files.FilePurpose
 import app.taallam.files.FilesApi
@@ -48,7 +52,7 @@ data class VerificationDto(val valid: Boolean, val holderName: String? = null, v
  */
 @Service
 class CertificateService(
-    private val jdbc: JdbcTemplate, private val json: JsonMapper, private val access: AddonAccess, private val people: PeopleApi, private val documents: DocumentsApi, private val files: FilesApi,
+    private val jdbc: JdbcTemplate, private val json: JsonMapper, private val access: AddonAccess, private val people: PeopleApi, private val documents: DocumentsApi, private val templates: DocumentTemplatesApi, private val files: FilesApi,
     private val jobs: JobService, private val tenancy: TenancyApi, private val tx: TenantTransactions, private val audit: AuditTrail,
     @Value("\${taallam.web.base-url:http://localhost:5173}") private val webUrl: String,
 ) {
@@ -108,7 +112,7 @@ class CertificateService(
                 val code = "${info.code}-${randomCode()}"
                 val today = access.today()
                 val values = b.fields + mapOf("name" to pick(r.name), "date" to today.toString(), "institution" to pick(info.name))
-                val pdf = documents.renderPdf(html(template, pick(template.title), pick(info.name), values, code, info.settings.primaryColor))
+                val pdf = documents.renderPdf(tx.newTransaction { html(template, pick(template.title), pick(info.name), values, code, info.settings.primaryColor) })
                 progress.update((i + 1) * 99 / recipients.size)
                 tx.newTransaction {
                     val file = files.store("certificate-$code.pdf", "application/pdf", FilePurpose.GENERATED, pdf)
@@ -130,15 +134,17 @@ class CertificateService(
     private fun html(t: CertificateTemplateDto, title: String, institution: String, values: Map<String, String>, code: String, color: String): String {
         val filled = Regex("\\{\\{\\s*([\\w.-]+)\\s*}}").replace(Html.esc(t.body)) { m -> "<b>${Html.esc(values[m.groupValues[1]].orEmpty())}</b>" }.replace("\n", "<br>")
         val ar = t.locale == "ar"
+        val qr = qr("$webUrl/verify/$code")
         val tint = color.takeIf { Regex("#[0-9A-Fa-f]{6}").matches(it) } ?: "#0F6E56"
         val body = """<div class="frame"><div class="school">${Html.esc(institution)}</div><h1>${Html.esc(title)}</h1><p class="text">$filled</p>
             <div class="foot"><div class="sign">${t.signatory?.let { "<div class=\"line\"></div>${Html.esc(it)}" } ?: ""}</div>
-            <div class="qr"><img src="${qr("$webUrl/verify/$code")}" alt=""><div dir="ltr">${Html.esc(code)}</div><div>${if (ar) "امسح الرمز للتحقق من الشهادة" else "Scan to verify this certificate"}</div></div></div></div>"""
+            <div class="qr"><img src="$qr" alt=""><div dir="ltr">${Html.esc(code)}</div><div>${if (ar) "امسح الرمز للتحقق من الشهادة" else "Scan to verify this certificate"}</div></div></div></div>"""
         val css = """.frame{border:6px double $tint;border-radius:12px;padding:14mm 18mm;height:150mm;display:flex;flex-direction:column;text-align:center;box-sizing:border-box}
             .school{font-size:18pt;color:$tint;font-weight:700}h1{font-size:30pt;margin:8mm 0 6mm;color:$tint}.text{font-size:16pt;line-height:2;flex:1;margin:0}
             .foot{display:flex;justify-content:space-between;align-items:flex-end}.sign{min-width:60mm;font-size:12pt}.line{border-top:1px solid #333;margin-bottom:2mm}
             .qr{font-size:8pt;color:#333}.qr img{width:26mm;height:26mm;image-rendering:pixelated}"""
-        return documents.page(title, t.locale, body, css, pageNumbers = false, landscape = true)
+        val fields = mapOf("title" to title, "holderName" to values["name"], "text" to TrustedHtml(filled), "signatory" to t.signatory, "code" to code, "qr" to qr, "content" to TrustedHtml(body))
+        return templates.page(DocumentKind.CERTIFICATE, title, t.locale, BuiltInPage(body, css, pageNumbers = false, landscape = true), listOf(fields))
     }
 
     private fun qr(text: String): String {

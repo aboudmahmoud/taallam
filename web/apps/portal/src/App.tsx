@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Guard, Layout } from "./components/Layout";
 import { DevicesPage } from "./pages/DevicesPage";
@@ -16,7 +16,7 @@ import { TimetablePage } from "./pages/timetable/TimetablePage";
 import { CalendarPage } from "./pages/calendar/CalendarPage";
 import { AttendancePage } from "./pages/attendance/AttendancePage";
 import { FinancePage } from "./pages/finance/FinancePage";
-import { lazy, Suspense, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, type ReactNode } from "react";
 
 // The editor (TipTap + KaTeX) is heavy; these pages load on first visit.
 const AnalyticsPage = lazy(() => import("./pages/analytics/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
@@ -43,6 +43,8 @@ const PlatformPage = lazy(() => import("./pages/platform/PlatformPage").then((m)
 const SupportAccessPage = lazy(() => import("./pages/platform/SupportAccessPage").then((m) => ({ default: m.SupportAccessPage })));
 const HomeworkPage = lazy(() => import("./pages/homework/HomeworkPage").then((m) => ({ default: m.HomeworkPage })));
 
+const ReportsPage = lazy(() => import("./pages/reports/ReportsPage").then((m) => ({ default: m.ReportsPage })));
+const TemplatesPage = lazy(() => import("./pages/templates/TemplatesPage").then((m) => ({ default: m.TemplatesPage })));
 const TransportPage = lazy(() => import("./pages/addons/TransportPage").then((m) => ({ default: m.TransportPage })));
 const SchoolLibraryPage = lazy(() => import("./pages/addons/SchoolLibraryPage").then((m) => ({ default: m.SchoolLibraryPage })));
 const StorePage = lazy(() => import("./pages/addons/StorePage").then((m) => ({ default: m.StorePage })));
@@ -59,6 +61,11 @@ function Lazy({ children }: { children: ReactNode }) {
   return <Suspense fallback={<p className="muted">{t("common.loading")}</p>}>{children}</Suspense>;
 }
 
+/** A page that reads its address (a class, an item, a student) starts afresh when a search result opens it again. */
+function ByLink({ children }: { children: ReactNode }) {
+  return <Fragment key={useLocation().search}>{children}</Fragment>;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -66,19 +73,19 @@ export function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="devices" element={<DevicesPage />} />
         <Route path="setup" element={<Guard permission="academic:structure:view"><SetupPage /></Guard>} />
-        <Route path="students" element={<Guard permission="people:student:view"><StudentsPage /></Guard>} />
+        <Route path="students" element={<Guard permission="people:student:view"><ByLink><StudentsPage /></ByLink></Guard>} />
         <Route path="students/:id" element={<Guard permission="people:student:view"><StudentProfilePage /></Guard>} />
-        <Route path="staff" element={<Guard permission="people:staff:view"><StaffPage /></Guard>} />
+        <Route path="staff" element={<Guard permission="people:staff:view"><ByLink><StaffPage /></ByLink></Guard>} />
         <Route path="assignments" element={<Guard permission="curriculum:assignment:view"><AssignmentsPage /></Guard>} />
         <Route path="imports" element={<Guard permission="common:import:run"><ImportsPage /></Guard>} />
         <Route path="timetable" element={<Guard permission="scheduling:timetable:update"><TimetablePage /></Guard>} />
         <Route path="calendar" element={<Guard permission="scheduling:timetable:view"><CalendarPage /></Guard>} />
         <Route path="attendance" element={<Guard permission="attendance:record:view"><AttendancePage /></Guard>} />
-        <Route path="finance" element={<Guard permission="finance:*:view"><FinancePage /></Guard>} />
+        <Route path="finance" element={<Guard permission="finance:*:view"><ByLink><FinancePage /></ByLink></Guard>} />
         <Route path="teaching" element={<Guard permission="curriculum:plan:view"><Lazy><TeachingPage /></Lazy></Guard>} />
-        <Route path="library" element={<Guard permission="content:item:view"><Lazy><LibraryPage /></Lazy></Guard>} />
+        <Route path="library" element={<Guard permission="content:item:view"><Lazy><ByLink><LibraryPage /></ByLink></Lazy></Guard>} />
         <Route path="homework" element={<Guard permission="homework:item:view"><Lazy><HomeworkPage /></Lazy></Guard>} />
-        <Route path="questions" element={<Guard permission="questions:question:view"><Lazy><QuestionBankPage /></Lazy></Guard>} />
+        <Route path="questions" element={<Guard permission="questions:question:view"><Lazy><ByLink><QuestionBankPage /></ByLink></Lazy></Guard>} />
         <Route path="exams" element={<Guard permission="exams:exam:view"><Lazy><ExamsPage /></Lazy></Guard>} />
         <Route path="online-exams" element={<Guard permission={["exams:attempt:take", "exams:sitting:view"]}><Lazy><OnlineExamsPage /></Lazy></Guard>} />
         <Route path="grades" element={<Guard permission="grading:assessment:view"><Lazy><GradebookPage /></Lazy></Guard>} />
@@ -92,6 +99,8 @@ export function AppRoutes() {
         <Route path="support/tickets/:id" element={<Guard permission="support:ticket:view"><Lazy><TicketsPage /></Lazy></Guard>} />
         <Route path="support/plans" element={<Guard permission="support:improvement-plan:view"><Lazy><PlansPage /></Lazy></Guard>} />
         <Route path="analytics" element={<Guard permission={["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"]}><Lazy><AnalyticsPage /></Lazy></Guard>} />
+        <Route path="reports" element={<Guard permission={["common:report:view", "common:export:run"]}><Lazy><ReportsPage /></Lazy></Guard>} />
+        <Route path="document-templates" element={<Guard permission="common:template:view"><Lazy><TemplatesPage /></Lazy></Guard>} />
         <Route path="tutoring" element={<Guard permission="tutoring:offering:view"><Lazy><TutoringPage /></Lazy></Guard>} />
         <Route path="nursery" element={<Guard permission="nursery:daily-report:view"><Lazy><NurseryPage /></Lazy></Guard>} />
         <Route path="nursery/:studentId" element={<Guard permission="nursery:daily-report:view"><Lazy><NurseryPage /></Lazy></Guard>} />

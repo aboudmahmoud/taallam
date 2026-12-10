@@ -30,6 +30,7 @@ class AssessmentController(
     private val exams: ExamService,
     private val printing: ExamPrinting,
     private val wordImport: WordQuestionImport,
+    private val pools: QuestionPoolService,
 ) {
     // ─────────────── M11 question bank ───────────────
 
@@ -75,6 +76,29 @@ class AssessmentController(
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @RequiresPermission("questions:question:delete")
     fun deleteQuestion(@PathVariable id: UUID) = questions.delete(id)
+
+    @GetMapping("/question-pools")
+    @RequiresPermission("questions:question:view")
+    fun listPools(@RequestParam(required = false) subjectId: UUID?): List<QuestionPoolDto> = pools.list(subjectId)
+
+    @PostMapping("/question-pools")
+    @ResponseStatus(HttpStatus.CREATED)
+    @RequiresPermission("questions:question:create")
+    fun createPool(@RequestBody b: QuestionPoolDto): QuestionPoolDto = pools.create(b)
+
+    @GetMapping("/question-pools/{id}")
+    @RequiresPermission("questions:question:view")
+    fun getPool(@PathVariable id: UUID): QuestionPoolDto = pools.get(id)
+
+    @PutMapping("/question-pools/{id}")
+    @RequiresPermission("questions:question:create")
+    fun updatePool(@PathVariable id: UUID, @RequestBody b: QuestionPoolDto, @RequestHeader(HttpHeaders.IF_MATCH, required = false) ifMatch: String?): QuestionPoolDto =
+        pools.update(id, b, ifMatch)
+
+    @DeleteMapping("/question-pools/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @RequiresPermission("questions:question:create")
+    fun deletePool(@PathVariable id: UUID) = pools.delete(id)
 
     @PostMapping("/questions/import/word")
     @RequiresPermission("questions:question:import")

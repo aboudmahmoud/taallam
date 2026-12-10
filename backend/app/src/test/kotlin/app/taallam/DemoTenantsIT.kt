@@ -56,6 +56,20 @@ class DemoTenantsIT : PlatformTest() {
         assertThat(call("GET", "/api/v1/tickets", token = father).expect(200).get("items").size()).isEqualTo(2)
         assertThat(call("GET", "/api/v1/appeals", token = father).expect(200).get("items").size()).isEqualTo(1)
 
+        // Question pools, shared reports with rows in them, and the school's own report card.
+        assertThat(call("GET", "/api/v1/question-pools", token = teacher).expect(200).values().map { it.get("questionIds").size() }).containsExactlyInAnyOrder(6, 4)
+        val accountant = loginOtp("demo", "+201000000003").first
+        val reports = call("GET", "/api/v1/reports", token = accountant).expect(200).values()
+        assertThat(reports.map { it.get("source").asString() }).containsExactlyInAnyOrder("invoices", "payments")
+        reports.forEach { r -> assertThat(call("POST", "/api/v1/reports/${r.get("id").asString()}/run", emptyMap<String, Any>(), accountant).expect(200).get("rows").size()).isGreaterThan(0) }
+        val schoolOwner = loginOtp("demo", "+201000000000").first
+        assertThat(call("GET", "/api/v1/document-templates", token = schoolOwner).expect(200).values().single().get("kind").asString()).isEqualTo("REPORT_CARD")
+        // A pupil who is falling behind is brought to the branch manager.
+        val manager = loginOtp("demo", "+201000000005").first
+        assertThat(call("GET", "/api/v1/notifications", token = manager).expect(200).get("items").values().map { it.get("eventKey").asString() }).contains("analytics.early-warning")
+        // The chat hours the school chose are back.
+        assertThat(call("GET", "/api/v1/chat/policy", token = schoolOwner).expect(200).get("quietHours").isNull).isFalse()
+
         // Nothing leaks between them, even to an owner.
         assertThat(call("GET", "/api/v1/students/$layla", token = centerOwner).status).isEqualTo(404)
     }

@@ -91,6 +91,7 @@ class AuthController(
     private val tokens: TokenService,
     private val mode: RunMode,
     private val phones: PhoneSignIn,
+    private val clock: java.time.Clock,
 ) {
     @GetMapping("/api/v1/public/sign-in-mode")
     @RequiresPermission(RequiresPermission.PUBLIC)
@@ -141,7 +142,7 @@ class AuthController(
         val ctx = TaallamContext.require()
         val user = identity.getUser(ctx.requireUser())
         val tenant = tenancy.tenantInfo(ctx.requireTenant())!!
-        val assignments = identity.assignmentsOf(user.id).filter { it.isActiveOn(java.time.LocalDate.now()) }
+        val assignments = identity.assignmentsOf(user.id).filter { it.isActiveOn(java.time.LocalDate.now(clock)) }
         val roles = identity.roleKeys(assignments.map { it.roleId })
         val s = tenant.settings
         val contexts = assignments.mapNotNull { a -> roles[a.roleId]?.let { ContextView(a.id, it.key, it.name, a.scopeType.name, a.scopeId) } }

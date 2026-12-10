@@ -41,6 +41,8 @@
   {"eventKey":"grading.mark-amended","channel":"IN_APP","locale":"en","subject":"{{student.name}}'s mark changed","body":"The {{assessment.title}} mark changed from {{old}} to {{new}}."},
   {"eventKey":"chat.message","channel":"IN_APP","locale":"ar","subject":"{{sender.name}}","body":"{{message.preview}}"},
   {"eventKey":"chat.message","channel":"IN_APP","locale":"en","subject":"{{sender.name}}","body":"{{message.preview}}"},
+  {"eventKey":"analytics.early-warning","channel":"IN_APP","locale":"ar","subject":"إنذار مبكر","body":"{{student.name}}: {{warning}}."},
+  {"eventKey":"analytics.early-warning","channel":"IN_APP","locale":"en","subject":"Early warning","body":"{{student.name}}: {{warning}}."},
   {"eventKey":"content.homework-assigned","channel":"IN_APP","locale":"ar","subject":"واجب جديد","body":"واجب جديد: {{homework.title}}. آخر موعد للتسليم {{dueAt}}."},
   {"eventKey":"content.homework-assigned","channel":"IN_APP","locale":"en","subject":"New homework","body":"New homework: {{homework.title}}. Due {{dueAt}}."},
   {"eventKey":"content.homework-graded","channel":"IN_APP","locale":"ar","subject":"تصحيح الواجب","body":"صُحّح واجب {{student.name}}: {{marks}} من {{maxMarks}}."},

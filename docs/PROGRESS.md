@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Done
 - **Design package**
@@ -170,13 +170,24 @@ Last updated: 2026-12-10
   - **Demonstration data for every feature**: `DemoSchool`, `DemoInstitutions`. Each part is filled through the public API; a part that fails is logged and the rest goes on. `DemoTenantsIT` requires that none fails.
   - Fixed: the QR check in `PeopleIT` failed now and then (it failed on GitHub) because ZXing's detector for photographs misses about one whole card in seventy; the test now reads the code from its place on the card (400 of 400 random cards read).
 
-- **Last full runs (2026-12-10)** — backend 430 tests, web 117, desktop 75, mobile 61 JVM tests, and the debug builds of the three Taallam and three Demo apps.
+- **The five areas that were only in the contract** (2026-12-11, ADR-0026). Every operation in the contract is now served.
+  - **Question pools** (`/question-pools`, module `assessment`): sets of one subject's questions; a blueprint rule may draw from one (`poolId`). Web: Question bank → Question pools, and a column in the exam's blueprint.
+  - **Global search** (`/search`, new module `reporting`): students, guardians, staff, classes, subjects, content, questions, invoices and receipts, each module answering with its own access rules. Web: `Ctrl K`.
+  - **Report builder and export** (`/reports`, `/exports`): nine sources (students, staff, classes, attendance, homework, results, invoices, payments, tickets), grouping, figures, filters, sorting, a live preview, sharing with roles, Excel, CSV and PDF files. Web: Reports and export.
+  - **Document templates** (`/document-templates`, module `documents`): exam papers, report card, transcript, receipts, ID card and certificate. Web: Document templates, owner only.
+  - Demonstration data: two pools, four shared reports and the school's own report card.
+  - Looked at in the browser: search, a saved report and the builder, the template list and the PDF preview of a report card, a question pool; the report at phone width too.
+  - Fixed: "today" was taken from the machine's zone in some places and from UTC in others, so a role given between midnight and 2 am in Egypt did not work until then, and a first start at that hour created no demonstration data. The injected clock now carries the country's zone (`taallam.time-zone`, default `Africa/Cairo`) and `ArchitectureTest` refuses `LocalDate.now()` without it.
+  - Fixed: early warnings had no notification text, so where a branch had a supervisor or manager the warning itself was rolled back and lost. `ArchitectureTest` now requires an Arabic and an English text for every notification.
+  - Fixed: the demonstration chats depended on the hour the data was created. After 9 pm some were missing and `DemoTenantsIT` failed.
+
+- **Last full runs** — backend 444 tests and web 122 (2026-12-11); desktop 75, mobile 61 JVM tests (2026-12-10), and the debug builds of the three Taallam and three Demo apps.
 
 ## In progress
 - Nothing. Steps 1–12 are built; what is left needs outside input, devices or a Mac (see Next).
 
 ## Next
-0. In the contract but not served by the API: `/question-pools` (2 operations), `/search`, `/exports`, `/document-templates` (3) and the report builder `/reports` (4). Build them or take them out of the contract.
+0. Reports follow-ups: aggregation in SQL for very large institutions (the row limit answers `report-too-large` today); DOCX files are not offered; templates for invoices, statements and payslips when the server prints them.
 1. Phase exit: run all acceptance tests in CI on the release branch. The repository is public at https://github.com/aboudmahmoud/taallam; see its Actions tab for the state of the workflows.
 2. Step 1 follow-ups:
    - Create the iOS Xcode host project (needs macOS).
@@ -205,7 +216,6 @@ Last updated: 2026-12-10
    - Mobile has no Step 6 screens by design (6.6 web, 6.7 desktop).
    - Scanning filled bubble sheets (OMR) is not built yet: the sheets carry signed QR codes and corner marks for it, but Step 7 marks paper exams through the grid and the Excel import.
    - The `ExamApproved` event (`assessment.exam-approved`) has no consumer yet.
-   - Identity still uses the JVM date (`LocalDate.now()`) in a few places; switch those to the tenant time zone like the attendance and finance code.
 7. Step 7 follow-ups:
    - Run AT-7.3 (`load/k6/seed-exam.mjs` then `k6 run load/k6/exam-5000.js`) on a machine with k6 and a production-like database; put the Redis stream of ADR-0007 in front of the upsert only if p95 autosave misses 150 ms.
    - The web Results page prints report cards one student at a time; add the class print (`GET /report-cards/print`) there as on the desktop.

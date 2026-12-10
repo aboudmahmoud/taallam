@@ -21,6 +21,7 @@ import app.taallam.platform.persistence.LocalizedTextConverter
 import app.taallam.platform.persistence.TenantEntity
 import app.taallam.platform.persistence.UuidListConverter
 import app.taallam.platform.persistence.Versioning
+import app.taallam.platform.search.SearchText
 import app.taallam.platform.web.Page
 import jakarta.persistence.Column
 import jakarta.persistence.Convert
@@ -266,14 +267,14 @@ class ContentService(
             items.findAllByDeletedAtIsNull()
         }
         val pubsByItem = publications.findAllByItemIdInAndDeletedAtIsNull(candidates.map { it.id }).groupBy { it.itemId }
-        val needle = q?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+        val needle = q?.let(SearchText::normalize)?.takeIf { it.isNotEmpty() }
         val visible = candidates.asSequence()
             .filter { (subjectId == null || it.subjectId == subjectId) && (lessonId == null || it.lessonId == lessonId) }
             .mapNotNull { item -> viewOf(item, pubsByItem[item.id] ?: emptyList())?.let { item to it } }
             .filter { (item, view) ->
                 needle == null || run {
                     val shown = shownContent(item, view)
-                    "${shown.title.ar} ${shown.title.en ?: ""}".lowercase().contains(needle)
+                    SearchText.normalize("${shown.title.ar} ${shown.title.en ?: ""}").contains(needle)
                 }
             }
             .sortedWith(compareByDescending<Pair<ContentItem, View>> { it.first.updatedAt }.thenBy { it.first.id })

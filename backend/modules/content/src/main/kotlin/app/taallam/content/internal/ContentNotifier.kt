@@ -32,6 +32,7 @@ class ContentNotifier(
     private val consumed: ConsumedEvents,
     private val tx: TenantTransactions,
     private val json: JsonMapper,
+    private val clock: java.time.Clock,
 ) {
     private val format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
 
@@ -82,7 +83,7 @@ class ContentNotifier(
         val content = p.get("contentId").asString()
         tx.asSystem(message.tenantId) {
             if (!consumed.markFirstDelivery("content.published-notifier", message.eventId)) return@asSystem
-            val day = LocalDate.now(zone(message.tenantId))
+            val day = LocalDate.now(clock.withZone(zone(message.tenantId)))
             val students = people.rosters(classes, day).values.flatten().distinct()
             val users = identity.usersOfPersons(students).values.flatten().toSet()
             if (users.isEmpty()) return@asSystem

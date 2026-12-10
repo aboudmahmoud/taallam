@@ -90,7 +90,7 @@
     "too-many-rows": "The file is too large (20,000 rows max)",
     "missing-columns": "Required columns are missing",
     "empty-file": "The file is empty",
-    "unsupported-format": "Unsupported format; use xlsx or csv",
+    "unsupported-format": "This format is not available",
     "already-committed": "This import was already committed",
     "invalid-card": "Invalid card",
     "not-found": "Not found",
@@ -149,7 +149,7 @@
     "print-not-allowed": "The exam can be printed once it is approved.",
     "room-capacity-missing": "Set the room's capacity first.",
     "not-enough-seats": "The chosen rooms do not have enough seats for the students.",
-    "renderer-unavailable": "PDF rendering is unavailable right now.",
+    "renderer-unavailable": "PDF printing is not set up on the server",
     "no-questions": "The file has no paragraphs in the TaallamQuestion style.",
     "too-many-questions": "At most 500 questions per file.",
     "invalid-file": "Upload a .docx made from the template.",
@@ -164,7 +164,7 @@
     "classes-required": "Choose at least one class.",
     "rooms-required": "Choose at least one room.",
     "note-required": "Write a note saying why it is returned.",
-    "renderer-failed": "The file could not be rendered; try again.",
+    "renderer-failed": "The PDF could not be printed. Try again.",
     "appeal-window-closed": "The appeal window for this mark has closed.",
     "appeal-exists": "This mark already has an appeal.",
     "remarker-is-grader": "The teacher who marked it cannot re-mark it.",
@@ -308,7 +308,19 @@
     "ai-question-not-approved": "An AI question has not been approved yet.",
     "invalid-limit": "The limit is not valid.",
     "invalid-return-url": "The return address is not valid.",
-    "reason-required": "Give a reason of at least five characters."
+    "reason-required": "Give a reason of at least five characters.",
+    "invalid-pool": "The pool is not valid",
+    "pool-read-only": "Only its author or the department can change this pool",
+    "query-too-short": "Type at least two letters",
+    "unknown-source": "There is no such data, or you may not read it",
+    "invalid-report": "Check the report's columns and filters",
+    "report-too-large": "Too much data. Shorten the period, add filters, or use Excel instead of PDF.",
+    "report-read-only": "Only its owner can change this report. Save a copy of it.",
+    "invalid-template": "The template is incomplete: close every repeated part",
+    "unknown-field": "The template names a field this document does not have",
+    "unsafe-css": "CSS may not use external links or imports",
+    "invalid-css": "The braces of the CSS do not match",
+    "template-unsupported": "This document cannot have its own template"
   },
   "home": {
     "welcome": "Welcome, {{name}}",
@@ -420,7 +432,9 @@
       "admin": "Settings"
     },
     "announcements": "Announcements",
-    "privacy": "My personal data"
+    "privacy": "My personal data",
+    "reports": "Reports and export",
+    "templates": "Document templates"
   },
   "gender": {
     "MALE": "Male",
@@ -2669,13 +2683,22 @@
     "failed": "The drafts could not be created. Try again."
   },
   "palette": {
-    "open": "Find a page or a student…",
-    "openPages": "Find a page…",
+    "open": "Find anything…",
     "title": "Quick search",
-    "placeholder": "Type a page or a student's name",
-    "placeholderPages": "Type a page name",
+    "placeholder": "A student, class, invoice or page",
     "results": "Results",
-    "none": "Nothing found. Try a shorter word."
+    "none": "Nothing found. Try a shorter word.",
+    "types": {
+      "STUDENT": "Student",
+      "GUARDIAN": "Guardian",
+      "STAFF": "Staff",
+      "CLASS": "Class",
+      "SUBJECT": "Subject",
+      "CONTENT": "Content",
+      "QUESTION": "Question",
+      "INVOICE": "Invoice",
+      "RECEIPT": "Receipt"
+    }
   },
   "account": {
     "menu": "{{name}}'s account",
@@ -2749,5 +2772,117 @@
       "COMPLETED": "Done",
       "REJECTED": "Refused"
     }
+  },
+  "pools": {
+    "title": "Question pools",
+    "new": "New pool",
+    "intro": "Gather questions of equal standing from one subject, then let an exam draw from them at random.",
+    "empty": "No pools yet.",
+    "questions": "Pool questions",
+    "count_one": "{{count}} question",
+    "count_other": "{{count}} questions",
+    "approved": "{{n}} approved",
+    "onlyChosen": "Chosen only",
+    "from": "Draw from",
+    "wholeBank": "The whole bank"
+  },
+  "reports": {
+    "title": "Reports and export",
+    "tabs": {
+      "reports": "Reports",
+      "export": "Export a list"
+    },
+    "saved": "Saved reports",
+    "new": "New report",
+    "edit": "Edit report",
+    "empty": "No saved reports. Start with a new one.",
+    "by": "by {{name}}",
+    "shared": "Shared",
+    "back": "Back to reports",
+    "source": "Data",
+    "shape": "Report shape",
+    "mode": {
+      "list": "Detailed list",
+      "summary": "Summary"
+    },
+    "columns": "Columns",
+    "groupBy": "Group by",
+    "measures": "Figures",
+    "field": "Field",
+    "calculation": "Calculation",
+    "aggregation": {
+      "COUNT": "Count",
+      "SUM": "Total",
+      "AVG": "Average",
+      "MIN": "Lowest",
+      "MAX": "Highest"
+    },
+    "addMeasure": "Add a figure",
+    "filters": "Filters",
+    "condition": "Condition",
+    "value": "Value",
+    "addFilter": "Add a filter",
+    "op": {
+      "EQ": "is",
+      "NE": "is not",
+      "IN": "one of",
+      "GT": "more than",
+      "GTE": "from",
+      "LT": "less than",
+      "LTE": "up to",
+      "BETWEEN": "between",
+      "CONTAINS": "contains"
+    },
+    "sortBy": "Sort by",
+    "sortDefault": "Usual order",
+    "direction": "Direction",
+    "ascending": "Ascending",
+    "descending": "Descending",
+    "shareWith": "Share with",
+    "shareHint": "Sharing hands over the layout only; everyone sees the data they are allowed to.",
+    "preview": "Result",
+    "pickColumns": "Choose at least one column.",
+    "pickMeasure": "Add at least one figure, such as total balance.",
+    "defaultDays": "Without dates: the last {{days}} days onwards",
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "truncated": "showing the first {{n}}; the file has them all",
+    "noRows": "No matching data.",
+    "total": "Total",
+    "xlsx": "Download Excel",
+    "pdf": "Download PDF",
+    "copy": "New copy",
+    "copyOf": "Copy of {{name}}",
+    "confirmDelete": "Confirm delete",
+    "preparing": "Preparing the file… {{progress}}%",
+    "fileReady": "The file was downloaded.",
+    "downloadAgain": "Download again",
+    "fileFailed": "The file could not be prepared. Try again.",
+    "exportWhat": "List",
+    "format": "Format",
+    "export": "Export",
+    "exportNote": "The file holds only what you may see, and every export is recorded in the audit log.",
+    "noSources": "There are no lists you can export."
+  },
+  "templates": {
+    "title": "Document templates",
+    "intro": "Change how your institution's papers look. Papers without a template print in the built-in layout.",
+    "builtIn": "Prints in the built-in layout",
+    "inUse": "In use",
+    "new": {
+      "ar": "Arabic template",
+      "en": "English template"
+    },
+    "lang": {
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "preview": "Preview",
+    "printing": "Preparing…",
+    "previewHint": "Press Preview to see the paper with example data.",
+    "confirmDelete": "Confirm delete",
+    "useIt": "Use it for printing",
+    "fields": "Insert a field at the cursor",
+    "rules": "Images go inside the template as data (data:image). External links and scripts are not accepted."
   }
 }

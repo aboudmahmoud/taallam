@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -16,8 +17,9 @@ export function StaffPage() {
   const { can } = useAuth();
   const { branches, branchId, setBranchId } = useBranch();
   const subjects = useSubjects();
-  const [q, setQ] = useState("");
-  const [search, setSearch] = useState("");
+  const asked = useSearchParams()[0].get("q") ?? "";
+  const [q, setQ] = useState(asked);
+  const [search, setSearch] = useState(asked);
   const [adding, setAdding] = useState(false);
 
   const list = useInfiniteQuery({

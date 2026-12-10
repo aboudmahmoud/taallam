@@ -444,3 +444,11 @@ ul.picker { max-block-size: 14rem; overflow: auto; }
 .qr { display: block; inline-size: 12rem; block-size: 12rem; }
 .session-row { align-items: center; padding-block: 0.4rem; border-block-end: 1px solid var(--border); }
 .content.public { max-inline-size: 60rem; margin-inline: auto; padding: 1.5rem; }
+
+/* ── Reports and document templates */
+.scroll-x { overflow-x: auto; }
+.table tfoot th { text-align: start; padding: 0.8rem 0.75rem; }
+.template-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; align-items: start; }
+.template-editor > .card { margin: 0; min-inline-size: 0; }
+.template-editor iframe { display: block; inline-size: 100%; block-size: 46rem; border: 1px solid var(--border); border-radius: var(--radius-s); background: #fff; }
+textarea.code { font: 0.85rem/1.6 ui-monospace, Consolas, monospace; inline-size: 100%; resize: vertical; }

@@ -39,6 +39,7 @@ class AssignmentService(
     private val syllabusLessons: SyllabusLessonRepository,
     private val jdbc: org.springframework.jdbc.core.JdbcTemplate,
     private val json: tools.jackson.databind.json.JsonMapper,
+    private val clock: java.time.Clock,
 ) : CurriculumApi, TeachingScopeProvider {
 
     @Transactional(readOnly = true)
@@ -198,7 +199,7 @@ class AssignmentService(
         val list = if (yearId != null) groups.findAllByAcademicYearIdAndDeletedAtIsNull(yearId) else groups.findAll().filter { !it.isDeleted }
         val visible = DataScope.branches()
         val filtered = list.filter { g -> visible == null || academic.year(g.academicYearId)?.branchId in visible }
-        val today = LocalDate.now()
+        val today = LocalDate.now(clock)
         val byGroup = members.findAllByGroupIdInAndDeletedAtIsNull(filtered.map { it.id }).filter { it.activeOn(today) }.groupBy({ it.groupId }, { it.studentId })
         return filtered.map { it to byGroup[it.id].orEmpty() }
     }
@@ -217,7 +218,7 @@ class AssignmentService(
             if (c.academicYearId != yearId) throw DomainException("year-mismatch", "Student $sid is enrolled in another year")
         }
         val g = groups.save(ElectiveGroup(yearId, subjectId, name, weeklyPeriods))
-        val from = maxOf(year.startsOn, LocalDate.now()).coerceAtMost(year.endsOn)
+        val from = maxOf(year.startsOn, LocalDate.now(clock)).coerceAtMost(year.endsOn)
         members.saveAll(ids.map { ElectiveMember(g.id, it, from, null) })
         audit.record("curriculum.elective-group.create", "ElectiveGroup", g.id, after = mapOf("students" to ids.size))
         return g to ids

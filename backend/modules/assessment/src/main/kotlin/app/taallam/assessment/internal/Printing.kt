@@ -1,9 +1,13 @@
 package app.taallam.assessment.internal
 
 import app.taallam.academic.AcademicApi
+import app.taallam.documents.BuiltInPage
+import app.taallam.documents.DocumentKind
+import app.taallam.documents.DocumentTemplatesApi
 import app.taallam.documents.DocumentsApi
 import app.taallam.documents.Html
 import app.taallam.documents.RichDocHtml
+import app.taallam.documents.TrustedHtml
 import app.taallam.files.FilePurpose
 import app.taallam.files.FilesApi
 import app.taallam.kernel.DomainException
@@ -113,6 +117,7 @@ class ExamPrinting(
     private val tenancy: TenancyApi,
     private val files: FilesApi,
     private val documents: DocumentsApi,
+    private val templates: DocumentTemplatesApi,
     private val jobs: JobService,
     private val tx: TenantTransactions,
     private val signer: SheetSigner,
@@ -130,7 +135,7 @@ class ExamPrinting(
             progress.update(10)
             val title = bundle.content.exam.title.ar
             val (bytes, mime, ext) = when (r.format) {
-                PrintFormat.PDF -> Triple(documents.renderPdf(html(bundle, r)), "application/pdf", "pdf")
+                PrintFormat.PDF -> Triple(documents.renderPdf(tx.newTransaction { html(bundle, r) }), "application/pdf", "pdf")
                 PrintFormat.DOCX -> Triple(docx(bundle, r), "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx")
             }
             progress.update(90)
@@ -246,13 +251,32 @@ class ExamPrinting(
         val lang = e.lang
         val t = Texts(lang)
         return when (r.document) {
-            PrintDocument.EXAM -> documents.page(e.title.ar, lang, b.variants.joinToString("") { examPaper(b, it, t) }, EXAM_CSS + draftCss(e, t))
-            PrintDocument.ANSWER_KEY -> documents.page(e.title.ar, lang, b.variants.joinToString("") { answerKey(b, it, t) }, EXAM_CSS + draftCss(e, t))
-            PrintDocument.RUBRIC -> documents.page(e.title.ar, lang, rubric(b, t), EXAM_CSS)
+            PrintDocument.EXAM -> laidOut(DocumentKind.EXAM, b, b.variants.map { examPaper(b, it, t) }, EXAM_CSS + draftCss(e, t))
+            PrintDocument.ANSWER_KEY -> laidOut(DocumentKind.ANSWER_KEY, b, b.variants.map { answerKey(b, it, t) }, EXAM_CSS + draftCss(e, t))
+            PrintDocument.RUBRIC -> laidOut(DocumentKind.RUBRIC, b, listOf(rubric(b, t)), EXAM_CSS)
             PrintDocument.BUBBLE_SHEETS -> documents.page(e.title.ar, lang, b.sheets.joinToString("") { bubbleSheet(b, it, t) }, SHEET_CSS, pageNumbers = false)
-            PrintDocument.SEATING_PLAN -> documents.page(e.title.ar, lang, seatingPlan(b, t), EXAM_CSS + SEATING_CSS, landscape = true)
-            PrintDocument.HALL_LIST -> documents.page(e.title.ar, lang, hallLists(b, t), EXAM_CSS)
+            PrintDocument.SEATING_PLAN -> laidOut(DocumentKind.SEATING_PLAN, b, seatingPlan(b, t), EXAM_CSS + SEATING_CSS, landscape = true)
+            PrintDocument.HALL_LIST -> laidOut(DocumentKind.HALL_LIST, b, hallLists(b, t), EXAM_CSS)
         }
+    }
+
+    /** One copy of a document: its heading and the rest, so an institution's template can place each. */
+    private class Paper(val header: String, val content: String, val variant: String? = null) {
+        val html get() = "<div class=\"paper\">$header$content</div>"
+    }
+
+    /** The institution's template for this paper when it has one, else the built-in page. */
+    private fun laidOut(kind: DocumentKind, b: PrintBundle, papers: List<Paper>, css: String, landscape: Boolean = false): String {
+        val e = b.content.exam
+        fun pick(l: LocalizedText?) = if (e.lang == "en") l?.en ?: l?.ar else l?.ar
+        val common = mapOf(
+            "title" to pick(e.title), "subject" to pick(b.subjectName), "grade" to pick(b.gradeName), "term" to pick(e.termLabel), "branch" to b.branchName,
+            "durationMin" to e.durationMin, "totalMarks" to num(e.totalMarks), "heldOn" to e.heldOn,
+        )
+        return templates.page(
+            kind, e.title.ar, e.lang, BuiltInPage(papers.joinToString("") { it.html }, css, landscape = landscape),
+            papers.map { common + mapOf("variant" to it.variant, "header" to TrustedHtml(it.header), "content" to TrustedHtml("<div class=\"paper\">${it.content}</div>")) },
+        )
     }
 
     private fun text(l: LocalizedText?, lang: String) = Html.esc(if (lang == "en") l?.en ?: l?.ar else l?.ar)
@@ -266,12 +290,12 @@ class ExamPrinting(
 </tr></table>"""
     }
 
-    private fun examPaper(b: PrintBundle, v: GeneratedVariant, t: Texts): String {
+    private fun examPaper(b: PrintBundle, v: GeneratedVariant, t: Texts): Paper {
         val c = b.content
         val e = c.exam
         val eqById = c.questions.associateBy { it.id }
-        val sb = StringBuilder("<div class=\"paper\">")
-        sb.append(header(b, t, if (b.variants.size > 1 || e.variantCount > 1) v.label else null))
+        val label = if (b.variants.size > 1 || e.variantCount > 1) v.label else null
+        val sb = StringBuilder()
         sb.append("<table class=\"student\"><tr><td>${t.name}: ……………………………………………</td><td>${t.klass}: ……………</td><td>${t.seat}: ……………</td></tr></table>")
         e.instructions?.let { sb.append("<div class=\"instructions\">").append(RichDocHtml.render(it, b.images::get)).append("</div>") }
         val sectionOf = c.questions.associate { it.id to it.sectionId }
@@ -285,8 +309,8 @@ class ExamPrinting(
             qs.forEach { vq -> sb.append(question(b, eqById.getValue(vq.examQuestionId), vq, t)) }
             sb.append("</section>")
         }
-        sb.append("<p class=\"end\">${t.end}</p></div>")
-        return sb.toString()
+        sb.append("<p class=\"end\">${t.end}</p>")
+        return Paper(header(b, t, label), sb.toString(), label)
     }
 
     private fun question(b: PrintBundle, eq: ExamQuestion, vq: VariantQuestion, t: Texts): String {
@@ -330,17 +354,16 @@ class ExamPrinting(
 
     private fun lines(n: Int) = if (n <= 0) "" else "<div class=\"lines\" style=\"height:${n * 9}mm\"></div>"
 
-    private fun answerKey(b: PrintBundle, v: GeneratedVariant, t: Texts): String {
+    private fun answerKey(b: PrintBundle, v: GeneratedVariant, t: Texts): Paper {
         val c = b.content
-        val sb = StringBuilder("<div class=\"paper\">")
-        sb.append(header(b, t, v.label, "<br><b>${t.answerKey}</b>"))
+        val sb = StringBuilder()
         sb.append("<table class=\"key\"><tr><th>${t.number}</th><th>${t.answer}</th><th>${t.marks}</th></tr>")
         v.key.forEach { k ->
             val version = c.versions.getValue(c.questions.first { it.id == k.examQuestionId }.questionVersionId)
             sb.append("<tr><td>${k.number}</td><td>${Html.esc(answerText(k, version, t))}</td><td>${num(k.marks)}</td></tr>")
         }
-        sb.append("</table></div>")
-        return sb.toString()
+        sb.append("</table>")
+        return Paper(header(b, t, v.label, "<br><b>${t.answerKey}</b>"), sb.toString(), v.label)
     }
 
     internal fun answerText(k: KeyEntry, v: QuestionVersion, t: Texts): String {
@@ -361,10 +384,10 @@ class ExamPrinting(
         }
     }
 
-    private fun rubric(b: PrintBundle, t: Texts): String {
+    private fun rubric(b: PrintBundle, t: Texts): Paper {
         val c = b.content
-        val first = b.variants.firstOrNull() ?: return ""
-        val sb = StringBuilder("<div class=\"paper\">").append(header(b, t, null, "<br><b>${t.rubric}</b>"))
+        val first = b.variants.firstOrNull() ?: return Paper("", "")
+        val sb = StringBuilder()
         var any = false
         first.questions.forEach { vq ->
             val eq = c.questions.first { it.id == vq.examQuestionId }
@@ -388,7 +411,7 @@ class ExamPrinting(
             sb.append("</div>")
         }
         if (!any) sb.append("<p>${t.noEssays}</p>")
-        return sb.append("</div>").toString()
+        return Paper(header(b, t, null, "<br><b>${t.rubric}</b>"), sb.toString())
     }
 
     private fun bubbleSheet(b: PrintBundle, s: SheetTarget, t: Texts): String {
@@ -438,27 +461,29 @@ class ExamPrinting(
         return "data:image/png;base64," + Base64.getEncoder().encodeToString(out.toByteArray())
     }
 
-    private fun seatingPlan(b: PrintBundle, t: Texts): String {
-        val plan = b.seating ?: return ""
+    private fun seatingPlan(b: PrintBundle, t: Texts): List<Paper> {
+        val plan = b.seating ?: return emptyList()
         val e = b.content.exam
-        return plan.rooms.joinToString("") { room ->
+        return plan.rooms.map { room ->
             val cells = room.seats.joinToString("") { s ->
                 "<div class=\"seat\"><div class=\"seat-no\">${s.seatNo}</div><div>${text(s.studentName, e.lang)}</div><div class=\"small\">${text(s.className, e.lang)} — ${t.variant} ${s.variant}</div></div>"
             }
-            "<div class=\"paper\">${header(b, t, null, "<br><b>${t.seatingPlan}: ${text(room.roomName, e.lang)}</b>")}<div class=\"seats\">$cells</div></div>"
+            Paper(header(b, t, null, "<br><b>${t.seatingPlan}: ${text(room.roomName, e.lang)}</b>"), "<div class=\"seats\">$cells</div>")
         }
     }
 
-    private fun hallLists(b: PrintBundle, t: Texts): String {
-        val plan = b.seating ?: return ""
+    private fun hallLists(b: PrintBundle, t: Texts): List<Paper> {
+        val plan = b.seating ?: return emptyList()
         val e = b.content.exam
-        return plan.rooms.joinToString("") { room ->
+        return plan.rooms.map { room ->
             val rows = room.seats.joinToString("") { s ->
                 "<tr><td>${s.seatNo}</td><td dir=\"ltr\">${Html.esc(s.studentCode)}</td><td>${text(s.studentName, e.lang)}</td><td>${text(s.className, e.lang)}</td><td>${s.variant}</td><td class=\"sign\"></td></tr>"
             }
-            "<div class=\"paper\">${header(b, t, null, "<br><b>${t.hallList}: ${text(room.roomName, e.lang)} (${room.seats.size})</b>")}" +
+            Paper(
+                header(b, t, null, "<br><b>${t.hallList}: ${text(room.roomName, e.lang)} (${room.seats.size})</b>"),
                 "<table class=\"key\"><tr><th>${t.seat}</th><th>${t.code}</th><th>${t.name}</th><th>${t.klass}</th><th>${t.variant}</th><th>${t.signature}</th></tr>$rows</table>" +
-                "<p class=\"invigilator\">${t.invigilator}: ……………………………… ${t.signature}: ………………</p></div>"
+                "<p class=\"invigilator\">${t.invigilator}: ……………………………… ${t.signature}: ………………</p>",
+            )
         }
     }
 

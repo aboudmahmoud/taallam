@@ -41,5 +41,6 @@ include(
     "modules:university",
     "modules:addons",
     "modules:ai",
+    "modules:reporting",
     "app",
 )

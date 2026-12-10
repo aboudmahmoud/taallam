@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -19,8 +20,9 @@ export function LibraryPage() {
   const { can } = useAuth();
   const subjects = useSubjects();
   const [q, setQ] = useState("");
-  const [subjectId, setSubjectId] = useState("");
-  const [open, setOpen] = useState<string | "new" | null>(null);
+  const [link] = useSearchParams();
+  const [subjectId, setSubjectId] = useState(link.get("subjectId") ?? "");
+  const [open, setOpen] = useState<string | "new" | null>(link.get("item"));
   const list = useQuery({
     queryKey: ["content", q, subjectId],
     queryFn: async () =>

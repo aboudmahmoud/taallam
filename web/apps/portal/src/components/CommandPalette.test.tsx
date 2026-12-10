@@ -31,23 +31,33 @@ describe("menu and quick search", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("finds students, only for roles that may see them", async () => {
-    const { calls } = renderApp("/", meWith(["people:student:view"], "registrar"), (_, url) =>
-      url.pathname === "/api/v1/students" ? json({ items: [{ id: "s1", studentCode: "S-1", fullName: { ar: "ليلى طارق" } }] }) : undefined);
+  it("finds records of every kind and opens the place a result names", async () => {
+    const { calls } = renderApp("/", meWith(["people:student:view", "content:item:view"], "registrar"), (_, url) =>
+      url.pathname === "/api/v1/search"
+        ? json([
+            { type: "STUDENT", id: "s1", title: "ليلى طارق", subtitle: "S-1", deepLink: "/students/s1", score: 1 },
+            { type: "GUARDIAN", id: "g1", title: "طارق محمود", subtitle: "ليلى طارق", deepLink: "/students/s1", score: 0.5 },
+            { type: "CONTENT", id: "c1", title: "ليلى والكتاب", subtitle: "اللغة العربية", deepLink: "/library?item=c1", score: 0.4 },
+          ])
+        : undefined);
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /ابحث عن صفحة أو طالب/ }));
+    await user.click(await screen.findByRole("button", { name: /ابحث عن أي شيء/ }));
     await user.type(screen.getByRole("combobox"), "ليلى");
-    expect(await screen.findByRole("option", { name: /ليلى طارق/ })).toBeTruthy();
-    cleanupApp();
-    expect(calls.some((c) => c.startsWith("GET /api/v1/students?"))).toBe(true);
+    expect(await screen.findByRole("option", { name: /طالب · S-1/ })).toBeTruthy();
+    expect(screen.getByRole("option", { name: /ولي أمر · ليلى طارق/ })).toBeTruthy();
+    await user.click(screen.getByRole("option", { name: /ليلى والكتاب/ }));
+    await waitFor(() => expect(calls).toContain("GET /api/v1/content/c1"));
+    expect(calls.filter((c) => c.startsWith("GET /api/v1/search?"))).toHaveLength(1);
   });
 
-  it("asks for no students without the permission", async () => {
-    const { calls } = renderApp("/", meWith(["homework:item:view"], "student"), () => undefined);
+  it("asks the server only from the second letter and says when nothing is found", async () => {
+    const { calls } = renderApp("/", meWith(["homework:item:view"], "student"), (_, url) => (url.pathname === "/api/v1/search" ? json([]) : undefined));
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /ابحث عن صفحة/ }));
-    await user.type(screen.getByRole("combobox"), "ليلى");
-    await waitFor(() => expect(screen.getByText("لا توجد نتائج. جرّب كلمة أقصر.")).toBeTruthy());
-    expect(calls.some((c) => c.includes("/students"))).toBe(false);
+    await user.click(await screen.findByRole("button", { name: /ابحث عن أي شيء/ }));
+    await user.type(screen.getByRole("combobox"), "ظ");
+    await new Promise((r) => setTimeout(r, 400));
+    expect(calls.some((c) => c.includes("/search"))).toBe(false);
+    await user.type(screen.getByRole("combobox"), "ظظ");
+    expect(await screen.findByText("لا توجد نتائج. جرّب كلمة أقصر.")).toBeTruthy();
   });
 });

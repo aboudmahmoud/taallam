@@ -30,6 +30,7 @@ dependencies {
     implementation(project(":modules:university"))
     implementation(project(":modules:addons"))
     implementation(project(":modules:ai"))
+    implementation(project(":modules:reporting"))
     testImplementation(libs.poi.ooxml)
     testImplementation(libs.zxing.core)
     testImplementation(libs.pdfbox)

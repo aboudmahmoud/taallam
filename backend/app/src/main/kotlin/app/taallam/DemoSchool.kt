@@ -41,6 +41,7 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
     private val pupilTokens = mutableMapOf<String, String>()
     private val assignments = mutableMapOf<String, String>()
     private val lessons = mutableListOf<String>()
+    private var bank = emptyList<String>()
 
     override fun fill() {
         people() // everything else needs them
@@ -54,7 +55,7 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
         part("marks, results and appeals") { marks() }
         part("fees, payments and expenses") { finance() }
         part("salaries") { payroll() }
-        part("chat") { chat() }
+        part("chat") { anyHourChat { chat() } }
         part("tickets") { tickets() }
         part("announcements") { announcements() }
         part("admissions") { admissions() }
@@ -66,6 +67,9 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
         part("follow-up and evaluation") { followUp() }
         part("private lessons") { tutoring() }
         part("students who moved") { moves() }
+        part("question pools") { pools(bank) }
+        part("saved reports") { reports() }
+        part("document templates") { templates() }
         part("statistics") { post(owner, "/analytics/rebuild") }
     }
 
@@ -375,7 +379,7 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
     }
 
     private fun exams() {
-        val bank = questions()
+        bank = questions()
 
         // Over: four sat it, one was away; marked, approved, published.
         val done = exam("امتحان الرياضيات الشهري", "Monthly maths exam", bank, today)
@@ -537,24 +541,21 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
     private fun chat() {
         fun say(token: String, conversation: String, vararg words: String) = words.map { post(token, "/conversations/$conversation/messages", mapOf("clientMsgId" to java.util.UUID.randomUUID().toString(), "body" to it)).id() }
         fun direct(token: String, other: String) = post(token, "/conversations", mapOf("kind" to "DIRECT", "memberIds" to listOf(other))).id()
-        // Chat keeps the hours the school chose; the demonstration is filled in at any hour.
         val teacher = staffUser(ahmed)
 
         val room = post(ahmedToken, "/conversations", mapOf("kind" to "CLASS", "contextRef" to classA)).id()
         say(ahmedToken, room, "صباح الخير، لا تنسوا ورقة عمل المعادلات غدًا.")
-        part("messages outside school hours") {
-            say(pupilTokens.getValue(youssef), room, "تمام يا أستاذ، هل السؤال الخامس مطلوب؟")
-            say(ahmedToken, room, "نعم، كل الأسئلة مطلوبة.")
-            val question = direct(pupilTokens.getValue(layla), teacher)
-            say(pupilTokens.getValue(layla), question, "السلام عليكم يا أستاذ، لم أفهم مثال الصفحة ١٤.")
-            say(ahmedToken, question, "وعليكم السلام يا ليلى، نبدأ بتوحيد المقامات ثم نجمع البسطين. جربي وأخبريني.")
-            val family = direct(tarek, teacher)
-            say(tarek, family, "مساء الخير، كيف مستوى ليلى هذا الشهر؟")
-            say(ahmedToken, family, "ممتازة، الأولى على الفصل في اختبار الكسور.")
-            // Something a moderator has to look at.
-            val rude = say(pupilTokens.getValue(adam), room, "هذا الواجب سخيف ولن أحله").single()
-            post(pupilTokens.getValue(mariam), "/messages/$rude/report", mapOf("reason" to "INAPPROPRIATE", "note" to "أسلوب غير لائق"))
-        }
+        say(pupilTokens.getValue(youssef), room, "تمام يا أستاذ، هل السؤال الخامس مطلوب؟")
+        say(ahmedToken, room, "نعم، كل الأسئلة مطلوبة.")
+        val question = direct(pupilTokens.getValue(layla), teacher)
+        say(pupilTokens.getValue(layla), question, "السلام عليكم يا أستاذ، لم أفهم مثال الصفحة ١٤.")
+        say(ahmedToken, question, "وعليكم السلام يا ليلى، نبدأ بتوحيد المقامات ثم نجمع البسطين. جربي وأخبريني.")
+        val family = direct(tarek, teacher)
+        say(tarek, family, "مساء الخير، كيف مستوى ليلى هذا الشهر؟")
+        say(ahmedToken, family, "ممتازة، الأولى على الفصل في اختبار الكسور.")
+        // Something a moderator has to look at.
+        val rude = say(pupilTokens.getValue(adam), room, "هذا الواجب سخيف ولن أحله").single()
+        post(pupilTokens.getValue(mariam), "/messages/$rude/report", mapOf("reason" to "INAPPROPRIATE", "note" to "أسلوب غير لائق"))
     }
 
     private fun tickets() {
@@ -757,5 +758,42 @@ internal class DemoSchool(api: DemoApi, code: String, owner: String) : DemoPlace
         post(owner, "/students/$gone/lifecycle", mapOf("action" to "WITHDRAW", "effectiveOn" to today, "reason" to "انتقال الأسرة إلى محافظة أخرى"))
         val moved = student("هنا مصطفى", "Hana Mostafa", today.minusYears(12).minusDays(120), "G7-B", female = true)
         post(owner, "/students/$moved/lifecycle", mapOf("action" to "TRANSFER_CLASS", "effectiveOn" to today, "targetClassId" to classes.getValue("G8-A").id(), "reason" to "طلب ولي الأمر"))
+    }
+
+    private fun pools(bank: List<String>) {
+        fun pool(ar: String, en: String, questions: List<String>) = post(ahmedToken, "/question-pools", mapOf("subjectId" to subjects.getValue("MATH"), "name" to text(ar, en), "questionIds" to questions))
+        pool("أسئلة اختيارية سريعة", "Quick objective questions", bank.take(6))
+        pool("أسئلة تحتاج خطوات", "Questions with working", bank.drop(6))
+    }
+
+    private fun reports() {
+        fun column(field: String, aggregation: String? = null) = listOfNotNull("field" to field, aggregation?.let { "aggregation" to it }).toMap()
+        fun save(ar: String, en: String, source: String, columns: List<Map<String, String>>, roles: List<String>, more: Map<String, Any> = emptyMap()) =
+            post(owner, "/reports", mapOf("name" to text(ar, en), "source" to source, "columns" to columns, "sharedWithRoles" to roles) + more)
+        save(
+            "المتأخرات حسب الفصل", "Overdue fees by class", "invoices", listOf(column("class"), column("number", "COUNT"), column("balance", "SUM")), listOf("accountant", "branch-manager"),
+            mapOf("groupBy" to listOf("class"), "filters" to listOf(mapOf("field" to "status", "op" to "EQ", "value" to "OVERDUE")), "sort" to listOf(mapOf("field" to "balance_sum", "dir" to "DESC"))),
+        )
+        save(
+            "التحصيل حسب طريقة الدفع", "Collections by payment method", "payments", listOf(column("method"), column("amount", "COUNT"), column("amount", "SUM")), listOf("accountant"),
+            mapOf("groupBy" to listOf("method")),
+        )
+        save(
+            "الغياب والتأخير حسب الطالب", "Absence by student", "attendance", listOf(column("class"), column("student"), column("absences", "SUM"), column("minutesLate", "SUM")), listOf("branch-manager", "supervisor"),
+            mapOf("groupBy" to listOf("class", "student"), "sort" to listOf(mapOf("field" to "absences_sum", "dir" to "DESC"))),
+        )
+        save("نتائج المواد", "Subject results", "results", listOf("student", "subject", "period", "percent", "grade", "outcome").map { column(it) }, listOf("supervisor"))
+    }
+
+    /** The school's own report card; every other paper prints in the built-in layout. */
+    private fun templates() {
+        val starter = get(owner, "/document-templates/kinds").values().first { it.get("kind").asString() == "REPORT_CARD" }.get("starters").get("ar")
+        post(
+            owner, "/document-templates",
+            mapOf(
+                "kind" to "REPORT_CARD", "locale" to "ar", "name" to "شهادة المدرسة", "isDefault" to true,
+                "html" to starter.get("html").asString() + "\n<p class=\"motto\">العلم نور</p>", "css" to starter.get("css").asString() + "\n.motto { margin-top: 10mm; text-align: center; color: #0F6E56; font-weight: 700; }",
+            ),
+        )
     }
 }

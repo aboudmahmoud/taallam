@@ -1,18 +1,26 @@
 package app.taallam.finance.internal
 
+import app.taallam.documents.BuiltInPage
+import app.taallam.documents.DocumentKind
+import app.taallam.documents.DocumentTemplatesApi
+import app.taallam.documents.DocumentsApi
 import app.taallam.identity.IdentityApi
 import app.taallam.kernel.NotFoundException
 import app.taallam.people.PeopleApi
 import app.taallam.platform.context.TaallamContext
 import app.taallam.tenancy.TenancyApi
+import org.apache.pdfbox.Loader
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.common.PDRectangle
 import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory
+import org.apache.pdfbox.rendering.ImageType
+import org.apache.pdfbox.rendering.PDFRenderer
 import org.apache.poi.ss.usermodel.CellType
 import org.apache.poi.ss.usermodel.HorizontalAlignment
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
+import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
 import java.awt.Color
@@ -96,7 +104,11 @@ class ReceiptDocuments(
     private val tenancy: TenancyApi,
     private val access: FinanceAccess,
     private val calendar: FinanceCalendar,
+    private val documents: DocumentsApi,
+    private val templates: DocumentTemplatesApi,
 ) {
+    private val log = LoggerFactory.getLogger(javaClass)
+
     @Transactional(readOnly = true)
     fun content(receiptId: UUID): ReceiptContent {
         val r = receipts.findById(receiptId).filter { !it.isDeleted }.orElseThrow { NotFoundException("Receipt", receiptId) }
@@ -117,8 +129,40 @@ class ReceiptDocuments(
         )
     }
 
+    /** The institution's own receipt layout when it has one, else the built-in A4 page. */
+    fun a4(c: ReceiptContent): ByteArray = fromTemplate(DocumentKind.RECEIPT_A4, c) ?: drawA4(c)
+
+    /** The same for the 80 mm roll, as a PNG 576 px wide. */
+    fun thermal(c: ReceiptContent): ByteArray = fromTemplate(DocumentKind.RECEIPT_80MM, c)?.let(::roll) ?: drawThermal(c)
+
+    /** Null without a template, and when the renderer is down: the cash desk still hands out a receipt. */
+    private fun fromTemplate(kind: DocumentKind, c: ReceiptContent): ByteArray? {
+        if (!documents.available || !templates.hasTemplate(kind, "ar")) return null
+        val fields = mapOf(
+            "branch" to c.branchName, "number" to c.number, "issuedAt" to c.issuedAt, "studentName" to c.studentName, "studentCode" to c.studentCode, "amount" to c.amount, "method" to c.method, "reference" to c.reference,
+            "cashier" to c.cashier, "statusNote" to c.status.takeIf { it != PaymentStatus.POSTED.name }?.let(::statusLabel), "offline" to c.offline, "footer" to c.footer,
+            "lines" to c.lines.map { (invoice, amount) -> mapOf("invoice" to invoice, "lineAmount" to amount) },
+        )
+        return runCatching { documents.renderPdf(templates.page(kind, c.number, "ar", BuiltInPage(""), listOf(fields))) }
+            .onFailure { log.warn("Receipt template not printed, using the built-in receipt: {}", it.message) }.getOrNull()
+    }
+
+    /** PDF pages 72 mm wide → one strip at 203 dpi without the blank end. */
+    private fun roll(pdf: ByteArray): ByteArray = Loader.loadPDF(pdf).use { doc ->
+        val w = 576
+        val pages = List(doc.numberOfPages) { i -> PDFRenderer(doc).renderImage(i, w / doc.getPage(i).mediaBox.width, ImageType.RGB) }.map { img ->
+            val last = (img.height - 1 downTo 0).firstOrNull { y -> (0 until img.width).any { x -> img.getRGB(x, y) and 0xFFFFFF != 0xFFFFFF } } ?: -1
+            img to last + 1
+        }
+        val (out, g) = Raster.canvas(w, pages.sumOf { it.second } + 24)
+        var y = 0
+        pages.forEach { (img, h) -> if (h > 0) g.drawImage(img.getSubimage(0, 0, img.width, h), 0, y, null); y += h }
+        g.dispose()
+        Raster.png(out)
+    }
+
     /** A4 portrait at 150 dpi (1240 × 1754 px). */
-    fun a4(c: ReceiptContent): ByteArray {
+    private fun drawA4(c: ReceiptContent): ByteArray {
         val w = 1240
         val (img, g) = Raster.canvas(w, 1754)
         try {
@@ -156,7 +200,7 @@ class ReceiptDocuments(
     }
 
     /** 80 mm roll, 72 mm printable at 203 dpi = 576 px wide; monochrome-friendly PNG for ESC/POS raster printing. */
-    fun thermal(c: ReceiptContent): ByteArray {
+    private fun drawThermal(c: ReceiptContent): ByteArray {
         val w = 576
         val h = 520 + c.lines.size * 38 + (if (c.footer != null) 60 else 0) + (if (c.status != PaymentStatus.POSTED.name) 60 else 0)
         val (img, g) = Raster.canvas(w, h)

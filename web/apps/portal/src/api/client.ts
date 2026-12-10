@@ -56,8 +56,8 @@ export function unwrap<T>(result: { data?: T; error?: unknown; response: Respons
 }
 
 /** Authenticated GET of a binary resource (template, PDF); returns the blob and the server-suggested file name. */
-export async function fetchBlob(path: string): Promise<{ blob: Blob; fileName: string | null }> {
-  const res = await authFetch(new Request(new URL(path, window.location.origin)));
+export async function fetchBlob(path: string, init?: RequestInit): Promise<{ blob: Blob; fileName: string | null }> {
+  const res = await authFetch(new Request(new URL(path, window.location.origin), init));
   if (!res.ok) {
     const problem = (await res.json().catch(() => undefined)) as Problem | undefined;
     throw new ApiError(res.status, problem);
@@ -67,6 +67,11 @@ export async function fetchBlob(path: string): Promise<{ blob: Blob; fileName: s
   const plain = /filename="?([^";]+)"?/i.exec(disposition);
   const fileName = star ? decodeURIComponent(star[1]) : plain ? plain[1] : null;
   return { blob: await res.blob(), fileName };
+}
+
+/** A document made from what is sent, such as a template's PDF preview. */
+export async function postForBlob(path: string, body: unknown): Promise<Blob> {
+  return (await fetchBlob(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).blob;
 }
 
 /** Saves a blob through a temporary link (the browser's download prompt). */

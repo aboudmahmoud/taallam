@@ -56,8 +56,8 @@ class IdentityConfig {
     @Bean
     fun identityService(
         users: UserRepository, roles: RoleRepository, assignments: RoleAssignmentRepository, consents: ConsentRepository,
-        encoder: PasswordEncoder, encryptor: FieldEncryptor, audit: AuditTrail, resolver: IdentityContextResolver, tenancy: TenancyApi,
-    ) = IdentityService(users, roles, assignments, consents, encoder, encryptor, audit, resolver, tenancy)
+        encoder: PasswordEncoder, encryptor: FieldEncryptor, audit: AuditTrail, resolver: IdentityContextResolver, tenancy: TenancyApi, clock: Clock,
+    ) = IdentityService(users, roles, assignments, consents, encoder, encryptor, audit, resolver, tenancy, clock)
 
     @Bean
     fun authService(

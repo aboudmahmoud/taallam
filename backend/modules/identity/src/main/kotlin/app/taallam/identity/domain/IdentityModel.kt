@@ -97,7 +97,7 @@ class RoleAssignment(
     @Column(name = "role_id", nullable = false) val roleId: UUID,
     @Enumerated(EnumType.STRING) @Column(name = "scope_type", nullable = false) val scopeType: ScopeType,
     @Column(name = "scope_id") val scopeId: UUID? = null,
-    @Column(name = "valid_from", nullable = false) val validFrom: LocalDate = LocalDate.now(),
+    @Column(name = "valid_from", nullable = false) val validFrom: LocalDate,
     @Column(name = "valid_to") var validTo: LocalDate? = null,
 ) : TenantEntity() {
     fun isActiveOn(day: LocalDate) = !isDeleted && !day.isBefore(validFrom) && (validTo == null || !day.isAfter(validTo))

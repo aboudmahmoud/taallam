@@ -59,7 +59,7 @@ export function Layout() {
         </button>
         <button type="button" className="search-button" onClick={() => setSearching(true)}>
           <Search aria-hidden />
-          <span>{can("people:student:view") ? t("palette.open") : t("palette.openPages")}</span>
+          <span>{t("palette.open")}</span>
           <kbd dir="ltr">Ctrl K</kbd>
         </button>
         <div className="topbar-actions">

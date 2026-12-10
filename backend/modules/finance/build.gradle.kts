@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":modules:people"))
     implementation(project(":modules:attendance"))
     implementation(project(":modules:notification"))
+    implementation(project(":modules:documents"))
     implementation(libs.poi.ooxml)
     implementation(libs.pdfbox)
 }

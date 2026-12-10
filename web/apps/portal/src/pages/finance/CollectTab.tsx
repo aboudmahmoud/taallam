@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, fetchBlob, saveBlob, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -19,7 +20,15 @@ const COUNTER_METHODS: Method[] = ["CASH", "CARD", "TRANSFER", "WALLET", "CHEQUE
 /** The cashier's counter: shift, student lookup, keyboard ledger, collection and receipts (R20). */
 export function CollectTab() {
   const { can } = useAuth();
-  const [student, setStudent] = useState<Student | null>(null);
+  const [picked, setStudent] = useState<Student | null>(null);
+  // A search result opens the account of its student.
+  const asked = useSearchParams()[0].get("studentId");
+  const linked = useQuery({
+    queryKey: ["student", asked],
+    enabled: !!asked && can("people:student:view"),
+    queryFn: async () => unwrap(await api.GET("/api/v1/students/{id}", { params: { path: { id: asked! } } })) as Student,
+  });
+  const student = picked ?? linked.data ?? null;
   return (
     <>
       {can("finance:shift:operate") && <ShiftBar />}

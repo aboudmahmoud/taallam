@@ -374,11 +374,13 @@ class EarlyWarnings(
     private val tenancy: TenancyApi,
     private val tx: TenantTransactions,
 ) {
+    private val log = LoggerFactory.getLogger(javaClass)
+
     data class Finding(val rule: String, val subjectId: UUID?, val severity: String, val message: LocalizedText, val evidence: Map<String, Any?>)
 
     @Scheduled(cron = "\${taallam.analytics.warnings-cron:0 30 5 * * *}")
     fun daily() {
-        tenancy.activeTenantIds().forEach { t -> runCatching { tx.asSystem(t) { evaluateAll() } } }
+        tenancy.activeTenantIds().forEach { t -> runCatching { tx.asSystem(t) { evaluateAll() } }.onFailure { log.error("Early warnings of tenant {} were not evaluated", t, it) } }
     }
 
     fun evaluateAll() {

@@ -43,6 +43,7 @@ open class IdentityService(
     private val audit: AuditTrail,
     private val contextCache: IdentityContextResolver,
     private val tenancy: app.taallam.tenancy.TenancyApi,
+    private val clock: java.time.Clock,
 ) : IdentityApi {
 
     /** Seeds the system roles for the current tenant (idempotent). */
@@ -89,7 +90,7 @@ open class IdentityService(
         val role = roles.findByKeyAndDeletedAtIsNull(roleKey) ?: run { seedSystemRoles(); roles.findByKeyAndDeletedAtIsNull(roleKey) }
             ?: throw NotFoundException("Role", roleKey)
         // Idempotent: importing or linking the same person twice must not stack identical assignments.
-        val today = LocalDate.now()
+        val today = LocalDate.now(clock)
         assignments.findAllByUserIdAndDeletedAtIsNull(userId)
             .firstOrNull { it.roleId == role.id && it.scopeType == scopeType && it.scopeId == scopeId && it.isActiveOn(today) }
             ?.let { return it.id }
@@ -121,7 +122,7 @@ open class IdentityService(
     @Transactional(readOnly = true)
     override fun chatIdentities(userIds: Collection<UUID>): Map<UUID, ChatIdentity> {
         if (userIds.isEmpty()) return emptyMap()
-        val today = LocalDate.now()
+        val today = LocalDate.now(clock)
         val active = assignments.findAllByUserIdInAndDeletedAtIsNull(userIds.toSet()).filter { it.isActiveOn(today) }
         val keys = roles.findAllById(active.map { it.roleId }.toSet()).filter { !it.isDeleted }.associate { it.id to it.key }
         val byUser = active.groupBy { it.userId }
@@ -138,7 +139,7 @@ open class IdentityService(
     override fun usersWithRoles(roleKeys: Set<String>, branchId: UUID?): Set<UUID> {
         val wanted = roleKeys.mapNotNull { roles.findByKeyAndDeletedAtIsNull(it) }.map { it.id }
         if (wanted.isEmpty()) return emptySet()
-        val today = LocalDate.now()
+        val today = LocalDate.now(clock)
         return assignments.findAllByRoleIdInAndDeletedAtIsNull(wanted).filter { a ->
             a.isActiveOn(today) && (a.scopeType == ScopeType.TENANT || (branchId != null && a.scopeType == ScopeType.BRANCH && a.scopeId == branchId))
         }.map { it.userId }.toSet()
@@ -147,7 +148,7 @@ open class IdentityService(
     @Transactional(readOnly = true)
     override fun usersHoldingRoles(roleKeys: Set<String>): Set<UUID> {
         val wanted = roleKeys.mapNotNull { roles.findByKeyAndDeletedAtIsNull(it) }.map { it.id }
-        val today = LocalDate.now()
+        val today = LocalDate.now(clock)
         return if (wanted.isEmpty()) emptySet() else assignments.findAllByRoleIdInAndDeletedAtIsNull(wanted).filter { it.isActiveOn(today) }.map { it.userId }.toSet()
     }
 
@@ -215,7 +216,7 @@ open class IdentityService(
         getUser(userId)
         val role = roles.findById(roleId).filter { !it.isDeleted }.orElseThrow { NotFoundException("Role", roleId) }
         if (scopeType in setOf(ScopeType.BRANCH, ScopeType.DEPARTMENT) && scopeId == null) throw DomainException("scope-required", "$scopeType scope needs a scopeId")
-        val a = assignments.save(RoleAssignment(userId, role.id, scopeType, scopeId, validFrom ?: LocalDate.now(), validTo))
+        val a = assignments.save(RoleAssignment(userId, role.id, scopeType, scopeId, validFrom ?: LocalDate.now(clock), validTo))
         audit.record("role.assigned", "RoleAssignment", a.id, after = mapOf("userId" to userId, "role" to role.key, "scope" to scopeType.name, "scopeId" to scopeId))
         return a
     }
@@ -223,7 +224,7 @@ open class IdentityService(
     @Transactional
     open fun revokeAssignment(id: UUID) {
         val a = assignments.findById(id).filter { !it.isDeleted }.orElseThrow { NotFoundException("RoleAssignment", id) }
-        a.validTo = LocalDate.now().minusDays(1)
+        a.validTo = LocalDate.now(clock).minusDays(1)
         a.softDelete()
         audit.record("role.revoked", "RoleAssignment", a.id)
         contextCache.invalidateAll()

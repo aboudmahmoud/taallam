@@ -63,10 +63,12 @@ internal class DemoNursery(api: DemoApi, code: String, owner: String) : DemoPlac
             post(owner, "/addons/events", mapOf("kind" to "EVENT", "title" to text("حفلة الربيع", "Garden party"), "startsAt" to party, "endsAt" to party.plus(2, ChronoUnit.HOURS)))
         }
         part("chat") {
-            val mother = signIn(userOf("+201000000107"))
-            val talk = post(mother, "/conversations", mapOf("kind" to "DIRECT", "memberIds" to listOf(staffUser(mona)))).id()
-            post(mother, "/conversations/$talk/messages", mapOf("clientMsgId" to "demo-1", "body" to "هل نام سليم جيدًا اليوم؟"))
-            post(teacher, "/conversations/$talk/messages", mapOf("clientMsgId" to "demo-2", "body" to "نعم، نام ساعة وربعًا وأكل فطوره كله."))
+            anyHourChat {
+                val mother = signIn(userOf("+201000000107"))
+                val talk = post(mother, "/conversations", mapOf("kind" to "DIRECT", "memberIds" to listOf(staffUser(mona)))).id()
+                post(mother, "/conversations/$talk/messages", mapOf("clientMsgId" to "demo-1", "body" to "هل نام سليم جيدًا اليوم؟"))
+                post(teacher, "/conversations/$talk/messages", mapOf("clientMsgId" to "demo-2", "body" to "نعم، نام ساعة وربعًا وأكل فطوره كله."))
+            }
         }
     }
 }

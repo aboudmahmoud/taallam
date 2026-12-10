@@ -95,6 +95,16 @@ class TicketService(
         return TicketPageDto(named(rows.take(size)), if (rows.size > size) (offset + size).toString() else null)
     }
 
+    /** Tickets raised in [from, to) that the caller may see, oldest first, for reports. */
+    @Transactional(readOnly = true)
+    fun between(from: Instant, to: Instant, max: Int): List<TicketDto> {
+        val (filter, args) = visibility()
+        return jdbc.query(
+            "select * from support.ticket t where ($filter) and t.created_at >= ? and t.created_at < ? order by t.created_at limit ?",
+            mapper(), *(args + listOf(Timestamp.from(from), Timestamp.from(to), max)).toTypedArray<Any>(),
+        )
+    }
+
     @Transactional(readOnly = true)
     fun get(id: UUID): TicketDto {
         val t = load(id)

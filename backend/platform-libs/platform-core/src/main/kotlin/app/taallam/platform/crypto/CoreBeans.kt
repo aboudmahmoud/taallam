@@ -6,11 +6,17 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import java.time.Clock
+import java.time.ZoneId
 
 @Configuration(proxyBeanMethods = false)
 class CoreBeans {
+    /**
+     * Instants are the same everywhere; the zone decides which day `LocalDate.now(clock)` is. It is the country's, not the
+     * machine's: a role given just after midnight in Cairo must be valid at once, on a server in any zone.
+     * Where an institution may have its own zone, the modules use `clock.withZone(...)`.
+     */
     @Bean
-    fun clock(): Clock = Clock.systemUTC()
+    fun clock(@Value("\${taallam.time-zone:Africa/Cairo}") zone: String): Clock = Clock.system(ZoneId.of(zone))
 
     @Bean
     fun runMode(@Value("\${taallam.mode:production}") mode: String): RunMode = RunMode.of(mode).also {

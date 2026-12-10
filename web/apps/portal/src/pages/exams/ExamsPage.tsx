@@ -14,6 +14,7 @@ import {
 } from "../../lib/exams";
 import { ErrorText, NameFields, QueryState, useDateFormat } from "../../components/ui";
 import { QuestionBody } from "../questions/QuestionBankPage";
+import { usePools } from "../questions/Pools";
 
 type ExamStatus = Exam["status"];
 
@@ -367,7 +368,8 @@ function Paper({ exam }: { exam: Exam }) {
 }
 
 function Blueprint({ exam, onSaved }: { exam: Exam; onSaved: (e: Exam) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const pools = usePools(exam.subjectId).data ?? [];
   const [rules, setRules] = useState<(BlueprintRule & { key: number })[]>([{ key: 0, type: "SINGLE_CHOICE", count: 10 }]);
   const [seed, setSeed] = useState("");
   const generate = useMutation({
@@ -383,10 +385,18 @@ function Blueprint({ exam, onSaved }: { exam: Exam; onSaved: (e: Exam) => void }
     <section className="card" aria-label={t("exams.tabs.blueprint")}>
       <p className="muted">{t("exams.blueprintHelp")}</p>
       <table className="table" aria-label={t("exams.rules")}>
-        <thead><tr><th>{t("questions.type")}</th><th>{t("questions.difficulty")}</th><th>{t("exams.count")}</th><th>{t("exams.marksEach")}</th><th /></tr></thead>
+        <thead><tr>{pools.length > 0 && <th>{t("pools.from")}</th>}<th>{t("questions.type")}</th><th>{t("questions.difficulty")}</th><th>{t("exams.count")}</th><th>{t("exams.marksEach")}</th><th /></tr></thead>
         <tbody>
           {rules.map((r, i) => (
             <tr key={r.key}>
+              {pools.length > 0 && (
+                <td>
+                  <select aria-label={t("pools.from")} value={r.poolId ?? ""} onChange={(e) => set(i, { poolId: e.target.value || undefined })}>
+                    <option value="">{t("pools.wholeBank")}</option>
+                    {pools.map((p) => <option key={p.id} value={p.id}>{localized(p.name, i18n.language)} ({p.approved ?? 0})</option>)}
+                  </select>
+                </td>
+              )}
               <td>
                 <select aria-label={t("questions.type")} value={r.type ?? ""} onChange={(e) => set(i, { type: (e.target.value || undefined) as QuestionType | undefined })}>
                   <option value="">{t("common.all")}</option>

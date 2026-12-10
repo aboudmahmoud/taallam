@@ -3,6 +3,7 @@ package app.taallam
 import app.taallam.kernel.LocalizedText
 import org.slf4j.LoggerFactory
 import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
 import tools.jackson.databind.json.JsonMapper
 import java.net.URI
 import java.net.http.HttpClient
@@ -83,6 +84,21 @@ internal abstract class DemoPlace(protected val api: DemoApi, private val code: 
         } catch (e: Exception) {
             problems += "$name: ${e.message}"
             log.warn("Demo institution '{}': '{}' is not filled in: {}", code, name, e.message)
+        }
+    }
+
+    /** Conversations are filled in at any hour of the day: the hours the institution chose are lifted meanwhile and put back. */
+    protected fun anyHourChat(block: () -> Unit) {
+        val policy = get(owner, "/chat/policy")
+        fun save(body: JsonNode) = put(owner, "/chat/policy", body, version(get(owner, "/chat/policy")))
+        val open = policy.deepCopy() as ObjectNode
+        open.remove("quietHours")
+        open.get("rules").values().forEach { (it as ObjectNode).remove(listOf("fromTime", "toTime")) }
+        save(open)
+        try {
+            block()
+        } finally {
+            save(policy)
         }
     }
 

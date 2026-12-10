@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -21,7 +21,7 @@ export function StudentsPage() {
   const classes = useClasses(year?.id);
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
-  const [classId, setClassId] = useState("");
+  const [classId, setClassId] = useState(useSearchParams()[0].get("classId") ?? "");
   const [status, setStatus] = useState<StudentStatus | "">("");
   const [adding, setAdding] = useState(false);
 

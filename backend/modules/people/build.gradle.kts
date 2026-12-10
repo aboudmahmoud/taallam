@@ -9,6 +9,7 @@ dependencies {
     implementation(project(":modules:identity"))
     implementation(project(":modules:academic"))
     implementation(project(":modules:files"))
+    implementation(project(":modules:documents"))
     implementation(libs.zxing.core)  // QR codes on ID cards
     implementation(libs.pdfbox)      // printable ID card PDF
 }

@@ -14,6 +14,7 @@ poi = "6.0.0"
 totp = "1.7.1"
 zxing = "3.5.4"
 pdfbox = "3.0.8"
+jsoup = "1.24.1"
 anthropic = "3.19.0"
 
 [libraries]
@@ -28,6 +29,7 @@ poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 totp = { module = "dev.samstevens.totp:totp", version.ref = "totp" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 
 anthropic-java = { module = "com.anthropic:anthropic-java", version.ref = "anthropic" }
 

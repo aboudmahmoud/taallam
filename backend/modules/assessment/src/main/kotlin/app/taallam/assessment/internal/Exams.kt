@@ -51,7 +51,7 @@ data class SectionWriteDto(val title: LocalizedText, val instructions: Map<Strin
 
 data class ExamStructureDto(val sections: List<SectionWriteDto>)
 
-/** One blueprint row: how many approved questions to draw for a unit/lesson × difficulty × type cell (R12.1). */
+/** One blueprint row: how many approved questions to draw for a unit/lesson × difficulty × type cell (R12.1), or from a question pool. */
 data class BlueprintRule(
     val unitId: UUID? = null,
     val lessonId: UUID? = null,
@@ -59,6 +59,7 @@ data class BlueprintRule(
     val type: QuestionType? = null,
     val count: Int,
     val marks: BigDecimal? = null,
+    val poolId: UUID? = null,
 )
 
 data class BlueprintDto(val rules: List<BlueprintRule>, val seed: Long? = null)
@@ -155,6 +156,7 @@ class ExamService(
     private val questions: QuestionRepository,
     private val questionVersions: QuestionVersionRepository,
     private val questionService: QuestionService,
+    private val pools: QuestionPoolService,
     private val access: AssessmentAccess,
     private val academic: AcademicApi,
     private val people: PeopleApi,
@@ -275,6 +277,7 @@ class ExamService(
             if (r.count !in 1..100) throw DomainException("invalid-blueprint", "Each rule draws 1 to 100 questions")
             if (r.difficulty != null && r.difficulty !in 1..5) throw DomainException("invalid-blueprint", "Difficulty is 1 to 5")
         }
+        val poolQuestions = pools.forBlueprint(b.rules.mapNotNull { it.poolId }.toSet(), e.subjectId)
         val seed = b.seed ?: random.nextLong()
         val rng = SplitMix64(seed)
         val pool = questions.findAllById(
@@ -288,7 +291,8 @@ class ExamService(
         val drawn = b.rules.mapIndexed { i, r ->
             val candidates = pool.filter { q ->
                 q.id !in taken && (r.unitId == null || q.unitId == r.unitId) && (r.lessonId == null || q.lessonId == r.lessonId) &&
-                    (r.difficulty == null || q.difficulty == r.difficulty) && (r.type == null || q.type == r.type)
+                    (r.difficulty == null || q.difficulty == r.difficulty) && (r.type == null || q.type == r.type) &&
+                    (r.poolId == null || q.id in poolQuestions.getValue(r.poolId))
             }
             if (candidates.size < r.count) shortages += mapOf("rule" to i, "required" to r.count, "available" to candidates.size)
             val picked = rng.shuffled(candidates).take(r.count)
@@ -303,7 +307,7 @@ class ExamService(
         val structure = ExamStructureDto(byType.map { (type, qs) -> SectionWriteDto(sectionTitle(type), questions = qs) })
         writeStructure(e, structure)
         e.blueprint = mapOf("seed" to seed, "rules" to b.rules.map { r ->
-            mapOf("unitId" to r.unitId?.toString(), "lessonId" to r.lessonId?.toString(), "difficulty" to r.difficulty, "type" to r.type?.name, "count" to r.count, "marks" to r.marks)
+            mapOf("unitId" to r.unitId?.toString(), "lessonId" to r.lessonId?.toString(), "difficulty" to r.difficulty, "type" to r.type?.name, "count" to r.count, "marks" to r.marks, "poolId" to r.poolId?.toString())
         })
         e.onUpdate()
         exams.save(e)

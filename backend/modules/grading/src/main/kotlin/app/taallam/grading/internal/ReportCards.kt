@@ -1,8 +1,12 @@
 package app.taallam.grading.internal
 
 import app.taallam.academic.AcademicApi
+import app.taallam.documents.BuiltInPage
+import app.taallam.documents.DocumentKind
+import app.taallam.documents.DocumentTemplatesApi
 import app.taallam.documents.DocumentsApi
 import app.taallam.documents.Html
+import app.taallam.documents.TrustedHtml
 import app.taallam.files.FileAccessResolver
 import app.taallam.files.FilePurpose
 import app.taallam.files.FilesApi
@@ -59,6 +63,7 @@ class ReportCardService(
     private val people: PeopleApi,
     private val tenancy: TenancyApi,
     private val documents: DocumentsApi,
+    private val templates: DocumentTemplatesApi,
     private val files: FilesApi,
     private val jobs: JobService,
     private val tx: TenantTransactions,
@@ -149,12 +154,16 @@ class ReportCardService(
         val subjects = academic.subjects(rows.map { it.subjectId }.toSet())
         val body = StringBuilder()
         body.append(header("السجل الأكاديمي", student.fullName.ar, student.studentCode))
-        rows.groupBy { it.periodRef }.entries.sortedByDescending { periods[it.key]?.startsOn }.forEach { (ref, list) ->
-            val p = periods[ref]
+        val byPeriod = rows.groupBy { it.periodRef }.entries.sortedByDescending { periods[it.key]?.startsOn }.map { (ref, list) -> periods[ref] to list }
+        byPeriod.forEach { (p, list) ->
             body.append("<h3>").append(Html.esc(p?.name?.ar ?: "")).append("</h3>")
             body.append(table(list.map { subjects[it.subjectId]?.name?.ar.orEmpty() to it }))
         }
-        return documents.renderPdf(documents.page("السجل الأكاديمي - ${student.fullName.ar}", "ar", body.toString(), CSS))
+        val fields = mapOf(
+            "studentName" to student.fullName.ar, "studentCode" to student.studentCode, "content" to TrustedHtml(body.toString()),
+            "periods" to byPeriod.map { (p, list) -> mapOf("period" to p?.name?.ar, "results" to list.map { subjects[it.subjectId]?.name?.ar.orEmpty() to it }.sortedBy { it.first }.map { (name, r) -> cells(name, r, true) }) },
+        )
+        return documents.renderPdf(templates.page(DocumentKind.TRANSCRIPT, "السجل الأكاديمي - ${student.fullName.ar}", "ar", BuiltInPage(body.toString(), CSS), listOf(fields)))
     }
 
     /** Issues the next revision of every report card of [e]'s student whose period covers the amended assessment. */
@@ -189,13 +198,18 @@ class ReportCardService(
         val body = StringBuilder()
         body.append("<div class=\"school\">").append(Html.esc(if (ar) tenantName?.ar else tenantName?.en ?: tenantName?.ar)).append("</div>")
         body.append(header(if (ar) "الشهادة — ${period.name.ar}" else "Report card — ${period.name.en ?: period.name.ar}", if (ar) student.fullName.ar else student.fullName.en ?: student.fullName.ar, student.studentCode))
+        val named = rows.map { (if (ar) subjects[it.subjectId]?.name?.ar else subjects[it.subjectId]?.name?.en ?: subjects[it.subjectId]?.name?.ar).orEmpty() to it }
         if (rows.isEmpty()) body.append("<p>").append(if (ar) "لا توجد نتائج منشورة لهذه الفترة." else "No published results for this period.").append("</p>")
-        else body.append(table(rows.map { (if (ar) subjects[it.subjectId]?.name?.ar else subjects[it.subjectId]?.name?.en ?: subjects[it.subjectId]?.name?.ar).orEmpty() to it }, ar))
+        else body.append(table(named, ar))
         if (revision > 1) {
             body.append("<p class=\"rev\">").append(if (ar) "إصدار رقم $revision — يحل محل الإصدارات السابقة" else "Revision $revision — replaces earlier revisions").append("</p>")
         }
         body.append("<p class=\"date\">").append(DateTimeFormatter.ISO_LOCAL_DATE.format(access.today())).append("</p>")
-        val pdf = documents.renderPdf(documents.page("${student.fullName.ar} - ${period.name.ar}", locale, body.toString(), CSS))
+        val fields = mapOf(
+            "studentName" to if (ar) student.fullName.ar else student.fullName.en ?: student.fullName.ar, "studentCode" to student.studentCode, "period" to if (ar) period.name.ar else period.name.en ?: period.name.ar,
+            "revision" to revision, "revised" to (revision > 1), "results" to named.sortedBy { it.first }.map { (name, r) -> cells(name, r, ar) }, "content" to TrustedHtml(body.toString()),
+        )
+        val pdf = documents.renderPdf(templates.page(DocumentKind.REPORT_CARD, "${student.fullName.ar} - ${period.name.ar}", locale, BuiltInPage(body.toString(), CSS), listOf(fields)))
         val stored = files.store("report-card-${student.studentCode}-${revision}.pdf", "application/pdf", FilePurpose.GENERATED, pdf)
         val card = cards.save(ReportCard(studentId, periodId, revision, stored.id, locale, releaseAt, reason))
         audit.record("grading.report-card.issue", "ReportCard", card.id, null, mapOf("studentId" to studentId, "gradingPeriodId" to periodId, "revision" to revision, "reason" to reason))
@@ -211,21 +225,23 @@ class ReportCardService(
         heads.forEach { sb.append("<th>").append(it).append("</th>") }
         sb.append("</tr></thead><tbody>")
         rows.sortedBy { it.first }.forEach { (name, r) ->
-            sb.append("<tr><td>").append(Html.esc(name)).append("</td>")
-            sb.append("<td dir=\"ltr\">").append(r.percent?.setScale(2, RoundingMode.HALF_UP)?.toPlainString() ?: "—").append("</td>")
-            sb.append("<td>").append(Html.esc(r.letter ?: "—")).append("</td>")
-            sb.append("<td dir=\"ltr\">").append(r.classRank?.let { "$it / ${r.classSize}" } ?: "—").append("</td>")
-            sb.append("<td dir=\"ltr\">").append(r.classAverage?.setScale(2, RoundingMode.HALF_UP)?.toPlainString() ?: "—").append("</td>")
-            val verdict = when {
-                r.status == ResultStatus.INCOMPLETE -> if (ar) "غير مكتمل" else "Incomplete"
-                r.passed == true -> if (ar) "ناجح" else "Pass"
-                r.passed == false -> if (ar) "راسب" else "Fail"
-                else -> "—"
-            }
-            sb.append("<td>").append(verdict).append("</td></tr>")
+            val c = cells(name, r, ar).mapValues { Html.esc(it.value) }
+            sb.append("<tr><td>${c["subject"]}</td><td dir=\"ltr\">${c["percent"]}</td><td>${c["grade"]}</td><td dir=\"ltr\">${c["rank"]}</td><td dir=\"ltr\">${c["classAverage"]}</td><td>${c["verdict"]}</td></tr>")
         }
         return sb.append("</tbody></table>").toString()
     }
+
+    /** One subject's line as text: the same values in the built-in table and in an institution's template. */
+    private fun cells(subject: String, r: ComputedResultDto, ar: Boolean): Map<String, String> = mapOf(
+        "subject" to subject, "percent" to (r.percent?.setScale(2, RoundingMode.HALF_UP)?.toPlainString() ?: "—"), "grade" to (r.letter ?: "—"),
+        "rank" to (r.classRank?.let { "$it / ${r.classSize}" } ?: "—"), "classAverage" to (r.classAverage?.setScale(2, RoundingMode.HALF_UP)?.toPlainString() ?: "—"),
+        "verdict" to when {
+            r.status == ResultStatus.INCOMPLETE -> if (ar) "غير مكتمل" else "Incomplete"
+            r.passed == true -> if (ar) "ناجح" else "Pass"
+            r.passed == false -> if (ar) "راسب" else "Fail"
+            else -> "—"
+        },
+    )
 
     private fun officeSeesBranch(branchId: UUID): Boolean = access.officeSees(branchId, NO_SUBJECT) || access.scope().let {
         it is app.taallam.platform.context.AccessScope.Department && branchId in it.branchIds

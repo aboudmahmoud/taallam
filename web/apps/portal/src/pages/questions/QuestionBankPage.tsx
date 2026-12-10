@@ -11,7 +11,9 @@ import {
   docOf, etag, inlineText, isChoice, optionLetter, QUESTION_TYPES,
   type Question, type QuestionType, type QuestionWrite, type WordImportReport,
 } from "../../lib/exams";
+import { useSearchParams } from "react-router";
 import { AiDrafts } from "./AiDrafts";
+import { Pools } from "./Pools";
 import { RichEditor } from "../../components/RichEditor";
 import { ErrorText, QueryState } from "../../components/ui";
 
@@ -23,7 +25,7 @@ export function QuestionBankPage() {
   const { can, me } = useAuth();
   const subjects = useSubjects();
   const [filters, setFilters] = useState({ subjectId: "", type: "", status: "", difficulty: "", q: "", mine: false });
-  const [open, setOpen] = useState<string | "new" | "import" | "ai" | null>(null);
+  const [open, setOpen] = useState<string | "new" | "import" | "ai" | "pools" | null>(useSearchParams()[0].get("id"));
   const list = useQuery({
     queryKey: ["questions", filters],
     queryFn: async () =>
@@ -41,6 +43,7 @@ export function QuestionBankPage() {
 
   if (open === "new") return <QuestionEditor onDone={(id) => setOpen(id)} onCancel={() => setOpen(null)} />;
   if (open === "import") return <WordImport onBack={() => setOpen(null)} />;
+  if (open === "pools") return <Pools onBack={() => setOpen(null)} />;
   if (open === "ai") return <AiDrafts onBack={() => setOpen(null)} />;
   if (open) return <QuestionView id={open} onBack={() => setOpen(null)} />;
   return (
@@ -49,6 +52,7 @@ export function QuestionBankPage() {
         <h1>{t("questions.title")}</h1>
         <div className="actions">
           {can("questions:question:create") && <button onClick={() => setOpen("new")}>{t("questions.new")}</button>}
+          <button className="secondary" onClick={() => setOpen("pools")}>{t("pools.title")}</button>
           {can("questions:question:import") && <button className="secondary" onClick={() => setOpen("import")}>{t("questions.importWord")}</button>}
           {me?.features?.ai && can("questions:question:ai-generate") && <button className="secondary" onClick={() => setOpen("ai")}>{t("ai.title")}</button>}
         </div>

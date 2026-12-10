@@ -51,6 +51,7 @@ class AcademicService(
     private val events: CalendarEventRepository,
     private val tenancy: TenancyApi,
     private val audit: AuditTrail,
+    private val clock: java.time.Clock,
 ) : AcademicApi {
 
     // ---- years, terms, grading periods (R1.3) ----
@@ -319,7 +320,7 @@ class AcademicService(
 
     @Transactional(readOnly = true)
     fun listEvents(from: LocalDate?, to: LocalDate?): List<CalendarEvent> {
-        val f = from ?: LocalDate.now().minusMonths(1)
+        val f = from ?: LocalDate.now(clock).minusMonths(1)
         val t = to ?: f.plusMonths(12)
         if (t.isBefore(f)) throw DomainException("invalid-range", "to must not be before from")
         val visible = DataScope.branches()

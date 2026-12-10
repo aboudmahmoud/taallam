@@ -13,6 +13,7 @@ import app.taallam.platform.context.AccessScope
 import app.taallam.platform.context.TaallamContext
 import app.taallam.platform.persistence.Versioning
 import app.taallam.platform.security.Authz
+import app.taallam.platform.search.SearchText
 import app.taallam.platform.web.Page
 import app.taallam.tenancy.TenancyApi
 import org.springframework.jdbc.core.JdbcTemplate
@@ -247,7 +248,7 @@ class QuestionService(
         type?.let { where.append(" and type = ?"); args += it.name }
         difficulty?.let { where.append(" and difficulty = ?"); args += it }
         status?.let { where.append(" and status = ?"); args += it.name }
-        q?.trim()?.takeIf { it.isNotEmpty() }?.let { where.append(" and search_text like ?"); args += "%" + it.lowercase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%" }
+        q?.let(SearchText::normalize)?.takeIf { it.isNotEmpty() }?.let { where.append(" and platform.search_text(search_text) like ?"); args += "%$it%" }
         cursor?.let { where.append(" and id > ?"); args += UUID.fromString(it) }
         val me = access.userId()
         when (val s = access.scope()) {

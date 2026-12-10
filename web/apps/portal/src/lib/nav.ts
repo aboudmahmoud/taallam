@@ -1,6 +1,6 @@
 import {
   Award, Baby, BadgeCheck, BookMarked, BookOpen, BriefcaseBusiness, Building2, Bus, CalendarDays, CalendarRange, ChartColumn, CircleHelp, ClipboardCheck,
-  DoorOpen, FileText, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
+  DoorOpen, FileChartColumn, FileText, LayoutTemplate, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
   PlaneTakeoff, Scale, School, ShieldCheck, UserLock, Ticket, TrendingUp, Upload, Users, UtensilsCrossed, Video, Wallet, type LucideIcon,
 } from "lucide-react";
 
@@ -59,6 +59,7 @@ export const AREAS: NavArea[] = [
   {
     key: "insight", icon: ChartColumn, hue: 265, pages: [
       { to: "/analytics", label: "nav.analytics", icon: ChartColumn, permission: ["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"] },
+      { to: "/reports", label: "nav.reports", icon: FileChartColumn, permission: ["common:report:view", "common:export:run"] },
       { to: "/support/plans", label: "nav.plans", icon: TrendingUp, permission: "support:improvement-plan:view" },
     ],
   },
@@ -91,6 +92,7 @@ export const AREAS: NavArea[] = [
       { to: "/setup", label: "nav.setup", icon: School, permission: "academic:structure:view" },
       { to: "/assignments", label: "nav.assignments", icon: Link2, permission: "curriculum:assignment:view" },
       { to: "/imports", label: "nav.imports", icon: Upload, permission: "common:import:run" },
+      { to: "/document-templates", label: "nav.templates", icon: LayoutTemplate, permission: "common:template:view" },
       { to: "/support-access", label: "nav.supportAccess", icon: ShieldCheck, permission: "tenancy:support:consent" },
       { to: "/platform", label: "nav.platform", icon: Building2, permission: "platform:tenant:view" },
     ],
