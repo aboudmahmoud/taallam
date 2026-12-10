@@ -168,7 +168,7 @@ Last updated: 2026-12-10
   - **Student and parent apps** (ADR-0025): sign-in by phone without naming the institution, the session kept in the Keystore or Keychain, a home page with today's lessons, homework, attendance and the next exam, and the exam dates of a parent's children (`GET /students/{id}/exams`). Looked at on an Android emulator in Arabic, light and dark: sign-in by one tap and by phone (a student of two institutions), timetable, homework, starting an exam, results, level, attendance, chat list, fees, bus, canteen and tickets.
   - **Announcements** (`/announcements`, module `communication`) and **personal data requests** (`/privacy/requests`, module `support`, Law 151/2020) were in the contract without an implementation; both are built with a web page. Requests fall due after six working days; counsel should confirm that period. Email and WhatsApp announcements answer `channel-not-available`.
   - **Demonstration data for every feature**: `DemoSchool`, `DemoInstitutions`. Each part is filled through the public API; a part that fails is logged and the rest goes on. `DemoTenantsIT` requires that none fails.
-  - Fixed: the QR check in `PeopleIT` failed now and then (it failed on GitHub) because it used the detector meant for photographs on a generated image.
+  - Fixed: the QR check in `PeopleIT` failed now and then (it failed on GitHub) because ZXing's detector for photographs misses about one whole card in seventy; the test now reads the code from its place on the card (400 of 400 random cards read).
 
 - **Last full runs (2026-12-10)** — backend 430 tests, web 117, desktop 75, mobile 61 JVM tests, and the debug builds of the three Taallam and three Demo apps.
 

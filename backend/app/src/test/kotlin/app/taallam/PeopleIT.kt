@@ -83,6 +83,16 @@ class PeopleIT : SchoolTest() {
         assertThat(audit.get("items").values().map { it.get("action").asString() }).contains("people.medical.update", "people.medical.view")
     }
 
+    /**
+     * Reads the code from its place on the card (260 px square, 40 px from the left and the bottom). Given the whole card,
+     * ZXing's detector for photographs fails on about one random payload in seventy, although the code itself is sound.
+     */
+    private fun readCode(card: java.awt.image.BufferedImage): String {
+        val size = 260
+        val pixels = card.getRGB(40, card.height - 40 - size, size, size, null, 0, size)
+        return QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(size, size, pixels))), mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true)).text
+    }
+
     @Test
     fun `id card QR decodes to a signed payload the API verifies`() {
         provision("people-gamma", "+201000005003")
@@ -96,23 +106,16 @@ class PeopleIT : SchoolTest() {
 
         val (status, pdf) = getBytes("/api/v1/students/$st/id-card?format=PDF", token)
         assertThat(status).isEqualTo(200)
-        // These are clean images, not photographs: the detector for photographs now and then mistakes data for a marker, so it stays out.
         val payload = Loader.loadPDF(pdf).use { doc ->
             val page = doc.getPage(0)
             val name = page.resources.xObjectNames.first()
-            val image = (page.resources.getXObject(name) as PDImageXObject).image
-            val pixels = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
-            QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(image.width, image.height, pixels))), mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true)).text
+            readCode((page.resources.getXObject(name) as PDImageXObject).image)
         }
         assertThat(payload).startsWith("TA1.")
         // The image used by the mobile apps carries the same signed payload.
         val (pngStatus, png) = getBytes("/api/v1/students/$st/id-card?format=PNG", token)
         assertThat(pngStatus).isEqualTo(200)
-        val img = javax.imageio.ImageIO.read(java.io.ByteArrayInputStream(png))
-        val fromPng = QRCodeReader().decode(
-            BinaryBitmap(HybridBinarizer(RGBLuminanceSource(img.width, img.height, img.getRGB(0, 0, img.width, img.height, null, 0, img.width)))),
-            mapOf(com.google.zxing.DecodeHintType.PURE_BARCODE to true),
-        ).text
+        val fromPng = readCode(javax.imageio.ImageIO.read(java.io.ByteArrayInputStream(png)))
         // The PNG is signed when rendered, so its issue time may differ from [payload] by a second: it must verify as the same student.
         fun claims(p: String) = json.readTree(java.util.Base64.getUrlDecoder().decode(p.split(".")[1])).let { n -> listOf("t", "s", "c").map { n.get(it).asString() } }
         assertThat(claims(fromPng)).isEqualTo(claims(payload))
