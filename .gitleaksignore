@@ -1,0 +1,2 @@
+# Not a secret: the address of the metrics page in the deployment guide ("api:<port>/actuator/prometheus"), since reworded.
+b3d45a576440942aed5325dc581ccf2d6445867a:infra/deploy/README.md:generic-api-key:76
