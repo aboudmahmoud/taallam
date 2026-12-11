@@ -1,0 +1,47 @@
+name: deploy
+# Builds the production images, starts them as on a server, and takes and restores a backup.
+on:
+  push: { paths: ["infra/**", ".dockerignore", "backend/**/build.gradle.kts", "backend/app/src/main/resources/application.yml", "web/package-lock.json", ".github/workflows/deploy.yml"] }
+  pull_request: { paths: ["infra/**", ".dockerignore", "backend/**/build.gradle.kts", "backend/app/src/main/resources/application.yml", "web/package-lock.json", ".github/workflows/deploy.yml"] }
+  workflow_dispatch: {}
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/deploy } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh init-env.sh localhost +201000000000
+      - run: docker compose build
+      - name: Start (without the virus scanner, which downloads its signatures for minutes)
+        run: docker compose up -d web gotenberg backup
+      - name: The site answers over HTTPS, in production mode
+        run: sh smoke-test.sh https://localhost --insecure
+      - name: The API connects as the role that row-level security binds
+        run: |
+          docker compose exec -T postgres psql -U taallam_owner -d taallam -Atc "select distinct usename from pg_stat_activity where application_name like 'PostgreSQL JDBC%'" | tee roles.txt
+          test "$(cat roles.txt)" = taallam_app
+      - name: Arabic fonts for the papers and the cards
+        run: |
+          docker compose exec -T gotenberg fc-list :lang=ar family | grep .
+          docker compose exec -T api fc-list :lang=ar family | grep .
+      - name: No backup without a key
+        run: "! docker compose exec -T backup backup.sh now"
+      - name: Back up, and restore into new places
+        run: |
+          docker compose run --rm -T --entrypoint age-keygen backup > key.txt 2>/dev/null
+          sed -i "s/^TAALLAM_BACKUP_RECIPIENT=.*/TAALLAM_BACKUP_RECIPIENT=$(sed -n 's/^# public key: //p' key.txt)/" .env
+          docker compose up -d backup
+          docker compose exec -T -u 10001 api sh -c 'echo hello > /data/files/probe'
+          docker compose exec -T backup backup.sh now
+          dump=$(sudo ls backups | grep '^db-' | tail -1); files=$(sudo ls backups | grep '^files-' | tail -1)
+          docker compose run --rm -T --entrypoint restore.sh backup "$dump" taallam_copy < key.txt
+          count() { docker compose exec -T postgres psql -U taallam_owner -d "$1" -Atc "select (select count(*) from tenancy.tenant), (select count(*) from public.flyway_schema_history), (select count(*) from pg_policies)"; }
+          count taallam; count taallam_copy
+          test "$(count taallam)" = "$(count taallam_copy)"
+          # It refuses to write over a database in use.
+          ! docker compose run --rm -T --entrypoint restore.sh backup "$dump" < key.txt
+          mkdir restored
+          docker compose run --rm -T -v "$PWD/restored:/files" --entrypoint restore.sh backup "$files" < key.txt
+          test "$(sudo cat restored/probe)" = hello
+      - if: failure()
+        run: docker compose ps -a; docker compose logs --tail 200

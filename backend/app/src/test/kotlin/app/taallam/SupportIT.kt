@@ -97,6 +97,7 @@ class SupportIT : ChatTest() {
         val seen = call("GET", "/api/v1/lessons/$lesson/questions", token = c.studentTokens[1]).expect(200).values().single()
         assertThat(seen.get("askedByName").isNull).isTrue()
         assertThat(seen.get("mine").asBoolean()).isFalse()
+        assertThat(seen.get("lessonTitle").get("ar").asString()).isNotBlank()
         assertThat(call("POST", "/api/v1/lesson-questions/${q.get("id").asString()}/answers", mapOf("body" to "نوحّد المقامات"), c.parentToken).status).isEqualTo(403)
         val answered = call("POST", "/api/v1/lesson-questions/${q.get("id").asString()}/answers", mapOf("body" to "نوحّد المقامات أولًا ثم نجمع البسطين"), c.teacherToken).expect(201)
         assertThat(answered.get("status").asString()).isEqualTo("ANSWERED")

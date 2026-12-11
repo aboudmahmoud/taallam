@@ -77,8 +77,8 @@ class ModerationService(
                 )
             }, *(args + listOfNotNull(status)).toTypedArray(),
         )
-        val names = identity.chatIdentities(rows.mapNotNull { it.message?.senderId }.toSet())
-        return rows.map { r -> r.copy(message = r.message?.copy(senderName = names[r.message.senderId]?.displayName)) }
+        val names = identity.chatIdentities(rows.flatMap { listOfNotNull(it.message?.senderId, it.reporterId) }.toSet())
+        return rows.map { r -> r.copy(message = r.message?.copy(senderName = names[r.message.senderId]?.displayName), reporterName = names[r.reporterId]?.displayName) }
     }
 
     /** ACTIONED hides the message from members (a tombstone); DISMISSED closes the report. */

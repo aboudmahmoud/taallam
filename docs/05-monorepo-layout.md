@@ -53,6 +53,8 @@ taallam/
 ├─ infra/
 │   ├─ docker/                    Dockerfiles (api, worker, renderer, omr)
 │   ├─ compose/                   docker-compose.dev.yml (postgres, redis, rabbitmq, minio, gotenberg, mailpit, otel)
+│   ├─ deploy/                    production on one server: compose file, secrets, backup and restore (ADR-0027)
+│   ├─ docker/                    production images (api, web, backup)
 │   ├─ helm/taallam/              Helm chart (values-dev, values-staging, values-prod, values-onprem)
 │   ├─ terraform/                 cloud baseline (cluster, managed PG, Redis, buckets, DNS)
 │   └─ observability/             Grafana dashboards, Prometheus rules

@@ -6507,6 +6507,7 @@ export interface components {
         LessonQuestion: {
             id?: components["schemas"]["Id"];
             lessonId?: components["schemas"]["Id"];
+            lessonTitle?: components["schemas"]["LocalizedText"];
             subjectId?: components["schemas"]["Id"];
             classSectionId?: components["schemas"]["Id"];
             studentId?: components["schemas"]["Id"];
@@ -7475,6 +7476,8 @@ export interface components {
             messageId?: components["schemas"]["Id"];
             conversationId?: components["schemas"]["Id"];
             reporterId?: components["schemas"]["Id"];
+            /** @description Null when the word filter made the report */
+            reporterName?: string | null;
             /** @enum {string} */
             reason?: "HARASSMENT" | "INAPPROPRIATE" | "SPAM" | "SAFETY" | "OTHER" | "PROFANITY";
             note?: string;

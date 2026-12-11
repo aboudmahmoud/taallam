@@ -181,7 +181,12 @@ Last updated: 2026-12-11
   - Fixed: early warnings had no notification text, so where a branch had a supervisor or manager the warning itself was rolled back and lost. `ArchitectureTest` now requires an Arabic and an English text for every notification.
   - Fixed: the demonstration chats depended on the hour the data was created. After 9 pm some were missing and `DemoTenantsIT` failed.
 
-- **Last full runs** — backend 444 tests and web 122 (2026-12-11); desktop 75, mobile 61 JVM tests (2026-12-10), and the debug builds of the three Taallam and three Demo apps.
+- **Production on one server, moderation, lesson questions, faster dashboards (2026-12-11)**
+  - `infra/deploy`: Compose files for a production server with HTTPS, generated secrets, encrypted backups and a tested restore (ADR-0027). Docker is not on the development machine; the `deploy` workflow on GitHub builds and runs it. ClamAV and a public certificate were not tried.
+  - Web: chat reports, conversation copies for an investigation and the chat rules; questions on a lesson. `MessageReport.reporterName` and `LessonQuestion.lessonTitle` were added to the contract.
+  - Dashboards are kept for 30 seconds per institution, scope and permissions (ADR-0020); AT-9.3 now passes on four cores and runs on GitHub.
+  - Fixed: students and parents saw "Plans and syllabus" in the web menu, a page they could never load.
+- **Last full runs** — backend 445 tests and web 127 (2026-12-11); desktop 75, mobile 61 JVM tests (2026-12-10), and the debug builds of the three Taallam and three Demo apps.
 
 ## In progress
 - Nothing. Steps 1–12 are built; what is left needs outside input, devices or a Mac (see Next).
@@ -226,11 +231,9 @@ Last updated: 2026-12-11
    - AT-8.3 on devices: the four pairs are proven over the same STOMP protocol in `ChatRealtimeIT` and each client against fakes; a run with a browser and a phone against one server is still to do.
    - iOS voice notes and photos in chat (AVAudioRecorder, PHPicker) need the Xcode host project; iOS hides the buttons meanwhile.
    - Push for chat on phones needs Firebase (same item as Step 3); offline members get the in-app notification.
-   - Moderation screens on web (reports queue, export requests) — the API is in place.
-   - Lesson Q&A screens on web and mobile — the API is in place.
+   - Lesson Q&A screens on mobile. On the web a student reaches the questions from the lesson's material in the library; lessons without material have no link for students yet.
 
 9. Step 9 follow-ups:
-   - Keep dashboard results for a short time, shared by people with the same scope, so that a 4-core server meets AT-9.3 as well (ADR-0020).
    - Repeat AT-9.3 with `load/k6/dashboards-5000.js` on production-like hardware; `DashboardLoadIT` measures it on the development machine.
    - Marks published before Step 9 carry no marks in their event, so analytics starts empty for them; republish those batches or add a one-off backfill for tenants that were live earlier.
 

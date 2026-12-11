@@ -1,0 +1,123 @@
+# One server: HTTPS entrance and web app, API, PostgreSQL, PDF printing, virus scan and encrypted backups.
+# See README.md in this folder. Secrets come from .env (written by init-env.sh); nothing secret is committed.
+name: taallam
+services:
+  web:
+    build: { context: ../.., dockerfile: infra/docker/web.Dockerfile }
+    image: taallam-web
+    environment:
+      TAALLAM_DOMAIN: ${TAALLAM_DOMAIN:?run init-env.sh first}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: [certificates:/data]
+    networks: [edge]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+  api:
+    build: { context: ../.., dockerfile: infra/docker/api.Dockerfile }
+    image: taallam-api
+    environment:
+      TAALLAM_MODE: production
+      TAALLAM_DB_URL: jdbc:postgresql://postgres:5432/taallam
+      TAALLAM_DB_OWNER_USER: taallam_owner
+      TAALLAM_DB_OWNER_PASSWORD: ${TAALLAM_DB_OWNER_PASSWORD:?run init-env.sh first}
+      TAALLAM_DB_APP_USER: taallam_app
+      TAALLAM_DB_APP_PASSWORD: ${TAALLAM_DB_APP_PASSWORD:?run init-env.sh first}
+      TAALLAM_FIELD_KEY: ${TAALLAM_FIELD_KEY:?run init-env.sh first}
+      TAALLAM_JWT_JWK: ${TAALLAM_JWT_JWK:?run init-env.sh first}
+      TAALLAM_JWT_ISSUER: https://${TAALLAM_DOMAIN}
+      TAALLAM_CORS_ORIGINS: https://${TAALLAM_DOMAIN}
+      TAALLAM_WEB_URL: https://${TAALLAM_DOMAIN}
+      TAALLAM_FINANCE_PUBLICBASEURL: https://${TAALLAM_DOMAIN}
+      TAALLAM_FILES_ROOT: /data/files
+      TAALLAM_FILES_CLAMAV_HOST: clamav
+      TAALLAM_DOCUMENTS_GOTENBERGURL: http://gotenberg:3000
+      TAALLAM_PLATFORM_OPERATORPHONE: ${TAALLAM_PLATFORM_OPERATOR_PHONE:-}
+      # People's addresses come from the entrance; only it can reach the API.
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      JAVA_TOOL_OPTIONS: -Xmx${TAALLAM_API_HEAP:-1g}
+      TAALLAM_AI_API_KEY: ${TAALLAM_AI_API_KEY:-}
+      TAALLAM_JITSI_URL: ${TAALLAM_JITSI_URL:-}
+      TAALLAM_ZOOM_ACCOUNT_ID: ${TAALLAM_ZOOM_ACCOUNT_ID:-}
+      TAALLAM_ZOOM_CLIENT_ID: ${TAALLAM_ZOOM_CLIENT_ID:-}
+      TAALLAM_ZOOM_CLIENT_SECRET: ${TAALLAM_ZOOM_CLIENT_SECRET:-}
+      TAALLAM_FINANCE_PAYMOB_SECRETKEY: ${TAALLAM_FINANCE_PAYMOB_SECRETKEY:-}
+      TAALLAM_FINANCE_PAYMOB_PUBLICKEY: ${TAALLAM_FINANCE_PAYMOB_PUBLICKEY:-}
+      TAALLAM_FINANCE_PAYMOB_HMACSECRET: ${TAALLAM_FINANCE_PAYMOB_HMACSECRET:-}
+      TAALLAM_FINANCE_PAYMOB_CARDINTEGRATIONID: ${TAALLAM_FINANCE_PAYMOB_CARDINTEGRATIONID:-0}
+      TAALLAM_FINANCE_PAYMOB_WALLETINTEGRATIONID: ${TAALLAM_FINANCE_PAYMOB_WALLETINTEGRATIONID:-0}
+      TAALLAM_FINANCE_FAWRY_MERCHANTCODE: ${TAALLAM_FINANCE_FAWRY_MERCHANTCODE:-}
+      TAALLAM_FINANCE_FAWRY_SECUREKEY: ${TAALLAM_FINANCE_FAWRY_SECUREKEY:-}
+      TAALLAM_NOTIFICATION_SMS: ${TAALLAM_NOTIFICATION_SMS:-}
+    volumes: [files:/data/files]
+    networks: [edge, inner, scan]
+    depends_on:
+      postgres: { condition: service_healthy }
+      gotenberg: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      retries: 6
+      start_period: 180s
+    stop_grace_period: 40s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: taallam
+      POSTGRES_USER: taallam_owner
+      POSTGRES_PASSWORD: ${TAALLAM_DB_OWNER_PASSWORD:?run init-env.sh first}
+    shm_size: 256m
+    volumes: [database:/var/lib/postgresql]
+    networks: [inner]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taallam_owner -d taallam -h 127.0.0.1"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Prints what institutions write in their templates, so it has no way out to the internet.
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    networks: [inner]
+    restart: unless-stopped
+
+  # Needs about 1.5 GB of memory. Uploads are refused until it has loaded its signatures.
+  clamav:
+    image: clamav/clamav:stable
+    volumes: [signatures:/var/lib/clamav]
+    networks: [scan]
+    restart: unless-stopped
+
+  backup:
+    build: { context: ../.., dockerfile: infra/docker/backup.Dockerfile }
+    image: taallam-backup
+    environment:
+      PGHOST: postgres
+      PGUSER: taallam_owner
+      PGPASSWORD: ${TAALLAM_DB_OWNER_PASSWORD:?run init-env.sh first}
+      PGDATABASE: taallam
+      TAALLAM_DB_APP_PASSWORD: ${TAALLAM_DB_APP_PASSWORD:?run init-env.sh first}
+      TAALLAM_BACKUP_RECIPIENT: ${TAALLAM_BACKUP_RECIPIENT:-}
+      TAALLAM_BACKUP_DAYS: ${TAALLAM_BACKUP_DAYS:-14}
+    volumes: [files:/files, ./backups:/backups]
+    networks: [inner]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD-SHELL", "test -n \"$$(find /backups -name 'db-*.age' -mmin -1560)\""]
+      interval: 10m
+      start_period: 15m
+    restart: unless-stopped
+
+networks:
+  edge: {}
+  scan: {}
+  inner: { internal: true }
+volumes:
+  certificates: {}
+  database: {}
+  files: {}
+  signatures: {}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -108,6 +108,7 @@ function ItemView({ id, onBack }: { id: string; onBack: () => void }) {
                   {(item.data.attachments ?? []).map((a) => <li key={a.fileId}><a href={a.url ?? "#"} target="_blank" rel="noopener noreferrer">{a.fileName}</a></li>)}
                 </ul>
               )}
+              {item.data.lessonId && can("support:lesson-question:view") && <p><Link to={`/lessons/${item.data.lessonId}/questions`}>{t("lessonQa.linkLong")}</Link></p>}
               <div className="actions">
                 {item.data.canEdit && <button onClick={() => setEditing(true)}>{t("common.edit")}</button>}
                 {!item.data.canEdit && can("content:item:create") && <button className="secondary" onClick={() => copy.mutate()}>{t("library.copy")}</button>}

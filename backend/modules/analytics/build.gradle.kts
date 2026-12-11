@@ -14,5 +14,6 @@ dependencies {
     implementation(project(":modules:grading"))
     implementation(project(":modules:notification"))
     implementation(project(":modules:documents"))
+    implementation("com.github.ben-manes.caffeine:caffeine")  // short-lived report results; version from the Spring Boot BOM
     implementation(libs.poi.ooxml)  // XLSX export
 }

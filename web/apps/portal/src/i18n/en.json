@@ -434,7 +434,8 @@
     "announcements": "Announcements",
     "privacy": "My personal data",
     "reports": "Reports and export",
-    "templates": "Document templates"
+    "templates": "Document templates",
+    "moderation": "Chat reports"
   },
   "gender": {
     "MALE": "Male",
@@ -1904,7 +1905,8 @@
       "answer": "Answer",
       "send": "Send",
       "private": "Your answer is never shown on its own; results are shown in aggregate only."
-    }
+    },
+    "asOf": "Figures as of {{time}}"
   },
   "charts": {
     "showTable": "Show as table",
@@ -2884,5 +2886,96 @@
     "useIt": "Use it for printing",
     "fields": "Insert a field at the cursor",
     "rules": "Images go inside the template as data (data:image). External links and scripts are not accepted."
+  },
+  "moderation": {
+    "title": "Chat reports and rules",
+    "tab": {
+      "reports": "Reports",
+      "export": "Copy for an investigation",
+      "policy": "Rules"
+    },
+    "show": "Show",
+    "status": {
+      "OPEN": "Waiting for a decision",
+      "ACTIONED": "Message hidden",
+      "DISMISSED": "Closed without action"
+    },
+    "none": {
+      "OPEN": "No reports are waiting.",
+      "ACTIONED": "No message has been hidden yet.",
+      "DISMISSED": "No closed reports."
+    },
+    "reportOf": "Report about {{name}}'s message",
+    "unknownSender": "Unknown sender",
+    "reason": {
+      "HARASSMENT": "Harassment",
+      "INAPPROPRIATE": "Inappropriate",
+      "SPAM": "Spam",
+      "SAFETY": "Safety concern",
+      "OTHER": "Other",
+      "PROFANITY": "Blocked word"
+    },
+    "hidden": "hidden from members",
+    "gone": "The message was deleted when its retention ended.",
+    "by": "Reported by {{name}} on {{at}}",
+    "byFilter": "Caught by the word filter on {{at}}",
+    "note": "Reporter's note",
+    "hide": "Hide the message",
+    "dismiss": "Close without action",
+    "exportThis": "Copy the conversation",
+    "exportTitle": "Copy conversations for an investigation",
+    "exportIntro": "Deleted messages are included. The reason goes to the audit log, and only the person who asked can download the file.",
+    "fromReport": "The reported conversation",
+    "chooseOther": "Choose a person instead",
+    "person": "Whose conversations?",
+    "nobody": "Nobody by that name",
+    "from": "From",
+    "to": "To",
+    "exportReason": "Reason (at least 10 characters)",
+    "exportRun": "Prepare the copy",
+    "exporting": "Preparing… {{percent}}%",
+    "exportFailed": "The copy could not be prepared. Try again.",
+    "exported": "The copy is ready. Conversations: {{count}}",
+    "general": "General",
+    "enabled": "Chat is on",
+    "retention": "Keep messages for (days, at least 30)",
+    "quiet": "Quiet hours",
+    "quietHelp": "People with these roles cannot send messages during this time.",
+    "quietFor": "Applies to",
+    "words": "Blocked words",
+    "wordAction": "When someone writes a blocked word",
+    "action": {
+      "BLOCK": "Refuse the message",
+      "MASK": "Mask the word",
+      "FLAG": "Send it and open a report"
+    },
+    "wordList": "One word per line",
+    "who": "Who may write to whom",
+    "sender": "Sender",
+    "recipient": "Recipient",
+    "allowed": "Allowed",
+    "direct": "Direct chat",
+    "supervised": "Supervised",
+    "anyone": "Anyone",
+    "saved": "The rules are saved."
+  },
+  "lessonQa": {
+    "title": "Lesson questions",
+    "titleOf": "Questions about \"{{lesson}}\"",
+    "link": "Questions",
+    "linkLong": "Students' questions about this lesson",
+    "ask": "Ask your teacher about this lesson",
+    "privacy": "Classmates read the question without your name.",
+    "send": "Send the question",
+    "none": "No questions about this lesson.",
+    "mine": "My question",
+    "classmate": "A classmate",
+    "status": {
+      "OPEN": "Waiting for an answer",
+      "ANSWERED": "Answered",
+      "CLOSED": "Closed"
+    },
+    "answer": "Answer",
+    "sendAnswer": "Send the answer"
   }
 }

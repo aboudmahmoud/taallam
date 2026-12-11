@@ -306,6 +306,7 @@ class AnalyticsRebuild(
     private val projector: AnalyticsProjector,
     private val warnings: EarlyWarnings,
     private val jobs: JobService,
+    private val cache: ResultCache,
 ) : app.taallam.analytics.AnalyticsApi {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -353,6 +354,7 @@ class AnalyticsRebuild(
             if (total > 0) progress((90 * done / total).coerceAtMost(90))
         }
         tx.asSystem(tenant) { warnings.evaluateAll() }
+        cache.clear(tenant)
         log.info("Analytics rebuilt for tenant {} from {} events", tenant, done)
         return done
     }

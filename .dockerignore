@@ -1,0 +1,14 @@
+*
+!api
+!backend
+!web
+!infra/docker
+!infra/deploy
+**/build
+**/.gradle
+**/.kotlin
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.env
+**/.env.*

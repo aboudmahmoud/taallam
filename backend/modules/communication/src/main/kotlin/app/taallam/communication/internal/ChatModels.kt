@@ -94,6 +94,7 @@ data class MessageReportDto(
     val status: String,
     val createdAt: Instant,
     val message: MessageDto?,
+    val reporterName: String? = null,
 )
 
 data class ReportDecisionDto(val status: String)

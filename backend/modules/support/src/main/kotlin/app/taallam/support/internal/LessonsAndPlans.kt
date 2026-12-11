@@ -37,6 +37,7 @@ data class LessonQuestionDto(
     val status: String,
     val createdAt: Instant,
     val answers: List<LessonAnswerDto>,
+    val lessonTitle: LocalizedText? = null,
 )
 
 data class TextDto(val body: String)
@@ -153,12 +154,14 @@ class LessonQaService(
         val names = access.names(askers + answers.values.flatten().map { it.authorId })
         val me = access.me()
         val mine = access.callerStudents()
+        val lessons = curriculum.lessons(rows.map { it.q.lessonId }.distinct())
         val studentCaller = access.scope() is app.taallam.platform.context.AccessScope.Self
         return rows.map { (q, asker) ->
             val own = asker == me || (mine != null && q.studentId in mine)
             q.copy(
                 askedByName = if (!studentCaller || own) names[asker] else null,
                 mine = own,
+                lessonTitle = lessons[q.lessonId]?.title,
                 answers = answers[q.id].orEmpty().map { it.copy(authorName = names[it.authorId]) },
             )
         }

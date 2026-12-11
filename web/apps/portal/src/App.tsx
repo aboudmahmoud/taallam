@@ -29,6 +29,8 @@ const GradebookPage = lazy(() => import("./pages/grades/GradebookPage").then((m)
 const ResultsPage = lazy(() => import("./pages/grades/ResultsPage").then((m) => ({ default: m.ResultsPage })));
 const AppealsPage = lazy(() => import("./pages/grades/AppealsPage").then((m) => ({ default: m.AppealsPage })));
 const ChatPage = lazy(() => import("./pages/chat/ChatPage").then((m) => ({ default: m.ChatPage })));
+const ModerationPage = lazy(() => import("./pages/chat/ModerationPage").then((m) => ({ default: m.ModerationPage })));
+const LessonQuestionsPage = lazy(() => import("./pages/lessons/LessonQuestionsPage").then((m) => ({ default: m.LessonQuestionsPage })));
 const NotificationsPage = lazy(() => import("./pages/notifications/NotificationsPage").then((m) => ({ default: m.NotificationsPage })));
 const TicketsPage = lazy(() => import("./pages/support/TicketsPage").then((m) => ({ default: m.TicketsPage })));
 const AnnouncementsPage = lazy(() => import("./pages/notifications/AnnouncementsPage").then((m) => ({ default: m.AnnouncementsPage })));
@@ -82,7 +84,7 @@ export function AppRoutes() {
         <Route path="calendar" element={<Guard permission="scheduling:timetable:view"><CalendarPage /></Guard>} />
         <Route path="attendance" element={<Guard permission="attendance:record:view"><AttendancePage /></Guard>} />
         <Route path="finance" element={<Guard permission="finance:*:view"><ByLink><FinancePage /></ByLink></Guard>} />
-        <Route path="teaching" element={<Guard permission="curriculum:plan:view"><Lazy><TeachingPage /></Lazy></Guard>} />
+        <Route path="teaching" element={<Guard permission="curriculum:syllabus:view"><Lazy><TeachingPage /></Lazy></Guard>} />
         <Route path="library" element={<Guard permission="content:item:view"><Lazy><ByLink><LibraryPage /></ByLink></Lazy></Guard>} />
         <Route path="homework" element={<Guard permission="homework:item:view"><Lazy><HomeworkPage /></Lazy></Guard>} />
         <Route path="questions" element={<Guard permission="questions:question:view"><Lazy><ByLink><QuestionBankPage /></ByLink></Lazy></Guard>} />
@@ -92,6 +94,8 @@ export function AppRoutes() {
         <Route path="results" element={<Guard permission="grading:result:view"><Lazy><ResultsPage /></Lazy></Guard>} />
         <Route path="appeals" element={<Guard permission="grading:appeal:view"><Lazy><AppealsPage /></Lazy></Guard>} />
         <Route path="chat" element={<Guard permission="chat:conversation:view"><Lazy><ChatPage /></Lazy></Guard>} />
+        <Route path="chat-moderation" element={<Guard permission={["chat:moderation:view", "chat:policy:view"]}><Lazy><ModerationPage /></Lazy></Guard>} />
+        <Route path="lessons/:id/questions" element={<Guard permission="support:lesson-question:view"><Lazy><LessonQuestionsPage /></Lazy></Guard>} />
         <Route path="notifications" element={<Lazy><NotificationsPage /></Lazy>} />
         <Route path="announcements" element={<Guard permission="notifications:announcement:send"><Lazy><AnnouncementsPage /></Lazy></Guard>} />
         <Route path="privacy" element={<Lazy><PrivacyPage /></Lazy>} />

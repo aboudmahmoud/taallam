@@ -1,6 +1,6 @@
 import {
   Award, Baby, BadgeCheck, BookMarked, BookOpen, BriefcaseBusiness, Building2, Bus, CalendarDays, CalendarRange, ChartColumn, CircleHelp, ClipboardCheck,
-  DoorOpen, FileChartColumn, FileText, LayoutTemplate, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
+  DoorOpen, FileChartColumn, FileText, LayoutTemplate, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessageSquareWarning, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
   PlaneTakeoff, Scale, School, ShieldCheck, UserLock, Ticket, TrendingUp, Upload, Users, UtensilsCrossed, Video, Wallet, type LucideIcon,
 } from "lucide-react";
 
@@ -39,7 +39,7 @@ export const AREAS: NavArea[] = [
       { to: "/calendar", label: "nav.calendar", icon: CalendarDays, permission: "scheduling:timetable:view" },
       { to: "/timetable", label: "nav.timetable", icon: CalendarRange, permission: "scheduling:timetable:update" },
       { to: "/homework", label: "nav.homework", icon: NotebookPen, permission: "homework:item:view" },
-      { to: "/teaching", label: "nav.teaching", icon: BookOpen, permission: "curriculum:plan:view" },
+      { to: "/teaching", label: "nav.teaching", icon: BookOpen, permission: "curriculum:syllabus:view" },
       { to: "/library", label: "nav.library", icon: Library, permission: "content:item:view" },
       { to: "/live", label: "nav.live", icon: Video, permission: "addons:liveclass:view", feature: "liveclass" },
       { to: "/tutoring", label: "nav.tutoring", icon: GraduationCap, permission: "tutoring:offering:view", feature: "tutoring" },
@@ -66,6 +66,7 @@ export const AREAS: NavArea[] = [
   {
     key: "contact", icon: MessagesSquare, hue: 25, pages: [
       { to: "/chat", label: "nav.chat", icon: MessagesSquare, permission: "chat:conversation:view" },
+      { to: "/chat-moderation", label: "nav.moderation", icon: MessageSquareWarning, permission: ["chat:moderation:view", "chat:policy:view"] },
       { to: "/announcements", label: "nav.announcements", icon: Megaphone, permission: "notifications:announcement:send" },
       { to: "/support/tickets", label: "nav.tickets", icon: LifeBuoy, permission: "support:ticket:view" },
       { to: "/events", label: "nav.events", icon: Ticket, permission: "addons:events:view", feature: "events" },

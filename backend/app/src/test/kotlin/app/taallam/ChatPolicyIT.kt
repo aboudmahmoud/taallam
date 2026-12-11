@@ -96,6 +96,7 @@ class ChatPolicyIT : ChatTest() {
         // A report reaches moderation; actioning it hides the message from members.
         call("POST", "/api/v1/messages/${first.get("id").asString()}/report", mapOf("reason" to "INAPPROPRIATE", "note" to "test"), c.teacherToken).expect(201)
         val report = call("GET", "/api/v1/chat/moderation/reports?status=OPEN", token = c.ownerToken).expect(200).values().first { it.get("messageId").asString() == first.get("id").asString() }
+        assertThat(report.get("reporterName").asString()).isEqualTo("المعلمة سارة")
         call("POST", "/api/v1/chat/moderation/reports/${report.get("id").asString()}/decision", mapOf("status" to "ACTIONED"), c.ownerToken).expect(200)
         val hidden = call("GET", "/api/v1/conversations/$id/messages", token = student).expect(200).values().first()
         assertThat(hidden.get("deleted").asBoolean()).isTrue()

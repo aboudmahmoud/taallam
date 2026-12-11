@@ -4,9 +4,9 @@ import app.taallam.platform.persistence.TenantTransactions
 import app.taallam.testsupport.SchoolTest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.test.context.TestPropertySource
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.Executors
@@ -17,10 +17,11 @@ import java.util.concurrent.ThreadLocalRandom
  * of `load/k6/dashboards-5000.js` (50 members of staff). The read models are filled directly: 8 subjects × 8 assessments
  * per class (320,000 marks) and 120 school days of attendance (600,000 rows).
  *
- * A measurement of the machine as much as of the code, so it does not run on GitHub's shared 4-core runners. There the
- * target is missed (p95 about 10 s, see ADR-0020); run it on the hardware whose capacity you want to know.
+ * Dashboards are kept for 5 seconds here instead of 30, so that the run includes several recomputations.
+ *
+ * A measurement of the machine as much as of the code (ADR-0020): run it on the hardware whose capacity you want to know.
  */
-@DisabledIfEnvironmentVariable(named = "GITHUB_ACTIONS", matches = "true", disabledReason = "measures the machine")
+@TestPropertySource(properties = ["taallam.analytics.result-cache=PT5S"])
 class DashboardLoadIT : SchoolTest() {
     @Autowired lateinit var jdbc: JdbcTemplate
     @Autowired lateinit var tx: TenantTransactions

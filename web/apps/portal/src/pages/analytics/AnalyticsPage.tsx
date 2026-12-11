@@ -8,6 +8,7 @@ import { BranchPicker, ErrorText, QueryState, today, useBranch, useDateFormat } 
 import { BarChart, Kpi, LineChart, type Bar } from "../../components/charts";
 import { pickYear, useClasses, useSubjects, useYears } from "../../lib/academic";
 import { useGradingPeriods } from "../../lib/grading";
+import { formatTime } from "../../lib/time";
 import { useJob, isFinished } from "../../api/jobs";
 import {
   downloadReport, periodQuery, SEVERITY_ORDER, WEIGHT_KEYS, weightsProblem,
@@ -155,7 +156,7 @@ function WidgetView({ w }: { w: Widget }) {
 }
 
 function DashboardTab() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { can } = useAuth();
   const { branches, branchId, setBranchId, yearId } = useYearOfBranch();
   const classes = useClasses(yearId);
@@ -196,6 +197,7 @@ function DashboardTab() {
       {!ready ? <p className="muted">{t("analytics.chooseFilter")}</p> : (
         <QueryState query={dash}>
           <div className="kpis">{widgets.filter((w) => w.type === "KPI").map((w) => <WidgetView key={w.key} w={w} />)}</div>
+          {dash.data?.generatedAt && <p className="muted small">{t("analytics.asOf", { time: formatTime(dash.data.generatedAt, i18n.language) })}</p>}
           <div className="charts">{widgets.filter((w) => w.type !== "KPI").map((w) => <WidgetView key={w.key} w={w} />)}</div>
         </QueryState>
       )}

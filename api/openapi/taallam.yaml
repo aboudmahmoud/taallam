@@ -9157,6 +9157,7 @@ components:
       properties:
         id: { $ref: '#/components/schemas/Id' }
         lessonId: { $ref: '#/components/schemas/Id' }
+        lessonTitle: { $ref: '#/components/schemas/LocalizedText' }
         subjectId: { $ref: '#/components/schemas/Id' }
         classSectionId: { $ref: '#/components/schemas/Id' }
         studentId: { $ref: '#/components/schemas/Id' }
@@ -10140,6 +10141,7 @@ components:
         messageId: { $ref: '#/components/schemas/Id' }
         conversationId: { $ref: '#/components/schemas/Id' }
         reporterId: { $ref: '#/components/schemas/Id' }
+        reporterName: { type: [string, 'null'], description: 'Null when the word filter made the report' }
         reason: { type: string, enum: [HARASSMENT, INAPPROPRIATE, SPAM, SAFETY, OTHER, PROFANITY] }
         note: { type: string }
         status: { type: string, enum: [OPEN, ACTIONED, DISMISSED] }

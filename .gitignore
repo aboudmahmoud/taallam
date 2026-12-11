@@ -46,3 +46,4 @@ TestResults/
 mobile/iosApp/Pods/
 *.xcuserstate
 DerivedData/
+/infra/deploy/backups/

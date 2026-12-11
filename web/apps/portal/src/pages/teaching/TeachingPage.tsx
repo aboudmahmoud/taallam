@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
@@ -157,7 +158,10 @@ function PlanTab({ ctx }: { ctx: Ctx }) {
                   return (
                     <tr key={l.id}>
                       <td>{l.unit.code}</td>
-                      <td>{l.code} — {localized(l.title, i18n.language)}</td>
+                      <td>
+                        {l.code} — {localized(l.title, i18n.language)}{" "}
+                        {can("support:lesson-question:view") && <Link className="small" to={`/lessons/${l.id}/questions`} state={{ title: localized(l.title, i18n.language) }}>{t("lessonQa.link")}</Link>}
+                      </td>
                       <td>
                         {editable ? (
                           <select aria-label={t("teaching.weekOf", { lesson: l.code })} value={weekOf.get(l.id!) ?? ""}

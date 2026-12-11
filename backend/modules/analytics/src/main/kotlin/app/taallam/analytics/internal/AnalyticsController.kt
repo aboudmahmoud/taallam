@@ -33,6 +33,7 @@ class AnalyticsController(
     private val export: AnalyticsExport,
     private val rebuild: AnalyticsRebuild,
     private val json: JsonMapper,
+    private val cache: ResultCache,
 ) {
     private fun english() = TaallamContext.require().locale.language == "en"
     private fun t(ar: String, en: String) = if (english()) en else ar
@@ -145,7 +146,11 @@ class AnalyticsController(
     fun dashboard(
         @PathVariable kind: String, @RequestParam(required = false) scopeId: UUID?, @RequestParam(required = false) periodKind: String?,
         @RequestParam(required = false) periodRef: UUID?, @RequestParam(required = false) from: LocalDate?, @RequestParam(required = false) to: LocalDate?,
-    ) = dashboards.build(kind, scopeId, periods.resolve(periodKind, periodRef, from, to))
+    ): Dashboard {
+        val period = periods.resolve(periodKind, periodRef, from, to)
+        // The platform console counts institutions with a few small queries and must show a new one at once.
+        return if (kind == "platform") dashboards.build(kind, scopeId, period) else cache.get("dashboard", kind, scopeId, period) { dashboards.build(kind, scopeId, period) }
+    }
 
     @PostMapping("/analytics/rebuild")
     @RequiresPermission("analytics:model:rebuild")
