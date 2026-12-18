@@ -1,0 +1,4299 @@
+{
+ "source": "laravel-rebuild-plan/05-api-compatibility-plan.md, Appendix A (HTTP rows; the 3 STOMP mappings belong to the realtime gateway)",
+ "count": 477,
+ "operations": [
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/academic-years",
+   "permission": "academic:year:view",
+   "feature": null,
+   "operationId": "listAcademicYears"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/academic-years",
+   "permission": "academic:year:create",
+   "feature": null,
+   "operationId": "createAcademicYear"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/academic-years/{id}/activate",
+   "permission": "academic:year:update",
+   "feature": null,
+   "operationId": "activateAcademicYear"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/academic-years/{id}/grading-periods",
+   "permission": "academic:year:view",
+   "feature": null,
+   "operationId": "listGradingPeriods"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/academic-years/{id}/grading-periods",
+   "permission": "academic:year:update",
+   "feature": null,
+   "operationId": "createGradingPeriod"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/academic-years/{id}/rollover",
+   "permission": "academic:year:rollover",
+   "feature": null,
+   "operationId": "rolloverAcademicYear"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/academic-years/{id}/terms",
+   "permission": "academic:year:view",
+   "feature": null,
+   "operationId": "listTerms"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "PUT",
+   "path": "/api/v1/academic-years/{id}/terms",
+   "permission": "academic:year:update",
+   "feature": null,
+   "operationId": "replaceTerms"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/calendar/events",
+   "permission": "academic:calendar:view",
+   "feature": null,
+   "operationId": "listCalendarEvents"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/calendar/events",
+   "permission": "academic:calendar:create",
+   "feature": null,
+   "operationId": "createCalendarEvent"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/classes",
+   "permission": "academic:class:view",
+   "feature": null,
+   "operationId": "listClasses"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/classes",
+   "permission": "academic:class:create",
+   "feature": null,
+   "operationId": "createClass"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/classes/{id}",
+   "permission": "academic:class:view",
+   "feature": null,
+   "operationId": "getClass"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "PUT",
+   "path": "/api/v1/classes/{id}",
+   "permission": "academic:class:update",
+   "feature": null,
+   "operationId": "updateClass"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/rooms",
+   "permission": "academic:room:view",
+   "feature": null,
+   "operationId": "listRooms"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/rooms",
+   "permission": "academic:room:create",
+   "feature": null,
+   "operationId": "createRoom"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/structure/node-types",
+   "permission": "academic:structure:view",
+   "feature": null,
+   "operationId": "listStructureNodeTypes"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "PUT",
+   "path": "/api/v1/structure/node-types",
+   "permission": "academic:structure:update",
+   "feature": null,
+   "operationId": "replaceStructureNodeTypes"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/structure/nodes",
+   "permission": "academic:structure:view",
+   "feature": null,
+   "operationId": "getStructureTree"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/structure/nodes",
+   "permission": "academic:structure:create",
+   "feature": null,
+   "operationId": "createStructureNode"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "DELETE",
+   "path": "/api/v1/structure/nodes/{id}",
+   "permission": "academic:structure:delete",
+   "feature": null,
+   "operationId": "deleteStructureNode"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "PUT",
+   "path": "/api/v1/structure/nodes/{id}",
+   "permission": "academic:structure:update",
+   "feature": null,
+   "operationId": "updateStructureNode"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/structure/nodes/{id}/subjects",
+   "permission": "academic:subject:view",
+   "feature": null,
+   "operationId": "listGradeSubjects"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "PUT",
+   "path": "/api/v1/structure/nodes/{id}/subjects",
+   "permission": "academic:subject:update",
+   "feature": null,
+   "operationId": "setGradeSubjects"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "GET",
+   "path": "/api/v1/subjects",
+   "permission": "academic:subject:view",
+   "feature": null,
+   "operationId": "listSubjects"
+  },
+  {
+   "owner": "academic",
+   "module": "academic",
+   "method": "POST",
+   "path": "/api/v1/subjects",
+   "permission": "academic:subject:create",
+   "feature": null,
+   "operationId": "createSubject"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/canteen/card",
+   "permission": "addons:canteen:sell",
+   "feature": "canteen",
+   "operationId": "scanCanteenCard"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/canteen/products",
+   "permission": "addons:canteen:view",
+   "feature": "canteen",
+   "operationId": "listCanteenProducts"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/canteen/purchases",
+   "permission": "addons:canteen:sell",
+   "feature": "canteen",
+   "operationId": "canteenPurchase"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/canteen/purchases/{id}/void",
+   "permission": "addons:canteen:sell",
+   "feature": "canteen",
+   "operationId": "voidCanteenPurchase"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/canteen/wallets/{studentId}",
+   "permission": "addons:canteen:view",
+   "feature": "canteen",
+   "operationId": "getCanteenWallet"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "PATCH",
+   "path": "/api/v1/addons/canteen/wallets/{studentId}",
+   "permission": "addons:canteen:configure",
+   "feature": "canteen",
+   "operationId": "updateCanteenLimits"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/canteen/wallets/{studentId}/deposits",
+   "permission": "addons:canteen:sell",
+   "feature": "canteen",
+   "operationId": "depositCanteenCash"
+  },
+  {
+   "owner": "addons-canteen",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/canteen/wallets/{studentId}/top-ups",
+   "permission": "addons:canteen:configure",
+   "feature": "canteen",
+   "operationId": "requestCanteenTopUp"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/certificates",
+   "permission": "addons:certificates:view",
+   "feature": "certificates",
+   "operationId": "listCertificates"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/certificates",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "issueCertificates"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/certificates/templates",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "listCertificateTemplates"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/certificates/templates",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "createCertificateTemplate"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "DELETE",
+   "path": "/api/v1/addons/certificates/templates/{id}",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "deleteCertificateTemplate"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/certificates/templates/{id}",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "updateCertificateTemplate"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/certificates/{id}/revoke",
+   "permission": "addons:certificates:issue",
+   "feature": "certificates",
+   "operationId": "revokeCertificate"
+  },
+  {
+   "owner": "addons-events",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/events",
+   "permission": "addons:events:view",
+   "feature": "events",
+   "operationId": "listSchoolEvents"
+  },
+  {
+   "owner": "addons-events",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/events",
+   "permission": "addons:events:manage",
+   "feature": "events",
+   "operationId": "createSchoolEvent"
+  },
+  {
+   "owner": "addons-events",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/events/{id}/cancel",
+   "permission": "addons:events:manage",
+   "feature": "events",
+   "operationId": "cancelSchoolEvent"
+  },
+  {
+   "owner": "addons-events",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/events/{id}/consents",
+   "permission": "addons:events:manage",
+   "feature": "events",
+   "operationId": "listEventConsents"
+  },
+  {
+   "owner": "addons-events",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/events/{id}/consents",
+   "permission": "addons:events:consent",
+   "feature": "events",
+   "operationId": "respondEventConsent"
+  },
+  {
+   "owner": "addons-forms",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/forms",
+   "permission": "addons:forms:view",
+   "feature": "forms",
+   "operationId": "listForms"
+  },
+  {
+   "owner": "addons-forms",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/forms",
+   "permission": "addons:forms:manage",
+   "feature": "forms",
+   "operationId": "createForm"
+  },
+  {
+   "owner": "addons-forms",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/forms/{id}/close",
+   "permission": "addons:forms:manage",
+   "feature": "forms",
+   "operationId": "closeForm"
+  },
+  {
+   "owner": "addons-forms",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/forms/{id}/responses",
+   "permission": "addons:forms:view",
+   "feature": "forms",
+   "operationId": "listFormResponses"
+  },
+  {
+   "owner": "addons-forms",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/forms/{id}/responses",
+   "permission": "addons:forms:respond",
+   "feature": "forms",
+   "operationId": "submitFormResponse"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/hr/leave-balance",
+   "permission": "addons:hr:view",
+   "feature": "hr",
+   "operationId": "getLeaveBalance"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/hr/leave-requests",
+   "permission": "addons:hr:view",
+   "feature": "hr",
+   "operationId": "listLeaveRequests"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/hr/leave-requests",
+   "permission": "addons:hr:request",
+   "feature": "hr",
+   "operationId": "requestLeave"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/hr/leave-requests/{id}/cancel",
+   "permission": "addons:hr:request",
+   "feature": "hr",
+   "operationId": "cancelLeave"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/hr/leave-requests/{id}/review",
+   "permission": "addons:hr:approve",
+   "feature": "hr",
+   "operationId": "reviewLeave"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/hr/settings",
+   "permission": "addons:hr:view",
+   "feature": "hr",
+   "operationId": "getHrSettings"
+  },
+  {
+   "owner": "addons-hr",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/hr/settings",
+   "permission": "addons:hr:approve",
+   "feature": "hr",
+   "operationId": "putHrSettings"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/inventory/products",
+   "permission": "addons:inventory:view",
+   "feature": "inventory",
+   "operationId": "listProducts"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/inventory/products",
+   "permission": "addons:inventory:manage",
+   "feature": "inventory",
+   "operationId": "createProduct"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "DELETE",
+   "path": "/api/v1/addons/inventory/products/{id}",
+   "permission": "addons:inventory:manage",
+   "feature": "inventory",
+   "operationId": "deleteProduct"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/inventory/products/{id}",
+   "permission": "addons:inventory:manage",
+   "feature": "inventory",
+   "operationId": "updateProduct"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/inventory/stock-movements",
+   "permission": "addons:inventory:manage",
+   "feature": "inventory",
+   "operationId": "recordStockMovement"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/library/copies/{barcode}/status",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "setLibraryCopyStatus"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/library/items",
+   "permission": "addons:library:view",
+   "feature": "library",
+   "operationId": "listLibraryItems"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/library/items",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "createLibraryItem"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/library/items/{id}",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "updateLibraryItem"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/library/loans",
+   "permission": "addons:library:view",
+   "feature": "library",
+   "operationId": "listLoans"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/library/loans",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "createLoan"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/library/loans/{id}/return",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "returnLoan"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/library/settings",
+   "permission": "addons:library:view",
+   "feature": "library",
+   "operationId": "getLibrarySettings"
+  },
+  {
+   "owner": "addons-library",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/library/settings",
+   "permission": "addons:library:manage",
+   "feature": "library",
+   "operationId": "putLibrarySettings"
+  },
+  {
+   "owner": "addons-liveclass",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/live-classes",
+   "permission": "addons:liveclass:view",
+   "feature": "liveclass",
+   "operationId": "listLiveClasses"
+  },
+  {
+   "owner": "addons-liveclass",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/live-classes",
+   "permission": "addons:liveclass:create",
+   "feature": "liveclass",
+   "operationId": "createLiveClass"
+  },
+  {
+   "owner": "addons-liveclass",
+   "module": "addons",
+   "method": "DELETE",
+   "path": "/api/v1/addons/live-classes/{id}",
+   "permission": "addons:liveclass:create",
+   "feature": "liveclass",
+   "operationId": "cancelLiveClass"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/pos/sales",
+   "permission": "addons:pos:sell",
+   "feature": "inventory",
+   "operationId": "listPosSales"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/pos/sales",
+   "permission": "addons:pos:sell",
+   "feature": "inventory",
+   "operationId": "recordPosSale"
+  },
+  {
+   "owner": "addons-inventory",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/pos/sales/{id}/void",
+   "permission": "addons:pos:sell",
+   "feature": "inventory",
+   "operationId": "voidPosSale"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/transport/routes",
+   "permission": "addons:transport:view",
+   "feature": "transport",
+   "operationId": "listBusRoutes"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/transport/routes",
+   "permission": "addons:transport:manage",
+   "feature": "transport",
+   "operationId": "createBusRoute"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "DELETE",
+   "path": "/api/v1/addons/transport/routes/{id}",
+   "permission": "addons:transport:manage",
+   "feature": "transport",
+   "operationId": "deleteBusRoute"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "PUT",
+   "path": "/api/v1/addons/transport/routes/{id}",
+   "permission": "addons:transport:manage",
+   "feature": "transport",
+   "operationId": "updateBusRoute"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/transport/routes/{id}/trips",
+   "permission": "addons:transport:drive",
+   "feature": "transport",
+   "operationId": "startBusTrip"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/transport/trips/{id}/end",
+   "permission": "addons:transport:drive",
+   "feature": "transport",
+   "operationId": "endBusTrip"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/addons/transport/trips/{id}/positions",
+   "permission": "addons:transport:view",
+   "feature": "transport",
+   "operationId": "getBusPosition"
+  },
+  {
+   "owner": "addons-transport",
+   "module": "addons",
+   "method": "POST",
+   "path": "/api/v1/addons/transport/trips/{id}/positions",
+   "permission": "addons:transport:drive",
+   "feature": "transport",
+   "operationId": "postBusPositions"
+  },
+  {
+   "owner": "addons-certificates",
+   "module": "addons",
+   "method": "GET",
+   "path": "/api/v1/public/certificates/{code}",
+   "permission": "public",
+   "feature": null,
+   "operationId": "verifyCertificate"
+  },
+  {
+   "owner": "ai",
+   "module": "ai",
+   "method": "DELETE",
+   "path": "/api/v1/ai/settings",
+   "permission": "tenancy:settings:update",
+   "feature": "ai",
+   "operationId": "withdrawAiTerms"
+  },
+  {
+   "owner": "ai",
+   "module": "ai",
+   "method": "GET",
+   "path": "/api/v1/ai/settings",
+   "permission": "questions:question:ai-generate",
+   "feature": "ai",
+   "operationId": "getAiSettings"
+  },
+  {
+   "owner": "ai",
+   "module": "ai",
+   "method": "PUT",
+   "path": "/api/v1/ai/settings",
+   "permission": "tenancy:settings:update",
+   "feature": "ai",
+   "operationId": "acceptAiTerms"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/early-warnings",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "listEarlyWarnings"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/exams/{id}/item-analysis",
+   "permission": "analytics:subject:view",
+   "feature": null,
+   "operationId": "getItemAnalysis"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "POST",
+   "path": "/api/v1/analytics/rebuild",
+   "permission": "analytics:model:rebuild",
+   "feature": null,
+   "operationId": "rebuildAnalytics"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/students/{id}/engagement",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "getStudentEngagement"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/students/{id}/mastery",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "getStudentMastery"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/students/{id}/subjects",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "getStudentSubjectPerformance"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/subjects",
+   "permission": "analytics:subject:view",
+   "feature": null,
+   "operationId": "getSubjectAnalytics"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/teacher-evaluation/weights",
+   "permission": "analytics:teacher:configure",
+   "feature": null,
+   "operationId": "getTeacherEvaluationWeights"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "PUT",
+   "path": "/api/v1/analytics/teacher-evaluation/weights",
+   "permission": "analytics:teacher:configure",
+   "feature": null,
+   "operationId": "updateTeacherEvaluationWeights"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/teachers/{id}/evaluation",
+   "permission": "analytics:teacher:view",
+   "feature": null,
+   "operationId": "getTeacherEvaluation"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/dashboards/{kind}",
+   "permission": "analytics:dashboard:view",
+   "feature": null,
+   "operationId": "getDashboard"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "POST",
+   "path": "/api/v1/observations",
+   "permission": "analytics:teacher:observe",
+   "feature": null,
+   "operationId": "submitClassroomObservation"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/surveys",
+   "permission": "analytics:survey:respond",
+   "feature": null,
+   "operationId": "listSurveys"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "POST",
+   "path": "/api/v1/surveys",
+   "permission": "analytics:teacher:configure",
+   "feature": null,
+   "operationId": "createSurvey"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "POST",
+   "path": "/api/v1/surveys/{id}/responses",
+   "permission": "analytics:survey:respond",
+   "feature": null,
+   "operationId": "submitSurveyResponse"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/surveys/{id}/teachers",
+   "permission": "analytics:survey:respond",
+   "feature": null,
+   "operationId": "listSurveyTeachers"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/questions/ai-drafts",
+   "permission": "questions:question:ai-generate",
+   "feature": "ai",
+   "operationId": "generateQuestionDrafts"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/exams",
+   "permission": "exams:exam:view",
+   "feature": null,
+   "operationId": "listExams"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams",
+   "permission": "exams:exam:create",
+   "feature": null,
+   "operationId": "createExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "DELETE",
+   "path": "/api/v1/exams/{id}",
+   "permission": "exams:exam:delete",
+   "feature": null,
+   "operationId": "deleteExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/exams/{id}",
+   "permission": "exams:exam:view",
+   "feature": null,
+   "operationId": "getExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "PUT",
+   "path": "/api/v1/exams/{id}",
+   "permission": "exams:exam:update",
+   "feature": null,
+   "operationId": "updateExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/blueprint",
+   "permission": "exams:exam:update",
+   "feature": null,
+   "operationId": "generateExamFromBlueprint"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/copy",
+   "permission": "exams:exam:create",
+   "feature": null,
+   "operationId": "copyExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/print",
+   "permission": "exams:exam:print",
+   "feature": null,
+   "operationId": "printExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/review",
+   "permission": "exams:exam:view",
+   "feature": null,
+   "operationId": "reviewExam"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/seating",
+   "permission": "exams:exam:print",
+   "feature": null,
+   "operationId": "planExamSeating"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "PUT",
+   "path": "/api/v1/exams/{id}/structure",
+   "permission": "exams:exam:update",
+   "feature": null,
+   "operationId": "saveExamStructure"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/exams/{id}/variants",
+   "permission": "exams:exam:view",
+   "feature": null,
+   "operationId": "getExamVariants"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/question-pools",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "listQuestionPools"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/question-pools",
+   "permission": "questions:question:create",
+   "feature": null,
+   "operationId": "createQuestionPool"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "DELETE",
+   "path": "/api/v1/question-pools/{id}",
+   "permission": "questions:question:create",
+   "feature": null,
+   "operationId": "deleteQuestionPool"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/question-pools/{id}",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "getQuestionPool"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "PUT",
+   "path": "/api/v1/question-pools/{id}",
+   "permission": "questions:question:create",
+   "feature": null,
+   "operationId": "updateQuestionPool"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/questions",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "searchQuestions"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/questions",
+   "permission": "questions:question:create",
+   "feature": null,
+   "operationId": "createQuestion"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/questions/import/word",
+   "permission": "questions:question:import",
+   "feature": null,
+   "operationId": "importQuestionsFromWord"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/questions/import/word-template",
+   "permission": "questions:question:import",
+   "feature": null,
+   "operationId": "downloadQuestionWordTemplate"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "DELETE",
+   "path": "/api/v1/questions/{id}",
+   "permission": "questions:question:delete",
+   "feature": null,
+   "operationId": "deleteQuestion"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/questions/{id}",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "getQuestion"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "PUT",
+   "path": "/api/v1/questions/{id}",
+   "permission": "questions:question:update",
+   "feature": null,
+   "operationId": "updateQuestion"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/questions/{id}/review",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "reviewQuestion"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/questions/{id}/versions",
+   "permission": "questions:question:view",
+   "feature": null,
+   "operationId": "listQuestionVersions"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/attempts/{id}",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "resumeAttempt"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/attempts/{id}/answers",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "saveAnswers"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/attempts/{id}/essay-grades",
+   "permission": "exams:essay:grade",
+   "feature": null,
+   "operationId": "gradeEssay"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/attempts/{id}/events",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "logIntegrityEvents"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/attempts/{id}/submit",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "submitAttempt"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/exams/{id}/sittings",
+   "permission": "exams:sitting:view",
+   "feature": null,
+   "operationId": "listSittings"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/exams/{id}/sittings",
+   "permission": "exams:sitting:create",
+   "feature": null,
+   "operationId": "scheduleSitting"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/grading-queue",
+   "permission": "exams:essay:grade",
+   "feature": null,
+   "operationId": "listEssayGradingQueue"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/me/exams",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "listMyUpcomingExams"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "PUT",
+   "path": "/api/v1/sittings/{id}/accommodations",
+   "permission": "exams:sitting:update",
+   "feature": null,
+   "operationId": "setAccommodations"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "POST",
+   "path": "/api/v1/sittings/{id}/attempts",
+   "permission": "exams:attempt:take",
+   "feature": null,
+   "operationId": "startAttempt"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/sittings/{id}/monitor",
+   "permission": "exams:sitting:monitor",
+   "feature": null,
+   "operationId": "monitorSitting"
+  },
+  {
+   "owner": "assessment",
+   "module": "assessment",
+   "method": "GET",
+   "path": "/api/v1/students/{studentId}/exams",
+   "permission": "grading:result:view",
+   "feature": null,
+   "operationId": "listStudentExams"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "POST",
+   "path": "/api/v1/attendance/excuses",
+   "permission": "attendance:excuse:create",
+   "feature": null,
+   "operationId": "submitExcuse"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "PATCH",
+   "path": "/api/v1/attendance/records/{id}",
+   "permission": "attendance:record:update",
+   "feature": null,
+   "operationId": "updateAttendanceRecord"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "POST",
+   "path": "/api/v1/attendance/scan",
+   "permission": "attendance:record:scan",
+   "feature": null,
+   "operationId": "scanAttendance"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "GET",
+   "path": "/api/v1/attendance/sessions",
+   "permission": "attendance:record:view",
+   "feature": null,
+   "operationId": "listAttendanceSessions"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "POST",
+   "path": "/api/v1/attendance/sessions",
+   "permission": "attendance:record:create",
+   "feature": null,
+   "operationId": "submitAttendance"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "GET",
+   "path": "/api/v1/attendance/summary",
+   "permission": "attendance:record:view",
+   "feature": null,
+   "operationId": "getAttendanceSummary"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "GET",
+   "path": "/api/v1/staff-attendance",
+   "permission": "attendance:staff:view",
+   "feature": null,
+   "operationId": "listStaffAttendance"
+  },
+  {
+   "owner": "attendance",
+   "module": "attendance",
+   "method": "POST",
+   "path": "/api/v1/staff-attendance",
+   "permission": "attendance:staff:check",
+   "feature": null,
+   "operationId": "staffCheck"
+  },
+  {
+   "owner": "audit",
+   "module": "audit",
+   "method": "GET",
+   "path": "/api/v1/audit-events",
+   "permission": "common:audit:view",
+   "feature": null,
+   "operationId": "searchAuditEvents"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/invoices",
+   "permission": "platform:billing:view",
+   "feature": null,
+   "operationId": "listPlatformInvoices"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/platform/invoices/{id}/settlement",
+   "permission": "platform:billing:update",
+   "feature": null,
+   "operationId": "settlePlatformInvoice"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/plans",
+   "permission": "platform:plan:view",
+   "feature": null,
+   "operationId": "listPlans"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/platform/plans",
+   "permission": "platform:plan:create",
+   "feature": null,
+   "operationId": "createPlan"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/platform/projections/{name}/rebuild",
+   "permission": "platform:ops:rebuild",
+   "feature": null,
+   "operationId": "rebuildProjection"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/templates",
+   "permission": "platform:tenant:view",
+   "feature": null,
+   "operationId": "listInstitutionTemplates"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/tenants",
+   "permission": "platform:tenant:view",
+   "feature": null,
+   "operationId": "listTenants"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/platform/tenants",
+   "permission": "platform:tenant:create",
+   "feature": null,
+   "operationId": "onboardTenant"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "PATCH",
+   "path": "/api/v1/platform/tenants/{id}",
+   "permission": "platform:tenant:update",
+   "feature": null,
+   "operationId": "updateTenantStatus"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/tenants/{id}/feature-flags",
+   "permission": "platform:tenant:view",
+   "feature": null,
+   "operationId": "getTenantFeatureFlags"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "PUT",
+   "path": "/api/v1/platform/tenants/{id}/feature-flags",
+   "permission": "platform:flag:update",
+   "feature": null,
+   "operationId": "setTenantFeatureFlags"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/platform/usage",
+   "permission": "platform:usage:view",
+   "feature": null,
+   "operationId": "getPlatformUsage"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/subscription/invoices",
+   "permission": "tenancy:settings:view",
+   "feature": null,
+   "operationId": "listOwnSubscriptionInvoices"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "GET",
+   "path": "/api/v1/support-access/requests",
+   "permission": "tenancy:support:consent",
+   "feature": null,
+   "operationId": "listSupportSessions"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/support-access/requests",
+   "permission": "platform:support:request",
+   "feature": null,
+   "operationId": "requestSupportAccess"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/support-access/requests/{id}/decision",
+   "permission": "tenancy:support:consent",
+   "feature": null,
+   "operationId": "decideSupportAccess"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/support-access/requests/{id}/revoke",
+   "permission": "tenancy:support:consent",
+   "feature": null,
+   "operationId": "revokeSupportAccess"
+  },
+  {
+   "owner": "backoffice",
+   "module": "backoffice",
+   "method": "POST",
+   "path": "/api/v1/support-access/requests/{id}/token",
+   "permission": "platform:support:request",
+   "feature": null,
+   "operationId": "openSupportAccess"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/public/learners/register",
+   "permission": "public",
+   "feature": null,
+   "operationId": "registerExternalLearner"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/public/tutoring/catalog",
+   "permission": "public",
+   "feature": null,
+   "operationId": "browseTutoringCatalog"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/bookings",
+   "permission": "tutoring:booking:view",
+   "feature": "tutoring",
+   "operationId": "listBookings"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/bookings",
+   "permission": "tutoring:booking:create",
+   "feature": "tutoring",
+   "operationId": "bookSeat"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/bookings/{id}",
+   "permission": "tutoring:booking:view",
+   "feature": "tutoring",
+   "operationId": "getBooking"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/bookings/{id}/cancel",
+   "permission": "tutoring:booking:cancel",
+   "feature": "tutoring",
+   "operationId": "cancelBooking"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/bookings/{id}/qr",
+   "permission": "tutoring:booking:view",
+   "feature": "tutoring",
+   "operationId": "getBookingCode"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/check-ins",
+   "permission": "tutoring:booking:check-in",
+   "feature": "tutoring",
+   "operationId": "checkInBooking"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/learners/me",
+   "permission": "tutoring:booking:view",
+   "feature": "tutoring",
+   "operationId": "getMyLearnerProfile"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/learners/me/guardian-consent",
+   "permission": "tutoring:booking:create",
+   "feature": "tutoring",
+   "operationId": "confirmGuardianConsent"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/learners/me/guardian-consent/resend",
+   "permission": "tutoring:booking:create",
+   "feature": "tutoring",
+   "operationId": "resendGuardianConsent"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/offerings",
+   "permission": "tutoring:offering:view",
+   "feature": "tutoring",
+   "operationId": "listTutoringOfferings"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/offerings",
+   "permission": "tutoring:offering:create",
+   "feature": "tutoring",
+   "operationId": "createTutoringOffering"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/offerings/{id}",
+   "permission": "tutoring:offering:view",
+   "feature": "tutoring",
+   "operationId": "getTutoringOffering"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "PUT",
+   "path": "/api/v1/tutoring/offerings/{id}",
+   "permission": "tutoring:offering:update",
+   "feature": "tutoring",
+   "operationId": "updateTutoringOffering"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/offerings/{id}/sessions",
+   "permission": "tutoring:offering:update",
+   "feature": "tutoring",
+   "operationId": "scheduleTutoringSessions"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/sessions/{id}/cancel",
+   "permission": "tutoring:offering:update",
+   "feature": "tutoring",
+   "operationId": "cancelTutoringSession"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "GET",
+   "path": "/api/v1/tutoring/settlements",
+   "permission": "tutoring:settlement:view",
+   "feature": "tutoring",
+   "operationId": "listTeacherSettlements"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/settlements",
+   "permission": "tutoring:settlement:create",
+   "feature": "tutoring",
+   "operationId": "generateTeacherSettlements"
+  },
+  {
+   "owner": "booking",
+   "module": "booking",
+   "method": "POST",
+   "path": "/api/v1/tutoring/settlements/{id}/status",
+   "permission": "tutoring:settlement:approve",
+   "feature": "tutoring",
+   "operationId": "setTeacherSettlementStatus"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/announcements",
+   "permission": "notifications:announcement:send",
+   "feature": null,
+   "operationId": "listAnnouncements"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/announcements",
+   "permission": "notifications:announcement:send",
+   "feature": null,
+   "operationId": "sendAnnouncement"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/chat/blocks",
+   "permission": "chat:message:report",
+   "feature": "chat",
+   "operationId": "blockUser"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "DELETE",
+   "path": "/api/v1/chat/blocks/{userId}",
+   "permission": "chat:message:report",
+   "feature": "chat",
+   "operationId": "unblockUser"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/chat/contacts",
+   "permission": "chat:conversation:create",
+   "feature": "chat",
+   "operationId": "listChatContacts"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/chat/moderation/exports",
+   "permission": "chat:moderation:export",
+   "feature": "chat",
+   "operationId": "exportConversations"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/chat/moderation/reports",
+   "permission": "chat:moderation:view",
+   "feature": "chat",
+   "operationId": "listMessageReports"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/chat/moderation/reports/{id}/decision",
+   "permission": "chat:moderation:view",
+   "feature": "chat",
+   "operationId": "decideMessageReport"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/chat/policy",
+   "permission": "chat:policy:view",
+   "feature": "chat",
+   "operationId": "getChatPolicy"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "PUT",
+   "path": "/api/v1/chat/policy",
+   "permission": "chat:policy:update",
+   "feature": "chat",
+   "operationId": "updateChatPolicy"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/chat/search",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "searchMessages"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/conversations",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "listConversations"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/conversations",
+   "permission": "chat:conversation:create",
+   "feature": "chat",
+   "operationId": "createConversation"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/conversations/{id}",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "getConversation"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/conversations/{id}/members",
+   "permission": "chat:conversation:create",
+   "feature": "chat",
+   "operationId": "addConversationMembers"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "GET",
+   "path": "/api/v1/conversations/{id}/messages",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "listMessages"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/conversations/{id}/messages",
+   "permission": "chat:message:send",
+   "feature": "chat",
+   "operationId": "sendMessage"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/conversations/{id}/read",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "markConversationRead"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "PATCH",
+   "path": "/api/v1/conversations/{id}/settings",
+   "permission": "chat:conversation:view",
+   "feature": "chat",
+   "operationId": "updateConversationSettings"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "DELETE",
+   "path": "/api/v1/messages/{id}",
+   "permission": "chat:message:send",
+   "feature": "chat",
+   "operationId": "deleteMessage"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "PATCH",
+   "path": "/api/v1/messages/{id}",
+   "permission": "chat:message:send",
+   "feature": "chat",
+   "operationId": "editMessage"
+  },
+  {
+   "owner": "communication",
+   "module": "communication",
+   "method": "POST",
+   "path": "/api/v1/messages/{id}/report",
+   "permission": "chat:message:report",
+   "feature": "chat",
+   "operationId": "reportMessage"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/content",
+   "permission": "content:item:view",
+   "feature": null,
+   "operationId": "listContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/content",
+   "permission": "content:item:create",
+   "feature": null,
+   "operationId": "createContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "DELETE",
+   "path": "/api/v1/content/{id}",
+   "permission": "content:item:update",
+   "feature": null,
+   "operationId": "deleteContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/content/{id}",
+   "permission": "content:item:view",
+   "feature": null,
+   "operationId": "getContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "PUT",
+   "path": "/api/v1/content/{id}",
+   "permission": "content:item:update",
+   "feature": null,
+   "operationId": "saveContentDraft"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/content/{id}/copy",
+   "permission": "content:item:create",
+   "feature": null,
+   "operationId": "copyContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/content/{id}/offline-package",
+   "permission": "content:item:view",
+   "feature": null,
+   "operationId": "getContentOfflinePackage"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "DELETE",
+   "path": "/api/v1/content/{id}/publish",
+   "permission": "content:item:publish",
+   "feature": null,
+   "operationId": "unpublishContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/content/{id}/publish",
+   "permission": "content:item:publish",
+   "feature": null,
+   "operationId": "publishContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/content/{id}/shares",
+   "permission": "content:item:share",
+   "feature": null,
+   "operationId": "shareContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "DELETE",
+   "path": "/api/v1/content/{id}/shares/{teacherId}",
+   "permission": "content:item:share",
+   "feature": null,
+   "operationId": "unshareContent"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/homework",
+   "permission": "homework:item:view",
+   "feature": null,
+   "operationId": "listHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/homework",
+   "permission": "homework:item:create",
+   "feature": null,
+   "operationId": "createHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "DELETE",
+   "path": "/api/v1/homework/{id}",
+   "permission": "homework:item:create",
+   "feature": null,
+   "operationId": "deleteHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/homework/{id}",
+   "permission": "homework:item:view",
+   "feature": null,
+   "operationId": "getHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "PUT",
+   "path": "/api/v1/homework/{id}",
+   "permission": "homework:item:create",
+   "feature": null,
+   "operationId": "updateHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "GET",
+   "path": "/api/v1/homework/{id}/submissions",
+   "permission": "homework:submission:view",
+   "feature": null,
+   "operationId": "listSubmissions"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/homework/{id}/submissions",
+   "permission": "homework:submission:create",
+   "feature": null,
+   "operationId": "submitHomework"
+  },
+  {
+   "owner": "content",
+   "module": "content",
+   "method": "POST",
+   "path": "/api/v1/submissions/{id}/grade",
+   "permission": "homework:submission:grade",
+   "feature": null,
+   "operationId": "gradeSubmission"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/elective-groups",
+   "permission": "curriculum:assignment:view",
+   "feature": null,
+   "operationId": "listElectiveGroups"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/elective-groups",
+   "permission": "curriculum:assignment:create",
+   "feature": null,
+   "operationId": "createElectiveGroup"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/teaching-assignments",
+   "permission": "curriculum:assignment:view",
+   "feature": null,
+   "operationId": "listTeachingAssignments"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/teaching-assignments",
+   "permission": "curriculum:assignment:create",
+   "feature": null,
+   "operationId": "createTeachingAssignment"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/teaching-assignments/{id}/reassign",
+   "permission": "curriculum:assignment:update",
+   "feature": null,
+   "operationId": "reassignTeacher"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/teaching-assignments/{id}/roster",
+   "permission": "curriculum:assignment:view",
+   "feature": null,
+   "operationId": "getAssignmentRoster"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/coverage",
+   "permission": "curriculum:plan:view",
+   "feature": null,
+   "operationId": "getCoverage"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/curriculum/settings",
+   "permission": "curriculum:plan:view",
+   "feature": null,
+   "operationId": "getCurriculumSettings"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "PUT",
+   "path": "/api/v1/curriculum/settings",
+   "permission": "curriculum:syllabus:update",
+   "feature": null,
+   "operationId": "updateCurriculumSettings"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/syllabi",
+   "permission": "curriculum:syllabus:view",
+   "feature": null,
+   "operationId": "listSyllabi"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/syllabi",
+   "permission": "curriculum:syllabus:create",
+   "feature": null,
+   "operationId": "createSyllabus"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/syllabi/{id}",
+   "permission": "curriculum:syllabus:view",
+   "feature": null,
+   "operationId": "getSyllabus"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "PUT",
+   "path": "/api/v1/syllabi/{id}",
+   "permission": "curriculum:syllabus:update",
+   "feature": null,
+   "operationId": "replaceSyllabusTree"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/teaching-plans",
+   "permission": "curriculum:plan:view",
+   "feature": null,
+   "operationId": "listTeachingPlans"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/teaching-plans",
+   "permission": "curriculum:plan:create",
+   "feature": null,
+   "operationId": "createTeachingPlan"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/teaching-plans/{id}",
+   "permission": "curriculum:plan:view",
+   "feature": null,
+   "operationId": "getTeachingPlan"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "PUT",
+   "path": "/api/v1/teaching-plans/{id}",
+   "permission": "curriculum:plan:create",
+   "feature": null,
+   "operationId": "replaceTeachingPlan"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "GET",
+   "path": "/api/v1/teaching-plans/{id}/deliveries",
+   "permission": "curriculum:plan:view",
+   "feature": null,
+   "operationId": "listLessonDeliveries"
+  },
+  {
+   "owner": "curriculum",
+   "module": "curriculum",
+   "method": "POST",
+   "path": "/api/v1/teaching-plans/{id}/deliveries",
+   "permission": "curriculum:plan:mark-taught",
+   "feature": null,
+   "operationId": "markLessonTaught"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "GET",
+   "path": "/api/v1/document-templates",
+   "permission": "common:template:view",
+   "feature": null,
+   "operationId": "listDocumentTemplates"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "POST",
+   "path": "/api/v1/document-templates",
+   "permission": "common:template:update",
+   "feature": null,
+   "operationId": "createDocumentTemplate"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "GET",
+   "path": "/api/v1/document-templates/kinds",
+   "permission": "common:template:view",
+   "feature": null,
+   "operationId": "listDocumentTemplateKinds"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "POST",
+   "path": "/api/v1/document-templates/preview",
+   "permission": "common:template:view",
+   "feature": null,
+   "operationId": "previewDocumentTemplateDraft"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "DELETE",
+   "path": "/api/v1/document-templates/{id}",
+   "permission": "common:template:update",
+   "feature": null,
+   "operationId": "deleteDocumentTemplate"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "GET",
+   "path": "/api/v1/document-templates/{id}",
+   "permission": "common:template:view",
+   "feature": null,
+   "operationId": "getDocumentTemplate"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "PUT",
+   "path": "/api/v1/document-templates/{id}",
+   "permission": "common:template:update",
+   "feature": null,
+   "operationId": "updateDocumentTemplate"
+  },
+  {
+   "owner": "documents",
+   "module": "documents",
+   "method": "POST",
+   "path": "/api/v1/document-templates/{id}/preview",
+   "permission": "common:template:view",
+   "feature": null,
+   "operationId": "previewDocumentTemplate"
+  },
+  {
+   "owner": "files",
+   "module": "files",
+   "method": "POST",
+   "path": "/api/v1/files",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "createUpload"
+  },
+  {
+   "owner": "files",
+   "module": "files",
+   "method": "GET",
+   "path": "/api/v1/files/{id}",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "getFile"
+  },
+  {
+   "owner": "files",
+   "module": "files",
+   "method": "GET",
+   "path": "/api/v1/files/{id}/content",
+   "permission": "public",
+   "feature": null,
+   "operationId": null
+  },
+  {
+   "owner": "files",
+   "module": "files",
+   "method": "PUT",
+   "path": "/api/v1/files/{id}/content",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": null
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/cashier-shifts",
+   "permission": "finance:shift:view",
+   "feature": null,
+   "operationId": "listCashierShifts"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/cashier-shifts",
+   "permission": "finance:shift:operate",
+   "feature": null,
+   "operationId": "openCashierShift"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/cashier-shifts/{id}/close",
+   "permission": "finance:shift:operate",
+   "feature": null,
+   "operationId": "closeCashierShift"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/discount-grants",
+   "permission": "finance:discount:view",
+   "feature": null,
+   "operationId": "listDiscountGrants"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/discount-grants",
+   "permission": "finance:discount:create",
+   "feature": null,
+   "operationId": "requestDiscountGrant"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/discount-grants/{id}/review",
+   "permission": "finance:discount:approve",
+   "feature": null,
+   "operationId": "reviewDiscountGrant"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/discount-rules",
+   "permission": "finance:discount:view",
+   "feature": null,
+   "operationId": "listDiscountRules"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/discount-rules",
+   "permission": "finance:discount:create",
+   "feature": null,
+   "operationId": "createDiscountRule"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/exchange-rates",
+   "permission": "finance:exchange-rate:view",
+   "feature": null,
+   "operationId": "listExchangeRates"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/exchange-rates",
+   "permission": "finance:exchange-rate:update",
+   "feature": null,
+   "operationId": "createExchangeRate"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/expense-categories",
+   "permission": "finance:expense:view",
+   "feature": null,
+   "operationId": "listExpenseCategories"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/expense-categories",
+   "permission": "finance:expense:create",
+   "feature": null,
+   "operationId": "createExpenseCategory"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/expenses",
+   "permission": "finance:expense:view",
+   "feature": null,
+   "operationId": "listExpenses"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/expenses",
+   "permission": "finance:expense:create",
+   "feature": null,
+   "operationId": "createExpense"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/expenses/{id}/review",
+   "permission": "finance:expense:approve",
+   "feature": null,
+   "operationId": "reviewExpense"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/fee-items",
+   "permission": "finance:fee:view",
+   "feature": null,
+   "operationId": "listFeeItems"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/fee-items",
+   "permission": "finance:fee:create",
+   "feature": null,
+   "operationId": "createFeeItem"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/fee-structures",
+   "permission": "finance:fee:view",
+   "feature": null,
+   "operationId": "listFeeStructures"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/fee-structures",
+   "permission": "finance:fee:create",
+   "feature": null,
+   "operationId": "createFeeStructure"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/fee-structures/{id}/assign",
+   "permission": "finance:fee:assign",
+   "feature": null,
+   "operationId": "assignFeeStructure"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/finance/reports/{report}",
+   "permission": "finance:report:view",
+   "feature": null,
+   "operationId": "getFinanceReport"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/finance/settings",
+   "permission": "finance:fee:view",
+   "feature": null,
+   "operationId": "getFinanceSettings"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "PUT",
+   "path": "/api/v1/finance/settings",
+   "permission": "finance:fee:create",
+   "feature": null,
+   "operationId": "updateFinanceSettings"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/invoices",
+   "permission": "finance:invoice:view",
+   "feature": null,
+   "operationId": "listInvoices"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/invoices",
+   "permission": "finance:invoice:create",
+   "feature": null,
+   "operationId": "createAdHocInvoice"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/payment-gateways",
+   "permission": "finance:payment:pay-online",
+   "feature": null,
+   "operationId": "listPaymentGateways"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/payment-reversals",
+   "permission": "finance:payment:view",
+   "feature": null,
+   "operationId": "listPaymentReversals"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payment-reversals/{id}/review",
+   "permission": "finance:payment:reverse-approve",
+   "feature": null,
+   "operationId": "reviewPaymentReversal"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/payments",
+   "permission": "finance:payment:view",
+   "feature": null,
+   "operationId": "listPayments"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payments",
+   "permission": "finance:payment:collect",
+   "feature": null,
+   "operationId": "recordPayment"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payments/online",
+   "permission": "finance:payment:pay-online",
+   "feature": null,
+   "operationId": "startOnlinePayment"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payments/webhooks/{gateway}",
+   "permission": "public",
+   "feature": null,
+   "operationId": "paymentGatewayWebhook"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payments/{id}/reversals",
+   "permission": "finance:payment:reverse-request",
+   "feature": null,
+   "operationId": "requestPaymentReversal"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/payroll-runs",
+   "permission": "finance:payroll:view",
+   "feature": null,
+   "operationId": "listPayrollRuns"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payroll-runs",
+   "permission": "finance:payroll:create",
+   "feature": null,
+   "operationId": "preparePayrollRun"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/payroll-runs/{id}/workflow",
+   "permission": "finance:payroll:approve",
+   "feature": null,
+   "operationId": "transitionPayrollRun"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/receipt-blocks",
+   "permission": "finance:payment:collect",
+   "feature": null,
+   "operationId": "reserveReceiptBlock"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/receipts/{id}",
+   "permission": "finance:payment:view",
+   "feature": null,
+   "operationId": "getReceipt"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "POST",
+   "path": "/api/v1/receipts/{id}/send",
+   "permission": "finance:payment:collect",
+   "feature": null,
+   "operationId": "sendReceipt"
+  },
+  {
+   "owner": "finance",
+   "module": "finance",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/ledger",
+   "permission": "finance:ledger:view",
+   "feature": null,
+   "operationId": "getStudentLedger"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/appeals",
+   "permission": "grading:appeal:view",
+   "feature": null,
+   "operationId": "listAppeals"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/appeals",
+   "permission": "grading:appeal:create",
+   "feature": null,
+   "operationId": "fileAppeal"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/appeals/{id}/transition",
+   "permission": "grading:appeal:view",
+   "feature": null,
+   "operationId": "transitionAppeal"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/assessments",
+   "permission": "grading:assessment:view",
+   "feature": null,
+   "operationId": "listAssessments"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/assessments",
+   "permission": "grading:assessment:create",
+   "feature": null,
+   "operationId": "createAssessment"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/assessments/{id}/marks",
+   "permission": "grading:mark:view",
+   "feature": null,
+   "operationId": "getMarkSheet"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "PUT",
+   "path": "/api/v1/assessments/{id}/marks",
+   "permission": "grading:mark:enter",
+   "feature": null,
+   "operationId": "saveMarks"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/assessments/{id}/workflow",
+   "permission": "grading:mark:view",
+   "feature": null,
+   "operationId": "listGradeBatchEvents"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/assessments/{id}/workflow",
+   "permission": "grading:mark:workflow",
+   "feature": null,
+   "operationId": "transitionGradeBatch"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/grading-schemes",
+   "permission": "grading:scheme:view",
+   "feature": null,
+   "operationId": "listGradingSchemes"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/grading-schemes",
+   "permission": "grading:scheme:create",
+   "feature": null,
+   "operationId": "createGradingScheme"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "PUT",
+   "path": "/api/v1/grading-schemes/{id}",
+   "permission": "grading:scheme:update",
+   "feature": null,
+   "operationId": "updateGradingScheme"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/grading-schemes/{id}/preview",
+   "permission": "grading:scheme:view",
+   "feature": null,
+   "operationId": "previewGradingScheme"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/grading/settings",
+   "permission": "grading:scheme:view",
+   "feature": null,
+   "operationId": "getGradingSettings"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "PUT",
+   "path": "/api/v1/grading/settings",
+   "permission": "grading:scheme:update",
+   "feature": null,
+   "operationId": "saveGradingSettings"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/mark-amendments",
+   "permission": "grading:mark:workflow",
+   "feature": null,
+   "operationId": "listPendingAmendments"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/mark-amendments/{id}/decision",
+   "permission": "grading:mark:workflow",
+   "feature": null,
+   "operationId": "decideAmendment"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/marks/{id}/amendments",
+   "permission": "grading:mark:amend",
+   "feature": null,
+   "operationId": "amendPublishedMark"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/marks/{id}/history",
+   "permission": "grading:mark:view",
+   "feature": null,
+   "operationId": "getMarkHistory"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/report-cards",
+   "permission": "grading:report-card:view",
+   "feature": null,
+   "operationId": "listReportCards"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "POST",
+   "path": "/api/v1/report-cards",
+   "permission": "grading:report-card:generate",
+   "feature": null,
+   "operationId": "generateReportCards"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/report-cards/print",
+   "permission": "grading:report-card:view",
+   "feature": null,
+   "operationId": "printClassReportCards"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/results",
+   "permission": "grading:result:view",
+   "feature": null,
+   "operationId": "getResults"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/results/exams/{assessmentId}/students/{studentId}/paper",
+   "permission": "grading:result:view",
+   "feature": null,
+   "operationId": "downloadExamResultPaper"
+  },
+  {
+   "owner": "grading",
+   "module": "grading",
+   "method": "GET",
+   "path": "/api/v1/transcripts/{studentId}",
+   "permission": "grading:report-card:view",
+   "feature": null,
+   "operationId": "getTranscript"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/.well-known/jwks.json",
+   "permission": "public",
+   "feature": null,
+   "operationId": "getJwks"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/context",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "switchContext"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/logout",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "logout"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/auth/me",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "getMe"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/mfa/totp",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "enrollTotp"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/mfa/totp/verify",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "verifyTotpEnrollment"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/otp/request",
+   "permission": "public",
+   "feature": null,
+   "operationId": "requestOtp"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/password/change",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "changePassword"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/phone/accounts",
+   "permission": "public",
+   "feature": null,
+   "operationId": "listPhoneAccounts"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/phone/request",
+   "permission": "public",
+   "feature": null,
+   "operationId": "requestPhoneCode"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/auth/sessions",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "listMySessions"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "DELETE",
+   "path": "/api/v1/auth/sessions/{id}",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "revokeSession"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/auth/token",
+   "permission": "public",
+   "feature": null,
+   "operationId": "issueToken"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/public/sign-in-mode",
+   "permission": "public",
+   "feature": null,
+   "operationId": "getSignInMode"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/consents",
+   "permission": "identity:consent:view",
+   "feature": null,
+   "operationId": "listConsents"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/consents",
+   "permission": "identity:consent:grant",
+   "feature": null,
+   "operationId": "grantConsent"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/consents/{id}/revoke",
+   "permission": "identity:consent:grant",
+   "feature": null,
+   "operationId": "revokeConsent"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/permissions",
+   "permission": "identity:role:view",
+   "feature": null,
+   "operationId": "listPermissions"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "DELETE",
+   "path": "/api/v1/role-assignments/{id}",
+   "permission": "identity:role:assign",
+   "feature": null,
+   "operationId": "revokeRoleAssignment"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/roles",
+   "permission": "identity:role:view",
+   "feature": null,
+   "operationId": "listRoles"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/roles",
+   "permission": "identity:role:create",
+   "feature": null,
+   "operationId": "createRole"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "DELETE",
+   "path": "/api/v1/roles/{id}",
+   "permission": "identity:role:delete",
+   "feature": null,
+   "operationId": "deleteRole"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "PUT",
+   "path": "/api/v1/roles/{id}",
+   "permission": "identity:role:update",
+   "feature": null,
+   "operationId": "updateRole"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/users",
+   "permission": "identity:user:view",
+   "feature": null,
+   "operationId": "listUsers"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/users",
+   "permission": "identity:user:create",
+   "feature": null,
+   "operationId": "createUser"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/users/{id}",
+   "permission": "identity:user:view",
+   "feature": null,
+   "operationId": "getUser"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "PATCH",
+   "path": "/api/v1/users/{id}",
+   "permission": "identity:user:update",
+   "feature": null,
+   "operationId": "updateUser"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "GET",
+   "path": "/api/v1/users/{id}/role-assignments",
+   "permission": "identity:role:view",
+   "feature": null,
+   "operationId": "listRoleAssignments"
+  },
+  {
+   "owner": "identity",
+   "module": "identity",
+   "method": "POST",
+   "path": "/api/v1/users/{id}/role-assignments",
+   "permission": "identity:role:assign",
+   "feature": null,
+   "operationId": "assignRole"
+  },
+  {
+   "owner": "imports",
+   "module": "imports",
+   "method": "POST",
+   "path": "/api/v1/imports",
+   "permission": "common:import:run",
+   "feature": null,
+   "operationId": "startImport"
+  },
+  {
+   "owner": "imports",
+   "module": "imports",
+   "method": "GET",
+   "path": "/api/v1/imports/templates/{entity}",
+   "permission": "common:import:run",
+   "feature": null,
+   "operationId": "getImportTemplate"
+  },
+  {
+   "owner": "imports",
+   "module": "imports",
+   "method": "POST",
+   "path": "/api/v1/imports/{id}/commit",
+   "permission": "common:import:run",
+   "feature": null,
+   "operationId": "commitImport"
+  },
+  {
+   "owner": "imports",
+   "module": "imports",
+   "method": "GET",
+   "path": "/api/v1/imports/{id}/report",
+   "permission": "common:import:run",
+   "feature": null,
+   "operationId": "getImportReport"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "POST",
+   "path": "/api/v1/devices",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "registerDevice"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "GET",
+   "path": "/api/v1/notification-templates",
+   "permission": "notifications:template:view",
+   "feature": null,
+   "operationId": "listNotificationTemplates"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "PUT",
+   "path": "/api/v1/notification-templates",
+   "permission": "notifications:template:update",
+   "feature": null,
+   "operationId": "upsertNotificationTemplate"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "GET",
+   "path": "/api/v1/notifications",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "listMyNotifications"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "GET",
+   "path": "/api/v1/notifications/preferences",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "getNotificationPreferences"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "PUT",
+   "path": "/api/v1/notifications/preferences",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "updateNotificationPreferences"
+  },
+  {
+   "owner": "notification",
+   "module": "notification",
+   "method": "POST",
+   "path": "/api/v1/notifications/read",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "markNotificationsRead"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/daily-reports",
+   "permission": "nursery:daily-report:view",
+   "feature": "nursery",
+   "operationId": "listDailyReports"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/daily-reports",
+   "permission": "nursery:daily-report:update",
+   "feature": "nursery",
+   "operationId": "upsertDailyReportEntries"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/daily-reports/send",
+   "permission": "nursery:daily-report:publish",
+   "feature": "nursery",
+   "operationId": "sendDailyReports"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/incidents",
+   "permission": "nursery:daily-report:view",
+   "feature": "nursery",
+   "operationId": "listIncidents"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/incidents",
+   "permission": "nursery:daily-report:update",
+   "feature": "nursery",
+   "operationId": "reportIncident"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/milestones",
+   "permission": "nursery:milestone:view",
+   "feature": "nursery",
+   "operationId": "listMilestones"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/milestones",
+   "permission": "nursery:milestone:update",
+   "feature": "nursery",
+   "operationId": "rateMilestone"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/pickup-authorizations",
+   "permission": "nursery:pickup:view",
+   "feature": "nursery",
+   "operationId": "listPickupAuthorizations"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/pickup-authorizations",
+   "permission": "nursery:pickup:manage",
+   "feature": "nursery",
+   "operationId": "addPickupAuthorization"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "DELETE",
+   "path": "/api/v1/nursery/pickup-authorizations/{id}",
+   "permission": "nursery:pickup:manage",
+   "feature": "nursery",
+   "operationId": "revokePickupAuthorization"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/pickup-authorizations/{id}/code",
+   "permission": "nursery:pickup:view",
+   "feature": "nursery",
+   "operationId": "sendPickupCode"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/pickups",
+   "permission": "nursery:pickup:verify",
+   "feature": "nursery",
+   "operationId": "listPickups"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "POST",
+   "path": "/api/v1/nursery/pickups",
+   "permission": "nursery:pickup:verify",
+   "feature": "nursery",
+   "operationId": "verifyPickup"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "GET",
+   "path": "/api/v1/nursery/settings",
+   "permission": "nursery:daily-report:view",
+   "feature": "nursery",
+   "operationId": "getNurserySettings"
+  },
+  {
+   "owner": "nursery",
+   "module": "nursery",
+   "method": "PUT",
+   "path": "/api/v1/nursery/settings",
+   "permission": "tenancy:settings:update",
+   "feature": "nursery",
+   "operationId": "updateNurserySettings"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/admissions/applications",
+   "permission": "admissions:application:view",
+   "feature": null,
+   "operationId": "listApplications"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/admissions/applications",
+   "permission": "admissions:application:create",
+   "feature": null,
+   "operationId": "submitApplication"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/admissions/applications/{id}/enroll",
+   "permission": "admissions:application:approve",
+   "feature": null,
+   "operationId": "enrollFromApplication"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/admissions/applications/{id}/interviews",
+   "permission": "admissions:application:update",
+   "feature": null,
+   "operationId": "scheduleInterview"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/admissions/applications/{id}/transition",
+   "permission": "admissions:application:update",
+   "feature": null,
+   "operationId": "transitionApplication"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/admissions/stages",
+   "permission": "admissions:application:view",
+   "feature": null,
+   "operationId": "listAdmissionStages"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/classes/{id}/students",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "listClassStudents"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/guardians",
+   "permission": "people:guardian:view",
+   "feature": null,
+   "operationId": "listGuardians"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/guardians",
+   "permission": "people:guardian:create",
+   "feature": null,
+   "operationId": "createGuardian"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/id-cards/verify",
+   "permission": "people:student:scan",
+   "feature": null,
+   "operationId": "verifyIdCardQr"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/me/children",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "listMyChildren"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/staff",
+   "permission": "people:staff:view",
+   "feature": null,
+   "operationId": "listStaff"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/staff",
+   "permission": "people:staff:create",
+   "feature": null,
+   "operationId": "createStaff"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/staff/{id}",
+   "permission": "people:staff:view",
+   "feature": null,
+   "operationId": "getStaff"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "PUT",
+   "path": "/api/v1/staff/{id}",
+   "permission": "people:staff:update",
+   "feature": null,
+   "operationId": "updateStaff"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/staff/{id}/contracts",
+   "permission": "people:staff:update",
+   "feature": null,
+   "operationId": "addStaffContract"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "listStudents"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/students",
+   "permission": "people:student:create",
+   "feature": null,
+   "operationId": "createStudent"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "getStudent"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "PUT",
+   "path": "/api/v1/students/{id}",
+   "permission": "people:student:update",
+   "feature": null,
+   "operationId": "updateStudent"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/documents",
+   "permission": "people:document:view",
+   "feature": null,
+   "operationId": "listStudentDocuments"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/students/{id}/documents",
+   "permission": "people:document:create",
+   "feature": null,
+   "operationId": "addStudentDocument"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/enrollments",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "listEnrollments"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/students/{id}/enrollments",
+   "permission": "people:enrollment:create",
+   "feature": null,
+   "operationId": "enrollStudent"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/guardians",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "listStudentGuardians"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/students/{id}/guardians",
+   "permission": "people:student:update",
+   "feature": null,
+   "operationId": "linkGuardian"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/id-card",
+   "permission": "people:student:view",
+   "feature": null,
+   "operationId": "getStudentIdCard"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "POST",
+   "path": "/api/v1/students/{id}/lifecycle",
+   "permission": "people:enrollment:update",
+   "feature": null,
+   "operationId": "changeStudentLifecycle"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "GET",
+   "path": "/api/v1/students/{id}/medical",
+   "permission": "people:medical:view",
+   "feature": null,
+   "operationId": "getStudentMedical"
+  },
+  {
+   "owner": "people",
+   "module": "people",
+   "method": "PUT",
+   "path": "/api/v1/students/{id}/medical",
+   "permission": "people:medical:update",
+   "feature": null,
+   "operationId": "updateStudentMedical"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "POST",
+   "path": "/api/v1/exports",
+   "permission": "common:export:run",
+   "feature": null,
+   "operationId": "startExport"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "GET",
+   "path": "/api/v1/exports/sources",
+   "permission": "common:export:run",
+   "feature": null,
+   "operationId": "listExportSources"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "GET",
+   "path": "/api/v1/reports",
+   "permission": "common:report:view",
+   "feature": null,
+   "operationId": "listSavedReports"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "POST",
+   "path": "/api/v1/reports",
+   "permission": "common:report:create",
+   "feature": null,
+   "operationId": "saveReportDefinition"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "POST",
+   "path": "/api/v1/reports/preview",
+   "permission": "common:report:view",
+   "feature": null,
+   "operationId": "previewReport"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "GET",
+   "path": "/api/v1/reports/sources",
+   "permission": "common:report:view",
+   "feature": null,
+   "operationId": "listReportSources"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "DELETE",
+   "path": "/api/v1/reports/{id}",
+   "permission": "common:report:create",
+   "feature": null,
+   "operationId": "deleteReportDefinition"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "GET",
+   "path": "/api/v1/reports/{id}",
+   "permission": "common:report:view",
+   "feature": null,
+   "operationId": "getReportDefinition"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "PUT",
+   "path": "/api/v1/reports/{id}",
+   "permission": "common:report:create",
+   "feature": null,
+   "operationId": "updateReportDefinition"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "POST",
+   "path": "/api/v1/reports/{id}/run",
+   "permission": "common:report:view",
+   "feature": null,
+   "operationId": "runReport"
+  },
+  {
+   "owner": "reporting",
+   "module": "reporting",
+   "method": "GET",
+   "path": "/api/v1/search",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "globalSearch"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/calendar/ical",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "exportCalendarIcal"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/calendar/view",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "getCalendarView"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/period-templates",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "listPeriodTemplates"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/period-templates",
+   "permission": "scheduling:timetable:create",
+   "feature": null,
+   "operationId": "createPeriodTemplate"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/substitutions",
+   "permission": "scheduling:substitution:view",
+   "feature": null,
+   "operationId": "listSubstitutions"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/substitutions",
+   "permission": "scheduling:substitution:create",
+   "feature": null,
+   "operationId": "createSubstitution"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/timetables",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "listTimetables"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/timetables",
+   "permission": "scheduling:timetable:create",
+   "feature": null,
+   "operationId": "createTimetable"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/timetables/{id}/conflicts",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "checkTimetableConflicts"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "GET",
+   "path": "/api/v1/timetables/{id}/entries",
+   "permission": "scheduling:timetable:view",
+   "feature": null,
+   "operationId": "listTimetableEntries"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/timetables/{id}/entries",
+   "permission": "scheduling:timetable:update",
+   "feature": null,
+   "operationId": "addTimetableEntry"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "DELETE",
+   "path": "/api/v1/timetables/{id}/entries/{entryId}",
+   "permission": "scheduling:timetable:update",
+   "feature": null,
+   "operationId": "removeTimetableEntry"
+  },
+  {
+   "owner": "scheduling",
+   "module": "scheduling",
+   "method": "POST",
+   "path": "/api/v1/timetables/{id}/publish",
+   "permission": "scheduling:timetable:publish",
+   "feature": null,
+   "operationId": "publishTimetable"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "GET",
+   "path": "/api/v1/privacy/requests",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "listPrivacyRequests"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/privacy/requests",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "createPrivacyRequest"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "PATCH",
+   "path": "/api/v1/privacy/requests/{id}",
+   "permission": "common:privacy:manage",
+   "feature": null,
+   "operationId": "answerPrivacyRequest"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "GET",
+   "path": "/api/v1/improvement-plans",
+   "permission": "support:improvement-plan:view",
+   "feature": "support",
+   "operationId": "listImprovementPlans"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/improvement-plans",
+   "permission": "support:improvement-plan:create",
+   "feature": "support",
+   "operationId": "createImprovementPlan"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "PUT",
+   "path": "/api/v1/improvement-plans/{id}",
+   "permission": "support:improvement-plan:update",
+   "feature": "support",
+   "operationId": "updateImprovementPlan"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/lesson-questions/{id}/answers",
+   "permission": "support:lesson-question:answer",
+   "feature": "support",
+   "operationId": "answerLessonQuestion"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "GET",
+   "path": "/api/v1/lessons/{id}/questions",
+   "permission": "support:lesson-question:view",
+   "feature": "support",
+   "operationId": "listLessonQuestions"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/lessons/{id}/questions",
+   "permission": "support:lesson-question:create",
+   "feature": "support",
+   "operationId": "askLessonQuestion"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "GET",
+   "path": "/api/v1/tickets",
+   "permission": "support:ticket:view",
+   "feature": "support",
+   "operationId": "listTickets"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/tickets",
+   "permission": "support:ticket:create",
+   "feature": "support",
+   "operationId": "createTicket"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "GET",
+   "path": "/api/v1/tickets/{id}",
+   "permission": "support:ticket:view",
+   "feature": "support",
+   "operationId": "getTicket"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "PATCH",
+   "path": "/api/v1/tickets/{id}",
+   "permission": "support:ticket:update",
+   "feature": "support",
+   "operationId": "updateTicket"
+  },
+  {
+   "owner": "support",
+   "module": "support",
+   "method": "POST",
+   "path": "/api/v1/tickets/{id}/comments",
+   "permission": "support:ticket:comment",
+   "feature": "support",
+   "operationId": "commentTicket"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "GET",
+   "path": "/api/v1/branches",
+   "permission": "tenancy:branch:view",
+   "feature": null,
+   "operationId": "listBranches"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "POST",
+   "path": "/api/v1/branches",
+   "permission": "tenancy:branch:create",
+   "feature": null,
+   "operationId": "createBranch"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "PUT",
+   "path": "/api/v1/branches/{id}",
+   "permission": "tenancy:branch:update",
+   "feature": null,
+   "operationId": "updateBranch"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "GET",
+   "path": "/api/v1/feature-flags",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "listFeatureFlags"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "GET",
+   "path": "/api/v1/public/tenants/{code}/branding",
+   "permission": "public",
+   "feature": null,
+   "operationId": "getPublicBranding"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "GET",
+   "path": "/api/v1/tenant",
+   "permission": "tenancy:settings:view",
+   "feature": null,
+   "operationId": "getTenant"
+  },
+  {
+   "owner": "tenancy",
+   "module": "tenancy",
+   "method": "PATCH",
+   "path": "/api/v1/tenant",
+   "permission": "tenancy:settings:update",
+   "feature": null,
+   "operationId": "updateTenantSettings"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/courses",
+   "permission": "university:course:view",
+   "feature": "university",
+   "operationId": "listCourses"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "POST",
+   "path": "/api/v1/university/courses",
+   "permission": "university:course:create",
+   "feature": "university",
+   "operationId": "createCourse"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "PUT",
+   "path": "/api/v1/university/courses/{id}",
+   "permission": "university:course:create",
+   "feature": "university",
+   "operationId": "updateCourse"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/registration-windows/{id}",
+   "permission": "university:course:view",
+   "feature": "university",
+   "operationId": "getRegistrationWindow"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "PUT",
+   "path": "/api/v1/university/registration-windows/{id}",
+   "permission": "university:settings:update",
+   "feature": "university",
+   "operationId": "saveRegistrationWindow"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/registrations",
+   "permission": "university:registration:view",
+   "feature": "university",
+   "operationId": "listRegistrations"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "POST",
+   "path": "/api/v1/university/registrations",
+   "permission": "university:registration:create",
+   "feature": "university",
+   "operationId": "registerCourse"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "POST",
+   "path": "/api/v1/university/registrations/{id}/drop",
+   "permission": "university:registration:create",
+   "feature": "university",
+   "operationId": "dropCourse"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/rules",
+   "permission": "university:course:view",
+   "feature": "university",
+   "operationId": "getUniversityRules"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "PUT",
+   "path": "/api/v1/university/rules",
+   "permission": "university:settings:update",
+   "feature": "university",
+   "operationId": "saveUniversityRules"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/sections",
+   "permission": "university:course:view",
+   "feature": "university",
+   "operationId": "listCourseSections"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "POST",
+   "path": "/api/v1/university/sections",
+   "permission": "university:course:create",
+   "feature": "university",
+   "operationId": "createCourseSection"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "POST",
+   "path": "/api/v1/university/sections/{id}/grades",
+   "permission": "university:grade:enter",
+   "feature": "university",
+   "operationId": "enterFinalLetters"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/students/{id}/standing",
+   "permission": "university:registration:view",
+   "feature": "university",
+   "operationId": "getAcademicStanding"
+  },
+  {
+   "owner": "platform",
+   "module": "platform-core",
+   "method": "GET",
+   "path": "/api/v1/jobs/{id}",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "getJob"
+  },
+  {
+   "owner": "platform",
+   "module": "platform-core",
+   "method": "POST",
+   "path": "/api/v1/sync/ops",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "pushSyncOps"
+  },
+  {
+   "owner": "platform",
+   "module": "platform-core",
+   "method": "GET",
+   "path": "/api/v1/sync/{collection}",
+   "permission": "authenticated",
+   "feature": null,
+   "operationId": "pullSync"
+  }
+ ]
+}

@@ -14,16 +14,18 @@ beforeEach(function (): void {
     touch($this->root.'/routes/finance.php');
     touch($this->root.'/routes/addons-hr.php');
     touch($this->root.'/routes/unknown.php');
+    touch($this->root.'/routes/platform.php');
 });
 
 afterEach(function (): void {
     exec('rm -rf '.escapeshellarg($this->root));
 });
 
-it('finds only route files of registered modules', function (): void {
+it('finds only route files of the platform and registered modules', function (): void {
     $loader = new ModuleLoader($this->root.'/routes', $this->root.'/migrations');
 
     expect($loader->routeFiles())->toBe([
+        'platform' => $this->root.'/routes/platform.php',
         'finance' => $this->root.'/routes/finance.php',
         'addons-hr' => $this->root.'/routes/addons-hr.php',
     ]);

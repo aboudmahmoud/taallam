@@ -8,7 +8,8 @@ namespace App\Platform\Modules;
  * Finds the per-module route files and migration folders that exist on disk.
  *
  * Conventions (03 §3):
- *  - `routes/api/{key}.php`, mounted under `/api/v1` with the `api` middleware group;
+ *  - `routes/api/{key}.php`, mounted under `/api/v1` with the `api` middleware group, plus
+ *    `routes/api/platform.php` for platform endpoints (jobs, sync);
  *  - `database/migrations/{key}/`, plus `database/migrations/platform/` for platform tables.
  *
  * Laravel's migrator sorts all migration files by file name across every path, so the file
@@ -22,12 +23,12 @@ final readonly class ModuleLoader
     ) {}
 
     /**
-     * @return array<string, string> module key => absolute route file path
+     * @return array<string, string> module key => absolute route file path, platform first
      */
     public function routeFiles(): array
     {
         $files = [];
-        foreach (ModuleRegistry::keys() as $key) {
+        foreach (['platform', ...ModuleRegistry::keys()] as $key) {
             $file = $this->routesDir.DIRECTORY_SEPARATOR.$key.'.php';
             if (is_file($file)) {
                 $files[$key] = $file;
