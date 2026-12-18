@@ -29,3 +29,31 @@ cp .env.example .env && php8.4 artisan key:generate
 php8.4 vendor/bin/pest            # tests
 php8.4 vendor/bin/pint --test     # code style
 ```
+
+## Local database
+
+Development uses the MySQL 8 installed on the machine (8.4 in CI and production). The session
+settings of 04 §2 (UTC, READ COMMITTED, strict sql_mode, utf8mb4_0900_ai_ci) are applied by the
+connection options in `config/database.php`, so no server change is needed. Create the two
+databases and their user once (as a MySQL admin):
+
+```bash
+sudo mysql -e "CREATE DATABASE taallam_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; CREATE DATABASE taallam_laravel_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; CREATE USER 'taallam_laravel'@'localhost' IDENTIFIED BY 'choose-a-password'; GRANT ALL ON taallam_laravel.* TO 'taallam_laravel'@'localhost'; GRANT ALL ON taallam_laravel_test.* TO 'taallam_laravel'@'localhost';"
+```
+
+then put the password in `.env` (`DB_PASSWORD`). Without Redis, cache and queue use the
+database drivers (`CACHE_STORE=database`, `QUEUE_CONNECTION=database`).
+
+Server-wide settings (`innodb_ft_min_token_size=1` for FULLTEXT search, server collation) are in
+`docker/mysql/conf.d/taallam.cnf`; they matter from the search work on and are checked in CI.
+
+## Optional Docker stack
+
+`docker-compose.yml` is optional. It can start MySQL 8.4 with the server settings of 04 §2, Redis 7,
+Mailpit and, later, Gotenberg 8 (PDF, needed from P03/P04) and ClamAV (upload scanning, needed
+from P04). Host ports default to MySQL 3307, Redis 6379, Gotenberg 3010, ClamAV 3310 and
+Mailpit 1025/8025 (`FORWARD_*` variables in `.env`).
+
+```bash
+docker compose up -d gotenberg     # only the service you need
+```
