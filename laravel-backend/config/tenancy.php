@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Files\FilesService;
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
@@ -23,6 +24,8 @@ return [
         PhoneSignIn::class,
         // Provisioning finishes a new tenant as the system (branch, flags, provisioned event).
         TenancyApi::class,
+        // A signed download link names its tenant; the signature, not a caller, authorizes it.
+        FilesService::class,
     ],
 
     /*

@@ -124,7 +124,6 @@ final class PendingTenantTables
         'curriculum_teaching_assignment' => 'curriculum',
         'curriculum_teaching_plan' => 'curriculum',
         'documents_template' => 'documents',
-        'files_file_object' => 'files',
         'finance_cashier_shift' => 'finance',
         'finance_counter_sale' => 'finance',
         'finance_discount_grant' => 'finance',
