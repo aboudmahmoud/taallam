@@ -9,6 +9,24 @@ use Carbon\CarbonImmutable;
 /** Common field checks shared by importers and the people module (Kotlin `ImportChecks`). */
 final class ImportChecks
 {
+    /**
+     * A `required` error for each listed column that is blank in the row.
+     *
+     * @param  list<string>  $columns
+     * @return list<ImportError>
+     */
+    public static function required(ImportRow $row, array $columns): array
+    {
+        $errors = [];
+        foreach ($columns as $c) {
+            if (trim($row->get($c) ?? '') === '') {
+                $errors[] = new ImportError($c, 'required', "{$c} is required");
+            }
+        }
+
+        return $errors;
+    }
+
     /** Normalizes local Egyptian mobile formats (01xxxxxxxxx) and Arabic-Indic digits to E.164. */
     public static function normalizePhone(?string $raw): ?string
     {

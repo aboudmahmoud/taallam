@@ -8,10 +8,14 @@ use App\Modules\Academic\Api\EnrollmentCounter;
 use App\Modules\Academic\Api\RolloverRunner;
 use App\Modules\Files\Api\FileAccessResolver;
 use App\Modules\Identity\Api\ScopeDataProvider;
+use App\Modules\People\Imports\GuardianImportHandler;
+use App\Modules\People\Imports\StaffImportHandler;
+use App\Modules\People\Imports\StudentImportHandler;
 use App\Modules\People\Integration\EnrollmentCounts;
 use App\Modules\People\Integration\PeopleScopeData;
 use App\Modules\People\Integration\StudentFileAccess;
 use App\Modules\People\Rollover\RolloverService;
+use App\Platform\Imports\ImportHandler;
 use Illuminate\Support\ServiceProvider;
 
 /** Wires the people module's implementations of other modules' ports. */
@@ -24,5 +28,6 @@ final class PeopleServiceProvider extends ServiceProvider
         $this->app->singleton(RolloverRunner::class, RolloverService::class);
         $this->app->singleton(StudentFileAccess::class);
         $this->app->tag([StudentFileAccess::class], FileAccessResolver::TAG);
+        $this->app->tag([StudentImportHandler::class, GuardianImportHandler::class, StaffImportHandler::class], ImportHandler::TAG);
     }
 }

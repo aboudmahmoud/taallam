@@ -150,7 +150,6 @@ final class PendingTenantTables
         'grading_scheme' => 'grading',
         'grading_scheme_version' => 'grading',
         'grading_setting' => 'grading',
-        'imports_import_run' => 'imports',
         'notification_delivery' => 'notification',
         'notification_device' => 'notification',
         'notification_notification' => 'notification',

@@ -29,6 +29,7 @@ final class TenantModels
         'identity_phone_directory',
         'people_code_sequence',
         'people_application_event',
+        'imports_import_run',
     ];
 
     /**

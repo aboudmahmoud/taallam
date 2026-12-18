@@ -60,6 +60,34 @@ final class TenantDB
      */
     public static function transaction(Closure $callback, int $attempts = 1): mixed
     {
+        if (self::$flat > 0 && DB::transactionLevel() > 0) {
+            return $callback();
+        }
+
         return DB::transaction($callback, $attempts);
     }
+
+    /**
+     * One transaction in which nested {@see transaction()} calls join the outer one instead of opening a savepoint
+     * each. For bulk work whose unit is all or nothing anyway (an import row): any exception rolls the whole unit back,
+     * so the savepoints, two round trips each and about nine per imported student, bought nothing.
+     *
+     * @template T
+     *
+     * @param  Closure(): T  $callback
+     * @return T
+     */
+    public static function flatTransaction(Closure $callback): mixed
+    {
+        return DB::transaction(static function () use ($callback): mixed {
+            self::$flat++;
+            try {
+                return $callback();
+            } finally {
+                self::$flat--;
+            }
+        });
+    }
+
+    private static int $flat = 0;
 }

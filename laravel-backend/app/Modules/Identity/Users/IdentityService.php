@@ -28,15 +28,18 @@ use Carbon\CarbonImmutable;
 use InvalidArgumentException;
 
 /** Accounts, roles and role assignments of the context tenant (Kotlin `IdentityService`). */
-final readonly class IdentityService
+final class IdentityService
 {
+    /** @var array<string, Role> system roles by tenant and key */
+    private array $systemRoles = [];
+
     public function __construct(
-        private PasswordHasher $passwords,
-        private AuditTrail $audit,
-        private TenancyApi $tenancy,
-        private TenantContext $context,
-        private FieldEncryptor $encryptor,
-        private Totp $totp,
+        private readonly PasswordHasher $passwords,
+        private readonly AuditTrail $audit,
+        private readonly TenancyApi $tenancy,
+        private readonly TenantContext $context,
+        private readonly FieldEncryptor $encryptor,
+        private readonly Totp $totp,
     ) {}
 
     /** @return list<Consent> newest first */
@@ -208,17 +211,20 @@ final readonly class IdentityService
     public function grantSystemRole(string $userId, string $roleKey, ScopeType $scopeType, ?string $scopeId): string
     {
         return TenantDB::transaction(function () use ($userId, $roleKey, $scopeType, $scopeId): string {
-            $role = Role::query()->where('role_key', $roleKey)->first();
+            // System roles are looked up once per tenant and service instance: bulk imports grant them for every row.
+            $key = $this->context->require()->requireTenant().'|'.$roleKey;
+            $role = $this->systemRoles[$key] ?? Role::query()->where('role_key', $roleKey)->first();
             if ($role === null) {
                 $this->seedSystemRoles();
                 $role = Role::query()->where('role_key', $roleKey)->first() ?? throw new NotFoundProblem('Role', $roleKey);
             }
+            $this->systemRoles[$key] = $role;
             $today = CarbonImmutable::now();
             $same = RoleAssignment::query()->where('user_id', $userId)->orderBy('id')->get()->first(
                 static fn (RoleAssignment $a): bool => $a->role_id === $role->id && $a->scope_type === $scopeType && $a->scope_id === $scopeId && $a->isActiveOn($today),
             );
 
-            return $same->id ?? $this->assign($userId, $role->id, $scopeType, $scopeId, $today, null)->id;
+            return $same->id ?? $this->assignRole($userId, $role, $scopeType, $scopeId, $today, null)->id;
         });
     }
 
@@ -370,8 +376,16 @@ final readonly class IdentityService
     public function assign(string $userId, string $roleId, ScopeType $scopeType, ?string $scopeId, ?CarbonImmutable $validFrom, ?CarbonImmutable $validTo): RoleAssignment
     {
         return TenantDB::transaction(function () use ($userId, $roleId, $scopeType, $scopeId, $validFrom, $validTo): RoleAssignment {
-            $this->getUser($userId);
             $role = Role::query()->find($roleId) ?? throw new NotFoundProblem('Role', $roleId);
+
+            return $this->assignRole($userId, $role, $scopeType, $scopeId, $validFrom, $validTo);
+        });
+    }
+
+    private function assignRole(string $userId, Role $role, ScopeType $scopeType, ?string $scopeId, ?CarbonImmutable $validFrom, ?CarbonImmutable $validTo): RoleAssignment
+    {
+        return TenantDB::transaction(function () use ($userId, $role, $scopeType, $scopeId, $validFrom, $validTo): RoleAssignment {
+            $this->getUser($userId);
             if (in_array($scopeType, [ScopeType::Branch, ScopeType::Department], true) && $scopeId === null) {
                 throw new DomainProblem('scope-required', "{$scopeType->value} scope needs a scopeId");
             }

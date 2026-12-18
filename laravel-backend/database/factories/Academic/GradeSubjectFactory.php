@@ -16,6 +16,6 @@ final class GradeSubjectFactory extends Factory
 
     public function definition(): array
     {
-        return ['weekly_periods' => random_int(1, 60), 'grade_node_id' => StructureNode::factory(), 'subject_id' => Subject::factory()];
+        return ['weekly_periods' => random_int(1, 2_000_000_000), 'grade_node_id' => StructureNode::factory(), 'subject_id' => Subject::factory()];
     }
 }

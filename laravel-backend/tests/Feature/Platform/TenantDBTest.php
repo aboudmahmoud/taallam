@@ -7,6 +7,7 @@ use App\Platform\Tenancy\Exceptions\TenantContextMissing;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Tenancy\TenantDB;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\RefreshDatabase;
 
@@ -36,4 +37,24 @@ it('refuses rows of another tenant and works only with a tenant', function (): v
     resolve(TenantContext::class)->clear();
     expect(fn (): Builder => TenantDB::table('test_widget'))->toThrow(TenantContextMissing::class)
         ->and(fn (): bool => TenantDB::insert('test_widget', ['id' => (string) Str::uuid(), 'name' => 'y']))->toThrow(TenantContextMissing::class);
+});
+
+it('joins nested transactions inside a flat transaction and rolls the whole unit back', function (): void {
+    $this->actingInTenant(TDB_A);
+    $level = DB::transactionLevel();
+    TenantDB::flatTransaction(function () use ($level): void {
+        TenantDB::transaction(function () use ($level): void {
+            expect(DB::transactionLevel())->toBe($level + 1);
+            TenantDB::insert('test_widget', ['id' => (string) Str::uuid(), 'name' => 'kept']);
+        });
+    });
+    expect(fn (): mixed => TenantDB::flatTransaction(function (): never {
+        TenantDB::transaction(static fn (): bool => TenantDB::insert('test_widget', ['id' => (string) Str::uuid(), 'name' => 'inner']));
+        throw new RuntimeException('row failed');
+    }))->toThrow(RuntimeException::class);
+
+    expect(TenantDB::table('test_widget')->pluck('name')->all())->toBe(['kept'])
+        ->and(DB::transactionLevel())->toBe($level);
+    // Outside a flat unit nested transactions are savepoints again.
+    TenantDB::transaction(static fn (): mixed => TenantDB::transaction(static fn (): bool => expect(DB::transactionLevel())->toBe($level + 2) !== null));
 });
