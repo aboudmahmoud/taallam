@@ -8,6 +8,7 @@ use App\Platform\Audit\AuditTrail;
 use App\Platform\Audit\DatabaseAuditTrail;
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\RelayOutbox;
+use App\Platform\Console\ReleaseDelayedEvents;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
 use App\Platform\Tenancy\AnonymousOnly;
@@ -39,7 +40,7 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->make(RestoreTenantContext::class)->register($this->app->make('events'));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class]);
+            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class, ReleaseDelayedEvents::class]);
         }
     }
 }

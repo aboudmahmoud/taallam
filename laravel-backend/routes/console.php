@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\RelayOutbox;
+use App\Platform\Console\ReleaseDelayedEvents;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command(PurgeIdempotencyKeys::class)->hourly()->withoutOverlapping();
 Schedule::command(RelayOutbox::class)->everySecond()->withoutOverlapping();
+Schedule::command(ReleaseDelayedEvents::class)->everyFiveSeconds()->withoutOverlapping();

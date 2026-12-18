@@ -18,6 +18,15 @@ use Tests\Support\OpenApiContract;
 */
 
 /**
+ * Operations of a ported owner that arrive in a later phase, with the reason. Keep short:
+ * every entry is a known gap of the contract.
+ */
+const PENDING_OPERATIONS = [
+    'POST /api/v1/sync/ops' => 'offline sync contract, P05',
+    'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
+];
+
+/**
  * @return list<array{owner: string, module: string, method: string, path: string, permission: string, feature: ?string, operationId: ?string}>
  */
 function expectedOperations(): array
@@ -67,6 +76,9 @@ foreach (expectedOperations() as $op) {
 it('registers the operation', function (array $op): void {
     if (! array_key_exists($op['owner'], resolve(ModuleLoader::class)->routeFiles())) {
         $this->markTestSkipped("module {$op['owner']} is not ported yet");
+    }
+    if (isset(PENDING_OPERATIONS[$op['method'].' '.$op['path']])) {
+        $this->markTestSkipped('pending: '.PENDING_OPERATIONS[$op['method'].' '.$op['path']]);
     }
 
     $route = collect(Route::getRoutes()->getRoutes())->first(

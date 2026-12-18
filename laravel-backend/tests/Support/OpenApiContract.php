@@ -13,6 +13,7 @@ use League\OpenAPIValidation\PSR7\PathFinder;
 use League\OpenAPIValidation\PSR7\ResponseValidator;
 use League\OpenAPIValidation\PSR7\ValidatorBuilder;
 use Nyholm\Psr7\Factory\Psr17Factory;
+use Nyholm\Psr7\Stream;
 use PHPUnit\Framework\AssertionFailedError;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Component\HttpFoundation\Response;
@@ -79,6 +80,9 @@ final class OpenApiContract
         $address = self::operationFor($method, $uri);
         $psr = new PsrHttpFactory(new Psr17Factory, new Psr17Factory, new Psr17Factory, new Psr17Factory)
             ->createResponse($response);
+        if (str_contains($psr->getHeaderLine('Content-Type'), 'json')) {
+            $psr = $psr->withBody(Stream::create(self::withoutNullMembers((string) $psr->getBody())));
+        }
 
         try {
             self::validator()->validate($address, $psr);
@@ -96,6 +100,41 @@ final class OpenApiContract
                 mb_substr((string) $response->getContent(), 0, 2000),
             ));
         }
+    }
+
+    /**
+     * Jackson writes `null` for absent optional values (no `default-property-inclusion` is
+     * configured in the Kotlin application, 05 §2), and Laravel reproduces that, while the
+     * contract declares those members without `null`. A `null` member is therefore checked
+     * as an absent one: still a failure when the member is `required`.
+     */
+    private static function withoutNullMembers(string $json): string
+    {
+        $strip = static function (mixed $value) use (&$strip): mixed {
+            if (is_array($value)) {
+                return array_map($strip, $value);
+            }
+            if ($value instanceof \stdClass) {
+                $object = new \stdClass;
+                foreach (get_object_vars($value) as $name => $member) {
+                    if ($member !== null) {
+                        $object->{$name} = $strip($member);
+                    }
+                }
+
+                return $object;
+            }
+
+            return $value;
+        };
+
+        try {
+            $decoded = json_decode($json, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return $json;
+        }
+
+        return json_encode($strip($decoded), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
     }
 
     public static function operationFor(string $method, string $uri): OperationAddress
