@@ -126,4 +126,27 @@ final readonly class TenantSettings implements JsonSerializable
     {
         return is_array($value) ? $value : null;
     }
+
+    /** Kotlin's data class `toString()` (`TenantSettings(currency=EGP, …)`), as the audit records it. */
+    public function kotlinString(): string
+    {
+        $parts = [];
+        foreach (get_object_vars($this) as $key => $value) {
+            $parts[] = $key.'='.self::kotlinValue($value);
+        }
+
+        return 'TenantSettings('.implode(', ', $parts).')';
+    }
+
+    private static function kotlinValue(mixed $value): string
+    {
+        return match (true) {
+            $value === null => 'null',
+            is_bool($value) => $value ? 'true' : 'false',
+            is_array($value) && array_is_list($value) => '['.implode(', ', array_map(self::kotlinValue(...), $value)).']',
+            is_array($value) => '{'.implode(', ', array_map(static fn (int|string $k, mixed $v): string => $k.'='.self::kotlinValue($v), array_keys($value), $value)).'}',
+            is_scalar($value) => (string) $value,
+            default => (string) json_encode($value),
+        };
+    }
 }

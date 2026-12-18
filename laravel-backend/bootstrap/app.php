@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Platform\Http\Middleware\Idempotency;
 use App\Platform\Http\Middleware\ParseIfMatch;
 use App\Platform\Http\Middleware\RejectMalformedJson;
+use App\Platform\Http\Middleware\RequireFeature;
 use App\Platform\Http\Middleware\RequireIdempotencyKey;
 use App\Platform\Http\Middleware\RequirePermission;
 use App\Platform\Http\Middleware\RequireRunMode;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'if-match' => ParseIfMatch::class,
             'run-mode' => RequireRunMode::class,
             'perm' => RequirePermission::class,
+            'feature' => RequireFeature::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -14,6 +14,7 @@ use App\Modules\Tenancy\Models\Tenant;
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Http\Problems\ConflictProblem;
 use App\Platform\Outbox\OutboxWriter;
+use App\Platform\Tenancy\Contracts\FeatureFlags;
 use App\Platform\Tenancy\Contracts\TenantCodeResolver;
 use App\Platform\Tenancy\SystemAccess;
 use App\Platform\Tenancy\TenantContext;
@@ -26,7 +27,7 @@ use InvalidArgumentException;
  *
  * Scoped (one instance per request): the code → id memo never outlives a request.
  */
-final class TenancyApi implements TenantCodeResolver
+final class TenancyApi implements FeatureFlags, TenantCodeResolver
 {
     /** The reserved tenant whose users are the platform's operators. No institution can take this code. */
     public const string PLATFORM_CODE = 'taallam-platform';
@@ -53,6 +54,13 @@ final class TenancyApi implements TenantCodeResolver
         }
 
         return $this->codes[$code];
+    }
+
+    /** Drops what this request remembers about a tenant, after its row changed. */
+    public function forget(string $tenantId): void
+    {
+        unset($this->infos[$tenantId]);
+        $this->codes = array_filter($this->codes, static fn (?string $id): bool => $id !== $tenantId);
     }
 
     public function tenantIdFor(string $code): ?string
