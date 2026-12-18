@@ -7,6 +7,8 @@ namespace App\Providers;
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Audit\DatabaseAuditTrail;
 use App\Platform\Console\PurgeIdempotencyKeys;
+use App\Platform\Console\RelayOutbox;
+use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
 use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
@@ -29,6 +31,7 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(RequestAuthenticator::class, AnonymousOnly::class);
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
+        $this->app->singleton(OutboxConsumers::class);
     }
 
     public function boot(): void
@@ -36,7 +39,7 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->make(RestoreTenantContext::class)->register($this->app->make('events'));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeIdempotencyKeys::class]);
+            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class]);
         }
     }
 }
