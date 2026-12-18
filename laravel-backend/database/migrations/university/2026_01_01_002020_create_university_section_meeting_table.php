@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -24,6 +25,9 @@ return new class extends Migration
             $table->time('ends_at');
             $table->index(['tenant_id', 'section_id'], 'section_meeting_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `university_section_meeting` add constraint `university_section_meeting_day_of_week_chk` check (day_of_week between 1 and 7), add constraint `university_section_meeting_chk1` check (ends_at > starts_at)');
     }
 
     public function down(): void

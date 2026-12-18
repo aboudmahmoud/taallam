@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -42,6 +43,9 @@ return new class extends Migration
             $table->index(['exam_id', 'deleted_at'], 'sitting_exam_idx');
             $table->index(['tenant_id', 'deleted_at', 'window_end'], 'sitting_window_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `assessment_sitting` add constraint `assessment_sitting_duration_min_chk` check (duration_min between 1 and 600), add constraint `assessment_sitting_max_attempts_chk` check (max_attempts between 1 and 10), add constraint `assessment_sitting_offline_grace_seconds_chk` check (offline_grace_seconds between 0 and 3600), add constraint `assessment_sitting_chk1` check (window_end > window_start)');
     }
 
     public function down(): void

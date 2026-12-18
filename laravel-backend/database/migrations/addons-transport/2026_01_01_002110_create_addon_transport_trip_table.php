@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,6 +28,9 @@ return new class extends Migration
             $table->boolean('trip_active_idx_on')->nullable()->virtualAs('if(ended_at is null, 1, null)');
             $table->unique(['route_id', 'trip_active_idx_on'], 'trip_active_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_transport_trip` add constraint `addon_transport_trip_direction_chk` check (direction in (\'TO_SCHOOL\', \'FROM_SCHOOL\'))');
     }
 
     public function down(): void

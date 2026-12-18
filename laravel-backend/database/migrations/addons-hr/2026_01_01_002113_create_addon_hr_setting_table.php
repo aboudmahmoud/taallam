@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -19,6 +20,9 @@ return new class extends Migration
             $table->uuid('tenant_id')->primary();
             $table->integer('annual_days')->default(21);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_hr_setting` add constraint `addon_hr_setting_annual_days_chk` check (annual_days between 0 and 365)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -35,6 +36,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'teacher_id', 'valid_from'], 'teaching_assignment_teacher_idx');
             $table->index(['class_section_id', 'subject_id'], 'teaching_assignment_class_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `curriculum_teaching_assignment` add constraint `curriculum_teaching_assignment_chk1` check ((class_section_id is null) <> (elective_group_id is null)), add constraint `curriculum_teaching_assignment_chk2` check (valid_to is null or valid_to >= valid_from)');
     }
 
     public function down(): void

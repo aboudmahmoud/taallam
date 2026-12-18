@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->index(['shift_id'], 'counter_sale_shift_idx');
             $table->index(['tenant_id', 'at'], 'counter_sale_at_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_counter_sale` add constraint `finance_counter_sale_method_chk` check (method in (\'CASH\', \'CARD\', \'TRANSFER\', \'WALLET\', \'CHEQUE\')), add constraint `finance_counter_sale_amount_minor_chk` check (amount_minor > 0), add constraint `finance_counter_sale_chk1` check (method <> \'CASH\' or shift_id is not null)');
     }
 
     public function down(): void

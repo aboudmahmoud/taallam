@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -41,6 +42,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'on_date'], 'session_day_idx');
             $table->index(['tenant_id', 'change_seq'], 'session_change_seq_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `attendance_session` add constraint `attendance_session_chk1` check (mode in (\'DAILY\', \'PERIOD\')), add constraint `attendance_session_chk2` check ((mode = \'DAILY\') = (period_no is null))');
     }
 
     public function down(): void

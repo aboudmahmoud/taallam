@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -35,6 +36,9 @@ return new class extends Migration
             $table->uuid('updated_by');
             $table->index(['tenant_id', 'student_id'], 'improvement_plan_student_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `support_improvement_plan` add constraint `support_improvement_plan_status_chk` check (status in (\'ACTIVE\', \'COMPLETED\', \'CANCELLED\')), add constraint `support_improvement_plan_chk1` check (reviews_on >= starts_on)');
     }
 
     public function down(): void

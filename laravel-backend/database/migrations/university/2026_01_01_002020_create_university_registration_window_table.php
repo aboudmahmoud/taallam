@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -23,6 +24,9 @@ return new class extends Migration
             $table->dateTime('withdraw_until', 6);
             $table->primary(['tenant_id', 'term_id']);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `university_registration_window` add constraint `university_registration_window_chk1` check (closes_at > opens_at and withdraw_until >= closes_at)');
     }
 
     public function down(): void

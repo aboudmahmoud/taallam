@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -46,6 +47,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'student_id', 'due_on'], 'invoice_student_idx');
             $table->index(['tenant_id', 'status', 'due_on'], 'invoice_due_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_invoice` add constraint `finance_invoice_chk1` check (status in (\'OPEN\', \'PARTIAL\', \'PAID\', \'VOID\', \'OVERDUE\')), add constraint `finance_invoice_chk2` check (source in (\'ASSIGNMENT\', \'AD_HOC\', \'LATE_FEE\', \'APPEAL\', \'TUTORING\')), add constraint `finance_invoice_chk3` check (total_minor >= 0 and discount_minor >= 0 and paid_minor >= 0 and paid_minor + discount_minor <= total_minor)');
     }
 
     public function down(): void

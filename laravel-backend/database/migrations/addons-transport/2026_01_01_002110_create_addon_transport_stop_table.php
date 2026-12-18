@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -26,6 +27,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'stop_tenant_id_uq');
             $table->index(['route_id', 'ordinal'], 'stop_route_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_transport_stop` add constraint `addon_transport_stop_lat_chk` check (lat between -90 and 90), add constraint `addon_transport_stop_lng_chk` check (lng between -180 and 180)');
     }
 
     public function down(): void

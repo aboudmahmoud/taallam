@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->boolean('discount_grant_open_uq_on')->nullable()->virtualAs('if(deleted_at is null and status in (\'PENDING\', \'APPROVED\'), 1, null)');
             $table->unique(['student_id', 'rule_id', 'discount_grant_open_uq_on'], 'discount_grant_open_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_discount_grant` add constraint `finance_discount_grant_chk1` check (status in (\'PENDING\', \'APPROVED\', \'REJECTED\')), add constraint `finance_discount_grant_chk2` check (amount_minor >= 0)');
     }
 
     public function down(): void

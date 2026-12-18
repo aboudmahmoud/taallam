@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -46,6 +47,9 @@ return new class extends Migration
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'academic_year_id', 'grade_node_id_nn', 'subject_id_nn', 'track_nn', 'alive'], 'scheme_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `grading_scheme` add constraint `grading_scheme_decimals_chk` check (decimals between 0 and 4)');
     }
 
     public function down(): void

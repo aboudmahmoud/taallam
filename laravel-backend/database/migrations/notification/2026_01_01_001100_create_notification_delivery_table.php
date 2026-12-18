@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'status', 'not_before'], 'delivery_due_idx');
             $table->index(['notification_id'], 'delivery_notification_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `notification_delivery` add constraint `notification_delivery_chk1` check (status in (\'QUEUED\', \'SENDING\', \'SENT\', \'FAILED\', \'SUPPRESSED\'))');
     }
 
     public function down(): void

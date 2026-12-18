@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -37,6 +38,9 @@ return new class extends Migration
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'period', 'branch_id_nn', 'alive'], 'payroll_run_period_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_payroll_run` add constraint `finance_payroll_run_chk1` check (status in (\'DRAFT\', \'APPROVED\', \'POSTED\')), add constraint `finance_payroll_run_chk2` check (regexp_like(period, \'^[0-9]{4}-[0-9]{2}$\'))');
     }
 
     public function down(): void

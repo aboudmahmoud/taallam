@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -44,6 +45,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'teaching_assignment_id'], 'homework_assignment_idx');
             $table->index(['tenant_id', 'class_section_id', 'due_at'], 'homework_class_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `content_homework` add constraint `content_homework_max_marks_chk` check (max_marks > 0), add constraint `content_homework_late_penalty_pct_per_day_chk` check (late_penalty_pct_per_day between 0 and 100)');
     }
 
     public function down(): void

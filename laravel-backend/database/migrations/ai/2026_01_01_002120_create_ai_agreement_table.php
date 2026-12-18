@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -22,6 +23,9 @@ return new class extends Migration
             $table->dateTime('accepted_at', 6);
             $table->integer('daily_limit')->default(50);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `ai_agreement` add constraint `ai_agreement_daily_limit_chk` check (daily_limit between 1 and 1000)');
     }
 
     public function down(): void

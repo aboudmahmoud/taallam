@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -36,6 +37,9 @@ return new class extends Migration
             $table->unique(['assessment_id', 'student_id', 'alive'], 'mark_uq');
             $table->index(['tenant_id', 'student_id', 'deleted_at'], 'mark_student_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `grading_mark` add constraint `grading_mark_value_chk` check (value is null or value >= 0), add constraint `grading_mark_special_chk` check (special in (\'ABS\', \'EXC\', \'CHEAT\')), add constraint `grading_mark_chk1` check (value is null or special is null)');
     }
 
     public function down(): void

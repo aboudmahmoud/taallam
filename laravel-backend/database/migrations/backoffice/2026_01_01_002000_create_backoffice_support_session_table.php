@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -31,6 +32,9 @@ return new class extends Migration
             $table->dateTime('ends_at', 6)->nullable();
             $table->rawIndex('`tenant_id`, `requested_at` desc', 'support_session_tenant_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `backoffice_support_session` add constraint `backoffice_support_session_duration_minutes_chk` check (duration_minutes between 5 and 240), add constraint `backoffice_support_session_status_chk` check (status in (\'PENDING\', \'APPROVED\', \'REJECTED\', \'REVOKED\'))');
     }
 
     public function down(): void

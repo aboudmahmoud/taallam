@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->boolean('template_default_uq_on')->nullable()->virtualAs('if(is_default and deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'kind', 'locale', 'template_default_uq_on'], 'template_default_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `documents_template` add constraint `documents_template_locale_chk` check (locale in (\'ar\', \'en\'))');
     }
 
     public function down(): void

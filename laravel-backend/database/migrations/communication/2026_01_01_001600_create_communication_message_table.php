@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -37,6 +38,9 @@ return new class extends Migration
             $table->unique(['conversation_id', 'sender_id', 'client_msg_id'], 'message_conversation_id_sender_id_client_msg_id_key');
             $table->index(['tenant_id', 'sent_at'], 'message_sent_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `communication_message` add constraint `communication_message_kind_chk` check (kind in (\'TEXT\', \'IMAGE\', \'FILE\', \'VOICE\', \'SYSTEM\'))');
     }
 
     public function down(): void

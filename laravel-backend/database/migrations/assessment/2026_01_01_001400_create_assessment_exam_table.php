@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -53,6 +54,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'branch_id', 'subject_id', 'deleted_at'], 'exam_subject_idx');
             $table->index(['tenant_id', 'author_id', 'deleted_at'], 'exam_author_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `assessment_exam` add constraint `assessment_exam_duration_min_chk` check (duration_min between 1 and 600), add constraint `assessment_exam_variant_count_chk` check (variant_count between 1 and 6)');
     }
 
     public function down(): void

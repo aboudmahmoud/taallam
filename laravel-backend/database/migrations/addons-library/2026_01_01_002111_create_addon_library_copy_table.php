@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -25,6 +26,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'barcode'], 'copy_tenant_id_barcode_key');
             $table->index(['item_id'], 'copy_item_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_library_copy` add constraint `addon_library_copy_status_chk` check (status in (\'AVAILABLE\', \'ON_LOAN\', \'LOST\', \'DAMAGED\'))');
     }
 
     public function down(): void

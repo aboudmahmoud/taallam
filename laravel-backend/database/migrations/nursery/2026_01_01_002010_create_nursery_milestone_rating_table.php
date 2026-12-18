@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,6 +28,9 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->rawIndex('`tenant_id`, `student_id`, `milestone_id`, `created_at` desc', 'milestone_rating_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `nursery_milestone_rating` add constraint `nursery_milestone_rating_rating_chk` check (rating in (\'NOT_YET\', \'EMERGING\', \'ACHIEVED\'))');
     }
 
     public function down(): void

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -29,6 +30,9 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->unique(['plan_key'], 'plan_plan_key_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `backoffice_plan` add constraint `backoffice_plan_pricing_chk` check (pricing in (\'PER_STUDENT\', \'PER_MODULE\', \'FLAT\')), add constraint `backoffice_plan_price_minor_chk` check (price_minor >= 0), add constraint `backoffice_plan_billing_cycle_chk` check (billing_cycle in (\'MONTHLY\', \'TERMLY\', \'YEARLY\'))');
     }
 
     public function down(): void

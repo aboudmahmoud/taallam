@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['tenant_id', 'base', 'quote', 'valid_from'], 'exchange_rate_tenant_id_base_quote_valid_from_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_exchange_rate` add constraint `finance_exchange_rate_chk1` check (rate > 0)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'student_id', 'day'], 'daily_report_tenant_id_student_id_day_key');
             $table->index(['tenant_id', 'day', 'status'], 'daily_report_day_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `nursery_daily_report` add constraint `nursery_daily_report_mood_chk` check (mood in (\'HAPPY\', \'CALM\', \'TIRED\', \'UPSET\', \'SICK\')), add constraint `nursery_daily_report_status_chk` check (status in (\'DRAFT\', \'SENT\'))');
     }
 
     public function down(): void

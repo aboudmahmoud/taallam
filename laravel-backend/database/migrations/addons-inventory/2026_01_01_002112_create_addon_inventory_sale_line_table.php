@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -24,6 +25,9 @@ return new class extends Migration
             $table->bigInteger('unit_minor');
             $table->index(['sale_id'], 'sale_line_sale_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_inventory_sale_line` add constraint `addon_inventory_sale_line_quantity_chk` check (quantity > 0)');
     }
 
     public function down(): void

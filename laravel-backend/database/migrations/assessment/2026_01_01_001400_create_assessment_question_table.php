@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -47,6 +48,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'subject_id', 'status', 'deleted_at'], 'question_subject_idx');
             $table->index(['tenant_id', 'author_id', 'deleted_at'], 'question_author_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `assessment_question` add constraint `assessment_question_difficulty_chk` check (difficulty between 1 and 5), add constraint `assessment_question_default_marks_chk` check (default_marks > 0)');
     }
 
     public function down(): void

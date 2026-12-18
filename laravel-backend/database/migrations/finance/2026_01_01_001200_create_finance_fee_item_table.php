@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'code', 'alive'], 'fee_item_code_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_fee_item` add constraint `finance_fee_item_chk1` check (kind in (\'TUITION\', \'REGISTRATION\', \'BOOKS\', \'UNIFORM\', \'BUS\', \'ACTIVITY\', \'LATE_FEE\', \'APPEAL\', \'TUTORING\', \'EVENT\', \'OTHER\'))');
     }
 
     public function down(): void

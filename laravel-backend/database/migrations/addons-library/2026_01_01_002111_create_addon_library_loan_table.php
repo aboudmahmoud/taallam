@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -31,6 +32,9 @@ return new class extends Migration
             $table->unique(['copy_id', 'loan_open_idx_on'], 'loan_open_idx');
             $table->index(['tenant_id', 'borrower_id'], 'loan_borrower_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_library_loan` add constraint `addon_library_loan_borrower_type_chk` check (borrower_type in (\'STUDENT\', \'STAFF\')), add constraint `addon_library_loan_chk1` check (due_on >= loaned_on)');
     }
 
     public function down(): void

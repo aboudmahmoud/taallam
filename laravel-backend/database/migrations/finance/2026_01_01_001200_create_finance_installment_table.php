@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -31,6 +32,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'installment_tenant_id_uq');
             $table->unique(['plan_id', 'ordinal'], 'installment_plan_id_ordinal_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_installment` add constraint `finance_installment_chk1` check (share_pct > 0 and share_pct <= 100)');
     }
 
     public function down(): void

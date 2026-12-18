@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->dateTime('settled_at', 6)->nullable();
             $table->unique(['tenant_id', 'period_from'], 'platform_invoice_tenant_id_period_from_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `backoffice_platform_invoice` add constraint `backoffice_platform_invoice_status_chk` check (status in (\'ISSUED\', \'PAID\', \'VOID\'))');
     }
 
     public function down(): void

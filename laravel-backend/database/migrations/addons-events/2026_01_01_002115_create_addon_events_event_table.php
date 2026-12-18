@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'event_tenant_id_uq');
             $table->index(['tenant_id', 'starts_at'], 'event_starts_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_events_event` add constraint `addon_events_event_kind_chk` check (kind in (\'EVENT\', \'TRIP\', \'MEETING\', \'COMPETITION\')), add constraint `addon_events_event_fee_minor_chk` check (fee_minor >= 0), add constraint `addon_events_event_capacity_chk` check (capacity > 0)');
     }
 
     public function down(): void

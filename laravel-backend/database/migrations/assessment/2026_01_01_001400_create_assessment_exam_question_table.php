@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->index(['exam_id', 'deleted_at'], 'exam_question_exam_idx');
             $table->index(['question_version_id', 'deleted_at'], 'exam_question_version_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `assessment_exam_question` add constraint `assessment_exam_question_marks_chk` check (marks > 0)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -44,6 +45,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'assignee_id'], 'ticket_assignee_idx');
             $table->index(['status', 'sla_notified_at', 'sla_due_at'], 'ticket_sla_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `support_ticket` add constraint `support_ticket_kind_chk` check (kind in (\'COMPLAINT\', \'SUGGESTION\', \'REQUEST\')), add constraint `support_ticket_status_chk` check (status in (\'OPEN\', \'IN_PROGRESS\', \'WAITING\', \'RESOLVED\', \'CLOSED\')), add constraint `support_ticket_priority_chk` check (priority in (\'LOW\', \'NORMAL\', \'HIGH\', \'URGENT\')), add constraint `support_ticket_satisfaction_chk` check (satisfaction between 1 and 5)');
     }
 
     public function down(): void

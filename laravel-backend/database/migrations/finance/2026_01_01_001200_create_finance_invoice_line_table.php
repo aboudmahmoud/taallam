@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -31,6 +32,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->index(['invoice_id'], 'invoice_line_invoice_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_invoice_line` add constraint `finance_invoice_line_chk1` check (amount_minor >= 0 and discount_minor >= 0 and discount_minor <= amount_minor)');
     }
 
     public function down(): void

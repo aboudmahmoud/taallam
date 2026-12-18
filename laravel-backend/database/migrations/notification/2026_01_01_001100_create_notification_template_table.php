@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->uuid('updated_by')->nullable();
             $table->unique(['tenant_id', 'event_key', 'channel', 'locale'], 'template_tenant_id_event_key_channel_locale_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `notification_template` add constraint `notification_template_chk1` check (channel in (\'PUSH\', \'IN_APP\', \'EMAIL\', \'SMS\', \'WHATSAPP\'))');
     }
 
     public function down(): void

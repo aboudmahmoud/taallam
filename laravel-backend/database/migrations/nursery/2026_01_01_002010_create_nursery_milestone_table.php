@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -25,6 +26,9 @@ return new class extends Migration
             $table->integer('ordinal');
             $table->unique(['tenant_id', 'id'], 'milestone_tenant_id_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `nursery_milestone` add constraint `nursery_milestone_chk1` check (age_to_months >= age_from_months)');
     }
 
     public function down(): void

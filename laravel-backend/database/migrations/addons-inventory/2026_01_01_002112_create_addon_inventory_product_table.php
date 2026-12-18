@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'sku', 'alive'], 'product_sku_idx');
             $table->unique(['tenant_id', 'barcode', 'product_barcode_idx_on'], 'product_barcode_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_inventory_product` add constraint `addon_inventory_product_category_chk` check (category in (\'BOOK\', \'UNIFORM\', \'STATIONERY\', \'FOOD\', \'OTHER\')), add constraint `addon_inventory_product_price_minor_chk` check (price_minor >= 0), add constraint `addon_inventory_product_stock_chk` check (stock >= 0)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->boolean('payment_reversal_open_uq_on')->nullable()->virtualAs('if(status = \'REQUESTED\', 1, null)');
             $table->unique(['payment_id', 'payment_reversal_open_uq_on'], 'payment_reversal_open_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_payment_reversal` add constraint `finance_payment_reversal_chk1` check (kind in (\'VOID\', \'REFUND\')), add constraint `finance_payment_reversal_chk2` check (status in (\'REQUESTED\', \'APPROVED\', \'REJECTED\', \'POSTED\')), add constraint `finance_payment_reversal_chk3` check (amount_minor > 0)');
     }
 
     public function down(): void

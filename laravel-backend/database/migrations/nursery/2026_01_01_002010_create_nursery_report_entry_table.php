@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -29,6 +30,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'photo_file_id'], 'report_entry_photo_idx');
             $table->index(['report_id'], 'report_entry_report_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `nursery_report_entry` add constraint `nursery_report_entry_kind_chk` check (kind in (\'MEAL\', \'NAP\', \'TOILET\', \'ACTIVITY\', \'PHOTO\', \'HEALTH\', \'INCIDENT\'))');
     }
 
     public function down(): void

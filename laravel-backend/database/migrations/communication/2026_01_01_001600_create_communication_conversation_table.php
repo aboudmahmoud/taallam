@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -39,6 +40,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'direct_key', 'conversation_direct_uq_on'], 'conversation_direct_uq');
             $table->unique(['tenant_id', 'kind', 'context_ref', 'conversation_context_uq_on'], 'conversation_context_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `communication_conversation` add constraint `communication_conversation_kind_chk` check (kind in (\'DIRECT\', \'GROUP\', \'CLASS\', \'SUBJECT\', \'STAFF\', \'PARENTS\', \'ANNOUNCEMENT\'))');
     }
 
     public function down(): void

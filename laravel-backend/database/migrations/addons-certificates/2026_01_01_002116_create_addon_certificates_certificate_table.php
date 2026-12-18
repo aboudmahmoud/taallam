@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -32,6 +33,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'holder_id'], 'certificate_holder_idx');
             $table->index(['tenant_id', 'file_id'], 'certificate_file_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_certificates_certificate` add constraint `addon_certificates_certificate_holder_type_chk` check (holder_type in (\'STUDENT\', \'STAFF\'))');
     }
 
     public function down(): void

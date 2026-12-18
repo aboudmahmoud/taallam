@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -32,6 +33,9 @@ return new class extends Migration
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['sitting_id', 'student_id', 'alive'], 'sitting_accommodation_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `assessment_sitting_accommodation` add constraint `assessment_sitting_accommodation_extra_minutes_chk` check (extra_minutes between 0 and 600), add constraint `assessment_sitting_accommodation_chk1` check ((makeup_start is null) = (makeup_end is null)), add constraint `assessment_sitting_accommodation_chk2` check (makeup_end is null or makeup_end > makeup_start)');
     }
 
     public function down(): void

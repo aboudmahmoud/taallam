@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -44,6 +45,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'branch_id', 'status'], 'offering_branch_idx');
             $table->index(['tenant_id', 'teacher_id'], 'offering_teacher_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `booking_offering` add constraint `booking_offering_chk1` check (pricing in (\'PER_SESSION\', \'MONTHLY\')), add constraint `booking_offering_chk2` check (price_minor >= 0), add constraint `booking_offering_chk3` check (capacity >= 1), add constraint `booking_offering_chk4` check (teacher_share_pct between 0 and 100), add constraint `booking_offering_chk5` check (partial_refund_pct between 0 and 100), add constraint `booking_offering_chk6` check (full_refund_hours >= partial_refund_hours and partial_refund_hours >= 0), add constraint `booking_offering_chk7` check (status in (\'ACTIVE\', \'ARCHIVED\'))');
     }
 
     public function down(): void

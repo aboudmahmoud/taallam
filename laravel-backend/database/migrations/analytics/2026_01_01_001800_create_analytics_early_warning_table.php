@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -32,6 +33,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'student_id', 'rule_key', 'subject_id_nn', 'early_warning_open_idx_on'], 'early_warning_open_idx');
             $table->rawIndex('`tenant_id`, `student_id`, `raised_at` desc', 'early_warning_student_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `analytics_early_warning` add constraint `analytics_early_warning_severity_chk` check (severity in (\'INFO\', \'WARNING\', \'CRITICAL\'))');
     }
 
     public function down(): void

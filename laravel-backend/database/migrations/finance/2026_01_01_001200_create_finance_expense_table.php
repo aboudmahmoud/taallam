@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -38,6 +39,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->index(['tenant_id', 'spent_on'], 'expense_day_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_expense` add constraint `finance_expense_chk1` check (status in (\'DRAFT\', \'PENDING\', \'APPROVED\', \'REJECTED\', \'POSTED\')), add constraint `finance_expense_chk2` check (amount_minor > 0)');
     }
 
     public function down(): void

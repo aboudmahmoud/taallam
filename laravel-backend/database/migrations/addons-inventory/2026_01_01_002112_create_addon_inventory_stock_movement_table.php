@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,6 +28,9 @@ return new class extends Migration
             $table->uuid('by_user');
             $table->index(['product_id', 'at'], 'stock_movement_product_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_inventory_stock_movement` add constraint `addon_inventory_stock_movement_kind_chk` check (kind in (\'RECEIPT\', \'ADJUSTMENT\', \'RETURN\', \'SALE\', \'VOID\')), add constraint `addon_inventory_stock_movement_quantity_chk` check (quantity <> 0)');
     }
 
     public function down(): void

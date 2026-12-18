@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -35,6 +36,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['tenant_id', 'id'], 'discount_rule_tenant_id_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_discount_rule` add constraint `finance_discount_rule_chk1` check (kind in (\'SIBLING\', \'STAFF_CHILD\', \'MERIT\', \'EARLY_PAYMENT\', \'MANUAL\')), add constraint `finance_discount_rule_chk2` check (value_type in (\'PERCENT\', \'FIXED\')), add constraint `finance_discount_rule_chk3` check (value > 0), add constraint `finance_discount_rule_chk4` check (value_type <> \'PERCENT\' or value <= 100), add constraint `finance_discount_rule_chk5` check (value_type <> \'FIXED\' or currency is not null)');
     }
 
     public function down(): void

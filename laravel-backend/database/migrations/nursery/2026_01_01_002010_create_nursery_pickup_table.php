@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,6 +28,9 @@ return new class extends Migration
             $table->uuid('verified_by');
             $table->unique(['tenant_id', 'student_id', 'on_day'], 'pickup_tenant_id_student_id_on_day_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `nursery_pickup` add constraint `nursery_pickup_method_chk` check (method in (\'OTP\', \'QR\', \'PHOTO\'))');
     }
 
     public function down(): void

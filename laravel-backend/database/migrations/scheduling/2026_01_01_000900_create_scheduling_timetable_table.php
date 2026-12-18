@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'timetable_tenant_id_uq');
             $table->index(['tenant_id', 'branch_id', 'status', 'effective_from'], 'timetable_branch_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `scheduling_timetable` add constraint `scheduling_timetable_chk1` check (status in (\'DRAFT\', \'PUBLISHED\', \'ARCHIVED\'))');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,6 +28,9 @@ return new class extends Migration
             $table->uuid('created_by');
             $table->unique(['tenant_id', 'invoice_id'], 'top_up_invoice_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_canteen_top_up` add constraint `addon_canteen_top_up_amount_minor_chk` check (amount_minor > 0), add constraint `addon_canteen_top_up_status_chk` check (status in (\'PENDING\', \'CREDITED\', \'CANCELLED\', \'REVERSED\'))');
     }
 
     public function down(): void

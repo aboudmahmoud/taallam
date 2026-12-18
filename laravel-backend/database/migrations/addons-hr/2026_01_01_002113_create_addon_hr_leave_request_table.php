@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->text('comment')->nullable();
             $table->index(['tenant_id', 'staff_id', 'from_on'], 'leave_staff_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_hr_leave_request` add constraint `addon_hr_leave_request_kind_chk` check (kind in (\'ANNUAL\', \'SICK\', \'UNPAID\', \'MATERNITY\', \'OTHER\')), add constraint `addon_hr_leave_request_status_chk` check (status in (\'PENDING\', \'APPROVED\', \'REJECTED\', \'CANCELLED\')), add constraint `addon_hr_leave_request_chk1` check (to_on >= from_on)');
     }
 
     public function down(): void

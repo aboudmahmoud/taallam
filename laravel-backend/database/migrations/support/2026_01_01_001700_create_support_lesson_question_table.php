@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'lesson_question_tenant_id_uq');
             $table->index(['tenant_id', 'lesson_id', 'class_section_id', 'created_at'], 'lesson_question_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `support_lesson_question` add constraint `support_lesson_question_status_chk` check (status in (\'OPEN\', \'ANSWERED\', \'CLOSED\'))');
     }
 
     public function down(): void

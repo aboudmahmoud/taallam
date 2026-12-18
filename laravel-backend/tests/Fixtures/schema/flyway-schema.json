@@ -59,6 +59,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -109,6 +110,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "consumer",
    "event_id"
@@ -179,6 +181,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -255,6 +258,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -350,6 +354,12 @@
    }
   },
   "handMade": true,
+  "checks": [
+   {
+    "name": "platform_delayed_event_chk1",
+    "expression": "status in ('PENDING', 'RELEASED', 'CANCELLED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -448,6 +458,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -560,6 +571,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -646,6 +658,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -751,6 +764,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -914,6 +928,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1107,6 +1122,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1182,6 +1198,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "role_id",
    "permission"
@@ -1269,6 +1286,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1406,6 +1424,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1512,6 +1531,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1623,6 +1643,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1733,6 +1754,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -1859,6 +1881,7 @@
    }
   },
   "handMade": true,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -2010,6 +2033,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -2104,6 +2128,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "academic_academic_year_chk1",
+    "expression": "ends_on > starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -2210,6 +2240,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "academic_term_chk1",
+    "expression": "ends_on >= starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -2315,6 +2351,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "academic_grading_period_chk1",
+    "expression": "ends_on >= starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -2416,6 +2458,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -2529,6 +2572,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -2672,6 +2716,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -2792,6 +2837,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "academic_class_section_chk1",
+    "expression": "capacity is null or capacity >= 1"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -2957,6 +3008,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -3057,6 +3109,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -3161,6 +3214,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "academic_calendar_event_chk1",
+    "expression": "ends_on >= starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -3223,6 +3282,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "scope_key"
@@ -3374,6 +3434,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -3534,6 +3595,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -3658,6 +3720,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -3807,6 +3870,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "people_enrollment_chk1",
+    "expression": "left_on is null or left_on >= enrolled_on - interval 1 day"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -3958,6 +4027,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4089,6 +4159,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4202,6 +4273,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4345,6 +4417,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "people_staff_contract_chk1",
+    "expression": "ends_on is null or ends_on >= starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -4445,6 +4523,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4528,6 +4607,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4620,6 +4700,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4791,6 +4872,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4897,6 +4979,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -4997,6 +5080,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -5086,6 +5170,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -5168,6 +5253,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -5285,6 +5371,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "curriculum_teaching_assignment_chk1",
+    "expression": "(class_section_id is null) <> (elective_group_id is null)"
+   },
+   {
+    "name": "curriculum_teaching_assignment_chk2",
+    "expression": "valid_to is null or valid_to >= valid_from"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -5384,6 +5480,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -5457,6 +5554,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -5546,6 +5644,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "scheduling_period_slot_day_of_week_chk",
+    "expression": "day_of_week between 1 and 7"
+   },
+   {
+    "name": "scheduling_period_slot_period_no_chk",
+    "expression": "period_no >= 0"
+   },
+   {
+    "name": "scheduling_period_slot_chk1",
+    "expression": "ends_at > starts_at"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -5675,6 +5787,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "scheduling_timetable_chk1",
+    "expression": "status in ('DRAFT', 'PUBLISHED', 'ARCHIVED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -5784,6 +5902,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "scheduling_timetable_entry_chk1",
+    "expression": "(class_section_id is null) <> (elective_group_id is null)"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6028,6 +6152,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -6174,6 +6299,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "attendance_session_chk1",
+    "expression": "mode in ('DAILY', 'PERIOD')"
+   },
+   {
+    "name": "attendance_session_chk2",
+    "expression": "(mode = 'DAILY') = (period_no is null)"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6332,6 +6467,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "attendance_record_chk1",
+    "expression": "status in ('PRESENT', 'ABSENT', 'LATE', 'EXCUSED', 'EARLY_LEAVE')"
+   },
+   {
+    "name": "attendance_record_chk2",
+    "expression": "source in ('MANUAL', 'QR', 'KIOSK')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6437,6 +6582,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "attendance_excuse_chk1",
+    "expression": "to_date >= from_date"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6541,6 +6692,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "attendance_staff_attendance_chk1",
+    "expression": "status in ('PRESENT', 'LATE', 'ABSENT', 'ON_LEAVE')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6648,6 +6805,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "notification_template_chk1",
+    "expression": "channel in ('PUSH', 'IN_APP', 'EMAIL', 'SMS', 'WHATSAPP')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6758,6 +6921,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -6883,6 +7047,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "notification_delivery_chk1",
+    "expression": "status in ('QUEUED', 'SENDING', 'SENT', 'FAILED', 'SUPPRESSED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -6957,6 +7127,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "user_id"
@@ -7039,6 +7210,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -7123,6 +7295,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_setting_chk1",
+    "expression": "late_fee_minor >= 0 and late_fee_grace_days >= 0 and reminder_days_before >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7207,6 +7385,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_fee_item_chk1",
+    "expression": "kind in ('TUITION', 'REGISTRATION', 'BOOKS', 'UNIFORM', 'BUS', 'ACTIVITY', 'LATE_FEE', 'APPEAL', 'TUTORING', 'EVENT', 'OTHER')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7326,6 +7510,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_fee_structure_chk1",
+    "expression": "status in ('DRAFT', 'ACTIVE', 'ARCHIVED')"
+   },
+   {
+    "name": "finance_fee_structure_chk2",
+    "expression": "total_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7408,6 +7602,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_fee_structure_line_chk1",
+    "expression": "amount_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7491,6 +7691,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -7572,6 +7773,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_installment_chk1",
+    "expression": "share_pct > 0 and share_pct <= 100"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7661,6 +7868,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_fee_assignment_chk1",
+    "expression": "status in ('ACTIVE', 'CANCELLED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7808,6 +8021,28 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_discount_rule_chk1",
+    "expression": "kind in ('SIBLING', 'STAFF_CHILD', 'MERIT', 'EARLY_PAYMENT', 'MANUAL')"
+   },
+   {
+    "name": "finance_discount_rule_chk2",
+    "expression": "value_type in ('PERCENT', 'FIXED')"
+   },
+   {
+    "name": "finance_discount_rule_chk3",
+    "expression": "value > 0"
+   },
+   {
+    "name": "finance_discount_rule_chk4",
+    "expression": "value_type <> 'PERCENT' or value <= 100"
+   },
+   {
+    "name": "finance_discount_rule_chk5",
+    "expression": "value_type <> 'FIXED' or currency is not null"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -7931,6 +8166,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_discount_grant_chk1",
+    "expression": "status in ('PENDING', 'APPROVED', 'REJECTED')"
+   },
+   {
+    "name": "finance_discount_grant_chk2",
+    "expression": "amount_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8012,6 +8257,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "scope"
@@ -8146,6 +8392,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_invoice_chk1",
+    "expression": "status in ('OPEN', 'PARTIAL', 'PAID', 'VOID', 'OVERDUE')"
+   },
+   {
+    "name": "finance_invoice_chk2",
+    "expression": "source in ('ASSIGNMENT', 'AD_HOC', 'LATE_FEE', 'APPEAL', 'TUTORING')"
+   },
+   {
+    "name": "finance_invoice_chk3",
+    "expression": "total_minor >= 0 and discount_minor >= 0 and paid_minor >= 0 and paid_minor + discount_minor <= total_minor"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8302,6 +8562,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_invoice_line_chk1",
+    "expression": "amount_minor >= 0 and discount_minor >= 0 and discount_minor <= amount_minor"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8444,6 +8710,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_cashier_shift_chk1",
+    "expression": "status in ('OPEN', 'CLOSED')"
+   },
+   {
+    "name": "finance_cashier_shift_chk2",
+    "expression": "opening_float_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8640,6 +8916,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_payment_chk1",
+    "expression": "method in ('CASH', 'TRANSFER', 'CARD', 'WALLET', 'ONLINE', 'CHEQUE', 'KIOSK')"
+   },
+   {
+    "name": "finance_payment_chk2",
+    "expression": "status in ('PENDING', 'POSTED', 'REVERSED', 'PARTIALLY_REFUNDED', 'FAILED')"
+   },
+   {
+    "name": "finance_payment_chk3",
+    "expression": "amount_minor > 0 and refunded_minor >= 0 and refunded_minor <= amount_minor"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8808,6 +9098,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_payment_allocation_chk1",
+    "expression": "amount_minor > 0 and reversed_minor >= 0 and reversed_minor <= amount_minor"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -8926,6 +9222,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -9066,6 +9363,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_receipt_block_chk1",
+    "expression": "to_no >= from_no"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9205,6 +9508,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_payment_reversal_chk1",
+    "expression": "kind in ('VOID', 'REFUND')"
+   },
+   {
+    "name": "finance_payment_reversal_chk2",
+    "expression": "status in ('REQUESTED', 'APPROVED', 'REJECTED', 'POSTED')"
+   },
+   {
+    "name": "finance_payment_reversal_chk3",
+    "expression": "amount_minor > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9317,6 +9634,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_ledger_entry_chk1",
+    "expression": "kind in ('INVOICE', 'PAYMENT', 'DISCOUNT', 'REVERSAL', 'LATE_FEE', 'ADJUSTMENT')"
+   },
+   {
+    "name": "finance_ledger_entry_chk2",
+    "expression": "debit_minor >= 0 and credit_minor >= 0 and (debit_minor = 0) <> (credit_minor = 0)"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9404,6 +9731,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_exchange_rate_chk1",
+    "expression": "rate > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9463,6 +9796,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -9575,6 +9909,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_expense_chk1",
+    "expression": "status in ('DRAFT', 'PENDING', 'APPROVED', 'REJECTED', 'POSTED')"
+   },
+   {
+    "name": "finance_expense_chk2",
+    "expression": "amount_minor > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9693,6 +10037,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_payroll_run_chk1",
+    "expression": "status in ('DRAFT', 'APPROVED', 'POSTED')"
+   },
+   {
+    "name": "finance_payroll_run_chk2",
+    "expression": "regexp_like(period, '^[0-9]{4}-[0-9]{2}$')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -9726,7 +10080,7 @@
     "where": "deleted_at is null",
     "key": {
      "tenant_id": "00000000-0000-7000-8000-000000000001",
-     "period": "sample",
+     "period": "2026-01",
      "branch_id": "00000000-0000-7000-8000-000000000001"
     },
     "inside": {
@@ -9816,6 +10170,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -9883,6 +10238,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "merchant_ref"
   ],
@@ -9936,6 +10292,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10008,6 +10365,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10116,6 +10474,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10220,6 +10579,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "curriculum_syllabus_lesson_planned_periods_chk",
+    "expression": "planned_periods between 1 and 100"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -10331,6 +10696,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10430,6 +10796,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10552,6 +10919,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10690,6 +11058,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -10783,6 +11152,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "curriculum_setting_coverage_tolerance_weeks_chk",
+    "expression": "coverage_tolerance_weeks > 0"
+   }
+  ],
   "primaryKey": [
    "tenant_id"
   ],
@@ -10894,6 +11269,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -11022,6 +11398,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -11104,6 +11481,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -11221,6 +11599,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -11386,6 +11765,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "content_homework_max_marks_chk",
+    "expression": "max_marks > 0"
+   },
+   {
+    "name": "content_homework_late_penalty_pct_per_day_chk",
+    "expression": "late_penalty_pct_per_day between 0 and 100"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -11542,6 +11931,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -11741,6 +12131,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "assessment_question_difficulty_chk",
+    "expression": "difficulty between 1 and 5"
+   },
+   {
+    "name": "assessment_question_default_marks_chk",
+    "expression": "default_marks > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -11869,6 +12269,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -12059,6 +12460,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "assessment_exam_duration_min_chk",
+    "expression": "duration_min between 1 and 600"
+   },
+   {
+    "name": "assessment_exam_variant_count_chk",
+    "expression": "variant_count between 1 and 6"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -12162,6 +12573,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -12260,6 +12672,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "assessment_exam_question_marks_chk",
+    "expression": "marks > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -12383,6 +12801,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -12532,6 +12951,24 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "assessment_sitting_duration_min_chk",
+    "expression": "duration_min between 1 and 600"
+   },
+   {
+    "name": "assessment_sitting_max_attempts_chk",
+    "expression": "max_attempts between 1 and 10"
+   },
+   {
+    "name": "assessment_sitting_offline_grace_seconds_chk",
+    "expression": "offline_grace_seconds between 0 and 3600"
+   },
+   {
+    "name": "assessment_sitting_chk1",
+    "expression": "window_end > window_start"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -12645,6 +13082,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "assessment_sitting_accommodation_extra_minutes_chk",
+    "expression": "extra_minutes between 0 and 600"
+   },
+   {
+    "name": "assessment_sitting_accommodation_chk1",
+    "expression": "(makeup_start is null) = (makeup_end is null)"
+   },
+   {
+    "name": "assessment_sitting_accommodation_chk2",
+    "expression": "makeup_end is null or makeup_end > makeup_start"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -12815,6 +13266,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -12950,6 +13402,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "attempt_id",
    "exam_question_id"
@@ -13017,6 +13470,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -13204,6 +13658,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "grading_assessment_max_marks_chk",
+    "expression": "max_marks > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -13337,6 +13797,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "grading_mark_value_chk",
+    "expression": "value is null or value >= 0"
+   },
+   {
+    "name": "grading_mark_special_chk",
+    "expression": "special in ('ABS', 'EXC', 'CHEAT')"
+   },
+   {
+    "name": "grading_mark_chk1",
+    "expression": "value is null or special is null"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -13502,6 +13976,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -13599,6 +14074,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -13758,6 +14234,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "grading_scheme_decimals_chk",
+    "expression": "decimals between 0 and 4"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -13858,6 +14340,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -13992,6 +14475,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -14116,6 +14600,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -14257,6 +14742,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -14371,6 +14857,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "grading_setting_appeal_window_days_chk",
+    "expression": "appeal_window_days between 1 and 90"
+   },
+   {
+    "name": "grading_setting_appeal_fee_minor_chk",
+    "expression": "appeal_fee_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "tenant_id"
   ],
@@ -14468,6 +14964,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "communication_conversation_kind_chk",
+    "expression": "kind in ('DIRECT', 'GROUP', 'CLASS', 'SUBJECT', 'STAFF', 'PARENTS', 'ANNOUNCEMENT')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -14599,6 +15101,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "communication_participant_role_chk",
+    "expression": "role in ('OWNER', 'ADMIN', 'MEMBER', 'OBSERVER')"
+   }
+  ],
   "primaryKey": [
    "conversation_id",
    "user_id"
@@ -14726,6 +15234,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "communication_message_kind_chk",
+    "expression": "kind in ('TEXT', 'IMAGE', 'FILE', 'VOICE', 'SYSTEM')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -14807,6 +15321,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -14895,6 +15410,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "communication_message_report_reason_chk",
+    "expression": "reason in ('HARASSMENT', 'INAPPROPRIATE', 'SPAM', 'SAFETY', 'OTHER', 'PROFANITY')"
+   },
+   {
+    "name": "communication_message_report_status_chk",
+    "expression": "status in ('OPEN', 'ACTIONED', 'DISMISSED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -14955,6 +15480,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id"
   ],
@@ -15030,6 +15556,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "communication_export_status_chk",
+    "expression": "status in ('RUNNING', 'DONE', 'FAILED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -15092,6 +15624,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "session_id"
   ],
@@ -15142,6 +15675,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "year"
@@ -15279,6 +15813,24 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "support_ticket_kind_chk",
+    "expression": "kind in ('COMPLAINT', 'SUGGESTION', 'REQUEST')"
+   },
+   {
+    "name": "support_ticket_status_chk",
+    "expression": "status in ('OPEN', 'IN_PROGRESS', 'WAITING', 'RESOLVED', 'CLOSED')"
+   },
+   {
+    "name": "support_ticket_priority_chk",
+    "expression": "priority in ('LOW', 'NORMAL', 'HIGH', 'URGENT')"
+   },
+   {
+    "name": "support_ticket_satisfaction_chk",
+    "expression": "satisfaction between 1 and 5"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -15380,6 +15932,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -15474,6 +16027,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "support_lesson_question_status_chk",
+    "expression": "status in ('OPEN', 'ANSWERED', 'CLOSED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -15540,6 +16099,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -15648,6 +16208,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "support_improvement_plan_status_chk",
+    "expression": "status in ('ACTIVE', 'COMPLETED', 'CANCELLED')"
+   },
+   {
+    "name": "support_improvement_plan_chk1",
+    "expression": "reviews_on >= starts_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -15762,6 +16332,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "assessment_id"
@@ -15853,6 +16424,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "assessment_id",
@@ -15937,6 +16509,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "session_id",
@@ -16035,6 +16608,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "homework_id",
@@ -16129,6 +16703,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "attempt_id",
@@ -16220,6 +16795,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "payment_id"
@@ -16279,6 +16855,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "reversal_id"
@@ -16360,6 +16937,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "analytics_early_warning_severity_chk",
+    "expression": "severity in ('INFO', 'WARNING', 'CRITICAL')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -16474,6 +17057,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id"
   ],
@@ -16555,6 +17139,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -16632,6 +17217,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "analytics_survey_audience_chk",
+    "expression": "audience in ('STUDENT', 'PARENT', 'BOTH')"
+   },
+   {
+    "name": "analytics_survey_chk1",
+    "expression": "closes_on >= opens_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -16691,6 +17286,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -16841,6 +17437,36 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "booking_offering_chk1",
+    "expression": "pricing in ('PER_SESSION', 'MONTHLY')"
+   },
+   {
+    "name": "booking_offering_chk2",
+    "expression": "price_minor >= 0"
+   },
+   {
+    "name": "booking_offering_chk3",
+    "expression": "capacity >= 1"
+   },
+   {
+    "name": "booking_offering_chk4",
+    "expression": "teacher_share_pct between 0 and 100"
+   },
+   {
+    "name": "booking_offering_chk5",
+    "expression": "partial_refund_pct between 0 and 100"
+   },
+   {
+    "name": "booking_offering_chk6",
+    "expression": "full_refund_hours >= partial_refund_hours and partial_refund_hours >= 0"
+   },
+   {
+    "name": "booking_offering_chk7",
+    "expression": "status in ('ACTIVE', 'ARCHIVED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -16962,6 +17588,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "booking_session_chk1",
+    "expression": "ends_at > starts_at"
+   },
+   {
+    "name": "booking_session_chk2",
+    "expression": "status in ('SCHEDULED', 'CANCELLED', 'COMPLETED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -17101,6 +17737,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -17312,6 +17949,24 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "booking_booking_chk1",
+    "expression": "learner_type in ('STUDENT', 'EXTERNAL')"
+   },
+   {
+    "name": "booking_booking_chk2",
+    "expression": "pay_at in ('ONLINE', 'CENTER')"
+   },
+   {
+    "name": "booking_booking_chk3",
+    "expression": "status in ('HELD', 'CONFIRMED', 'WAITLISTED', 'CANCELLED', 'NO_SHOW', 'ATTENDED')"
+   },
+   {
+    "name": "booking_booking_chk4",
+    "expression": "price_minor >= 0 and share_minor >= 0 and refund_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -17487,6 +18142,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "booking_check_in_chk1",
+    "expression": "method in ('QR', 'MANUAL')"
+   }
+  ],
   "primaryKey": [
    "booking_id"
   ],
@@ -17593,6 +18254,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "booking_settlement_chk1",
+    "expression": "status in ('DRAFT', 'APPROVED', 'PAID')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -17642,6 +18309,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "settlement_id",
    "session_id"
@@ -17688,6 +18356,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -17729,6 +18398,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "student_id",
@@ -17764,6 +18434,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -17811,6 +18482,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -17853,6 +18525,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "student_id",
@@ -17942,6 +18615,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "backoffice_plan_pricing_chk",
+    "expression": "pricing in ('PER_STUDENT', 'PER_MODULE', 'FLAT')"
+   },
+   {
+    "name": "backoffice_plan_price_minor_chk",
+    "expression": "price_minor >= 0"
+   },
+   {
+    "name": "backoffice_plan_billing_cycle_chk",
+    "expression": "billing_cycle in ('MONTHLY', 'TERMLY', 'YEARLY')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18005,6 +18692,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -18099,6 +18787,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "day"
@@ -18189,6 +18878,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "backoffice_platform_invoice_status_chk",
+    "expression": "status in ('ISSUED', 'PAID', 'VOID')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18303,6 +18998,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "backoffice_support_session_duration_minutes_chk",
+    "expression": "duration_minutes between 5 and 240"
+   },
+   {
+    "name": "backoffice_support_session_status_chk",
+    "expression": "status in ('PENDING', 'APPROVED', 'REJECTED', 'REVOKED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18365,6 +19070,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id"
   ],
@@ -18437,6 +19143,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_daily_report_mood_chk",
+    "expression": "mood in ('HAPPY', 'CALM', 'TIRED', 'UPSET', 'SICK')"
+   },
+   {
+    "name": "nursery_daily_report_status_chk",
+    "expression": "status in ('DRAFT', 'SENT')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18509,6 +19225,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_report_entry_kind_chk",
+    "expression": "kind in ('MEAL', 'NAP', 'TOILET', 'ACTIVITY', 'PHOTO', 'HEALTH', 'INCIDENT')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18614,6 +19336,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_incident_kind_chk",
+    "expression": "kind in ('INJURY', 'ILLNESS', 'BEHAVIOR', 'MEDICATION', 'OTHER')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18664,6 +19392,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -18712,6 +19441,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_milestone_chk1",
+    "expression": "age_to_months >= age_from_months"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18790,6 +19525,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_milestone_rating_rating_chk",
+    "expression": "rating in ('NOT_YET', 'EMERGING', 'ACHIEVED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -18892,6 +19633,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -18964,6 +19706,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -19044,6 +19787,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "nursery_pickup_method_chk",
+    "expression": "method in ('OTP', 'QR', 'PHOTO')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19075,6 +19824,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id"
   ],
@@ -19142,6 +19892,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "university_course_credit_hours_chk",
+    "expression": "credit_hours > 0 and credit_hours <= 30"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19212,6 +19968,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "university_section_capacity_chk",
+    "expression": "capacity >= 1"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19276,6 +20038,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "university_section_meeting_day_of_week_chk",
+    "expression": "day_of_week between 1 and 7"
+   },
+   {
+    "name": "university_section_meeting_chk1",
+    "expression": "ends_at > starts_at"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19335,6 +20107,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "university_registration_window_chk1",
+    "expression": "closes_at > opens_at and withdraw_until >= closes_at"
+   }
+  ],
   "primaryKey": [
    "tenant_id",
    "term_id"
@@ -19421,6 +20199,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "university_registration_status_chk",
+    "expression": "status in ('REGISTERED', 'WAITLISTED', 'DROPPED', 'COMPLETED', 'WITHDRAWN')"
+   },
+   {
+    "name": "university_registration_chk1",
+    "expression": "(status = 'COMPLETED') = (final_letter is not null)"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19595,6 +20383,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "finance_counter_sale_method_chk",
+    "expression": "method in ('CASH', 'CARD', 'TRANSFER', 'WALLET', 'CHEQUE')"
+   },
+   {
+    "name": "finance_counter_sale_amount_minor_chk",
+    "expression": "amount_minor > 0"
+   },
+   {
+    "name": "finance_counter_sale_chk1",
+    "expression": "method <> 'CASH' or shift_id is not null"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19702,6 +20504,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_transport_route_capacity_chk",
+    "expression": "capacity > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19757,6 +20565,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_transport_stop_lat_chk",
+    "expression": "lat between -90 and 90"
+   },
+   {
+    "name": "addon_transport_stop_lng_chk",
+    "expression": "lng between -180 and 180"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19813,6 +20631,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "tenant_id",
    "student_id"
@@ -19891,6 +20710,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_transport_trip_direction_chk",
+    "expression": "direction in ('TO_SCHOOL', 'FROM_SCHOOL')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -19974,6 +20799,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "trip_id",
    "at"
@@ -20019,6 +20845,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "trip_id",
    "stop_id"
@@ -20067,6 +20894,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_library_setting_fine_per_day_minor_chk",
+    "expression": "fine_per_day_minor >= 0"
+   },
+   {
+    "name": "addon_library_setting_max_loans_chk",
+    "expression": "max_loans between 1 and 50"
+   }
+  ],
   "primaryKey": [
    "tenant_id"
   ],
@@ -20144,6 +20981,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_library_item_language_chk",
+    "expression": "language in ('ar', 'en')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20206,6 +21049,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_library_copy_status_chk",
+    "expression": "status in ('AVAILABLE', 'ON_LOAN', 'LOST', 'DAMAGED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20292,6 +21141,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_library_loan_borrower_type_chk",
+    "expression": "borrower_type in ('STUDENT', 'STAFF')"
+   },
+   {
+    "name": "addon_library_loan_chk1",
+    "expression": "due_on >= loaned_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20434,6 +21293,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_inventory_product_category_chk",
+    "expression": "category in ('BOOK', 'UNIFORM', 'STATIONERY', 'FOOD', 'OTHER')"
+   },
+   {
+    "name": "addon_inventory_product_price_minor_chk",
+    "expression": "price_minor >= 0"
+   },
+   {
+    "name": "addon_inventory_product_stock_chk",
+    "expression": "stock >= 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20570,6 +21443,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_inventory_stock_movement_kind_chk",
+    "expression": "kind in ('RECEIPT', 'ADJUSTMENT', 'RETURN', 'SALE', 'VOID')"
+   },
+   {
+    "name": "addon_inventory_stock_movement_quantity_chk",
+    "expression": "quantity <> 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20690,6 +21573,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_inventory_sale_channel_chk",
+    "expression": "channel in ('SHOP', 'CANTEEN')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20748,6 +21637,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_inventory_sale_line_quantity_chk",
+    "expression": "quantity > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20802,6 +21697,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_hr_setting_annual_days_chk",
+    "expression": "annual_days between 0 and 365"
+   }
+  ],
   "primaryKey": [
    "tenant_id"
   ],
@@ -20898,6 +21799,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_hr_leave_request_kind_chk",
+    "expression": "kind in ('ANNUAL', 'SICK', 'UNPAID', 'MATERNITY', 'OTHER')"
+   },
+   {
+    "name": "addon_hr_leave_request_status_chk",
+    "expression": "status in ('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED')"
+   },
+   {
+    "name": "addon_hr_leave_request_chk1",
+    "expression": "to_on >= from_on"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -20958,6 +21873,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_canteen_wallet_daily_limit_minor_chk",
+    "expression": "daily_limit_minor >= 0"
+   }
+  ],
   "primaryKey": [
    "tenant_id",
    "student_id"
@@ -21025,6 +21946,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_canteen_entry_kind_chk",
+    "expression": "kind in ('TOP_UP', 'PURCHASE', 'REVERSAL')"
+   },
+   {
+    "name": "addon_canteen_entry_amount_minor_chk",
+    "expression": "amount_minor <> 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21100,6 +22031,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_canteen_top_up_amount_minor_chk",
+    "expression": "amount_minor > 0"
+   },
+   {
+    "name": "addon_canteen_top_up_status_chk",
+    "expression": "status in ('PENDING', 'CREDITED', 'CANCELLED', 'REVERSED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21231,6 +22172,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_events_event_kind_chk",
+    "expression": "kind in ('EVENT', 'TRIP', 'MEETING', 'COMPETITION')"
+   },
+   {
+    "name": "addon_events_event_fee_minor_chk",
+    "expression": "fee_minor >= 0"
+   },
+   {
+    "name": "addon_events_event_capacity_chk",
+    "expression": "capacity > 0"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21316,6 +22271,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -21398,6 +22354,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_certificates_template_locale_chk",
+    "expression": "locale in ('ar', 'en')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21489,6 +22451,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_certificates_certificate_holder_type_chk",
+    "expression": "holder_type in ('STUDENT', 'STAFF')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21594,6 +22562,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_forms_form_kind_chk",
+    "expression": "kind in ('FORM', 'SURVEY', 'TEACHER_FEEDBACK', 'OBSERVATION')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21640,6 +22614,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "form_id",
    "person_hash"
@@ -21691,6 +22666,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -21821,6 +22797,20 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "addon_liveclass_live_class_provider_chk",
+    "expression": "provider in ('ZOOM', 'GOOGLE_MEET', 'JITSI', 'TEAMS')"
+   },
+   {
+    "name": "addon_liveclass_live_class_duration_minutes_chk",
+    "expression": "duration_minutes between 5 and 600"
+   },
+   {
+    "name": "addon_liveclass_live_class_chk1",
+    "expression": "(timetable_entry_id is null) <> (tutoring_session_id is null)"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -21952,6 +22942,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "ai_agreement_daily_limit_chk",
+    "expression": "daily_limit between 1 and 1000"
+   }
+  ],
   "primaryKey": [
    "tenant_id"
   ],
@@ -22022,6 +23018,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "ai_request_log_status_chk",
+    "expression": "status in ('RUNNING', 'SUCCEEDED', 'REFUSED', 'FAILED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -22070,6 +23072,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "phone_hash",
    "tenant_id",
@@ -22154,6 +23157,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -22232,6 +23236,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -22354,6 +23359,16 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "support_privacy_request_kind_chk",
+    "expression": "kind in ('ACCESS', 'CORRECTION', 'DELETION', 'RESTRICTION', 'PORTABILITY')"
+   },
+   {
+    "name": "support_privacy_request_status_chk",
+    "expression": "status in ('RECEIVED', 'VERIFYING', 'IN_PROGRESS', 'COMPLETED', 'REJECTED')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],
@@ -22455,6 +23470,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -22535,6 +23551,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "id"
   ],
@@ -22584,6 +23601,7 @@
    }
   },
   "handMade": false,
+  "checks": [],
   "primaryKey": [
    "pool_id",
    "question_id"
@@ -22710,6 +23728,12 @@
    }
   },
   "handMade": false,
+  "checks": [
+   {
+    "name": "documents_template_locale_chk",
+    "expression": "locale in ('ar', 'en')"
+   }
+  ],
   "primaryKey": [
    "id"
   ],

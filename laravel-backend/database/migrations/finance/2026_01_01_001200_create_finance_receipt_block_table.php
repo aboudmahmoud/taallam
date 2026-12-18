@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -32,6 +33,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->index(['shift_id'], 'receipt_block_shift_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_receipt_block` add constraint `finance_receipt_block_chk1` check (to_no >= from_no)');
     }
 
     public function down(): void

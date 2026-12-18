@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -25,6 +26,9 @@ return new class extends Migration
             $table->json('blocked_product_ids')->default(new Expression('(json_array())'));
             $table->primary(['tenant_id', 'student_id']);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_canteen_wallet` add constraint `addon_canteen_wallet_daily_limit_minor_chk` check (daily_limit_minor >= 0)');
     }
 
     public function down(): void

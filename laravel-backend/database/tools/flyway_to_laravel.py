@@ -227,6 +227,34 @@ def emulated_index(table, idx, generated):
         return f"$table->rawIndex({php(cols)}, {php(idx.name)});"
     return f"$table->{'unique' if idx.unique else 'index'}({php_list(parts)}, {php(idx.name)});"
 
+# ---------------------------------------------------------------- checks
+
+def mysql_check(expression):
+    """A PostgreSQL CHECK in MySQL 8 syntax (04 §4.6); the forms used in the Flyway files."""
+    e = re.sub(r"([a-z_0-9]+) ~ '([^']*)'", r"regexp_like(\1, '\2')", expression)
+    e = re.sub(r"\b([a-z_]+_on) - 1\b", r"\1 - interval 1 day", e)
+    e = re.sub(r"::[a-z]+", '', e)
+    if '~' in e or '::' in e or 'now()' in e:
+        raise ValueError(f'check not portable: {expression}')
+    return e
+
+def table_checks(table):
+    """(name, MySQL expression) of every CHECK; names are unique in the whole database."""
+    checks = []
+    for col in table.columns:
+        if col.check:
+            checks.append((ident(f'{table.mysql}_{col.name}_chk'), mysql_check(col.check)))
+    for n, (name, expression) in enumerate(table.checks, start=1):
+        checks.append((ident(f'{table.mysql}_chk{n}'), mysql_check(expression)))
+    return checks
+
+def checks_statement(table):
+    checks = table_checks(table)
+    if not checks:
+        return None
+    clauses = ', '.join(f'add constraint `{n}` check ({e})' for n, e in checks)
+    return f"alter table `{table.mysql}` {clauses}"
+
 # ---------------------------------------------------------------- foreign keys
 
 def foreign_keys(table):
@@ -288,6 +316,11 @@ def create_file(table, indexes, tenant_parent=False):
     body = table_body(table, indexes, tenant_parent)
     uses_expr = any('new Expression' in l for l in body)
     head = HEADER if uses_expr else HEADER.replace('use Illuminate\\Database\\Query\\Expression;\n', '')
+    checks = checks_statement(table)
+    if checks:
+        head = head.replace('use Illuminate\\Support\\Facades\\Schema;', 'use Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Schema;')
+    after = f"\n\n        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)\n        DB::statement({php(checks)});" if checks else ''
+
     return head + f"""/**
  * {table.qualified} (Flyway {table.source}) → {table.mysql}.
  *
@@ -299,7 +332,7 @@ return new class extends Migration
     {{
         Schema::create({php(table.mysql)}, function (Blueprint $table): void {{
 {indent(body, 12)}
-        }});
+        }});{after}
     }}
 
     public function down(): void
@@ -401,10 +434,11 @@ def emulation_case(table, idx):
     """Rows the schema test inserts: two inside the predicate with the same key collide; outside, they do not."""
     key = {}
     nullable_coalesced = []
+    sample = samples.sample_row(table)
     for e in idx.exprs:
         m = px.COALESCE.match(e)
         name = m.group(1) if m else re.sub(r'^lower\((.*)\)$', r'\1', e)
-        key[name] = samples.value(table, table.column(name))
+        key[name] = sample[name] if name in sample else samples.value(table, table.column(name))
         if m:
             nullable_coalesced.append(name)
     inside, outside = samples.predicate_cases(table, idx.where) if idx.where else ({}, None)
@@ -420,6 +454,7 @@ def snapshot(backend, path):
             'source': f'{t.qualified} ({t.source})',
             'columns': {c.name: column_snapshot(t, c) for c in t.columns if c.type != 'tsvector'},
             'handMade': t.qualified in HAND_MADE,
+            'checks': [{'name': n, 'expression': e} for n, e in table_checks(t)],
             'primaryKey': t.primary_key,
             'foreignKeys': [{'columns': fk[0], 'references': tables[fk[1]].mysql, 'onDelete': fk[3],
                              'tenantConsistent': tenant_consistent(t, fk, tables)} for fk in foreign_keys(t)],

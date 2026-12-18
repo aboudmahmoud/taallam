@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -51,6 +52,9 @@ return new class extends Migration
             $table->index(['shift_id'], 'payment_shift_idx');
             $table->index(['tenant_id', 'posted_at'], 'payment_posted_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_payment` add constraint `finance_payment_chk1` check (method in (\'CASH\', \'TRANSFER\', \'CARD\', \'WALLET\', \'ONLINE\', \'CHEQUE\', \'KIOSK\')), add constraint `finance_payment_chk2` check (status in (\'PENDING\', \'POSTED\', \'REVERSED\', \'PARTIALLY_REFUNDED\', \'FAILED\')), add constraint `finance_payment_chk3` check (amount_minor > 0 and refunded_minor >= 0 and refunded_minor <= amount_minor)');
     }
 
     public function down(): void

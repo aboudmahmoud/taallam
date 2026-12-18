@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -29,6 +30,9 @@ return new class extends Migration
             $table->dateTime('resolved_at', 6)->nullable();
             $table->index(['tenant_id', 'status'], 'message_report_status_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `communication_message_report` add constraint `communication_message_report_reason_chk` check (reason in (\'HARASSMENT\', \'INAPPROPRIATE\', \'SPAM\', \'SAFETY\', \'OTHER\', \'PROFANITY\')), add constraint `communication_message_report_status_chk` check (status in (\'OPEN\', \'ACTIONED\', \'DISMISSED\'))');
     }
 
     public function down(): void

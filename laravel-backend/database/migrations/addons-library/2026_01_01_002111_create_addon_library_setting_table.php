@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -20,6 +21,9 @@ return new class extends Migration
             $table->bigInteger('fine_per_day_minor')->default(0);
             $table->integer('max_loans')->default(3);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_library_setting` add constraint `addon_library_setting_fine_per_day_minor_chk` check (fine_per_day_minor >= 0), add constraint `addon_library_setting_max_loans_chk` check (max_loans between 1 and 50)');
     }
 
     public function down(): void

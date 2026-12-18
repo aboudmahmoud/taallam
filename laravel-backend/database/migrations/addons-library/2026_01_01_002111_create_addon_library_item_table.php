@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'item_tenant_id_uq');
             $table->index(['tenant_id', 'id'], 'item_title_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `addon_library_item` add constraint `addon_library_item_language_chk` check (language in (\'ar\', \'en\'))');
     }
 
     public function down(): void

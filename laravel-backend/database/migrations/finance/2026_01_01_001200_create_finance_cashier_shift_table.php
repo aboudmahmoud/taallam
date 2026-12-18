@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -40,6 +41,9 @@ return new class extends Migration
             $table->boolean('cashier_shift_open_uq_on')->nullable()->virtualAs('if(status = \'OPEN\' and deleted_at is null, 1, null)');
             $table->unique(['cashier_id', 'branch_id', 'cashier_shift_open_uq_on'], 'cashier_shift_open_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_cashier_shift` add constraint `finance_cashier_shift_chk1` check (status in (\'OPEN\', \'CLOSED\')), add constraint `finance_cashier_shift_chk2` check (opening_float_minor >= 0)');
     }
 
     public function down(): void

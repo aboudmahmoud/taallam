@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->boolean('fee_assignment_uq_on')->nullable()->virtualAs('if(deleted_at is null and status = \'ACTIVE\', 1, null)');
             $table->unique(['student_id', 'structure_id', 'fee_assignment_uq_on'], 'fee_assignment_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_fee_assignment` add constraint `finance_fee_assignment_chk1` check (status in (\'ACTIVE\', \'CANCELLED\'))');
     }
 
     public function down(): void

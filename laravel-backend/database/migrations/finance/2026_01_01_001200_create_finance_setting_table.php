@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['tenant_id'], 'setting_tenant_id_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_setting` add constraint `finance_setting_chk1` check (late_fee_minor >= 0 and late_fee_grace_days >= 0 and reminder_days_before >= 0)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -43,6 +44,9 @@ return new class extends Migration
             $table->unique(['timetable_id', 'period_slot_id', 'elective_group_id', 'entry_group_slot_uq_on'], 'entry_group_slot_uq');
             $table->index(['tenant_id', 'change_seq'], 'entry_change_seq_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `scheduling_timetable_entry` add constraint `scheduling_timetable_entry_chk1` check ((class_section_id is null) <> (elective_group_id is null))');
     }
 
     public function down(): void

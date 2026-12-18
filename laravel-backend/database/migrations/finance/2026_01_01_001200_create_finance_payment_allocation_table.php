@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -31,6 +32,9 @@ return new class extends Migration
             $table->index(['payment_id'], 'payment_allocation_payment_idx');
             $table->index(['invoice_id'], 'payment_allocation_invoice_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_payment_allocation` add constraint `finance_payment_allocation_chk1` check (amount_minor > 0 and reversed_minor >= 0 and reversed_minor <= amount_minor)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->index(['staff_id'], 'staff_contract_staff_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `people_staff_contract` add constraint `people_staff_contract_chk1` check (ends_on is null or ends_on >= starts_on)');
     }
 
     public function down(): void

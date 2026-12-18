@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->index(['tenant_id', 'starts_on', 'ends_on'], 'calendar_event_dates_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `academic_calendar_event` add constraint `academic_calendar_event_chk1` check (ends_on >= starts_on)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -23,6 +24,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `grading_setting` add constraint `grading_setting_appeal_window_days_chk` check (appeal_window_days between 1 and 90), add constraint `grading_setting_appeal_fee_minor_chk` check (appeal_fee_minor >= 0)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['template_id', 'day_of_week', 'period_no', 'alive'], 'period_slot_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `scheduling_period_slot` add constraint `scheduling_period_slot_day_of_week_chk` check (day_of_week between 1 and 7), add constraint `scheduling_period_slot_period_no_chk` check (period_no >= 0), add constraint `scheduling_period_slot_chk1` check (ends_at > starts_at)');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->uuid('created_by')->nullable();
             $table->index(['tenant_id', 'student_id', 'entry_date', 'created_at'], 'ledger_student_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `finance_ledger_entry` add constraint `finance_ledger_entry_chk1` check (kind in (\'INVOICE\', \'PAYMENT\', \'DISCOUNT\', \'REVERSAL\', \'LATE_FEE\', \'ADJUSTMENT\')), add constraint `finance_ledger_entry_chk2` check (debit_minor >= 0 and credit_minor >= 0 and (debit_minor = 0) <> (credit_minor = 0))');
     }
 
     public function down(): void

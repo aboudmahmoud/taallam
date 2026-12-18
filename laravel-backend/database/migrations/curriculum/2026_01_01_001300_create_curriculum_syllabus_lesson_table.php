@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'syllabus_lesson_tenant_id_uq');
             $table->index(['syllabus_id'], 'syllabus_lesson_syllabus_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `curriculum_syllabus_lesson` add constraint `curriculum_syllabus_lesson_planned_periods_chk` check (planned_periods between 1 and 100)');
     }
 
     public function down(): void

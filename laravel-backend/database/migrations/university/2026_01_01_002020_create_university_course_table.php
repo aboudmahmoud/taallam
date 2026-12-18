@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'course_tenant_id_uq');
             $table->unique(['tenant_id', 'code'], 'course_tenant_id_code_key');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `university_course` add constraint `university_course_credit_hours_chk` check (credit_hours > 0 and credit_hours <= 30)');
     }
 
     public function down(): void

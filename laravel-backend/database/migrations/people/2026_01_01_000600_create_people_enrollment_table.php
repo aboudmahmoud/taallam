@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -36,6 +37,9 @@ return new class extends Migration
             $table->unique(['student_id', 'enrollment_open_uq_on'], 'enrollment_open_uq');
             $table->index(['class_section_id', 'enrolled_on', 'left_on'], 'enrollment_class_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `people_enrollment` add constraint `people_enrollment_chk1` check (left_on is null or left_on >= enrolled_on - interval 1 day)');
     }
 
     public function down(): void

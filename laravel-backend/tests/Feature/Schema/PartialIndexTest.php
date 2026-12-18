@@ -57,6 +57,7 @@ function insertSample(string $table, array ...$layers): ?string
     if (($definition['primaryKey'] ?? []) === ['id']) {
         $row['id'] = (string) Str::uuid7();
     }
+    $row = keepCrossColumnChecks($table, $row, array_merge(...array_map(array_keys(...), $layers)));
 
     try {
         DB::table($table)->insert($row);
@@ -80,7 +81,7 @@ function insertSample(string $table, array ...$layers): ?string
  */
 function otherUniqueValues(string $table, array $layers, int $serial): array
 {
-    $protected = ['tenant_id' => true];
+    $protected = ['tenant_id' => true, ...checkedColumns($table)];
     foreach ($layers as $layer) {
         $protected += array_fill_keys(array_keys($layer), true);
     }
@@ -105,6 +106,64 @@ function otherUniqueValues(string $table, array $layers, int $serial): array
     }
 
     return $values;
+}
+
+/**
+ * Adjusts the columns the case did not set so that the row still meets the table's
+ * cross-column CHECKs: exactly one of `(a is null) <> (b is null)`, and
+ * `(x = 'V') = (c is null)`.
+ *
+ * @param  array<string, mixed>  $row
+ * @param  list<string>  $set  columns the case sets
+ * @return array<string, mixed>
+ */
+function keepCrossColumnChecks(string $table, array $row, array $set): array
+{
+    $checks = array_column(Schema::flyway()[$table]['checks'], 'expression');
+    foreach ($checks as $check) {
+        if (preg_match('/^\(([a-z_0-9]+) is null\) <> \(([a-z_0-9]+) is null\)$/', $check, $m) === 1) {
+            [, $a, $b] = $m;
+            if (($row[$a] ?? null) !== null && ($row[$b] ?? null) !== null) {
+                $row[in_array($a, $set, true) ? $b : $a] = null;
+            } elseif (($row[$a] ?? null) === null && ($row[$b] ?? null) === null) {
+                $row[in_array($a, $set, true) ? $b : $a] = (string) Str::uuid7();
+            }
+        }
+        if (preg_match("/^\\(([a-z_0-9]+) = '([^']+)'\\) = \\(([a-z_0-9]+) is null\\)$/", $check, $m) === 1) {
+            [, $x, $v, $c] = $m;
+            $allowed = [];
+            foreach ($checks as $enum) {
+                if (preg_match("/^{$x} in \\((.*)\\)$/", $enum, $e) === 1) {
+                    $allowed = array_map(fn (string $s): string => trim($s, " '"), explode(',', $e[1]));
+                }
+            }
+            $row[$x] = ($row[$c] ?? null) === null ? $v : (array_values(array_diff($allowed, [$v]))[0] ?? 'OTHER');
+        }
+    }
+
+    return $row;
+}
+
+/**
+ * Columns a CHECK constrains: their values are not varied (identifiers are: a fresh one meets
+ * the same `is null` rules).
+ *
+ * @return array<string, true>
+ */
+function checkedColumns(string $table): array
+{
+    $types = Schema::columns($table);
+    $columns = [];
+    foreach (Schema::flyway()[$table]['checks'] as $check) {
+        preg_match_all('/\b([a-z_][a-z_0-9]*)\b/', $check['expression'], $m);
+        foreach ($m[1] as $column) {
+            if (isset($types[$column]) && $types[$column]->data_type !== 'char') {
+                $columns[$column] = true;
+            }
+        }
+    }
+
+    return $columns;
 }
 
 function anyValue(string $type): mixed

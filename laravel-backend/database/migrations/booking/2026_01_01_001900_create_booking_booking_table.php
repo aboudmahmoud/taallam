@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -53,6 +54,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'learner_id', 'created_at'], 'booking_learner_idx');
             $table->index(['tenant_id', 'invoice_id'], 'booking_invoice_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `booking_booking` add constraint `booking_booking_chk1` check (learner_type in (\'STUDENT\', \'EXTERNAL\')), add constraint `booking_booking_chk2` check (pay_at in (\'ONLINE\', \'CENTER\')), add constraint `booking_booking_chk3` check (status in (\'HELD\', \'CONFIRMED\', \'WAITLISTED\', \'CANCELLED\', \'NO_SHOW\', \'ATTENDED\')), add constraint `booking_booking_chk4` check (price_minor >= 0 and share_minor >= 0 and refund_minor >= 0)');
     }
 
     public function down(): void

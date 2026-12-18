@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -34,6 +35,9 @@ return new class extends Migration
             $table->index(['tenant_id', 'offering_id', 'starts_at'], 'session_offering_idx');
             $table->index(['tenant_id', 'starts_at'], 'session_time_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `booking_session` add constraint `booking_session_chk1` check (ends_at > starts_at), add constraint `booking_session_chk2` check (status in (\'SCHEDULED\', \'CANCELLED\', \'COMPLETED\'))');
     }
 
     public function down(): void

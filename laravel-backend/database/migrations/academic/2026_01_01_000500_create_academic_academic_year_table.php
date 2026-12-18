@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->boolean('academic_year_active_uq_on')->nullable()->virtualAs('if(status = \'ACTIVE\' and deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'branch_id', 'academic_year_active_uq_on'], 'academic_year_active_uq');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `academic_academic_year` add constraint `academic_academic_year_chk1` check (ends_on > starts_on)');
     }
 
     public function down(): void

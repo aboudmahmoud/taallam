@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -26,6 +27,9 @@ return new class extends Migration
             $table->string('status', 64)->default('RUNNING');
             $table->dateTime('created_at', 6);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `communication_export` add constraint `communication_export_status_chk` check (status in (\'RUNNING\', \'DONE\', \'FAILED\'))');
     }
 
     public function down(): void

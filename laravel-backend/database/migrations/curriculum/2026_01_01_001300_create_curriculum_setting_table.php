@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -21,6 +22,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6)->useCurrent();
             $table->uuid('updated_by')->nullable();
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `curriculum_setting` add constraint `curriculum_setting_coverage_tolerance_weeks_chk` check (coverage_tolerance_weeks > 0)');
     }
 
     public function down(): void

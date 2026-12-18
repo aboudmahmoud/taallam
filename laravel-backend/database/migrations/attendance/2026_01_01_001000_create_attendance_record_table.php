@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -36,6 +37,9 @@ return new class extends Migration
             $table->unique(['session_id', 'student_id'], 'record_session_id_student_id_key');
             $table->index(['tenant_id', 'student_id'], 'record_student_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `attendance_record` add constraint `attendance_record_chk1` check (status in (\'PRESENT\', \'ABSENT\', \'LATE\', \'EXCUSED\', \'EARLY_LEAVE\')), add constraint `attendance_record_chk2` check (source in (\'MANUAL\', \'QR\', \'KIOSK\'))');
     }
 
     public function down(): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -30,6 +31,9 @@ return new class extends Migration
             $table->unique(['tenant_id', 'term_id', 'course_id', 'code'], 'section_tenant_id_term_id_course_id_code_key');
             $table->index(['tenant_id', 'instructor_id'], 'section_instructor_idx');
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `university_section` add constraint `university_section_capacity_chk` check (capacity >= 1)');
     }
 
     public function down(): void

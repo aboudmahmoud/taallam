@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -22,6 +23,9 @@ return new class extends Migration
             $table->uuid('by_user_id');
             $table->string('method', 64);
         });
+
+        // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
+        DB::statement('alter table `booking_check_in` add constraint `booking_check_in_chk1` check (method in (\'QR\', \'MANUAL\'))');
     }
 
     public function down(): void
