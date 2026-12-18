@@ -4,22 +4,27 @@ declare(strict_types=1);
 
 namespace App\Modules\People;
 
+use App\Modules\People\Api\PayTerms;
+use App\Modules\People\Api\StaffInfo;
 use App\Modules\People\Api\StudentSummary;
 use App\Modules\People\Models\Enrollment;
 use App\Modules\People\Models\Guardian;
+use App\Modules\People\Models\Staff;
+use App\Modules\People\Models\StaffContract;
 use App\Modules\People\Models\Student;
 use App\Modules\People\Models\StudentGuardian;
+use App\Modules\People\Students\StudentRecords;
 use App\Modules\People\Students\StudentService;
 use Carbon\CarbonImmutable;
 
 /**
  * Public interface of the people module (Kotlin `PeopleApi`) for curriculum, attendance,
- * grading, finance and imports. Callers apply their own data-scope rules first. The staff
- * methods arrive with the staff records (P04-T04).
+ * grading, finance and imports. Callers apply their own data-scope rules first. Card
+ * verification and the teaching-scope methods arrive with P04-T06 and P05.
  */
 final readonly class PeopleApi
 {
-    public function __construct(private StudentService $students) {}
+    public function __construct(private StudentService $students, private StudentRecords $records) {}
 
     /**
      * @param  list<string>  $ids
@@ -158,5 +163,83 @@ final readonly class PeopleApi
         }
 
         return $out;
+    }
+
+    /**
+     * @param  list<string>  $ids
+     * @return array<string, StaffInfo>
+     */
+    public function staff(array $ids): array
+    {
+        $out = [];
+        if ($ids !== []) {
+            foreach (Staff::query()->whereIn('id', $ids)->get() as $s) {
+                $out[$s->id] = self::info($s);
+            }
+        }
+
+        return $out;
+    }
+
+    public function staffByCode(string $code): ?StaffInfo
+    {
+        $s = Staff::query()->where('staff_code', trim($code))->first();
+
+        return $s === null ? null : self::info($s);
+    }
+
+    public function staffByUser(string $userId): ?StaffInfo
+    {
+        $s = Staff::query()->where('user_id', $userId)->first();
+
+        return $s === null ? null : self::info($s);
+    }
+
+    /**
+     * Students with a guardian who is a staff member (sibling and staff discounts).
+     *
+     * @param  list<string>  $studentIds
+     * @return list<string>
+     */
+    public function staffChildren(array $studentIds): array
+    {
+        $staffUsers = Staff::query()->whereNotNull('user_id')->pluck('user_id')->all();
+        if ($staffUsers === [] || $studentIds === []) {
+            return [];
+        }
+        $guardians = Guardian::query()->whereIn('user_id', $staffUsers)->pluck('id')->all();
+
+        return array_values(array_unique(StudentGuardian::query()->whereIn('student_id', $studentIds)->whereIn('guardian_id', $guardians)->pluck('student_id')->all()));
+    }
+
+    /** @return list<string> the allergies of the medical profile, split on the usual separators */
+    public function allergies(string $studentId): array
+    {
+        return $this->records->allergies($studentId);
+    }
+
+    /** @return list<PayTerms> the contract in force on $day of every staff member (of a branch) */
+    public function payTerms(CarbonImmutable $day, ?string $branchId): array
+    {
+        $out = [];
+        $query = Staff::query()->orderBy('staff_code');
+        if ($branchId !== null) {
+            $query->where('branch_id', $branchId);
+        }
+        foreach ($query->get() as $s) {
+            $c = StaffContract::query()->where('staff_id', $s->id)->where('starts_on', '<=', $day->toDateString())
+                ->where(static fn ($q) => $q->whereNull('ends_on')->orWhere('ends_on', '>=', $day->toDateString()))
+                ->latest('starts_on')->first();
+            if ($c !== null) {
+                $out[] = new PayTerms($s->id, $s->branch_id, $c->pay_basis, $c->monthly_minor, $c->per_session_minor, $c->currency);
+            }
+        }
+
+        return $out;
+    }
+
+    private static function info(Staff $s): StaffInfo
+    {
+        return new StaffInfo($s->id, $s->staff_code, $s->full_name, $s->branch_id, $s->user_id, $s->max_weekly_periods);
     }
 }

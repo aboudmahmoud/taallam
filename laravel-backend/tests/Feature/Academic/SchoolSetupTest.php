@@ -156,3 +156,17 @@ it('manages rooms, subjects and calendar events', function (): void {
         ->and($this->getJson('/api/v1/calendar/events?from=2026-11-01&to=2026-11-30', $owner)->json())->toBe([]);
     $this->getJson('/api/v1/calendar/events?from=2026-11-01&to=2026-10-30', $owner)->assertStatus(422)->assertJsonPath('code', 'invalid-range');
 });
+
+it('does not let teachers change the structure', function (): void {
+    $tenant = Provisioning::provision('setup-delta', '+201000002004');
+    $owner = ['Authorization' => 'Bearer '.Provisioning::otpToken($tenant->id, 'setup-delta', '+201000002004', $this->otp)];
+    $s = School::setup($owner, gradeCodes: ['G1'], subjectCodes: ['MATH']);
+    $staffId = $this->postJson('/api/v1/staff', ['branchId' => $s->branchId, 'fullName' => ['ar' => 'معلم'], 'phone' => '+201000002104', 'jobTitle' => 'معلم'], $owner)
+        ->assertCreated()->json('id');
+    $userId = $this->getJson("/api/v1/staff/{$staffId}", $owner)->assertOk()->json('userId');
+    $role = collect($this->getJson('/api/v1/roles', $owner)->assertOk()->json())->firstWhere('key', 'teacher');
+    $this->postJson("/api/v1/users/{$userId}/role-assignments", ['roleId' => $role['id'], 'scopeType' => 'ASSIGNMENTS', 'scopeId' => $staffId], $owner)->assertCreated();
+    $teacher = ['Authorization' => 'Bearer '.Provisioning::otpToken($tenant->id, 'setup-delta', '+201000002104', $this->otp)];
+    $this->getJson('/api/v1/subjects', $teacher)->assertOk();
+    $this->postJson('/api/v1/subjects', ['code' => 'X1', 'name' => ['ar' => 'س'], 'category' => 'CORE'], $teacher)->assertForbidden();
+});

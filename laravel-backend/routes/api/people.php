@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Modules\People\Http\Controllers\StaffController;
+use App\Modules\People\Http\Controllers\StudentRecordsController;
 use App\Modules\People\Http\Controllers\StudentsController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +20,12 @@ Route::get('classes/{id}/students', [StudentsController::class, 'classStudents']
 Route::get('me/children', [StudentsController::class, 'myChildren'])->middleware('perm:people:student:view');
 Route::get('guardians', [StudentsController::class, 'listGuardians'])->middleware('perm:people:guardian:view');
 Route::post('guardians', [StudentsController::class, 'createGuardian'])->middleware('perm:people:guardian:create');
+Route::get('students/{id}/documents', [StudentRecordsController::class, 'documents'])->middleware('perm:people:document:view');
+Route::post('students/{id}/documents', [StudentRecordsController::class, 'addDocument'])->middleware('perm:people:document:create');
+Route::get('students/{id}/medical', [StudentRecordsController::class, 'medical'])->middleware('perm:people:medical:view');
+Route::put('students/{id}/medical', [StudentRecordsController::class, 'updateMedical'])->middleware('perm:people:medical:update');
+Route::get('staff', [StaffController::class, 'index'])->middleware('perm:people:staff:view');
+Route::post('staff', [StaffController::class, 'store'])->middleware('perm:people:staff:create');
+Route::get('staff/{id}', [StaffController::class, 'show'])->middleware('perm:people:staff:view');
+Route::put('staff/{id}', [StaffController::class, 'update'])->middleware('perm:people:staff:update');
+Route::post('staff/{id}/contracts', [StaffController::class, 'addContract'])->middleware('perm:people:staff:update');
