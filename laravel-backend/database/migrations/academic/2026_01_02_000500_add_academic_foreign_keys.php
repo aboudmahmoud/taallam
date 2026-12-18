@@ -21,27 +21,27 @@ return new class extends Migration
 
         try {
             Schema::table('academic_term', function (Blueprint $table): void {
-                $table->foreign(['academic_year_id'], 'academic_term_academic_year_id_fk')->references(['id'])->on('academic_academic_year');
+                $table->foreign(['tenant_id', 'academic_year_id'], 'academic_term_academic_year_id_fk')->references(['tenant_id', 'id'])->on('academic_academic_year');
             });
             Schema::table('academic_grading_period', function (Blueprint $table): void {
-                $table->foreign(['academic_year_id'], 'academic_grading_period_academic_year_id_fk')->references(['id'])->on('academic_academic_year');
-                $table->foreign(['term_id'], 'academic_grading_period_term_id_fk')->references(['id'])->on('academic_term');
+                $table->foreign(['tenant_id', 'academic_year_id'], 'academic_grading_period_academic_year_id_fk')->references(['tenant_id', 'id'])->on('academic_academic_year');
+                $table->foreign(['tenant_id', 'term_id'], 'academic_grading_period_term_id_fk')->references(['tenant_id', 'id'])->on('academic_term');
             });
             Schema::table('academic_structure_node', function (Blueprint $table): void {
-                $table->foreign(['parent_id'], 'academic_structure_node_parent_id_fk')->references(['id'])->on('academic_structure_node');
-                $table->foreign(['type_id'], 'academic_structure_node_type_id_fk')->references(['id'])->on('academic_structure_node_type');
+                $table->foreign(['tenant_id', 'parent_id'], 'academic_structure_node_parent_id_fk')->references(['tenant_id', 'id'])->on('academic_structure_node');
+                $table->foreign(['tenant_id', 'type_id'], 'academic_structure_node_type_id_fk')->references(['tenant_id', 'id'])->on('academic_structure_node_type');
             });
             Schema::table('academic_class_section', function (Blueprint $table): void {
-                $table->foreign(['grade_node_id'], 'academic_class_section_grade_node_id_fk')->references(['id'])->on('academic_structure_node');
-                $table->foreign(['academic_year_id'], 'academic_class_section_academic_year_id_fk')->references(['id'])->on('academic_academic_year');
-                $table->foreign(['room_id'], 'academic_class_section_room_id_fk')->references(['id'])->on('academic_room');
+                $table->foreign(['tenant_id', 'grade_node_id'], 'academic_class_section_grade_node_id_fk')->references(['tenant_id', 'id'])->on('academic_structure_node');
+                $table->foreign(['tenant_id', 'academic_year_id'], 'academic_class_section_academic_year_id_fk')->references(['tenant_id', 'id'])->on('academic_academic_year');
+                $table->foreign(['tenant_id', 'room_id'], 'academic_class_section_room_id_fk')->references(['tenant_id', 'id'])->on('academic_room');
             });
             Schema::table('academic_grade_subject', function (Blueprint $table): void {
-                $table->foreign(['grade_node_id'], 'academic_grade_subject_grade_node_id_fk')->references(['id'])->on('academic_structure_node');
-                $table->foreign(['subject_id'], 'academic_grade_subject_subject_id_fk')->references(['id'])->on('academic_subject');
+                $table->foreign(['tenant_id', 'grade_node_id'], 'academic_grade_subject_grade_node_id_fk')->references(['tenant_id', 'id'])->on('academic_structure_node');
+                $table->foreign(['tenant_id', 'subject_id'], 'academic_grade_subject_subject_id_fk')->references(['tenant_id', 'id'])->on('academic_subject');
             });
             Schema::table('academic_calendar_event', function (Blueprint $table): void {
-                $table->foreign(['academic_year_id'], 'academic_calendar_event_academic_year_id_fk')->references(['id'])->on('academic_academic_year');
+                $table->foreign(['tenant_id', 'academic_year_id'], 'academic_calendar_event_academic_year_id_fk')->references(['tenant_id', 'id'])->on('academic_academic_year');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

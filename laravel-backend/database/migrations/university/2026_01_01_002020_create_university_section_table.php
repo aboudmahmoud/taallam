@@ -26,6 +26,7 @@ return new class extends Migration
             $table->uuid('room_id')->nullable();
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();
+            $table->unique(['tenant_id', 'id'], 'section_tenant_id_uq');
             $table->unique(['tenant_id', 'term_id', 'course_id', 'code'], 'section_tenant_id_term_id_course_id_code_key');
             $table->index(['tenant_id', 'instructor_id'], 'section_instructor_idx');
         });

@@ -655,7 +655,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -759,7 +760,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -921,7 +923,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -1113,7 +1116,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -1188,7 +1192,8 @@
      "role_id"
     ],
     "references": "identity_role",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -1273,21 +1278,24 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "user_id"
     ],
     "references": "identity_user_account",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "role_id"
     ],
     "references": "identity_role",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -1407,14 +1415,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "user_id"
     ],
     "references": "identity_user_account",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -1511,14 +1521,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "session_id"
     ],
     "references": "identity_user_session",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -1620,7 +1632,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -1729,21 +1742,24 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "subject_user_id"
     ],
     "references": "identity_user_account",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "granted_by_user_id"
     ],
     "references": "identity_user_account",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -2203,7 +2219,8 @@
      "academic_year_id"
     ],
     "references": "academic_academic_year",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -2307,14 +2324,16 @@
      "academic_year_id"
     ],
     "references": "academic_academic_year",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "term_id"
     ],
     "references": "academic_term",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -2519,14 +2538,16 @@
      "parent_id"
     ],
     "references": "academic_structure_node",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "type_id"
     ],
     "references": "academic_structure_node_type",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -2780,21 +2801,24 @@
      "grade_node_id"
     ],
     "references": "academic_structure_node",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "academic_year_id"
     ],
     "references": "academic_academic_year",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "room_id"
     ],
     "references": "academic_room",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -3042,14 +3066,16 @@
      "grade_node_id"
     ],
     "references": "academic_structure_node",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "subject_id"
     ],
     "references": "academic_subject",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -3144,7 +3170,8 @@
      "academic_year_id"
     ],
     "references": "academic_academic_year",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -3640,14 +3667,16 @@
      "student_id"
     ],
     "references": "people_student",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "guardian_id"
     ],
     "references": "people_guardian",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -3787,7 +3816,8 @@
      "student_id"
     ],
     "references": "people_student",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4068,7 +4098,8 @@
      "student_id"
     ],
     "references": "people_student",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -4323,7 +4354,8 @@
      "staff_id"
     ],
     "references": "people_staff",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4422,7 +4454,8 @@
      "staff_id"
     ],
     "references": "people_staff",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4504,7 +4537,8 @@
      "staff_id"
     ],
     "references": "people_staff",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4766,14 +4800,16 @@
      "stage_id"
     ],
     "references": "people_admission_stage",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "student_id"
     ],
     "references": "people_student",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4870,7 +4906,8 @@
      "application_id"
     ],
     "references": "people_application",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -4969,7 +5006,8 @@
      "application_id"
     ],
     "references": "people_application",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5139,7 +5177,8 @@
      "elective_group_id"
     ],
     "references": "curriculum_elective_group",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5255,7 +5294,8 @@
      "elective_group_id"
     ],
     "references": "curriculum_elective_group",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5353,7 +5393,8 @@
      "source_run_id"
     ],
     "references": "imports_import_run",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -5514,7 +5555,8 @@
      "template_id"
     ],
     "references": "scheduling_period_template",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5642,7 +5684,8 @@
      "period_template_id"
     ],
     "references": "scheduling_period_template",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5750,14 +5793,16 @@
      "timetable_id"
     ],
     "references": "scheduling_timetable",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "period_slot_id"
     ],
     "references": "scheduling_period_slot",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -5992,7 +6037,8 @@
      "entry_id"
     ],
     "references": "scheduling_timetable_entry",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -6295,7 +6341,8 @@
      "session_id"
     ],
     "references": "attendance_session",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -6845,7 +6892,8 @@
      "notification_id"
     ],
     "references": "notification_notification",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -7369,14 +7417,16 @@
      "structure_id"
     ],
     "references": "finance_fee_structure",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "fee_item_id"
     ],
     "references": "finance_fee_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -7450,7 +7500,8 @@
      "structure_id"
     ],
     "references": "finance_fee_structure",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -7530,7 +7581,8 @@
      "plan_id"
     ],
     "references": "finance_installment_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -7618,14 +7670,16 @@
      "structure_id"
     ],
     "references": "finance_fee_structure",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "plan_id"
     ],
     "references": "finance_installment_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -7886,7 +7940,8 @@
      "rule_id"
     ],
     "references": "finance_discount_rule",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -8100,14 +8155,16 @@
      "assignment_id"
     ],
     "references": "finance_fee_assignment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "installment_id"
     ],
     "references": "finance_installment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -8254,14 +8311,16 @@
      "invoice_id"
     ],
     "references": "finance_invoice",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "fee_item_id"
     ],
     "references": "finance_fee_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -8590,7 +8649,8 @@
      "shift_id"
     ],
     "references": "finance_cashier_shift",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -8757,14 +8817,16 @@
      "payment_id"
     ],
     "references": "finance_payment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "invoice_id"
     ],
     "references": "finance_invoice",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -8873,7 +8935,8 @@
      "payment_id"
     ],
     "references": "finance_payment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -9012,7 +9075,8 @@
      "shift_id"
     ],
     "references": "finance_cashier_shift",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -9150,7 +9214,8 @@
      "payment_id"
     ],
     "references": "finance_payment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -9519,7 +9584,8 @@
      "category_id"
     ],
     "references": "finance_expense_category",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -9759,7 +9825,8 @@
      "run_id"
     ],
     "references": "finance_payroll_run",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -10058,7 +10125,8 @@
      "syllabus_id"
     ],
     "references": "curriculum_syllabus",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10161,14 +10229,16 @@
      "syllabus_id"
     ],
     "references": "curriculum_syllabus",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "unit_id"
     ],
     "references": "curriculum_syllabus_unit",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10270,7 +10340,8 @@
      "lesson_id"
     ],
     "references": "curriculum_syllabus_lesson",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10368,7 +10439,8 @@
      "syllabus_id"
     ],
     "references": "curriculum_syllabus",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10489,14 +10561,16 @@
      "plan_id"
     ],
     "references": "curriculum_teaching_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "lesson_id"
     ],
     "references": "curriculum_syllabus_lesson",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10625,14 +10699,16 @@
      "plan_id"
     ],
     "references": "curriculum_teaching_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "lesson_id"
     ],
     "references": "curriculum_syllabus_lesson",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -10955,7 +11031,8 @@
      "item_id"
     ],
     "references": "content_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -11036,7 +11113,8 @@
      "item_id"
     ],
     "references": "content_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -11152,7 +11230,8 @@
      "item_id"
     ],
     "references": "content_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -11472,7 +11551,8 @@
      "homework_id"
     ],
     "references": "content_homework",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -11798,7 +11878,8 @@
      "question_id"
     ],
     "references": "assessment_question",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -12090,7 +12171,8 @@
      "exam_id"
     ],
     "references": "assessment_exam",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12187,21 +12269,24 @@
      "exam_id"
     ],
     "references": "assessment_exam",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "section_id"
     ],
     "references": "assessment_exam_section",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "question_version_id"
     ],
     "references": "assessment_question_version",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12307,7 +12392,8 @@
      "exam_id"
     ],
     "references": "assessment_exam",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12455,7 +12541,8 @@
      "exam_id"
     ],
     "references": "assessment_exam",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12567,7 +12654,8 @@
      "sitting_id"
     ],
     "references": "assessment_sitting",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12736,7 +12824,8 @@
      "sitting_id"
     ],
     "references": "assessment_sitting",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -12871,7 +12960,8 @@
      "attempt_id"
     ],
     "references": "assessment_attempt",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -12936,7 +13026,8 @@
      "attempt_id"
     ],
     "references": "assessment_attempt",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -13255,7 +13346,8 @@
      "assessment_id"
     ],
     "references": "grading_assessment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -13419,7 +13511,8 @@
      "mark_id"
     ],
     "references": "grading_mark",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -13515,7 +13608,8 @@
      "assessment_id"
     ],
     "references": "grading_assessment",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -13773,7 +13867,8 @@
      "scheme_id"
     ],
     "references": "grading_scheme",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -14171,7 +14266,8 @@
      "mark_id"
     ],
     "references": "grading_mark",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -14381,7 +14477,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -14512,14 +14609,16 @@
      "conversation_id"
     ],
     "references": "communication_conversation",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -14636,14 +14735,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "conversation_id"
     ],
     "references": "communication_conversation",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -14717,7 +14818,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -14802,7 +14904,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -14861,7 +14964,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -14935,7 +15039,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -14996,7 +15101,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -15283,7 +15389,8 @@
      "ticket_id"
     ],
     "references": "support_ticket",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -15442,7 +15549,8 @@
      "question_id"
     ],
     "references": "support_lesson_question",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -16592,7 +16700,8 @@
      "survey_id"
     ],
     "references": "analytics_survey",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -16862,7 +16971,8 @@
      "offering_id"
     ],
     "references": "booking_offering",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -17211,14 +17321,16 @@
      "session_id"
     ],
     "references": "booking_session",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "offering_id"
     ],
     "references": "booking_offering",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -17384,7 +17496,8 @@
      "booking_id"
     ],
     "references": "booking_booking",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -17539,7 +17652,8 @@
      "settlement_id"
     ],
     "references": "booking_settlement",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -17585,7 +17699,8 @@
      "content_id"
     ],
     "references": "content_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -17899,14 +18014,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "plan_id"
     ],
     "references": "backoffice_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -17992,7 +18109,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -18080,14 +18198,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "plan_id"
     ],
     "references": "backoffice_plan",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [],
@@ -18192,14 +18312,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "operator_tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -18396,7 +18518,8 @@
      "report_id"
     ],
     "references": "nursery_daily_report",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -18598,7 +18721,8 @@
      "skill_area_id"
     ],
     "references": "nursery_skill_area",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -18675,7 +18799,8 @@
      "milestone_id"
     ],
     "references": "nursery_milestone",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19096,7 +19221,8 @@
      "course_id"
     ],
     "references": "university_course",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19159,7 +19285,8 @@
      "section_id"
     ],
     "references": "university_section",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19303,7 +19430,8 @@
      "section_id"
     ],
     "references": "university_section",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19476,7 +19604,8 @@
      "shift_id"
     ],
     "references": "finance_cashier_shift",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19637,7 +19766,8 @@
      "route_id"
     ],
     "references": "addon_transport_route",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19693,14 +19823,16 @@
      "route_id"
     ],
     "references": "addon_transport_route",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "stop_id"
     ],
     "references": "addon_transport_stop",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19768,7 +19900,8 @@
      "route_id"
     ],
     "references": "addon_transport_route",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -19851,7 +19984,8 @@
      "trip_id"
     ],
     "references": "addon_transport_trip",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -19895,14 +20029,16 @@
      "trip_id"
     ],
     "references": "addon_transport_trip",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    },
    {
     "columns": [
      "stop_id"
     ],
     "references": "addon_transport_stop",
-    "onDelete": "cascade"
+    "onDelete": "cascade",
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -20079,7 +20215,8 @@
      "item_id"
     ],
     "references": "addon_library_item",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -20164,7 +20301,8 @@
      "copy_id"
     ],
     "references": "addon_library_copy",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -20441,7 +20579,8 @@
      "product_id"
     ],
     "references": "addon_inventory_product",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -20618,14 +20757,16 @@
      "sale_id"
     ],
     "references": "addon_inventory_sale",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "product_id"
     ],
     "references": "addon_inventory_product",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -21184,7 +21325,8 @@
      "event_id"
     ],
     "references": "addon_events_event",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -21356,7 +21498,8 @@
      "template_id"
     ],
     "references": "addon_certificates_template",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -21507,7 +21650,8 @@
      "form_id"
     ],
     "references": "addon_forms_form",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [],
@@ -21556,7 +21700,8 @@
      "form_id"
     ],
     "references": "addon_forms_form",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -21936,14 +22081,16 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    },
    {
     "columns": [
      "user_id"
     ],
     "references": "identity_user_account",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [
@@ -22094,7 +22241,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -22215,7 +22363,8 @@
      "tenant_id"
     ],
     "references": "tenancy_tenant",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": false
    }
   ],
   "indexes": [
@@ -22445,14 +22594,16 @@
      "pool_id"
     ],
     "references": "assessment_question_pool",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    },
    {
     "columns": [
      "question_id"
     ],
     "references": "assessment_question",
-    "onDelete": null
+    "onDelete": null,
+    "tenantConsistent": true
    }
   ],
   "indexes": [

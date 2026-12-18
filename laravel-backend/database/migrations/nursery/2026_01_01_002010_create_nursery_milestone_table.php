@@ -23,6 +23,7 @@ return new class extends Migration
             $table->integer('age_from_months');
             $table->integer('age_to_months');
             $table->integer('ordinal');
+            $table->unique(['tenant_id', 'id'], 'milestone_tenant_id_uq');
         });
     }
 

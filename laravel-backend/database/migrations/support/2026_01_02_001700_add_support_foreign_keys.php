@@ -21,10 +21,10 @@ return new class extends Migration
 
         try {
             Schema::table('support_ticket_comment', function (Blueprint $table): void {
-                $table->foreign(['ticket_id'], 'support_ticket_comment_ticket_id_fk')->references(['id'])->on('support_ticket');
+                $table->foreign(['tenant_id', 'ticket_id'], 'support_ticket_comment_ticket_id_fk')->references(['tenant_id', 'id'])->on('support_ticket');
             });
             Schema::table('support_lesson_answer', function (Blueprint $table): void {
-                $table->foreign(['question_id'], 'support_lesson_answer_question_id_fk')->references(['id'])->on('support_lesson_question');
+                $table->foreign(['tenant_id', 'question_id'], 'support_lesson_answer_question_id_fk')->references(['tenant_id', 'id'])->on('support_lesson_question');
             });
             Schema::table('support_privacy_request', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'support_privacy_request_tenant_id_fk')->references(['id'])->on('tenancy_tenant');

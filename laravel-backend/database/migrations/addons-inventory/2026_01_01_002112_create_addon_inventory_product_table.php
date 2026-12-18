@@ -32,6 +32,7 @@ return new class extends Migration
             $table->uuid('created_by')->nullable();
             $table->dateTime('updated_at', 6);
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'product_tenant_id_uq');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->boolean('product_barcode_idx_on')->nullable()->virtualAs('if(deleted_at is null and barcode is not null, 1, null)');
             $table->unique(['tenant_id', 'sku', 'alive'], 'product_sku_idx');

@@ -21,13 +21,13 @@ return new class extends Migration
 
         try {
             Schema::table('university_section', function (Blueprint $table): void {
-                $table->foreign(['course_id'], 'university_section_course_id_fk')->references(['id'])->on('university_course');
+                $table->foreign(['tenant_id', 'course_id'], 'university_section_course_id_fk')->references(['tenant_id', 'id'])->on('university_course');
             });
             Schema::table('university_section_meeting', function (Blueprint $table): void {
-                $table->foreign(['section_id'], 'university_section_meeting_section_id_fk')->references(['id'])->on('university_section')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'section_id'], 'university_section_meeting_section_id_fk')->references(['tenant_id', 'id'])->on('university_section')->cascadeOnDelete();
             });
             Schema::table('university_registration', function (Blueprint $table): void {
-                $table->foreign(['section_id'], 'university_registration_section_id_fk')->references(['id'])->on('university_section');
+                $table->foreign(['tenant_id', 'section_id'], 'university_registration_section_id_fk')->references(['tenant_id', 'id'])->on('university_section');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

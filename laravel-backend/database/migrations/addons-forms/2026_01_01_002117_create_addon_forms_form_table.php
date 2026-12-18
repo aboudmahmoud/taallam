@@ -29,6 +29,7 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'form_tenant_id_uq');
         });
     }
 

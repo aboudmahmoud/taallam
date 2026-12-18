@@ -21,11 +21,11 @@ return new class extends Migration
 
         try {
             Schema::table('addon_inventory_stock_movement', function (Blueprint $table): void {
-                $table->foreign(['product_id'], 'addon_inventory_stock_movement_product_id_fk')->references(['id'])->on('addon_inventory_product');
+                $table->foreign(['tenant_id', 'product_id'], 'addon_inventory_stock_movement_product_id_fk')->references(['tenant_id', 'id'])->on('addon_inventory_product');
             });
             Schema::table('addon_inventory_sale_line', function (Blueprint $table): void {
-                $table->foreign(['sale_id'], 'addon_inventory_sale_line_sale_id_fk')->references(['id'])->on('addon_inventory_sale');
-                $table->foreign(['product_id'], 'addon_inventory_sale_line_product_id_fk')->references(['id'])->on('addon_inventory_product');
+                $table->foreign(['tenant_id', 'sale_id'], 'addon_inventory_sale_line_sale_id_fk')->references(['tenant_id', 'id'])->on('addon_inventory_sale');
+                $table->foreign(['tenant_id', 'product_id'], 'addon_inventory_sale_line_product_id_fk')->references(['tenant_id', 'id'])->on('addon_inventory_product');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

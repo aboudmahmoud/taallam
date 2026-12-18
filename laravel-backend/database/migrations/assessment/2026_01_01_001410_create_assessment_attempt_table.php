@@ -40,6 +40,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'attempt_tenant_id_uq');
             $table->unique(['sitting_id', 'student_id', 'number'], 'attempt_sitting_id_student_id_number_key');
             $table->boolean('attempt_active_uq_on')->nullable()->virtualAs('if(status = \'IN_PROGRESS\', 1, null)');
             $table->unique(['sitting_id', 'student_id', 'attempt_active_uq_on'], 'attempt_active_uq');

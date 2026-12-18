@@ -32,6 +32,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'timetable_entry_tenant_id_uq');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->boolean('entry_room_slot_uq_on')->nullable()->virtualAs('if(deleted_at is null and room_id is not null, 1, null)');
             $table->boolean('entry_class_slot_uq_on')->nullable()->virtualAs('if(deleted_at is null and class_section_id is not null, 1, null)');

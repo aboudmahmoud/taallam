@@ -40,6 +40,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'homework_tenant_id_uq');
             $table->index(['tenant_id', 'teaching_assignment_id'], 'homework_assignment_idx');
             $table->index(['tenant_id', 'class_section_id', 'due_at'], 'homework_class_idx');
         });

@@ -31,28 +31,28 @@ return new class extends Migration
             });
             Schema::table('identity_role_assignment', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_role_assignment_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['user_id'], 'identity_role_assignment_user_id_fk')->references(['id'])->on('identity_user_account');
-                $table->foreign(['role_id'], 'identity_role_assignment_role_id_fk')->references(['id'])->on('identity_role');
+                $table->foreign(['tenant_id', 'user_id'], 'identity_role_assignment_user_id_fk')->references(['tenant_id', 'id'])->on('identity_user_account');
+                $table->foreign(['tenant_id', 'role_id'], 'identity_role_assignment_role_id_fk')->references(['tenant_id', 'id'])->on('identity_role');
             });
             Schema::table('identity_user_session', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_user_session_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['user_id'], 'identity_user_session_user_id_fk')->references(['id'])->on('identity_user_account');
+                $table->foreign(['tenant_id', 'user_id'], 'identity_user_session_user_id_fk')->references(['tenant_id', 'id'])->on('identity_user_account');
             });
             Schema::table('identity_refresh_token', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_refresh_token_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['session_id'], 'identity_refresh_token_session_id_fk')->references(['id'])->on('identity_user_session');
+                $table->foreign(['tenant_id', 'session_id'], 'identity_refresh_token_session_id_fk')->references(['tenant_id', 'id'])->on('identity_user_session');
             });
             Schema::table('identity_otp_challenge', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_otp_challenge_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
             });
             Schema::table('identity_consent', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_consent_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['subject_user_id'], 'identity_consent_subject_user_id_fk')->references(['id'])->on('identity_user_account');
-                $table->foreign(['granted_by_user_id'], 'identity_consent_granted_by_user_id_fk')->references(['id'])->on('identity_user_account');
+                $table->foreign(['tenant_id', 'subject_user_id'], 'identity_consent_subject_user_id_fk')->references(['tenant_id', 'id'])->on('identity_user_account');
+                $table->foreign(['tenant_id', 'granted_by_user_id'], 'identity_consent_granted_by_user_id_fk')->references(['tenant_id', 'id'])->on('identity_user_account');
             });
             Schema::table('identity_phone_directory', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'identity_phone_directory_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['user_id'], 'identity_phone_directory_user_id_fk')->references(['id'])->on('identity_user_account');
+                $table->foreign(['tenant_id', 'user_id'], 'identity_phone_directory_user_id_fk')->references(['tenant_id', 'id'])->on('identity_user_account');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

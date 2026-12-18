@@ -32,6 +32,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'payroll_run_tenant_id_uq');
             $table->uuid('branch_id_nn')->nullable()->virtualAs('coalesce(branch_id, \'00000000-0000-0000-0000-000000000000\')');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'period', 'branch_id_nn', 'alive'], 'payroll_run_period_uq');

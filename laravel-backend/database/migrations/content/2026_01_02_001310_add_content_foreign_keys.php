@@ -21,19 +21,19 @@ return new class extends Migration
 
         try {
             Schema::table('content_item_version', function (Blueprint $table): void {
-                $table->foreign(['item_id'], 'content_item_version_item_id_fk')->references(['id'])->on('content_item');
+                $table->foreign(['tenant_id', 'item_id'], 'content_item_version_item_id_fk')->references(['tenant_id', 'id'])->on('content_item');
             });
             Schema::table('content_publication', function (Blueprint $table): void {
-                $table->foreign(['item_id'], 'content_publication_item_id_fk')->references(['id'])->on('content_item');
+                $table->foreign(['tenant_id', 'item_id'], 'content_publication_item_id_fk')->references(['tenant_id', 'id'])->on('content_item');
             });
             Schema::table('content_share', function (Blueprint $table): void {
-                $table->foreign(['item_id'], 'content_share_item_id_fk')->references(['id'])->on('content_item');
+                $table->foreign(['tenant_id', 'item_id'], 'content_share_item_id_fk')->references(['tenant_id', 'id'])->on('content_item');
             });
             Schema::table('content_submission', function (Blueprint $table): void {
-                $table->foreign(['homework_id'], 'content_submission_homework_id_fk')->references(['id'])->on('content_homework');
+                $table->foreign(['tenant_id', 'homework_id'], 'content_submission_homework_id_fk')->references(['tenant_id', 'id'])->on('content_homework');
             });
             Schema::table('content_content_view', function (Blueprint $table): void {
-                $table->foreign(['content_id'], 'content_content_view_content_id_fk')->references(['id'])->on('content_item');
+                $table->foreign(['tenant_id', 'content_id'], 'content_content_view_content_id_fk')->references(['tenant_id', 'id'])->on('content_item');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

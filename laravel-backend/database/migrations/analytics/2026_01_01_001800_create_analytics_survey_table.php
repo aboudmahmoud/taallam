@@ -25,6 +25,7 @@ return new class extends Migration
             $table->date('closes_on');
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
+            $table->unique(['tenant_id', 'id'], 'survey_tenant_id_uq');
         });
     }
 

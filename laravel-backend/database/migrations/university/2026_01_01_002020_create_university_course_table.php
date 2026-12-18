@@ -27,6 +27,7 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();
             $table->dateTime('updated_at', 6);
+            $table->unique(['tenant_id', 'id'], 'course_tenant_id_uq');
             $table->unique(['tenant_id', 'code'], 'course_tenant_id_code_key');
         });
     }

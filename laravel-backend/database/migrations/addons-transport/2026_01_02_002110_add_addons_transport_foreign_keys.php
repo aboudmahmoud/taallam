@@ -21,21 +21,21 @@ return new class extends Migration
 
         try {
             Schema::table('addon_transport_stop', function (Blueprint $table): void {
-                $table->foreign(['route_id'], 'addon_transport_stop_route_id_fk')->references(['id'])->on('addon_transport_route');
+                $table->foreign(['tenant_id', 'route_id'], 'addon_transport_stop_route_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_route');
             });
             Schema::table('addon_transport_rider', function (Blueprint $table): void {
-                $table->foreign(['route_id'], 'addon_transport_rider_route_id_fk')->references(['id'])->on('addon_transport_route');
-                $table->foreign(['stop_id'], 'addon_transport_rider_stop_id_fk')->references(['id'])->on('addon_transport_stop')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'route_id'], 'addon_transport_rider_route_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_route');
+                $table->foreign(['tenant_id', 'stop_id'], 'addon_transport_rider_stop_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_stop')->cascadeOnDelete();
             });
             Schema::table('addon_transport_trip', function (Blueprint $table): void {
-                $table->foreign(['route_id'], 'addon_transport_trip_route_id_fk')->references(['id'])->on('addon_transport_route');
+                $table->foreign(['tenant_id', 'route_id'], 'addon_transport_trip_route_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_route');
             });
             Schema::table('addon_transport_position', function (Blueprint $table): void {
-                $table->foreign(['trip_id'], 'addon_transport_position_trip_id_fk')->references(['id'])->on('addon_transport_trip')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'trip_id'], 'addon_transport_position_trip_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_trip')->cascadeOnDelete();
             });
             Schema::table('addon_transport_stop_visit', function (Blueprint $table): void {
-                $table->foreign(['trip_id'], 'addon_transport_stop_visit_trip_id_fk')->references(['id'])->on('addon_transport_trip')->cascadeOnDelete();
-                $table->foreign(['stop_id'], 'addon_transport_stop_visit_stop_id_fk')->references(['id'])->on('addon_transport_stop')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'trip_id'], 'addon_transport_stop_visit_trip_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_trip')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'stop_id'], 'addon_transport_stop_visit_stop_id_fk')->references(['tenant_id', 'id'])->on('addon_transport_stop')->cascadeOnDelete();
             });
         } finally {
             Schema::enableForeignKeyConstraints();

@@ -21,31 +21,31 @@ return new class extends Migration
 
         try {
             Schema::table('curriculum_elective_member', function (Blueprint $table): void {
-                $table->foreign(['elective_group_id'], 'curriculum_elective_member_elective_group_id_fk')->references(['id'])->on('curriculum_elective_group');
+                $table->foreign(['tenant_id', 'elective_group_id'], 'curriculum_elective_member_elective_group_id_fk')->references(['tenant_id', 'id'])->on('curriculum_elective_group');
             });
             Schema::table('curriculum_teaching_assignment', function (Blueprint $table): void {
-                $table->foreign(['elective_group_id'], 'curriculum_teaching_assignment_elective_group_id_fk')->references(['id'])->on('curriculum_elective_group');
+                $table->foreign(['tenant_id', 'elective_group_id'], 'curriculum_teaching_assignment_elective_group_id_fk')->references(['tenant_id', 'id'])->on('curriculum_elective_group');
             });
             Schema::table('curriculum_syllabus_unit', function (Blueprint $table): void {
-                $table->foreign(['syllabus_id'], 'curriculum_syllabus_unit_syllabus_id_fk')->references(['id'])->on('curriculum_syllabus');
+                $table->foreign(['tenant_id', 'syllabus_id'], 'curriculum_syllabus_unit_syllabus_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus');
             });
             Schema::table('curriculum_syllabus_lesson', function (Blueprint $table): void {
-                $table->foreign(['syllabus_id'], 'curriculum_syllabus_lesson_syllabus_id_fk')->references(['id'])->on('curriculum_syllabus');
-                $table->foreign(['unit_id'], 'curriculum_syllabus_lesson_unit_id_fk')->references(['id'])->on('curriculum_syllabus_unit');
+                $table->foreign(['tenant_id', 'syllabus_id'], 'curriculum_syllabus_lesson_syllabus_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus');
+                $table->foreign(['tenant_id', 'unit_id'], 'curriculum_syllabus_lesson_unit_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus_unit');
             });
             Schema::table('curriculum_learning_objective', function (Blueprint $table): void {
-                $table->foreign(['lesson_id'], 'curriculum_learning_objective_lesson_id_fk')->references(['id'])->on('curriculum_syllabus_lesson');
+                $table->foreign(['tenant_id', 'lesson_id'], 'curriculum_learning_objective_lesson_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus_lesson');
             });
             Schema::table('curriculum_teaching_plan', function (Blueprint $table): void {
-                $table->foreign(['syllabus_id'], 'curriculum_teaching_plan_syllabus_id_fk')->references(['id'])->on('curriculum_syllabus');
+                $table->foreign(['tenant_id', 'syllabus_id'], 'curriculum_teaching_plan_syllabus_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus');
             });
             Schema::table('curriculum_plan_item', function (Blueprint $table): void {
-                $table->foreign(['plan_id'], 'curriculum_plan_item_plan_id_fk')->references(['id'])->on('curriculum_teaching_plan');
-                $table->foreign(['lesson_id'], 'curriculum_plan_item_lesson_id_fk')->references(['id'])->on('curriculum_syllabus_lesson');
+                $table->foreign(['tenant_id', 'plan_id'], 'curriculum_plan_item_plan_id_fk')->references(['tenant_id', 'id'])->on('curriculum_teaching_plan');
+                $table->foreign(['tenant_id', 'lesson_id'], 'curriculum_plan_item_lesson_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus_lesson');
             });
             Schema::table('curriculum_lesson_delivery', function (Blueprint $table): void {
-                $table->foreign(['plan_id'], 'curriculum_lesson_delivery_plan_id_fk')->references(['id'])->on('curriculum_teaching_plan');
-                $table->foreign(['lesson_id'], 'curriculum_lesson_delivery_lesson_id_fk')->references(['id'])->on('curriculum_syllabus_lesson');
+                $table->foreign(['tenant_id', 'plan_id'], 'curriculum_lesson_delivery_plan_id_fk')->references(['tenant_id', 'id'])->on('curriculum_teaching_plan');
+                $table->foreign(['tenant_id', 'lesson_id'], 'curriculum_lesson_delivery_lesson_id_fk')->references(['tenant_id', 'id'])->on('curriculum_syllabus_lesson');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

@@ -21,54 +21,54 @@ return new class extends Migration
 
         try {
             Schema::table('finance_fee_structure_line', function (Blueprint $table): void {
-                $table->foreign(['structure_id'], 'finance_fee_structure_line_structure_id_fk')->references(['id'])->on('finance_fee_structure');
-                $table->foreign(['fee_item_id'], 'finance_fee_structure_line_fee_item_id_fk')->references(['id'])->on('finance_fee_item');
+                $table->foreign(['tenant_id', 'structure_id'], 'finance_fee_structure_line_structure_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_structure');
+                $table->foreign(['tenant_id', 'fee_item_id'], 'finance_fee_structure_line_fee_item_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_item');
             });
             Schema::table('finance_installment_plan', function (Blueprint $table): void {
-                $table->foreign(['structure_id'], 'finance_installment_plan_structure_id_fk')->references(['id'])->on('finance_fee_structure');
+                $table->foreign(['tenant_id', 'structure_id'], 'finance_installment_plan_structure_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_structure');
             });
             Schema::table('finance_installment', function (Blueprint $table): void {
-                $table->foreign(['plan_id'], 'finance_installment_plan_id_fk')->references(['id'])->on('finance_installment_plan');
+                $table->foreign(['tenant_id', 'plan_id'], 'finance_installment_plan_id_fk')->references(['tenant_id', 'id'])->on('finance_installment_plan');
             });
             Schema::table('finance_fee_assignment', function (Blueprint $table): void {
-                $table->foreign(['structure_id'], 'finance_fee_assignment_structure_id_fk')->references(['id'])->on('finance_fee_structure');
-                $table->foreign(['plan_id'], 'finance_fee_assignment_plan_id_fk')->references(['id'])->on('finance_installment_plan');
+                $table->foreign(['tenant_id', 'structure_id'], 'finance_fee_assignment_structure_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_structure');
+                $table->foreign(['tenant_id', 'plan_id'], 'finance_fee_assignment_plan_id_fk')->references(['tenant_id', 'id'])->on('finance_installment_plan');
             });
             Schema::table('finance_discount_grant', function (Blueprint $table): void {
-                $table->foreign(['rule_id'], 'finance_discount_grant_rule_id_fk')->references(['id'])->on('finance_discount_rule');
+                $table->foreign(['tenant_id', 'rule_id'], 'finance_discount_grant_rule_id_fk')->references(['tenant_id', 'id'])->on('finance_discount_rule');
             });
             Schema::table('finance_invoice', function (Blueprint $table): void {
-                $table->foreign(['assignment_id'], 'finance_invoice_assignment_id_fk')->references(['id'])->on('finance_fee_assignment');
-                $table->foreign(['installment_id'], 'finance_invoice_installment_id_fk')->references(['id'])->on('finance_installment');
+                $table->foreign(['tenant_id', 'assignment_id'], 'finance_invoice_assignment_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_assignment');
+                $table->foreign(['tenant_id', 'installment_id'], 'finance_invoice_installment_id_fk')->references(['tenant_id', 'id'])->on('finance_installment');
             });
             Schema::table('finance_invoice_line', function (Blueprint $table): void {
-                $table->foreign(['invoice_id'], 'finance_invoice_line_invoice_id_fk')->references(['id'])->on('finance_invoice');
-                $table->foreign(['fee_item_id'], 'finance_invoice_line_fee_item_id_fk')->references(['id'])->on('finance_fee_item');
+                $table->foreign(['tenant_id', 'invoice_id'], 'finance_invoice_line_invoice_id_fk')->references(['tenant_id', 'id'])->on('finance_invoice');
+                $table->foreign(['tenant_id', 'fee_item_id'], 'finance_invoice_line_fee_item_id_fk')->references(['tenant_id', 'id'])->on('finance_fee_item');
             });
             Schema::table('finance_payment', function (Blueprint $table): void {
-                $table->foreign(['shift_id'], 'finance_payment_shift_id_fk')->references(['id'])->on('finance_cashier_shift');
+                $table->foreign(['tenant_id', 'shift_id'], 'finance_payment_shift_id_fk')->references(['tenant_id', 'id'])->on('finance_cashier_shift');
             });
             Schema::table('finance_payment_allocation', function (Blueprint $table): void {
-                $table->foreign(['payment_id'], 'finance_payment_allocation_payment_id_fk')->references(['id'])->on('finance_payment');
-                $table->foreign(['invoice_id'], 'finance_payment_allocation_invoice_id_fk')->references(['id'])->on('finance_invoice');
+                $table->foreign(['tenant_id', 'payment_id'], 'finance_payment_allocation_payment_id_fk')->references(['tenant_id', 'id'])->on('finance_payment');
+                $table->foreign(['tenant_id', 'invoice_id'], 'finance_payment_allocation_invoice_id_fk')->references(['tenant_id', 'id'])->on('finance_invoice');
             });
             Schema::table('finance_receipt', function (Blueprint $table): void {
-                $table->foreign(['payment_id'], 'finance_receipt_payment_id_fk')->references(['id'])->on('finance_payment');
+                $table->foreign(['tenant_id', 'payment_id'], 'finance_receipt_payment_id_fk')->references(['tenant_id', 'id'])->on('finance_payment');
             });
             Schema::table('finance_receipt_block', function (Blueprint $table): void {
-                $table->foreign(['shift_id'], 'finance_receipt_block_shift_id_fk')->references(['id'])->on('finance_cashier_shift');
+                $table->foreign(['tenant_id', 'shift_id'], 'finance_receipt_block_shift_id_fk')->references(['tenant_id', 'id'])->on('finance_cashier_shift');
             });
             Schema::table('finance_payment_reversal', function (Blueprint $table): void {
-                $table->foreign(['payment_id'], 'finance_payment_reversal_payment_id_fk')->references(['id'])->on('finance_payment');
+                $table->foreign(['tenant_id', 'payment_id'], 'finance_payment_reversal_payment_id_fk')->references(['tenant_id', 'id'])->on('finance_payment');
             });
             Schema::table('finance_expense', function (Blueprint $table): void {
-                $table->foreign(['category_id'], 'finance_expense_category_id_fk')->references(['id'])->on('finance_expense_category');
+                $table->foreign(['tenant_id', 'category_id'], 'finance_expense_category_id_fk')->references(['tenant_id', 'id'])->on('finance_expense_category');
             });
             Schema::table('finance_payroll_line', function (Blueprint $table): void {
-                $table->foreign(['run_id'], 'finance_payroll_line_run_id_fk')->references(['id'])->on('finance_payroll_run');
+                $table->foreign(['tenant_id', 'run_id'], 'finance_payroll_line_run_id_fk')->references(['tenant_id', 'id'])->on('finance_payroll_run');
             });
             Schema::table('finance_counter_sale', function (Blueprint $table): void {
-                $table->foreign(['shift_id'], 'finance_counter_sale_shift_id_fk')->references(['id'])->on('finance_cashier_shift');
+                $table->foreign(['tenant_id', 'shift_id'], 'finance_counter_sale_shift_id_fk')->references(['tenant_id', 'id'])->on('finance_cashier_shift');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

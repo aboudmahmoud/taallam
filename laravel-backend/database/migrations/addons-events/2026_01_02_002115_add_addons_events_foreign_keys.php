@@ -21,7 +21,7 @@ return new class extends Migration
 
         try {
             Schema::table('addon_events_consent', function (Blueprint $table): void {
-                $table->foreign(['event_id'], 'addon_events_consent_event_id_fk')->references(['id'])->on('addon_events_event');
+                $table->foreign(['tenant_id', 'event_id'], 'addon_events_consent_event_id_fk')->references(['tenant_id', 'id'])->on('addon_events_event');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

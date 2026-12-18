@@ -32,6 +32,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'staff_tenant_id_uq');
             $table->boolean('staff_phone_uq_on')->nullable()->virtualAs('if(phone_e164 is not null and deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'phone_e164', 'staff_phone_uq_on'], 'staff_phone_uq');
             $table->unique(['tenant_id', 'staff_code'], 'staff_code_uq');

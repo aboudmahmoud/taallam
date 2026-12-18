@@ -26,6 +26,7 @@ return new class extends Migration
             $table->uuid('source_run_id')->nullable();
             $table->uuid('created_by')->nullable();
             $table->dateTime('created_at', 6);
+            $table->unique(['tenant_id', 'id'], 'import_run_tenant_id_uq');
         });
     }
 

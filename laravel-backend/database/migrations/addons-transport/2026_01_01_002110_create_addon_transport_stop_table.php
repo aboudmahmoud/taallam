@@ -23,6 +23,7 @@ return new class extends Migration
             $table->double('lat');
             $table->double('lng');
             $table->integer('ordinal');
+            $table->unique(['tenant_id', 'id'], 'stop_tenant_id_uq');
             $table->index(['route_id', 'ordinal'], 'stop_route_idx');
         });
     }

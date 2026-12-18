@@ -21,17 +21,17 @@ return new class extends Migration
 
         try {
             Schema::table('scheduling_period_slot', function (Blueprint $table): void {
-                $table->foreign(['template_id'], 'scheduling_period_slot_template_id_fk')->references(['id'])->on('scheduling_period_template');
+                $table->foreign(['tenant_id', 'template_id'], 'scheduling_period_slot_template_id_fk')->references(['tenant_id', 'id'])->on('scheduling_period_template');
             });
             Schema::table('scheduling_timetable', function (Blueprint $table): void {
-                $table->foreign(['period_template_id'], 'scheduling_timetable_period_template_id_fk')->references(['id'])->on('scheduling_period_template');
+                $table->foreign(['tenant_id', 'period_template_id'], 'scheduling_timetable_period_template_id_fk')->references(['tenant_id', 'id'])->on('scheduling_period_template');
             });
             Schema::table('scheduling_timetable_entry', function (Blueprint $table): void {
-                $table->foreign(['timetable_id'], 'scheduling_timetable_entry_timetable_id_fk')->references(['id'])->on('scheduling_timetable');
-                $table->foreign(['period_slot_id'], 'scheduling_timetable_entry_period_slot_id_fk')->references(['id'])->on('scheduling_period_slot');
+                $table->foreign(['tenant_id', 'timetable_id'], 'scheduling_timetable_entry_timetable_id_fk')->references(['tenant_id', 'id'])->on('scheduling_timetable');
+                $table->foreign(['tenant_id', 'period_slot_id'], 'scheduling_timetable_entry_period_slot_id_fk')->references(['tenant_id', 'id'])->on('scheduling_period_slot');
             });
             Schema::table('scheduling_substitution', function (Blueprint $table): void {
-                $table->foreign(['entry_id'], 'scheduling_substitution_entry_id_fk')->references(['id'])->on('scheduling_timetable_entry');
+                $table->foreign(['tenant_id', 'entry_id'], 'scheduling_substitution_entry_id_fk')->references(['tenant_id', 'id'])->on('scheduling_timetable_entry');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

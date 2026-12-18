@@ -21,37 +21,37 @@ return new class extends Migration
 
         try {
             Schema::table('assessment_question_version', function (Blueprint $table): void {
-                $table->foreign(['question_id'], 'assessment_question_version_question_id_fk')->references(['id'])->on('assessment_question');
+                $table->foreign(['tenant_id', 'question_id'], 'assessment_question_version_question_id_fk')->references(['tenant_id', 'id'])->on('assessment_question');
             });
             Schema::table('assessment_exam_section', function (Blueprint $table): void {
-                $table->foreign(['exam_id'], 'assessment_exam_section_exam_id_fk')->references(['id'])->on('assessment_exam');
+                $table->foreign(['tenant_id', 'exam_id'], 'assessment_exam_section_exam_id_fk')->references(['tenant_id', 'id'])->on('assessment_exam');
             });
             Schema::table('assessment_exam_question', function (Blueprint $table): void {
-                $table->foreign(['exam_id'], 'assessment_exam_question_exam_id_fk')->references(['id'])->on('assessment_exam');
-                $table->foreign(['section_id'], 'assessment_exam_question_section_id_fk')->references(['id'])->on('assessment_exam_section');
-                $table->foreign(['question_version_id'], 'assessment_exam_question_question_version_id_fk')->references(['id'])->on('assessment_question_version');
+                $table->foreign(['tenant_id', 'exam_id'], 'assessment_exam_question_exam_id_fk')->references(['tenant_id', 'id'])->on('assessment_exam');
+                $table->foreign(['tenant_id', 'section_id'], 'assessment_exam_question_section_id_fk')->references(['tenant_id', 'id'])->on('assessment_exam_section');
+                $table->foreign(['tenant_id', 'question_version_id'], 'assessment_exam_question_question_version_id_fk')->references(['tenant_id', 'id'])->on('assessment_question_version');
             });
             Schema::table('assessment_exam_variant', function (Blueprint $table): void {
-                $table->foreign(['exam_id'], 'assessment_exam_variant_exam_id_fk')->references(['id'])->on('assessment_exam');
+                $table->foreign(['tenant_id', 'exam_id'], 'assessment_exam_variant_exam_id_fk')->references(['tenant_id', 'id'])->on('assessment_exam');
             });
             Schema::table('assessment_sitting', function (Blueprint $table): void {
-                $table->foreign(['exam_id'], 'assessment_sitting_exam_id_fk')->references(['id'])->on('assessment_exam');
+                $table->foreign(['tenant_id', 'exam_id'], 'assessment_sitting_exam_id_fk')->references(['tenant_id', 'id'])->on('assessment_exam');
             });
             Schema::table('assessment_sitting_accommodation', function (Blueprint $table): void {
-                $table->foreign(['sitting_id'], 'assessment_sitting_accommodation_sitting_id_fk')->references(['id'])->on('assessment_sitting');
+                $table->foreign(['tenant_id', 'sitting_id'], 'assessment_sitting_accommodation_sitting_id_fk')->references(['tenant_id', 'id'])->on('assessment_sitting');
             });
             Schema::table('assessment_attempt', function (Blueprint $table): void {
-                $table->foreign(['sitting_id'], 'assessment_attempt_sitting_id_fk')->references(['id'])->on('assessment_sitting');
+                $table->foreign(['tenant_id', 'sitting_id'], 'assessment_attempt_sitting_id_fk')->references(['tenant_id', 'id'])->on('assessment_sitting');
             });
             Schema::table('assessment_attempt_answer', function (Blueprint $table): void {
-                $table->foreign(['attempt_id'], 'assessment_attempt_answer_attempt_id_fk')->references(['id'])->on('assessment_attempt');
+                $table->foreign(['tenant_id', 'attempt_id'], 'assessment_attempt_answer_attempt_id_fk')->references(['tenant_id', 'id'])->on('assessment_attempt');
             });
             Schema::table('assessment_attempt_event', function (Blueprint $table): void {
-                $table->foreign(['attempt_id'], 'assessment_attempt_event_attempt_id_fk')->references(['id'])->on('assessment_attempt');
+                $table->foreign(['tenant_id', 'attempt_id'], 'assessment_attempt_event_attempt_id_fk')->references(['tenant_id', 'id'])->on('assessment_attempt');
             });
             Schema::table('assessment_question_pool_item', function (Blueprint $table): void {
-                $table->foreign(['pool_id'], 'assessment_question_pool_item_pool_id_fk')->references(['id'])->on('assessment_question_pool');
-                $table->foreign(['question_id'], 'assessment_question_pool_item_question_id_fk')->references(['id'])->on('assessment_question');
+                $table->foreign(['tenant_id', 'pool_id'], 'assessment_question_pool_item_pool_id_fk')->references(['tenant_id', 'id'])->on('assessment_question_pool');
+                $table->foreign(['tenant_id', 'question_id'], 'assessment_question_pool_item_question_id_fk')->references(['tenant_id', 'id'])->on('assessment_question');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

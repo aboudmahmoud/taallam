@@ -20,6 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->json('name');
             $table->integer('ordinal');
+            $table->unique(['tenant_id', 'id'], 'skill_area_tenant_id_uq');
         });
     }
 

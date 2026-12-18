@@ -21,7 +21,7 @@ return new class extends Migration
 
         try {
             Schema::table('analytics_survey_response', function (Blueprint $table): void {
-                $table->foreign(['survey_id'], 'analytics_survey_response_survey_id_fk')->references(['id'])->on('analytics_survey');
+                $table->foreign(['tenant_id', 'survey_id'], 'analytics_survey_response_survey_id_fk')->references(['tenant_id', 'id'])->on('analytics_survey');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

@@ -44,6 +44,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'payment_tenant_id_uq');
             $table->unique(['tenant_id', 'idempotency_key'], 'payment_idempotency_uq');
             $table->unique(['gateway', 'gateway_txn_id'], 'payment_gateway_txn_uq');
             $table->index(['tenant_id', 'student_id', 'posted_at'], 'payment_student_idx');

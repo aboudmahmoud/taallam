@@ -21,13 +21,13 @@ return new class extends Migration
 
         try {
             Schema::table('nursery_report_entry', function (Blueprint $table): void {
-                $table->foreign(['report_id'], 'nursery_report_entry_report_id_fk')->references(['id'])->on('nursery_daily_report')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'report_id'], 'nursery_report_entry_report_id_fk')->references(['tenant_id', 'id'])->on('nursery_daily_report')->cascadeOnDelete();
             });
             Schema::table('nursery_milestone', function (Blueprint $table): void {
-                $table->foreign(['skill_area_id'], 'nursery_milestone_skill_area_id_fk')->references(['id'])->on('nursery_skill_area');
+                $table->foreign(['tenant_id', 'skill_area_id'], 'nursery_milestone_skill_area_id_fk')->references(['tenant_id', 'id'])->on('nursery_skill_area');
             });
             Schema::table('nursery_milestone_rating', function (Blueprint $table): void {
-                $table->foreign(['milestone_id'], 'nursery_milestone_rating_milestone_id_fk')->references(['id'])->on('nursery_milestone');
+                $table->foreign(['tenant_id', 'milestone_id'], 'nursery_milestone_rating_milestone_id_fk')->references(['tenant_id', 'id'])->on('nursery_milestone');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

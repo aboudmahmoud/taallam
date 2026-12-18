@@ -31,6 +31,7 @@ return new class extends Migration
             $table->dateTime('at', 6);
             $table->uuid('by_user');
             $table->dateTime('voided_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'sale_tenant_id_uq');
             $table->unique(['tenant_id', 'idempotency_key'], 'sale_tenant_id_idempotency_key_key');
             $table->index(['tenant_id', 'at'], 'sale_at_idx');
         });

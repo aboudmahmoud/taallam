@@ -21,10 +21,10 @@ return new class extends Migration
 
         try {
             Schema::table('addon_forms_participation', function (Blueprint $table): void {
-                $table->foreign(['form_id'], 'addon_forms_participation_form_id_fk')->references(['id'])->on('addon_forms_form');
+                $table->foreign(['tenant_id', 'form_id'], 'addon_forms_participation_form_id_fk')->references(['tenant_id', 'id'])->on('addon_forms_form');
             });
             Schema::table('addon_forms_response', function (Blueprint $table): void {
-                $table->foreign(['form_id'], 'addon_forms_response_form_id_fk')->references(['id'])->on('addon_forms_form');
+                $table->foreign(['tenant_id', 'form_id'], 'addon_forms_response_form_id_fk')->references(['tenant_id', 'id'])->on('addon_forms_form');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

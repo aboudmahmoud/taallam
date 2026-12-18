@@ -21,6 +21,7 @@ return new class extends Migration
             $table->uuid('item_id');
             $table->string('barcode', 64)->collation('utf8mb4_bin');
             $table->string('status', 64)->default('AVAILABLE');
+            $table->unique(['tenant_id', 'id'], 'copy_tenant_id_uq');
             $table->unique(['tenant_id', 'barcode'], 'copy_tenant_id_barcode_key');
             $table->index(['item_id'], 'copy_item_idx');
         });

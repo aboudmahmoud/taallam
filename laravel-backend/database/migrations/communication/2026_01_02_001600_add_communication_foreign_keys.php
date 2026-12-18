@@ -24,12 +24,12 @@ return new class extends Migration
                 $table->foreign(['tenant_id'], 'communication_conversation_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
             });
             Schema::table('communication_participant', function (Blueprint $table): void {
-                $table->foreign(['conversation_id'], 'communication_participant_conversation_id_fk')->references(['id'])->on('communication_conversation');
+                $table->foreign(['tenant_id', 'conversation_id'], 'communication_participant_conversation_id_fk')->references(['tenant_id', 'id'])->on('communication_conversation');
                 $table->foreign(['tenant_id'], 'communication_participant_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
             });
             Schema::table('communication_message', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'communication_message_tenant_id_fk')->references(['id'])->on('tenancy_tenant');
-                $table->foreign(['conversation_id'], 'communication_message_conversation_id_fk')->references(['id'])->on('communication_conversation');
+                $table->foreign(['tenant_id', 'conversation_id'], 'communication_message_conversation_id_fk')->references(['tenant_id', 'id'])->on('communication_conversation');
             });
             Schema::table('communication_block', function (Blueprint $table): void {
                 $table->foreign(['tenant_id'], 'communication_block_tenant_id_fk')->references(['id'])->on('tenancy_tenant');

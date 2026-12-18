@@ -137,7 +137,7 @@ def is_simple(index):
     """Indexes this file makes as they are; partial and expression ones come with P02-T03/T07."""
     return index.where is None and index.using is None and plain_columns(index)
 
-def table_body(table, indexes):
+def table_body(table, indexes, tenant_parent=False):
     table.indexed = indexed_columns(table, indexes)
     lines = []
     for col in table.columns:
@@ -154,6 +154,9 @@ def table_body(table, indexes):
                 break
         else:
             lines.append(f"$table->primary({php_list(table.primary_key)});")
+    if tenant_parent:
+        # target of tenant-consistent foreign keys (04 §4.1)
+        lines.append(f"$table->unique(['tenant_id', 'id'], {php(ident(table.name + '_tenant_id_uq'))});")
     for col in table.columns:
         if col.unique:
             lines.append(f"$table->unique([{php(col.name)}], {php(ident(table.name + '_' + col.name + '_key'))});")
@@ -236,11 +239,27 @@ def foreign_keys(table):
     fks.extend(table.foreign_keys)
     return fks
 
+def has_tenant(table):
+    return any(c.name == 'tenant_id' and c.not_null for c in table.columns)
+
+def tenant_consistent(table, fk, tables):
+    """A reference between two rows of the same tenant: made (tenant_id, x) → (tenant_id, id) (04 §4.1)."""
+    cols, ref, refcols, on_delete = fk
+    return (ref != 'tenancy.tenant' and refcols == ['id'] and len(cols) == 1 and on_delete != 'set null'
+            and has_tenant(table) and has_tenant(tables[ref]))
+
+def composite_parents(tables):
+    """Tables that need UNIQUE (tenant_id, id) because a tenant-consistent foreign key points at them."""
+    return {ref for t in tables.values() for fk in foreign_keys(t) if tenant_consistent(t, fk, tables) for ref in [fk[1]]}
+
 def fk_lines(table, tables):
     lines = []
-    for cols, ref, refcols, on_delete in foreign_keys(table):
+    for fk in foreign_keys(table):
+        cols, ref, refcols, on_delete = fk
         parent = tables[ref]
-        name = ident(f"{table.mysql}_{'_'.join(cols)}_fk")
+        if tenant_consistent(table, fk, tables):
+            cols, refcols = ['tenant_id', *cols], ['tenant_id', *refcols]
+        name = ident(f"{table.mysql}_{fk[0][0] if len(fk[0]) == 1 else '_'.join(fk[0])}_fk")
         line = f"$table->foreign({php_list(cols)}, {php(name)})->references({php_list(refcols)})->on({php(parent.mysql)})"
         if on_delete == 'cascade':
             line += '->cascadeOnDelete()'
@@ -265,8 +284,8 @@ use Illuminate\\Support\\Facades\\Schema;
 def indent(lines, n):
     return '\n'.join(' ' * n + l for l in lines)
 
-def create_file(table, indexes):
-    body = table_body(table, indexes)
+def create_file(table, indexes, tenant_parent=False):
+    body = table_body(table, indexes, tenant_parent)
     uses_expr = any('new Expression' in l for l in body)
     head = HEADER if uses_expr else HEADER.replace('use Illuminate\\Database\\Query\\Expression;\n', '')
     return head + f"""/**
@@ -344,6 +363,7 @@ def main(backend, out_root):
             if f.endswith('.php') and MARKER in open(p, encoding='utf-8').read():
                 os.remove(p)
 
+    parents = composite_parents(tables)
     modules = {}
     for t in tables.values():
         modules.setdefault(module_key(t.schema), []).append(t)
@@ -352,7 +372,7 @@ def main(backend, out_root):
         folder = os.path.join(out_root, module_key(t.schema))
         os.makedirs(folder, exist_ok=True)
         path = os.path.join(folder, f"2026_01_01_{int(t.version):06d}_create_{t.mysql}_table.php")
-        open(path, 'w', encoding='utf-8').write(create_file(t, by_table.get(t.qualified, [])))
+        open(path, 'w', encoding='utf-8').write(create_file(t, by_table.get(t.qualified, []), t.qualified in parents))
 
     for module, ts in modules.items():
         content = fk_file(module, [t for t in ts if t.qualified not in HAND_MADE], tables)
@@ -401,7 +421,8 @@ def snapshot(backend, path):
             'columns': {c.name: column_snapshot(t, c) for c in t.columns if c.type != 'tsvector'},
             'handMade': t.qualified in HAND_MADE,
             'primaryKey': t.primary_key,
-            'foreignKeys': [{'columns': cols, 'references': tables[ref].mysql, 'onDelete': od} for cols, ref, _, od in foreign_keys(t)],
+            'foreignKeys': [{'columns': fk[0], 'references': tables[fk[1]].mysql, 'onDelete': fk[3],
+                             'tenantConsistent': tenant_consistent(t, fk, tables)} for fk in foreign_keys(t)],
             'indexes': [{'name': i.name, 'unique': i.unique, 'columns': i.exprs, 'where': i.where} for i in indexes if i.table == t.qualified],
             'sample': samples.sample_row(t),
             'emulated': [emulation_case(t, i) for i in indexes if i.table == t.qualified and needs_emulation_test(i)],

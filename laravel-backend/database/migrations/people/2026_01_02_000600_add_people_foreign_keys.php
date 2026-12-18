@@ -21,33 +21,33 @@ return new class extends Migration
 
         try {
             Schema::table('people_student_guardian', function (Blueprint $table): void {
-                $table->foreign(['student_id'], 'people_student_guardian_student_id_fk')->references(['id'])->on('people_student');
-                $table->foreign(['guardian_id'], 'people_student_guardian_guardian_id_fk')->references(['id'])->on('people_guardian');
+                $table->foreign(['tenant_id', 'student_id'], 'people_student_guardian_student_id_fk')->references(['tenant_id', 'id'])->on('people_student');
+                $table->foreign(['tenant_id', 'guardian_id'], 'people_student_guardian_guardian_id_fk')->references(['tenant_id', 'id'])->on('people_guardian');
             });
             Schema::table('people_enrollment', function (Blueprint $table): void {
-                $table->foreign(['student_id'], 'people_enrollment_student_id_fk')->references(['id'])->on('people_student');
+                $table->foreign(['tenant_id', 'student_id'], 'people_enrollment_student_id_fk')->references(['tenant_id', 'id'])->on('people_student');
             });
             Schema::table('people_medical_profile', function (Blueprint $table): void {
-                $table->foreign(['student_id'], 'people_medical_profile_student_id_fk')->references(['id'])->on('people_student');
+                $table->foreign(['tenant_id', 'student_id'], 'people_medical_profile_student_id_fk')->references(['tenant_id', 'id'])->on('people_student');
             });
             Schema::table('people_staff_contract', function (Blueprint $table): void {
-                $table->foreign(['staff_id'], 'people_staff_contract_staff_id_fk')->references(['id'])->on('people_staff');
+                $table->foreign(['tenant_id', 'staff_id'], 'people_staff_contract_staff_id_fk')->references(['tenant_id', 'id'])->on('people_staff');
             });
             Schema::table('people_staff_qualification', function (Blueprint $table): void {
-                $table->foreign(['staff_id'], 'people_staff_qualification_staff_id_fk')->references(['id'])->on('people_staff');
+                $table->foreign(['tenant_id', 'staff_id'], 'people_staff_qualification_staff_id_fk')->references(['tenant_id', 'id'])->on('people_staff');
             });
             Schema::table('people_staff_teachable', function (Blueprint $table): void {
-                $table->foreign(['staff_id'], 'people_staff_teachable_staff_id_fk')->references(['id'])->on('people_staff');
+                $table->foreign(['tenant_id', 'staff_id'], 'people_staff_teachable_staff_id_fk')->references(['tenant_id', 'id'])->on('people_staff');
             });
             Schema::table('people_application', function (Blueprint $table): void {
-                $table->foreign(['stage_id'], 'people_application_stage_id_fk')->references(['id'])->on('people_admission_stage');
-                $table->foreign(['student_id'], 'people_application_student_id_fk')->references(['id'])->on('people_student');
+                $table->foreign(['tenant_id', 'stage_id'], 'people_application_stage_id_fk')->references(['tenant_id', 'id'])->on('people_admission_stage');
+                $table->foreign(['tenant_id', 'student_id'], 'people_application_student_id_fk')->references(['tenant_id', 'id'])->on('people_student');
             });
             Schema::table('people_application_event', function (Blueprint $table): void {
-                $table->foreign(['application_id'], 'people_application_event_application_id_fk')->references(['id'])->on('people_application');
+                $table->foreign(['tenant_id', 'application_id'], 'people_application_event_application_id_fk')->references(['tenant_id', 'id'])->on('people_application');
             });
             Schema::table('people_interview', function (Blueprint $table): void {
-                $table->foreign(['application_id'], 'people_interview_application_id_fk')->references(['id'])->on('people_application');
+                $table->foreign(['tenant_id', 'application_id'], 'people_interview_application_id_fk')->references(['tenant_id', 'id'])->on('people_application');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

@@ -26,6 +26,7 @@ return new class extends Migration
             $table->dateTime('sent_at', 6)->nullable();
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
+            $table->unique(['tenant_id', 'id'], 'daily_report_tenant_id_uq');
             $table->unique(['tenant_id', 'student_id', 'day'], 'daily_report_tenant_id_student_id_day_key');
             $table->index(['tenant_id', 'day', 'status'], 'daily_report_day_idx');
         });

@@ -21,10 +21,10 @@ return new class extends Migration
 
         try {
             Schema::table('addon_library_copy', function (Blueprint $table): void {
-                $table->foreign(['item_id'], 'addon_library_copy_item_id_fk')->references(['id'])->on('addon_library_item');
+                $table->foreign(['tenant_id', 'item_id'], 'addon_library_copy_item_id_fk')->references(['tenant_id', 'id'])->on('addon_library_item');
             });
             Schema::table('addon_library_loan', function (Blueprint $table): void {
-                $table->foreign(['copy_id'], 'addon_library_loan_copy_id_fk')->references(['id'])->on('addon_library_copy');
+                $table->foreign(['tenant_id', 'copy_id'], 'addon_library_loan_copy_id_fk')->references(['tenant_id', 'id'])->on('addon_library_copy');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

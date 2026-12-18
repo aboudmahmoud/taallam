@@ -33,6 +33,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'settlement_tenant_id_uq');
             $table->unique(['tenant_id', 'teacher_id', 'period'], 'settlement_tenant_id_teacher_id_period_key');
         });
     }

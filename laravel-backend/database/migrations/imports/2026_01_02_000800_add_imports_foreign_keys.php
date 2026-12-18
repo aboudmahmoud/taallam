@@ -21,7 +21,7 @@ return new class extends Migration
 
         try {
             Schema::table('imports_import_run', function (Blueprint $table): void {
-                $table->foreign(['source_run_id'], 'imports_import_run_source_run_id_fk')->references(['id'])->on('imports_import_run');
+                $table->foreign(['tenant_id', 'source_run_id'], 'imports_import_run_source_run_id_fk')->references(['tenant_id', 'id'])->on('imports_import_run');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

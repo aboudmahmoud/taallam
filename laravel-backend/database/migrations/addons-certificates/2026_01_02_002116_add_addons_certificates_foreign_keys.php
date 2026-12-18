@@ -21,7 +21,7 @@ return new class extends Migration
 
         try {
             Schema::table('addon_certificates_certificate', function (Blueprint $table): void {
-                $table->foreign(['template_id'], 'addon_certificates_certificate_template_id_fk')->references(['id'])->on('addon_certificates_template');
+                $table->foreign(['tenant_id', 'template_id'], 'addon_certificates_certificate_template_id_fk')->references(['tenant_id', 'id'])->on('addon_certificates_template');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

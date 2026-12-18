@@ -21,19 +21,19 @@ return new class extends Migration
 
         try {
             Schema::table('grading_mark', function (Blueprint $table): void {
-                $table->foreign(['assessment_id'], 'grading_mark_assessment_id_fk')->references(['id'])->on('grading_assessment');
+                $table->foreign(['tenant_id', 'assessment_id'], 'grading_mark_assessment_id_fk')->references(['tenant_id', 'id'])->on('grading_assessment');
             });
             Schema::table('grading_mark_amendment', function (Blueprint $table): void {
-                $table->foreign(['mark_id'], 'grading_mark_amendment_mark_id_fk')->references(['id'])->on('grading_mark');
+                $table->foreign(['tenant_id', 'mark_id'], 'grading_mark_amendment_mark_id_fk')->references(['tenant_id', 'id'])->on('grading_mark');
             });
             Schema::table('grading_batch_event', function (Blueprint $table): void {
-                $table->foreign(['assessment_id'], 'grading_batch_event_assessment_id_fk')->references(['id'])->on('grading_assessment');
+                $table->foreign(['tenant_id', 'assessment_id'], 'grading_batch_event_assessment_id_fk')->references(['tenant_id', 'id'])->on('grading_assessment');
             });
             Schema::table('grading_scheme_version', function (Blueprint $table): void {
-                $table->foreign(['scheme_id'], 'grading_scheme_version_scheme_id_fk')->references(['id'])->on('grading_scheme');
+                $table->foreign(['tenant_id', 'scheme_id'], 'grading_scheme_version_scheme_id_fk')->references(['tenant_id', 'id'])->on('grading_scheme');
             });
             Schema::table('grading_appeal', function (Blueprint $table): void {
-                $table->foreign(['mark_id'], 'grading_appeal_mark_id_fk')->references(['id'])->on('grading_mark');
+                $table->foreign(['tenant_id', 'mark_id'], 'grading_appeal_mark_id_fk')->references(['tenant_id', 'id'])->on('grading_mark');
             });
         } finally {
             Schema::enableForeignKeyConstraints();

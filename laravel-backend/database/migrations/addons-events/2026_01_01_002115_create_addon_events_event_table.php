@@ -35,6 +35,7 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('cancelled_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'event_tenant_id_uq');
             $table->index(['tenant_id', 'starts_at'], 'event_starts_idx');
         });
     }

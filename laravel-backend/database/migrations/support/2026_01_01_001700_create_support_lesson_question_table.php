@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('status', 64)->default('OPEN');
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
+            $table->unique(['tenant_id', 'id'], 'lesson_question_tenant_id_uq');
             $table->index(['tenant_id', 'lesson_id', 'class_section_id', 'created_at'], 'lesson_question_idx');
         });
     }

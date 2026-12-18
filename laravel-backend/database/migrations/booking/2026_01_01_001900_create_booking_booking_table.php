@@ -43,6 +43,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'booking_tenant_id_uq');
             $table->boolean('booking_live_uq_on')->nullable()->virtualAs('if(status in (\'HELD\', \'CONFIRMED\', \'WAITLISTED\', \'ATTENDED\', \'NO_SHOW\'), 1, null)');
             $table->index(['tenant_id', 'status', 'hold_expires_at'], 'booking_hold_idx');
             $table->unique(['tenant_id', 'idempotency_key', 'session_id'], 'booking_key_uq');

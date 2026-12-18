@@ -21,17 +21,17 @@ return new class extends Migration
 
         try {
             Schema::table('booking_session', function (Blueprint $table): void {
-                $table->foreign(['offering_id'], 'booking_session_offering_id_fk')->references(['id'])->on('booking_offering');
+                $table->foreign(['tenant_id', 'offering_id'], 'booking_session_offering_id_fk')->references(['tenant_id', 'id'])->on('booking_offering');
             });
             Schema::table('booking_booking', function (Blueprint $table): void {
-                $table->foreign(['session_id'], 'booking_booking_session_id_fk')->references(['id'])->on('booking_session');
-                $table->foreign(['offering_id'], 'booking_booking_offering_id_fk')->references(['id'])->on('booking_offering');
+                $table->foreign(['tenant_id', 'session_id'], 'booking_booking_session_id_fk')->references(['tenant_id', 'id'])->on('booking_session');
+                $table->foreign(['tenant_id', 'offering_id'], 'booking_booking_offering_id_fk')->references(['tenant_id', 'id'])->on('booking_offering');
             });
             Schema::table('booking_check_in', function (Blueprint $table): void {
-                $table->foreign(['booking_id'], 'booking_check_in_booking_id_fk')->references(['id'])->on('booking_booking');
+                $table->foreign(['tenant_id', 'booking_id'], 'booking_check_in_booking_id_fk')->references(['tenant_id', 'id'])->on('booking_booking');
             });
             Schema::table('booking_settlement_line', function (Blueprint $table): void {
-                $table->foreign(['settlement_id'], 'booking_settlement_line_settlement_id_fk')->references(['id'])->on('booking_settlement')->cascadeOnDelete();
+                $table->foreign(['tenant_id', 'settlement_id'], 'booking_settlement_line_settlement_id_fk')->references(['tenant_id', 'id'])->on('booking_settlement')->cascadeOnDelete();
             });
         } finally {
             Schema::enableForeignKeyConstraints();

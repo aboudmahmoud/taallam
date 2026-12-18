@@ -38,6 +38,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'id'], 'application_tenant_id_uq');
             $table->rawIndex('`tenant_id`, `stage_id`, `submitted_at` desc', 'application_stage_idx');
             $table->unique(['tenant_id', 'number'], 'application_number_uq');
         });

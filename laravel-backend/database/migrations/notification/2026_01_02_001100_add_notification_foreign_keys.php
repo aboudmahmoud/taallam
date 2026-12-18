@@ -21,7 +21,7 @@ return new class extends Migration
 
         try {
             Schema::table('notification_delivery', function (Blueprint $table): void {
-                $table->foreign(['notification_id'], 'notification_delivery_notification_id_fk')->references(['id'])->on('notification_notification');
+                $table->foreign(['tenant_id', 'notification_id'], 'notification_delivery_notification_id_fk')->references(['tenant_id', 'id'])->on('notification_notification');
             });
         } finally {
             Schema::enableForeignKeyConstraints();
