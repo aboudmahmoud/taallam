@@ -28,6 +28,7 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->index(['tenant_id', 'owner_id', 'deleted_at'], 'report_owner_idx');
         });
     }
 

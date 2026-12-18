@@ -25,6 +25,7 @@ return new class extends Migration
             $table->dateTime('joined_at', 6);
             $table->dateTime('left_at', 6)->nullable();
             $table->primary(['conversation_id', 'user_id']);
+            $table->index(['tenant_id', 'user_id', 'left_at'], 'participant_user_idx');
         });
     }
 

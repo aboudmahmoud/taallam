@@ -26,6 +26,7 @@ return new class extends Migration
             $table->boolean('family_notified');
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
+            $table->rawIndex('`tenant_id`, `student_id`, `at` desc', 'incident_student_idx');
         });
     }
 

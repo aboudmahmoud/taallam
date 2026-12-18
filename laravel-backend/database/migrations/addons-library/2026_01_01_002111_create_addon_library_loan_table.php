@@ -27,6 +27,8 @@ return new class extends Migration
             $table->bigInteger('fine_minor')->default(0);
             $table->uuid('invoice_id')->nullable();
             $table->uuid('created_by');
+            $table->boolean('loan_open_idx_on')->nullable()->virtualAs('if(returned_on is null, 1, null)');
+            $table->unique(['copy_id', 'loan_open_idx_on'], 'loan_open_idx');
             $table->index(['tenant_id', 'borrower_id'], 'loan_borrower_idx');
         });
     }

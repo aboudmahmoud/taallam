@@ -35,6 +35,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->rawIndex('`tenant_id`, `owner_user_id`, `created_at` desc', 'file_owner_idx');
         });
     }
 

@@ -27,6 +27,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
+            $table->unique(['item_id', 'teacher_id', 'alive'], 'share_unique');
+            $table->index(['tenant_id', 'teacher_id', 'deleted_at'], 'share_teacher_idx');
         });
     }
 

@@ -48,6 +48,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->index(['teaching_assignment_id', 'deleted_at'], 'assessment_assignment_idx');
+            $table->index(['tenant_id', 'class_section_id', 'subject_id', 'deleted_at'], 'assessment_class_idx');
+            $table->index(['grading_period_id', 'deleted_at'], 'assessment_period_idx');
         });
     }
 

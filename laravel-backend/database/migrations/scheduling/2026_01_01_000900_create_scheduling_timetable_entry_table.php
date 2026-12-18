@@ -32,6 +32,14 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
+            $table->boolean('entry_room_slot_uq_on')->nullable()->virtualAs('if(deleted_at is null and room_id is not null, 1, null)');
+            $table->boolean('entry_class_slot_uq_on')->nullable()->virtualAs('if(deleted_at is null and class_section_id is not null, 1, null)');
+            $table->boolean('entry_group_slot_uq_on')->nullable()->virtualAs('if(deleted_at is null and elective_group_id is not null, 1, null)');
+            $table->unique(['timetable_id', 'period_slot_id', 'teacher_id', 'alive'], 'entry_teacher_slot_uq');
+            $table->unique(['timetable_id', 'period_slot_id', 'room_id', 'entry_room_slot_uq_on'], 'entry_room_slot_uq');
+            $table->unique(['timetable_id', 'period_slot_id', 'class_section_id', 'entry_class_slot_uq_on'], 'entry_class_slot_uq');
+            $table->unique(['timetable_id', 'period_slot_id', 'elective_group_id', 'entry_group_slot_uq_on'], 'entry_group_slot_uq');
             $table->index(['tenant_id', 'change_seq'], 'entry_change_seq_idx');
         });
     }

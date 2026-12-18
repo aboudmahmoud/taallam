@@ -38,6 +38,12 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('user_phone_uq_on')->nullable()->virtualAs('if(deleted_at is null and phone_e164 is not null, 1, null)');
+            $table->boolean('user_email_uq_on')->nullable()->virtualAs('if(deleted_at is null and email is not null, 1, null)');
+            $table->boolean('user_code_uq_on')->nullable()->virtualAs('if(deleted_at is null and login_code is not null, 1, null)');
+            $table->unique(['tenant_id', 'phone_e164', 'user_phone_uq_on'], 'user_phone_uq');
+            $table->unique(['tenant_id', 'email', 'user_email_uq_on'], 'user_email_uq');
+            $table->unique(['tenant_id', 'login_code', 'user_code_uq_on'], 'user_code_uq');
             $table->index(['tenant_id', 'person_id'], 'user_person_idx');
         });
     }

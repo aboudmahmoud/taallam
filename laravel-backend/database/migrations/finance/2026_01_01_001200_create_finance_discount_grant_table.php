@@ -35,6 +35,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('discount_grant_open_uq_on')->nullable()->virtualAs('if(deleted_at is null and status in (\'PENDING\', \'APPROVED\'), 1, null)');
+            $table->unique(['student_id', 'rule_id', 'discount_grant_open_uq_on'], 'discount_grant_open_uq');
         });
     }
 

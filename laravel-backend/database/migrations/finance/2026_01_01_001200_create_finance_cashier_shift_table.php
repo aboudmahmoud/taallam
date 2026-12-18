@@ -36,6 +36,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('cashier_shift_open_uq_on')->nullable()->virtualAs('if(status = \'OPEN\' and deleted_at is null, 1, null)');
+            $table->unique(['cashier_id', 'branch_id', 'cashier_shift_open_uq_on'], 'cashier_shift_open_uq');
         });
     }
 

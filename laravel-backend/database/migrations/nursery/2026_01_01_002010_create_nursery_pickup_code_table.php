@@ -25,6 +25,7 @@ return new class extends Migration
             $table->integer('attempts')->default(0);
             $table->dateTime('used_at', 6)->nullable();
             $table->dateTime('created_at', 6);
+            $table->rawIndex('`tenant_id`, `student_id`, `authorization_id`, `created_at` desc', 'pickup_code_auth_idx');
         });
     }
 

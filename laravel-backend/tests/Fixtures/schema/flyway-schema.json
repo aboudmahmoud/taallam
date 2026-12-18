@@ -72,7 +72,20 @@
     ],
     "where": "published_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "aggregate_type": "sample",
+   "aggregate_id": "00000000-0000-7000-8000-000000000001",
+   "event_type": "sample",
+   "payload": {
+    "__json__": "{}"
+   },
+   "occurred_at": "2026-01-01 08:00:00.000000",
+   "attempts": 0
+  },
+  "emulated": []
  },
  "platform_consumed_event": {
   "source": "platform.consumed_event (V0001__platform_init.sql)",
@@ -101,7 +114,13 @@
    "event_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "consumer": "sample",
+   "event_id": "00000000-0000-7000-8000-000000000001",
+   "consumed_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "platform_idempotency_key": {
   "source": "platform.idempotency_key (V0001__platform_init.sql)",
@@ -166,7 +185,16 @@
    "key"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "key": "sample",
+   "request_hash": "sample",
+   "status": 0,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "platform_job": {
   "source": "platform.job (V0002__platform_jobs.sql)",
@@ -241,7 +269,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "status": "sample",
+   "progress": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "platform_delayed_event": {
   "source": "platform.delayed_event (V0003__platform_delayed_and_sync.sql)",
@@ -334,6 +372,37 @@
     ],
     "where": "status = 'PENDING'"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "dedup_key": "sample",
+   "due_at": "2026-01-01 08:00:00.000000",
+   "event_type": "sample",
+   "aggregate_type": "sample",
+   "aggregate_id": "00000000-0000-7000-8000-000000000001",
+   "payload": {
+    "__json__": "{}"
+   },
+   "status": "PENDING",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "delayed_event_pending_key",
+    "where": "status = 'PENDING'",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "dedup_key": "sample"
+    },
+    "inside": {
+     "status": "PENDING"
+    },
+    "outside": {
+     "status": "RELEASED"
+    },
+    "coalesced": []
+   }
   ]
  },
  "platform_sync_op": {
@@ -394,7 +463,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "op_id": "00000000-0000-7000-8000-000000000001",
+   "op_type": "sample",
+   "status": "sample",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "tenancy_tenant": {
   "source": "tenancy.tenant (V0100__tenancy_init.sql)",
@@ -486,7 +564,24 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "institution_type": "sample",
+   "deployment": "sample",
+   "settings": {
+    "__json__": "{}"
+   },
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "tenancy_branch": {
   "source": "tenancy.branch (V0100__tenancy_init.sql)",
@@ -573,6 +668,36 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "branch_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "tenancy_feature_flag": {
@@ -637,7 +762,17 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "flag_key": "sample",
+   "enabled": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_user_account": {
   "source": "identity.user_account (V0200__identity_init.sql)",
@@ -826,6 +961,89 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "display_name": "sample",
+   "locale": "sample",
+   "status": "sample",
+   "mfa_enabled": false,
+   "failed_logins": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "user_phone_uq",
+    "where": "deleted_at is null and phone_e164 is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "phone_e164": "sample"
+    },
+    "inside": {
+     "deleted_at": null,
+     "phone_e164": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "phone_e164": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "user_email_uq",
+    "where": "deleted_at is null and email is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "email": "sample"
+    },
+    "inside": {
+     "deleted_at": null,
+     "email": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "email": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "user_code_uq",
+    "where": "deleted_at is null and login_code is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "login_code": "sample"
+    },
+    "inside": {
+     "deleted_at": null,
+     "login_code": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "login_code": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "identity_role": {
@@ -908,6 +1126,38 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "role_key": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "system": false,
+   "requires_mfa": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "role_key_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "role_key": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "identity_role_permission": {
@@ -941,7 +1191,12 @@
     "onDelete": "cascade"
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "role_id": "00000000-0000-7000-8000-000000000001",
+   "permission": "sample"
+  },
+  "emulated": []
  },
  "identity_role_assignment": {
   "source": "identity.role_assignment (V0200__identity_init.sql)",
@@ -1045,7 +1300,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "role_id": "00000000-0000-7000-8000-000000000001",
+   "scope_type": "sample",
+   "valid_from": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_user_session": {
   "source": "identity.user_session (V0200__identity_init.sql)",
@@ -1160,7 +1427,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "expires_at": "2026-01-01 08:00:00.000000",
+   "last_seen_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_refresh_token": {
   "source": "identity.refresh_token (V0200__identity_init.sql)",
@@ -1243,7 +1521,19 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "session_id": "00000000-0000-7000-8000-000000000001",
+   "family_id": "00000000-0000-7000-8000-000000000001",
+   "token_hash": "sample",
+   "expires_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_otp_challenge": {
   "source": "identity.otp_challenge (V0200__identity_init.sql)",
@@ -1344,7 +1634,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "destination": "sample",
+   "purpose": "sample",
+   "code_hash": "sample",
+   "expires_at": "2026-01-01 08:00:00.000000",
+   "attempts": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_consent": {
   "source": "identity.consent (V0200__identity_init.sql)",
@@ -1443,7 +1746,20 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "subject_user_id": "00000000-0000-7000-8000-000000000001",
+   "granted_by_user_id": "00000000-0000-7000-8000-000000000001",
+   "purpose": "sample",
+   "policy_version": "sample",
+   "granted_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "audit_audit_event": {
   "source": "audit.audit_event (V0300__audit_init.sql)",
@@ -1552,7 +1868,15 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "action": "sample",
+   "entity_type": "sample",
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "files_file_object": {
   "source": "files.file_object (V0400__files_init.sql)",
@@ -1685,7 +2009,22 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "purpose": "sample",
+   "file_name": "sample",
+   "mime": "sample",
+   "declared_size": 0,
+   "status": "sample",
+   "storage_key": "sample",
+   "upload_expires_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "academic_academic_year": {
   "source": "academic.academic_year (V0500__academic_init.sql)",
@@ -1762,6 +2101,39 @@
      "branch_id"
     ],
     "where": "status = 'ACTIVE' and deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "starts_on": "2026-01-01",
+   "ends_on": "2026-06-01",
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "academic_year_active_uq",
+    "where": "status = 'ACTIVE' and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "branch_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "ACTIVE",
+     "deleted_at": null
+    },
+    "outside": {
+     "status": "OTHER",
+     "deleted_at": null
+    },
+    "coalesced": []
    }
   ]
  },
@@ -1843,7 +2215,22 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "ordinal": 0,
+   "starts_on": "2026-01-01",
+   "ends_on": "2026-06-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "academic_grading_period": {
   "source": "academic.grading_period (V0500__academic_init.sql)",
@@ -1939,7 +2326,22 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "starts_on": "2026-01-01",
+   "ends_on": "2026-06-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "academic_structure_node_type": {
   "source": "academic.structure_node_type (V0500__academic_init.sql)",
@@ -2008,6 +2410,37 @@
      "type_key"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "type_key": "sample",
+   "label": {
+    "__json__": "{}"
+   },
+   "depth": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "structure_node_type_key_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "type_key": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -2115,6 +2548,40 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "type_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "sort_order": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "structure_node_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "branch_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "academic_room": {
@@ -2198,6 +2665,39 @@
      "code"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "kind": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "room_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "branch_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -2317,6 +2817,39 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "class_section_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "academic_year_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "academic_subject": {
@@ -2414,6 +2947,37 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "category": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "subject_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "academic_grade_subject": {
@@ -2488,7 +3052,18 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "graded": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "academic_calendar_event": {
   "source": "academic.calendar_event (V0500__academic_init.sql)",
@@ -2583,7 +3158,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "starts_on": "2026-01-01",
+   "ends_on": "2026-06-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_code_sequence": {
   "source": "people.code_sequence (V0600__people_init.sql)",
@@ -2612,7 +3201,13 @@
    "scope_key"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "scope_key": "sample",
+   "next_value": 0
+  },
+  "emulated": []
  },
  "people_student": {
   "source": "people.student (V0600__people_init.sql)",
@@ -2793,6 +3388,42 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "student_code": "sample",
+   "full_name": {
+    "__json__": "{}"
+   },
+   "birth_date": "2026-01-01",
+   "gender": "sample",
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "student_national_id_uq",
+    "where": "national_id_hash is not null and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "national_id_hash": "sample"
+    },
+    "inside": {
+     "national_id_hash": {
+      "__any__": true
+     },
+     "deleted_at": null
+    },
+    "outside": {
+     "national_id_hash": null,
+     "deleted_at": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "people_guardian": {
@@ -2897,6 +3528,36 @@
      "platform.search_vector(coalesce(full_name->>'ar', '') || ' ' || coalesce(full_name->>'en', ''))"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "full_name": {
+    "__json__": "{}"
+   },
+   "phone_e164": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "guardian_phone_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "phone_e164": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -3006,6 +3667,39 @@
      "guardian_id"
     ],
     "where": null
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "guardian_id": "00000000-0000-7000-8000-000000000001",
+   "relation": "sample",
+   "is_primary": false,
+   "financially_responsible": false,
+   "can_pickup": false,
+   "can_view": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "student_guardian_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "student_id": "00000000-0000-7000-8000-000000000001",
+     "guardian_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -3124,6 +3818,38 @@
     ],
     "where": "left_on is null and deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "enrolled_on": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "enrollment_open_uq",
+    "where": "left_on is null and deleted_at is null",
+    "key": {
+     "student_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "left_on": null,
+     "deleted_at": null
+    },
+    "outside": {
+     "left_on": {
+      "__any__": true
+     },
+     "deleted_at": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "people_person_document": {
@@ -3223,7 +3949,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "owner_id": "00000000-0000-7000-8000-000000000001",
+   "owner_type": "sample",
+   "doc_type": "sample",
+   "file_id": "00000000-0000-7000-8000-000000000001",
+   "verification": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_medical_profile": {
   "source": "people.medical_profile (V0600__people_init.sql)",
@@ -3332,7 +4071,16 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_staff": {
   "source": "people.staff (V0600__people_init.sql)",
@@ -3446,6 +4194,40 @@
     ],
     "where": "phone_e164 is not null and deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "staff_code": "sample",
+   "full_name": {
+    "__json__": "{}"
+   },
+   "job_title": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "staff_phone_uq",
+    "where": "phone_e164 is not null and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "phone_e164": "sample"
+    },
+    "inside": {
+     "phone_e164": {
+      "__any__": true
+     },
+     "deleted_at": null
+    },
+    "outside": {
+     "phone_e164": null,
+     "deleted_at": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "people_staff_contract": {
@@ -3553,7 +4335,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "starts_on": "2026-01-01",
+   "pay_basis": "sample",
+   "currency": "EGP",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_staff_qualification": {
   "source": "people.staff_qualification (V0600__people_init.sql)",
@@ -3639,7 +4434,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "title": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_staff_teachable": {
   "source": "people.staff_teachable (V0600__people_init.sql)",
@@ -3711,7 +4516,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_admission_stage": {
   "source": "people.admission_stage (V0600__people_init.sql)",
@@ -3784,6 +4599,38 @@
      "stage_key"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "stage_key": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "ordinal": 0,
+   "terminal": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "admission_stage_key_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "stage_key": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -3949,7 +4796,28 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "number": "sample",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "target_grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "applicant_enc": "sample",
+   "applicant_name": {
+    "__json__": "{}"
+   },
+   "guardian_enc": "sample",
+   "guardian_phone": "sample",
+   "stage_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "submitted_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_application_event": {
   "source": "people.application_event (V0600__people_init.sql)",
@@ -4015,7 +4883,15 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "application_id": "00000000-0000-7000-8000-000000000001",
+   "to_stage": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "people_interview": {
   "source": "people.interview (V0600__people_init.sql)",
@@ -4105,7 +4981,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "application_id": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000",
+   "interviewer_id": "00000000-0000-7000-8000-000000000001",
+   "result": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_elective_group": {
   "source": "curriculum.elective_group (V0700__curriculum_assignments.sql)",
@@ -4174,7 +5062,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_elective_member": {
   "source": "curriculum.elective_member (V0700__curriculum_assignments.sql)",
@@ -4258,7 +5159,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "elective_group_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "valid_from": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_teaching_assignment": {
   "source": "curriculum.teaching_assignment (V0700__curriculum_assignments.sql)",
@@ -4366,7 +5278,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "role": "sample",
+   "valid_from": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "imports_import_run": {
   "source": "imports.import_run (V0800__imports_init.sql)",
@@ -4430,7 +5356,20 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "entity": "sample",
+   "file_id": "00000000-0000-7000-8000-000000000001",
+   "options": {
+    "__json__": "{}"
+   },
+   "dry_run": false,
+   "skip_invalid": false,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "scheduling_period_template": {
   "source": "scheduling.period_template (V0900__scheduling_init.sql)",
@@ -4491,7 +5430,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "scheduling_period_slot": {
   "source": "scheduling.period_slot (V0900__scheduling_init.sql)",
@@ -4576,6 +5527,39 @@
      "period_no"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "template_id": "00000000-0000-7000-8000-000000000001",
+   "day_of_week": 1,
+   "period_no": 0,
+   "starts_at": "08:00:00",
+   "ends_at": "10:00:00",
+   "is_break": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "period_slot_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "template_id": "00000000-0000-7000-8000-000000000001",
+     "day_of_week": 1,
+     "period_no": 0
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -4673,7 +5657,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "period_template_id": "00000000-0000-7000-8000-000000000001",
+   "status": "DRAFT",
+   "effective_from": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "scheduling_timetable_entry": {
   "source": "scheduling.timetable_entry (V0900__scheduling_init.sql)",
@@ -4813,6 +5810,111 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "timetable_id": "00000000-0000-7000-8000-000000000001",
+   "period_slot_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "change_seq": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "entry_teacher_slot_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "timetable_id": "00000000-0000-7000-8000-000000000001",
+     "period_slot_id": "00000000-0000-7000-8000-000000000001",
+     "teacher_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "entry_room_slot_uq",
+    "where": "deleted_at is null and room_id is not null",
+    "key": {
+     "timetable_id": "00000000-0000-7000-8000-000000000001",
+     "period_slot_id": "00000000-0000-7000-8000-000000000001",
+     "room_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null,
+     "room_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "room_id": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "entry_class_slot_uq",
+    "where": "deleted_at is null and class_section_id is not null",
+    "key": {
+     "timetable_id": "00000000-0000-7000-8000-000000000001",
+     "period_slot_id": "00000000-0000-7000-8000-000000000001",
+     "class_section_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null,
+     "class_section_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "class_section_id": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "entry_group_slot_uq",
+    "where": "deleted_at is null and elective_group_id is not null",
+    "key": {
+     "timetable_id": "00000000-0000-7000-8000-000000000001",
+     "period_slot_id": "00000000-0000-7000-8000-000000000001",
+     "elective_group_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null,
+     "elective_group_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "elective_group_id": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "scheduling_substitution": {
@@ -4911,6 +6013,36 @@
      "on_date"
     ],
     "where": null
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "entry_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01",
+   "substitute_teacher_id": "00000000-0000-7000-8000-000000000001",
+   "change_seq": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "substitution_entry_date_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "entry_id": "00000000-0000-7000-8000-000000000001",
+     "on_date": "2026-01-01"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -5029,6 +6161,41 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01",
+   "mode": "DAILY",
+   "submitted_at": "2026-01-01 08:00:00.000000",
+   "change_seq": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "session_class_day_period_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "class_section_id": "00000000-0000-7000-8000-000000000001",
+     "on_date": "2026-01-01",
+     "period_no": 0
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": [
+     "period_no"
+    ]
+   }
   ]
  },
  "attendance_record": {
@@ -5141,7 +6308,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "session_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "status": "PRESENT",
+   "source": "MANUAL",
+   "taken_at": "2026-01-01 08:00:00.000000",
+   "locked": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "attendance_excuse": {
   "source": "attendance.excuse (V1000__attendance_init.sql)",
@@ -5224,7 +6405,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "from_date": "2026-01-01",
+   "to_date": "2026-06-01",
+   "reason": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "attendance_staff_attendance": {
   "source": "attendance.staff_attendance (V1000__attendance_init.sql)",
@@ -5315,7 +6508,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01",
+   "source": "sample",
+   "status": "PRESENT",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "notification_template": {
   "source": "notification.template (V1100__notification_init.sql)",
@@ -5399,7 +6605,19 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "event_key": "sample",
+   "channel": "PUSH",
+   "locale": "sample",
+   "body": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "notification_notification": {
   "source": "notification.notification (V1100__notification_init.sql)",
@@ -5509,7 +6727,23 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "event_key": "sample",
+   "category": "sample",
+   "title": "sample",
+   "body": "sample",
+   "priority": "sample",
+   "payload": {
+    "__json__": "{}"
+   },
+   "dedup_key": "sample",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "notification_delivery": {
   "source": "notification.delivery (V1100__notification_init.sql)",
@@ -5632,7 +6866,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "notification_id": "00000000-0000-7000-8000-000000000001",
+   "channel": "sample",
+   "status": "QUEUED",
+   "attempts": 0,
+   "not_before": "2026-01-01 08:00:00.000000",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "notification_preference": {
   "source": "notification.preference (V1100__notification_init.sql)",
@@ -5668,7 +6914,16 @@
    "user_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "categories": {
+    "__json__": "{}"
+   },
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "notification_device": {
   "source": "notification.device (V1100__notification_init.sql)",
@@ -5750,7 +7005,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "device_key": "sample",
+   "platform": "sample",
+   "push_token": "sample",
+   "last_seen_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_setting": {
   "source": "finance.setting (V1200__finance_init.sql)",
@@ -5814,7 +7079,18 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "late_fee_minor": 0,
+   "late_fee_grace_days": 0,
+   "reminder_days_before": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_fee_item": {
   "source": "finance.fee_item (V1200__finance_init.sql)",
@@ -5896,6 +7172,39 @@
      "code"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "kind": "TUITION",
+   "optional": false,
+   "taxable": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "fee_item_code_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "code": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -5983,7 +7292,24 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "currency": "EGP",
+   "status": "DRAFT",
+   "total_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_fee_structure_line": {
   "source": "finance.fee_structure_line (V1200__finance_init.sql)",
@@ -6053,7 +7379,18 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "structure_id": "00000000-0000-7000-8000-000000000001",
+   "fee_item_id": "00000000-0000-7000-8000-000000000001",
+   "amount_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_installment_plan": {
   "source": "finance.installment_plan (V1200__finance_init.sql)",
@@ -6116,7 +7453,20 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "structure_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "is_default": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_installment": {
   "source": "finance.installment (V1200__finance_init.sql)",
@@ -6183,7 +7533,19 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "ordinal": 0,
+   "due_on": "2026-01-01",
+   "share_pct": 1,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_fee_assignment": {
   "source": "finance.fee_assignment (V1200__finance_init.sql)",
@@ -6276,6 +7638,41 @@
     ],
     "where": "deleted_at is null and status = 'ACTIVE'"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "structure_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "optional_items": {
+    "__json__": "{}"
+   },
+   "status": "ACTIVE",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "fee_assignment_uq",
+    "where": "deleted_at is null and status = 'ACTIVE'",
+    "key": {
+     "student_id": "00000000-0000-7000-8000-000000000001",
+     "structure_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null,
+     "status": "ACTIVE"
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "status": "ACTIVE"
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_discount_rule": {
@@ -6361,7 +7758,28 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "SIBLING",
+   "name": {
+    "__json__": "{}"
+   },
+   "value_type": "PERCENT",
+   "value": 1,
+   "conditions": {
+    "__json__": "{}"
+   },
+   "fee_item_ids": {
+    "__json__": "{}"
+   },
+   "requires_approval": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_discount_grant": {
   "source": "finance.discount_grant (V1200__finance_init.sql)",
@@ -6481,6 +7899,40 @@
     ],
     "where": "deleted_at is null and status in ('PENDING', 'APPROVED')"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "rule_id": "00000000-0000-7000-8000-000000000001",
+   "amount_minor": 0,
+   "currency": "EGP",
+   "status": "PENDING",
+   "applied_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "discount_grant_open_uq",
+    "where": "deleted_at is null and status in ('PENDING', 'APPROVED')",
+    "key": {
+     "student_id": "00000000-0000-7000-8000-000000000001",
+     "rule_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null,
+     "status": "PENDING"
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "status": "PENDING"
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_number_sequence": {
@@ -6510,7 +7962,13 @@
    "scope"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "scope": "sample",
+   "next_value": 0
+  },
+  "emulated": []
  },
  "finance_invoice": {
   "source": "finance.invoice (V1200__finance_init.sql)",
@@ -6691,6 +8149,43 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "number": "sample",
+   "issued_on": "2026-01-01",
+   "due_on": "2026-01-01",
+   "total_minor": 0,
+   "discount_minor": 0,
+   "paid_minor": 0,
+   "currency": "EGP",
+   "status": "OPEN",
+   "source": "ASSIGNMENT",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "invoice_source_key_uq",
+    "where": "source_key is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "source_key": "sample"
+    },
+    "inside": {
+     "source_key": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "source_key": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_invoice_line": {
@@ -6778,7 +8273,22 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "invoice_id": "00000000-0000-7000-8000-000000000001",
+   "fee_item_id": "00000000-0000-7000-8000-000000000001",
+   "description": {
+    "__json__": "{}"
+   },
+   "amount_minor": 0,
+   "discount_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_cashier_shift": {
   "source": "finance.cashier_shift (V1200__finance_init.sql)",
@@ -6888,6 +8398,38 @@
      "branch_id"
     ],
     "where": "status = 'OPEN' and deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "cashier_id": "00000000-0000-7000-8000-000000000001",
+   "opened_at": "2026-01-01 08:00:00.000000",
+   "opening_float_minor": 0,
+   "currency": "EGP",
+   "status": "OPEN",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "cashier_shift_open_uq",
+    "where": "status = 'OPEN' and deleted_at is null",
+    "key": {
+     "cashier_id": "00000000-0000-7000-8000-000000000001",
+     "branch_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "OPEN",
+     "deleted_at": null
+    },
+    "outside": {
+     "status": "CLOSED",
+     "deleted_at": null
+    },
+    "coalesced": []
    }
   ]
  },
@@ -7097,6 +8639,60 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "method": "CASH",
+   "amount_minor": 1,
+   "currency": "EGP",
+   "status": "PENDING",
+   "collected_at": "2026-01-01 08:00:00.000000",
+   "refunded_minor": 0,
+   "invoice_ids": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "payment_idempotency_uq",
+    "where": "idempotency_key is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "idempotency_key": "sample"
+    },
+    "inside": {
+     "idempotency_key": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "idempotency_key": null
+    },
+    "coalesced": []
+   },
+   {
+    "index": "payment_gateway_txn_uq",
+    "where": "gateway_txn_id is not null",
+    "key": {
+     "gateway": "sample",
+     "gateway_txn_id": "sample"
+    },
+    "inside": {
+     "gateway_txn_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "gateway_txn_id": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_payment_allocation": {
@@ -7188,7 +8784,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "invoice_id": "00000000-0000-7000-8000-000000000001",
+   "amount_minor": 1,
+   "reversed_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_receipt": {
   "source": "finance.receipt (V1200__finance_init.sql)",
@@ -7289,6 +8897,39 @@
     ],
     "where": "seq is not null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "year": 0,
+   "number": "sample",
+   "offline": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "receipt_seq_uq",
+    "where": "seq is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "branch_id": "00000000-0000-7000-8000-000000000001",
+     "year": 0,
+     "seq": 0
+    },
+    "inside": {
+     "seq": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "seq": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_receipt_block": {
@@ -7383,7 +9024,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "shift_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "device_id": "sample",
+   "prefix": "sample",
+   "from_no": 0,
+   "to_no": 1,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_payment_reversal": {
   "source": "finance.payment_reversal (V1200__finance_init.sql)",
@@ -7507,6 +9162,36 @@
     ],
     "where": "status = 'REQUESTED'"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "VOID",
+   "amount_minor": 1,
+   "currency": "EGP",
+   "reason": "sample",
+   "status": "REQUESTED",
+   "requested_by": "00000000-0000-7000-8000-000000000001",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "payment_reversal_open_uq",
+    "where": "status = 'REQUESTED'",
+    "key": {
+     "payment_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "REQUESTED"
+    },
+    "outside": {
+     "status": "APPROVED"
+    },
+    "coalesced": []
+   }
   ]
  },
  "finance_ledger_entry": {
@@ -7583,7 +9268,23 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "entry_date": "2026-01-01",
+   "kind": "INVOICE",
+   "source_id": "00000000-0000-7000-8000-000000000001",
+   "description": {
+    "__json__": "{}"
+   },
+   "debit_minor": 1,
+   "credit_minor": 0,
+   "currency": "EGP",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_exchange_rate": {
   "source": "finance.exchange_rate (V1200__finance_init.sql)",
@@ -7642,7 +9343,19 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "base": "EGP",
+   "quote": "EGP",
+   "rate": 1,
+   "valid_from": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_expense_category": {
   "source": "finance.expense_category (V1200__finance_init.sql)",
@@ -7689,7 +9402,18 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_expense": {
   "source": "finance.expense (V1200__finance_init.sql)",
@@ -7808,7 +9532,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "category_id": "00000000-0000-7000-8000-000000000001",
+   "amount_minor": 1,
+   "currency": "EGP",
+   "spent_on": "2026-01-01",
+   "status": "DRAFT",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_payroll_run": {
   "source": "finance.payroll_run (V1200__finance_init.sql)",
@@ -7904,6 +9642,39 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "period": "2026-01",
+   "status": "DRAFT",
+   "total_minor": 0,
+   "currency": "EGP",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "payroll_run_period_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "period": "sample",
+     "branch_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": [
+     "branch_id"
+    ]
+   }
   ]
  },
  "finance_payroll_line": {
@@ -7991,7 +9762,24 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "run_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "base_minor": 0,
+   "sessions": 0,
+   "sessions_minor": 0,
+   "tutoring_minor": 0,
+   "deductions_minor": 0,
+   "net_minor": 0,
+   "absent_days": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_gateway_checkout": {
   "source": "finance.gateway_checkout (V1200__finance_init.sql)",
@@ -8032,7 +9820,15 @@
    "merchant_ref"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "merchant_ref": "sample",
+   "gateway": "sample",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "finance_gateway_event": {
   "source": "finance.gateway_event (V1200__finance_init.sql)",
@@ -8077,7 +9873,15 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "gateway": "sample",
+   "event_key": "sample",
+   "received_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_syllabus": {
   "source": "curriculum.syllabus (V1300__curriculum_syllabus_plans.sql)",
@@ -8152,6 +9956,38 @@
      "academic_year_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "syllabus_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "subject_id": "00000000-0000-7000-8000-000000000001",
+     "grade_node_id": "00000000-0000-7000-8000-000000000001",
+     "academic_year_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -8234,7 +10070,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "syllabus_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "ordinal": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_syllabus_lesson": {
   "source": "curriculum.syllabus_lesson (V1300__curriculum_syllabus_plans.sql)",
@@ -8330,7 +10180,23 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "syllabus_id": "00000000-0000-7000-8000-000000000001",
+   "unit_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "ordinal": 0,
+   "planned_periods": 1,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_learning_objective": {
   "source": "curriculum.learning_objective (V1300__curriculum_syllabus_plans.sql)",
@@ -8416,7 +10282,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "lesson_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "text": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "curriculum_teaching_plan": {
   "source": "curriculum.teaching_plan (V1300__curriculum_syllabus_plans.sql)",
@@ -8513,6 +10392,39 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "syllabus_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "term_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "teaching_plan_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "class_section_id": "00000000-0000-7000-8000-000000000001",
+     "syllabus_id": "00000000-0000-7000-8000-000000000001",
+     "term_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "curriculum_plan_item": {
@@ -8596,6 +10508,36 @@
      "lesson_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "lesson_id": "00000000-0000-7000-8000-000000000001",
+   "week_start": "2026-01-01",
+   "ordinal": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "plan_item_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "plan_id": "00000000-0000-7000-8000-000000000001",
+     "lesson_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -8712,6 +10654,36 @@
     ],
     "where": "client_op_id is not null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "lesson_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "taught_on": "2026-01-01",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "lesson_delivery_op",
+    "where": "client_op_id is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "client_op_id": "sample"
+    },
+    "inside": {
+     "client_op_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "client_op_id": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "curriculum_setting": {
@@ -8739,7 +10711,13 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "coverage_tolerance_weeks": 1,
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "content_item": {
   "source": "content.item (V1310__content_init.sql)",
@@ -8864,7 +10842,26 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "owner_teacher_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "file_ids": {
+    "__json__": "{}"
+   },
+   "draft_changed": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "content_item_version": {
   "source": "content.item_version (V1310__content_init.sql)",
@@ -8961,7 +10958,25 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "item_id": "00000000-0000-7000-8000-000000000001",
+   "number": 0,
+   "kind": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "file_ids": {
+    "__json__": "{}"
+   },
+   "published_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "content_publication": {
   "source": "content.publication (V1310__content_init.sql)",
@@ -9042,6 +11057,35 @@
      "class_section_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "item_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "visible_from": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "publication_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "item_id": "00000000-0000-7000-8000-000000000001",
+     "class_section_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -9129,6 +11173,35 @@
      "teacher_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "item_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "mode": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "share_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "item_id": "00000000-0000-7000-8000-000000000001",
+     "teacher_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -9258,7 +11331,30 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "teaching_assignment_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "file_ids": {
+    "__json__": "{}"
+   },
+   "due_at": "2026-01-01 08:00:00.000000",
+   "max_marks": 1,
+   "late_policy": "sample",
+   "late_penalty_pct_per_day": 0,
+   "allow_resubmit": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "content_submission": {
   "source": "content.submission (V1310__content_init.sql)",
@@ -9388,6 +11484,41 @@
      "student_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "homework_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "file_ids": {
+    "__json__": "{}"
+   },
+   "submitted_at": "2026-01-01 08:00:00.000000",
+   "late": false,
+   "attempt": 0,
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "submission_unique",
+    "where": "deleted_at is null",
+    "key": {
+     "homework_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -9562,7 +11693,27 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "type": "sample",
+   "difficulty": 1,
+   "default_marks": 1,
+   "lang": "sample",
+   "tags": {
+    "__json__": "{}"
+   },
+   "status": "sample",
+   "source": "sample",
+   "current_version": 0,
+   "search_text": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_question_version": {
   "source": "assessment.question_version (V1400__assessment_init.sql)",
@@ -9650,7 +11801,25 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "question_id": "00000000-0000-7000-8000-000000000001",
+   "number": 0,
+   "type": "sample",
+   "stem": {
+    "__json__": "{}"
+   },
+   "options": {
+    "__json__": "{}"
+   },
+   "default_marks": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_exam": {
   "source": "assessment.exam (V1400__assessment_init.sql)",
@@ -9833,7 +12002,31 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "grade_node_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "duration_min": 1,
+   "total_marks": 0,
+   "mode": "sample",
+   "lang": "sample",
+   "status": "sample",
+   "is_template": false,
+   "shuffle_questions": false,
+   "shuffle_options": false,
+   "variant_count": 1,
+   "seed": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_exam_section": {
   "source": "assessment.exam_section (V1400__assessment_init.sql)",
@@ -9909,7 +12102,20 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "exam_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "ordinal": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_exam_question": {
   "source": "assessment.exam_question (V1400__assessment_init.sql)",
@@ -10015,7 +12221,20 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "exam_id": "00000000-0000-7000-8000-000000000001",
+   "section_id": "00000000-0000-7000-8000-000000000001",
+   "question_version_id": "00000000-0000-7000-8000-000000000001",
+   "marks": 1,
+   "ordinal": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_exam_variant": {
   "source": "assessment.exam_variant (V1400__assessment_init.sql)",
@@ -10100,6 +12319,41 @@
      "label"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "exam_id": "00000000-0000-7000-8000-000000000001",
+   "label": "sample",
+   "seed": 0,
+   "question_order": {
+    "__json__": "{}"
+   },
+   "answer_key": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "exam_variant_label",
+    "where": "deleted_at is null",
+    "key": {
+     "exam_id": "00000000-0000-7000-8000-000000000001",
+     "label": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -10222,7 +12476,30 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "exam_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "class_ids": {
+    "__json__": "{}"
+   },
+   "window_start": "2026-01-01 08:00:00.000000",
+   "window_end": "2026-01-01 10:00:00.000000",
+   "duration_min": 1,
+   "shuffle_questions": false,
+   "shuffle_options": false,
+   "max_attempts": 1,
+   "offline_grace_seconds": 0,
+   "seed": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_sitting_accommodation": {
   "source": "assessment.sitting_accommodation (V1410__online_exams.sql)",
@@ -10302,6 +12579,35 @@
      "student_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "sitting_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "extra_minutes": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "sitting_accommodation_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "sitting_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -10452,6 +12758,41 @@
     ],
     "where": "status = 'IN_PROGRESS'"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "sitting_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "number": 0,
+   "variant_label": "sample",
+   "status": "sample",
+   "started_at": "2026-01-01 08:00:00.000000",
+   "deadline_at": "2026-01-01 08:00:00.000000",
+   "last_seen_at": "2026-01-01 08:00:00.000000",
+   "max_score": 0,
+   "pending_manual": 0,
+   "integrity_flags": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "attempt_active_uq",
+    "where": "status = 'IN_PROGRESS'",
+    "key": {
+     "sitting_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "IN_PROGRESS"
+    },
+    "outside": {
+     "status": "OTHER"
+    },
+    "coalesced": []
+   }
   ]
  },
  "assessment_attempt_answer": {
@@ -10533,7 +12874,20 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "attempt_id": "00000000-0000-7000-8000-000000000001",
+   "exam_question_id": "00000000-0000-7000-8000-000000000001",
+   "response": {
+    "__json__": "{}"
+   },
+   "client_seq": 0,
+   "client_saved_at": "2026-01-01 08:00:00.000000",
+   "saved_at": "2026-01-01 08:00:00.000000",
+   "needs_manual": false
+  },
+  "emulated": []
  },
  "assessment_attempt_event": {
   "source": "assessment.attempt_event (V1410__online_exams.sql)",
@@ -10595,7 +12949,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "attempt_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "at": "2026-01-01 08:00:00.000000",
+   "received_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_assessment": {
   "source": "grading.assessment (V1500__grading_init.sql)",
@@ -10781,7 +13144,27 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "teaching_assignment_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "category_key": "sample",
+   "grading_period_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "max_marks": 1,
+   "source": "sample",
+   "batch_status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_mark": {
   "source": "grading.mark (V1500__grading_init.sql)",
@@ -10893,6 +13276,36 @@
      "student_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "assessment_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "source": "sample",
+   "published": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "mark_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "assessment_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -11018,7 +13431,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "mark_id": "00000000-0000-7000-8000-000000000001",
+   "reason": "sample",
+   "actor_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_batch_event": {
   "source": "grading.batch_event (V1500__grading_init.sql)",
@@ -11103,7 +13528,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "assessment_id": "00000000-0000-7000-8000-000000000001",
+   "action": "sample",
+   "from_status": "sample",
+   "to_status": "sample",
+   "actor_id": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_scheme": {
   "source": "grading.scheme (V1500__grading_init.sql)",
@@ -11245,6 +13681,54 @@
     ],
     "where": "deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "academic_year_id": "00000000-0000-7000-8000-000000000001",
+   "scheme_version": 0,
+   "scale_kind": "sample",
+   "pass_threshold": 0,
+   "rounding": "sample",
+   "decimals": 0,
+   "rank_method": "sample",
+   "absent_policy": "sample",
+   "excused_policy": "sample",
+   "categories": {
+    "__json__": "{}"
+   },
+   "bands": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "scheme_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "academic_year_id": "00000000-0000-7000-8000-000000000001",
+     "grade_node_id": "00000000-0000-7000-8000-000000000001",
+     "subject_id": "00000000-0000-7000-8000-000000000001",
+     "track": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": [
+     "grade_node_id",
+     "subject_id",
+     "track"
+    ]
+   }
   ]
  },
  "grading_scheme_version": {
@@ -11292,7 +13776,18 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "scheme_id": "00000000-0000-7000-8000-000000000001",
+   "number": 0,
+   "snapshot": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_result": {
   "source": "grading.result (V1500__grading_init.sql)",
@@ -11430,7 +13925,26 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "period_kind": "sample",
+   "period_ref": "00000000-0000-7000-8000-000000000001",
+   "status": "sample",
+   "earned": 0,
+   "possible": 0,
+   "class_size": 0,
+   "breakdown": {
+    "__json__": "{}"
+   },
+   "visible_from": "2026-01-01",
+   "computed_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_report_card": {
   "source": "grading.report_card (V1500__grading_init.sql)",
@@ -11511,7 +14025,21 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "grading_period_id": "00000000-0000-7000-8000-000000000001",
+   "revision": 0,
+   "file_id": "00000000-0000-7000-8000-000000000001",
+   "locale": "sample",
+   "release_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "grading_appeal": {
   "source": "grading.appeal (V1500__grading_init.sql)",
@@ -11672,6 +14200,45 @@
     ],
     "where": "invoice_id is not null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "mark_id": "00000000-0000-7000-8000-000000000001",
+   "assessment_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "reason": "sample",
+   "fee_minor": 0,
+   "currency": "EGP",
+   "status": "sample",
+   "remarker_ids": {
+    "__json__": "{}"
+   },
+   "filed_by": "00000000-0000-7000-8000-000000000001",
+   "history": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "appeal_open_uq",
+    "where": "status <> 'WITHDRAWN' and deleted_at is null",
+    "key": {
+     "mark_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "OTHER",
+     "deleted_at": null
+    },
+    "outside": {
+     "status": "WITHDRAWN",
+     "deleted_at": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "grading_setting": {
@@ -11712,7 +14279,15 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "appeal_window_days": 1,
+   "appeal_fee_minor": 0,
+   "currency": "EGP",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_conversation": {
   "source": "communication.conversation (V1600__communication_init.sql)",
@@ -11829,6 +14404,60 @@
     ],
     "where": "context_ref is not null and kind in ('CLASS', 'SUBJECT', 'PARENTS') and deleted_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "DIRECT",
+   "read_only": false,
+   "supervised": false,
+   "next_seq": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "conversation_direct_uq",
+    "where": "direct_key is not null and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "direct_key": "sample"
+    },
+    "inside": {
+     "direct_key": {
+      "__any__": true
+     },
+     "deleted_at": null
+    },
+    "outside": {
+     "direct_key": null,
+     "deleted_at": null
+    },
+    "coalesced": []
+   },
+   {
+    "index": "conversation_context_uq",
+    "where": "context_ref is not null and kind in ('CLASS', 'SUBJECT', 'PARENTS') and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "kind": "DIRECT",
+     "context_ref": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "context_ref": {
+      "__any__": true
+     },
+     "kind": "CLASS",
+     "deleted_at": null
+    },
+    "outside": {
+     "context_ref": null,
+     "kind": "CLASS",
+     "deleted_at": null
+    },
+    "coalesced": []
+   }
   ]
  },
  "communication_participant": {
@@ -11903,7 +14532,16 @@
     ],
     "where": "left_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "conversation_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "role": "OWNER",
+   "last_read_seq": 0,
+   "joined_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_message": {
   "source": "communication.message (V1600__communication_init.sql)",
@@ -12026,7 +14664,26 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "conversation_id": "00000000-0000-7000-8000-000000000001",
+   "seq": 0,
+   "client_msg_id": "sample",
+   "sender_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "TEXT",
+   "attachments": {
+    "__json__": "{}"
+   },
+   "mention_ids": {
+    "__json__": "[]"
+   },
+   "pinned": false,
+   "flagged": false,
+   "sent_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_block": {
   "source": "communication.block (V1600__communication_init.sql)",
@@ -12063,7 +14720,14 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "blocked_user_id": "00000000-0000-7000-8000-000000000001",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_message_report": {
   "source": "communication.message_report (V1600__communication_init.sql)",
@@ -12151,7 +14815,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "message_id": "00000000-0000-7000-8000-000000000001",
+   "conversation_id": "00000000-0000-7000-8000-000000000001",
+   "reason": "HARASSMENT",
+   "status": "OPEN",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_policy": {
   "source": "communication.policy (V1600__communication_init.sql)",
@@ -12190,7 +14864,16 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "doc": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_export": {
   "source": "communication.export (V1600__communication_init.sql)",
@@ -12255,7 +14938,19 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "requested_by": "00000000-0000-7000-8000-000000000001",
+   "reason": "sample",
+   "criteria": {
+    "__json__": "{}"
+   },
+   "status": "RUNNING",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "communication_presence": {
   "source": "communication.presence (V1600__communication_init.sql)",
@@ -12314,7 +15009,15 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "session_id": "sample",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "instance_id": "sample",
+   "last_seen": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_ticket_counter": {
   "source": "support.ticket_counter (V1700__support_init.sql)",
@@ -12338,7 +15041,13 @@
    "year"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "year": 0,
+   "next_no": 0
+  },
+  "emulated": []
  },
  "support_ticket": {
   "source": "support.ticket (V1700__support_init.sql)",
@@ -12507,7 +15216,25 @@
     ],
     "where": "status in ('OPEN', 'IN_PROGRESS') and sla_notified_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "number": "sample",
+   "raised_by": "00000000-0000-7000-8000-000000000001",
+   "kind": "COMPLAINT",
+   "category": "sample",
+   "subject": "sample",
+   "body": "sample",
+   "status": "OPEN",
+   "priority": "LOW",
+   "sla_due_at": "2026-01-01 08:00:00.000000",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_ticket_comment": {
   "source": "support.ticket_comment (V1700__support_init.sql)",
@@ -12569,7 +15296,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "ticket_id": "00000000-0000-7000-8000-000000000001",
+   "author_id": "00000000-0000-7000-8000-000000000001",
+   "body": "sample",
+   "internal": false,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_lesson_question": {
   "source": "support.lesson_question (V1700__support_init.sql)",
@@ -12646,7 +15383,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "lesson_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "asked_by": "00000000-0000-7000-8000-000000000001",
+   "body": "sample",
+   "status": "OPEN",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_lesson_answer": {
   "source": "support.lesson_answer (V1700__support_init.sql)",
@@ -12704,7 +15455,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "question_id": "00000000-0000-7000-8000-000000000001",
+   "author_id": "00000000-0000-7000-8000-000000000001",
+   "body": "sample",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_improvement_plan": {
   "source": "support.improvement_plan (V1700__support_init.sql)",
@@ -12794,7 +15554,27 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "owner_id": "00000000-0000-7000-8000-000000000001",
+   "status": "ACTIVE",
+   "starts_on": "2026-01-01",
+   "reviews_on": "2026-06-01",
+   "parent_visible": false,
+   "goals": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001",
+   "updated_at": "2026-01-01 08:00:00.000000",
+   "updated_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "analytics_assessment_fact": {
   "source": "analytics.assessment_fact (V1800__analytics_init.sql)",
@@ -12900,7 +15680,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "assessment_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "group_id": "00000000-0000-7000-8000-000000000001",
+   "grading_period_id": "00000000-0000-7000-8000-000000000001",
+   "effective_on": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_mark_fact": {
   "source": "analytics.mark_fact (V1800__analytics_init.sql)",
@@ -12985,7 +15774,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "assessment_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "group_id": "00000000-0000-7000-8000-000000000001",
+   "effective_on": "2026-01-01",
+   "possible": 0,
+   "counted": false
+  },
+  "emulated": []
  },
  "analytics_attendance_fact": {
   "source": "analytics.attendance_fact (V1800__analytics_init.sql)",
@@ -13066,7 +15866,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "session_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "status": "sample"
+  },
+  "emulated": []
  },
  "analytics_homework_fact": {
   "source": "analytics.homework_fact (V1800__analytics_init.sql)",
@@ -13134,7 +15944,13 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "homework_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "analytics_item_fact": {
   "source": "analytics.item_fact (V1800__analytics_init.sql)",
@@ -13232,7 +16048,22 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "attempt_id": "00000000-0000-7000-8000-000000000001",
+   "exam_question_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "question_id": "00000000-0000-7000-8000-000000000001",
+   "earned": 0,
+   "possible": 0,
+   "answered": false,
+   "chosen": {
+    "__json__": "{}"
+   },
+   "graded_on": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_payment_fact": {
   "source": "analytics.payment_fact (V1800__analytics_init.sql)",
@@ -13296,7 +16127,15 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "paid_on": "2026-01-01",
+   "amount_minor": 0,
+   "currency": "EGP"
+  },
+  "emulated": []
  },
  "analytics_payment_reversal_fact": {
   "source": "analytics.payment_reversal_fact (V1800__analytics_init.sql)",
@@ -13347,7 +16186,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "reversal_id": "00000000-0000-7000-8000-000000000001",
+   "payment_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "amount_minor": 0,
+   "reversed_on": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_early_warning": {
   "source": "analytics.early_warning (V1800__analytics_init.sql)",
@@ -13430,6 +16278,43 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "rule_key": "sample",
+   "severity": "INFO",
+   "message": {
+    "__json__": "{}"
+   },
+   "evidence": {
+    "__json__": "{}"
+   },
+   "raised_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "early_warning_open_idx",
+    "where": "resolved_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001",
+     "rule_key": "sample",
+     "subject_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "resolved_at": null
+    },
+    "outside": {
+     "resolved_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": [
+     "subject_id"
+    ]
+   }
   ]
  },
  "analytics_teacher_weights": {
@@ -13485,7 +16370,20 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "results": 0,
+   "results_trend": 0,
+   "coverage": 0,
+   "punctuality": 0,
+   "grading_turnaround": 0,
+   "surveys": 0,
+   "observations": 0,
+   "version": 0,
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "analytics_observation": {
   "source": "analytics.observation (V1800__analytics_init.sql)",
@@ -13564,7 +16462,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "observer_id": "00000000-0000-7000-8000-000000000001",
+   "observed_on": "2026-01-01",
+   "scores": {
+    "__json__": "{}"
+   },
+   "mean_score": 0,
+   "shared_with_teacher": false,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "analytics_survey": {
   "source": "analytics.survey (V1800__analytics_init.sql)",
@@ -13616,7 +16528,23 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "questions": {
+    "__json__": "{}"
+   },
+   "audience": "STUDENT",
+   "opens_on": "2026-01-01",
+   "closes_on": "2026-06-01",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "analytics_survey_response": {
   "source": "analytics.survey_response (V1800__analytics_init.sql)",
@@ -13678,7 +16606,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "survey_id": "00000000-0000-7000-8000-000000000001",
+   "respondent_user_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "answers": {
+    "__json__": "{}"
+   },
+   "mean_score": 0,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "booking_offering": {
   "source": "booking.offering (V1900__booking_init.sql)",
@@ -13815,7 +16756,31 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "pricing": "PER_SESSION",
+   "price_minor": 0,
+   "currency": "EGP",
+   "capacity": 1,
+   "teacher_share_pct": 0,
+   "open_to_external": false,
+   "full_refund_hours": 1,
+   "partial_refund_hours": 0,
+   "partial_refund_pct": 0,
+   "status": "ACTIVE",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "booking_session": {
   "source": "booking.session (V1900__booking_init.sql)",
@@ -13920,7 +16885,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "offering_id": "00000000-0000-7000-8000-000000000001",
+   "starts_at": "2026-01-01 08:00:00.000000",
+   "ends_at": "2026-01-01 10:00:00.000000",
+   "status": "SCHEDULED",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "booking_external_learner": {
   "source": "booking.external_learner (V1900__booking_init.sql)",
@@ -14036,6 +17013,54 @@
      "user_id"
     ],
     "where": "deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001",
+   "full_name": "sample",
+   "phone_e164": "sample",
+   "birth_date": "2026-01-01",
+   "home_branch_id": "00000000-0000-7000-8000-000000000001",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "external_learner_phone_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "phone_e164": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "external_learner_user_uq",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "user_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -14264,6 +17289,60 @@
     ],
     "where": "status in ('HELD', 'CONFIRMED', 'WAITLISTED', 'ATTENDED', 'NO_SHOW')"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "package_id": "00000000-0000-7000-8000-000000000001",
+   "session_id": "00000000-0000-7000-8000-000000000001",
+   "offering_id": "00000000-0000-7000-8000-000000000001",
+   "learner_id": "00000000-0000-7000-8000-000000000001",
+   "learner_type": "STUDENT",
+   "status": "HELD",
+   "pay_at": "ONLINE",
+   "price_minor": 0,
+   "currency": "EGP",
+   "share_minor": 0,
+   "refund_minor": 0,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "booking_key_uq",
+    "where": "idempotency_key is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "idempotency_key": "sample",
+     "session_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "idempotency_key": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "idempotency_key": null
+    },
+    "coalesced": []
+   },
+   {
+    "index": "booking_live_uq",
+    "where": "status in ('HELD', 'CONFIRMED', 'WAITLISTED', 'ATTENDED', 'NO_SHOW')",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "session_id": "00000000-0000-7000-8000-000000000001",
+     "learner_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "HELD"
+    },
+    "outside": {
+     "status": "CANCELLED"
+    },
+    "coalesced": []
+   }
   ]
  },
  "booking_check_in": {
@@ -14308,7 +17387,15 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "booking_id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000",
+   "by_user_id": "00000000-0000-7000-8000-000000000001",
+   "method": "QR"
+  },
+  "emulated": []
  },
  "booking_settlement": {
   "source": "booking.settlement (V1900__booking_init.sql)",
@@ -14397,7 +17484,21 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "period": "sample",
+   "gross_minor": 0,
+   "share_minor": 0,
+   "currency": "EGP",
+   "status": "DRAFT",
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "booking_settlement_line": {
   "source": "booking.settlement_line (V1900__booking_init.sql)",
@@ -14441,7 +17542,16 @@
     "onDelete": "cascade"
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "settlement_id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "session_id": "00000000-0000-7000-8000-000000000001",
+   "attendees": 0,
+   "revenue_minor": 0,
+   "share_minor": 0
+  },
+  "emulated": []
  },
  "content_content_view": {
   "source": "content.content_view (V1910__content_view.sql)",
@@ -14478,7 +17588,14 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "content_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "first_viewed_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_student_activity": {
   "source": "identity.student_activity (V1911__student_activity.sql)",
@@ -14503,7 +17620,13 @@
    "on_date"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_content_fact": {
   "source": "analytics.content_fact (V1912__engagement_facts.sql)",
@@ -14543,7 +17666,14 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "content_id": "00000000-0000-7000-8000-000000000001",
+   "class_section_id": "00000000-0000-7000-8000-000000000001",
+   "published_on": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_content_view_fact": {
   "source": "analytics.content_view_fact (V1912__engagement_facts.sql)",
@@ -14582,7 +17712,14 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "content_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "viewed_on": "2026-01-01"
+  },
+  "emulated": []
  },
  "analytics_app_usage_fact": {
   "source": "analytics.app_usage_fact (V1912__engagement_facts.sql)",
@@ -14617,7 +17754,13 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "on_date": "2026-01-01"
+  },
+  "emulated": []
  },
  "backoffice_plan": {
   "source": "backoffice.plan (V2000__backoffice_init.sql)",
@@ -14688,7 +17831,26 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "plan_key": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "pricing": "PER_STUDENT",
+   "price_minor": 0,
+   "currency": "EGP",
+   "billing_cycle": "MONTHLY",
+   "modules": {
+    "__json__": "{}"
+   },
+   "limits": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "backoffice_subscription": {
   "source": "backoffice.subscription (V2000__backoffice_init.sql)",
@@ -14756,6 +17918,31 @@
     ],
     "where": "ends_on is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "starts_on": "2026-01-01",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "subscription_open_uq",
+    "where": "ends_on is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "ends_on": null
+    },
+    "outside": {
+     "ends_on": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "backoffice_usage_record": {
@@ -14808,7 +17995,18 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "day": "2026-01-01",
+   "active_students": 0,
+   "active_users": 0,
+   "storage_bytes": 0,
+   "sms_sent": 0,
+   "pdf_rendered": 0,
+   "measured_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "backoffice_platform_invoice": {
   "source": "backoffice.platform_invoice (V2000__backoffice_init.sql)",
@@ -14892,7 +18090,21 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "plan_id": "00000000-0000-7000-8000-000000000001",
+   "period_from": "2026-01-01",
+   "period_to": "2026-01-01",
+   "quantity": 0,
+   "amount_minor": 0,
+   "currency": "EGP",
+   "status": "ISSUED",
+   "due_on": "2026-01-01",
+   "issued_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "backoffice_support_session": {
   "source": "backoffice.support_session (V2000__backoffice_init.sql)",
@@ -15000,7 +18212,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "operator_tenant_id": "00000000-0000-7000-8000-000000000001",
+   "operator_user_id": "00000000-0000-7000-8000-000000000001",
+   "operator_name": "sample",
+   "reason": "sample",
+   "duration_minutes": 30,
+   "status": "PENDING",
+   "requested_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "nursery_setting": {
   "source": "nursery.setting (V2010__nursery_init.sql)",
@@ -15023,7 +18247,13 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "send_at": "08:00:00",
+   "auto_send": false
+  },
+  "emulated": []
  },
  "nursery_daily_report": {
   "source": "nursery.daily_report (V2010__nursery_init.sql)",
@@ -15100,7 +18330,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "day": "2026-01-01",
+   "status": "DRAFT",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "nursery_report_entry": {
   "source": "nursery.report_entry (V2010__nursery_init.sql)",
@@ -15178,7 +18417,19 @@
     ],
     "where": "photo_file_id is not null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "report_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "MEAL",
+   "at": "08:00:00",
+   "data": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "nursery_incident": {
   "source": "nursery.incident (V2010__nursery_init.sql)",
@@ -15255,7 +18506,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "INJURY",
+   "description": "sample",
+   "at": "2026-01-01 08:00:00.000000",
+   "family_notified": false,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "nursery_skill_area": {
   "source": "nursery.skill_area (V2010__nursery_init.sql)",
@@ -15282,7 +18545,16 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "ordinal": 0
+  },
+  "emulated": []
  },
  "nursery_milestone": {
   "source": "nursery.milestone (V2010__nursery_init.sql)",
@@ -15329,7 +18601,19 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "skill_area_id": "00000000-0000-7000-8000-000000000001",
+   "description": {
+    "__json__": "{}"
+   },
+   "age_from_months": 0,
+   "age_to_months": 1,
+   "ordinal": 0
+  },
+  "emulated": []
  },
  "nursery_milestone_rating": {
   "source": "nursery.milestone_rating (V2010__nursery_init.sql)",
@@ -15406,7 +18690,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "milestone_id": "00000000-0000-7000-8000-000000000001",
+   "rating": "NOT_YET",
+   "rated_on": "2026-01-01",
+   "rated_by": "00000000-0000-7000-8000-000000000001",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "nursery_pickup_authorization": {
   "source": "nursery.pickup_authorization (V2010__nursery_init.sql)",
@@ -15486,7 +18781,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "full_name": "sample",
+   "phone": "sample",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "nursery_pickup_code": {
   "source": "nursery.pickup_code (V2010__nursery_init.sql)",
@@ -15550,7 +18855,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "authorization_id": "00000000-0000-7000-8000-000000000001",
+   "code_hash": "sample",
+   "expires_at": "2026-01-01 08:00:00.000000",
+   "attempts": 0,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "nursery_pickup": {
   "source": "nursery.pickup (V2010__nursery_init.sql)",
@@ -15607,7 +18923,19 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "authorization_id": "00000000-0000-7000-8000-000000000001",
+   "person_name": "sample",
+   "method": "OTP",
+   "on_day": "2026-01-01",
+   "at": "2026-01-01 08:00:00.000000",
+   "verified_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "university_setting": {
   "source": "university.setting (V2020__university_init.sql)",
@@ -15626,7 +18954,14 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "rules": {
+    "__json__": "{}"
+   }
+  },
+  "emulated": []
  },
  "university_course": {
   "source": "university.course (V2020__university_init.sql)",
@@ -15686,7 +19021,21 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "department_node_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "title": {
+    "__json__": "{}"
+   },
+   "credit_hours": 1,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "university_section": {
   "source": "university.section (V2020__university_init.sql)",
@@ -15760,7 +19109,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "course_id": "00000000-0000-7000-8000-000000000001",
+   "term_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "capacity": 1,
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "university_section_meeting": {
   "source": "university.section_meeting (V2020__university_init.sql)",
@@ -15813,7 +19172,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "section_id": "00000000-0000-7000-8000-000000000001",
+   "day_of_week": 1,
+   "starts_at": "08:00:00",
+   "ends_at": "10:00:00"
+  },
+  "emulated": []
  },
  "university_registration_window": {
   "source": "university.registration_window (V2020__university_init.sql)",
@@ -15845,7 +19213,15 @@
    "term_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "term_id": "00000000-0000-7000-8000-000000000001",
+   "opens_at": "2026-01-01 08:00:00.000000",
+   "closes_at": "2026-01-01 10:00:00.000000",
+   "withdraw_until": "2026-01-01 10:00:00.000000"
+  },
+  "emulated": []
  },
  "university_registration": {
   "source": "university.registration (V2020__university_init.sql)",
@@ -15961,6 +19337,35 @@
      "student_id"
     ],
     "where": null
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "section_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "course_id": "00000000-0000-7000-8000-000000000001",
+   "term_id": "00000000-0000-7000-8000-000000000001",
+   "status": "REGISTERED",
+   "registered_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "registration_live_uq",
+    "where": "status in ('REGISTERED', 'WAITLISTED', 'COMPLETED')",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "student_id": "00000000-0000-7000-8000-000000000001",
+     "course_id": "00000000-0000-7000-8000-000000000001",
+     "term_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "status": "REGISTERED"
+    },
+    "outside": {
+     "status": "DROPPED"
+    },
+    "coalesced": []
    }
   ]
  },
@@ -16092,7 +19497,23 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "cashier_id": "00000000-0000-7000-8000-000000000001",
+   "method": "CARD",
+   "amount_minor": 1,
+   "currency": "EGP",
+   "description": {
+    "__json__": "{}"
+   },
+   "source_key": "sample",
+   "number": "sample",
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "addon_transport_route": {
   "source": "addon_transport.route (V2110__addon_transport.sql)",
@@ -16156,7 +19577,18 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "addon_transport_stop": {
   "source": "addon_transport.stop (V2110__addon_transport.sql)",
@@ -16218,7 +19650,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "route_id": "00000000-0000-7000-8000-000000000001",
+   "name": "sample",
+   "lat": -90,
+   "lng": -180,
+   "ordinal": 0
+  },
+  "emulated": []
  },
  "addon_transport_rider": {
   "source": "addon_transport.rider (V2110__addon_transport.sql)",
@@ -16270,7 +19712,14 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "route_id": "00000000-0000-7000-8000-000000000001",
+   "stop_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_transport_trip": {
   "source": "addon_transport.trip (V2110__addon_transport.sql)",
@@ -16331,6 +19780,32 @@
     ],
     "where": "ended_at is null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "route_id": "00000000-0000-7000-8000-000000000001",
+   "direction": "TO_SCHOOL",
+   "started_at": "2026-01-01 08:00:00.000000",
+   "started_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": [
+   {
+    "index": "trip_active_idx",
+    "where": "ended_at is null",
+    "key": {
+     "route_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "ended_at": null
+    },
+    "outside": {
+     "ended_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "addon_transport_position": {
@@ -16379,7 +19854,15 @@
     "onDelete": "cascade"
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "trip_id": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000",
+   "lat": 0,
+   "lng": 0
+  },
+  "emulated": []
  },
  "addon_transport_stop_visit": {
   "source": "addon_transport.stop_visit (V2110__addon_transport.sql)",
@@ -16422,7 +19905,14 @@
     "onDelete": "cascade"
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "trip_id": "00000000-0000-7000-8000-000000000001",
+   "stop_id": "00000000-0000-7000-8000-000000000001",
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "addon_library_setting": {
   "source": "addon_library.setting (V2111__addon_library.sql)",
@@ -16445,7 +19935,13 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "fine_per_day_minor": 0,
+   "max_loans": 1
+  },
+  "emulated": []
  },
  "addon_library_item": {
   "source": "addon_library.item (V2111__addon_library.sql)",
@@ -16526,7 +20022,18 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "title": "sample",
+   "authors": {
+    "__json__": "{}"
+   },
+   "search_text": "sample",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "addon_library_copy": {
   "source": "addon_library.copy (V2111__addon_library.sql)",
@@ -16584,7 +20091,15 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "item_id": "00000000-0000-7000-8000-000000000001",
+   "barcode": "sample",
+   "status": "AVAILABLE"
+  },
+  "emulated": []
  },
  "addon_library_loan": {
   "source": "addon_library.loan (V2111__addon_library.sql)",
@@ -16669,6 +20184,35 @@
      "borrower_id"
     ],
     "where": null
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "copy_id": "00000000-0000-7000-8000-000000000001",
+   "borrower_id": "00000000-0000-7000-8000-000000000001",
+   "borrower_type": "STUDENT",
+   "loaned_on": "2026-01-01",
+   "due_on": "2026-06-01",
+   "fine_minor": 0,
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": [
+   {
+    "index": "loan_open_idx",
+    "where": "returned_on is null",
+    "key": {
+     "copy_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "returned_on": null
+    },
+    "outside": {
+     "returned_on": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
    }
   ]
  },
@@ -16775,6 +20319,66 @@
     ],
     "where": "deleted_at is null and barcode is not null"
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "sku": "sample",
+   "name": {
+    "__json__": "{}"
+   },
+   "category": "BOOK",
+   "price_minor": 0,
+   "currency": "EGP",
+   "stock": 0,
+   "reorder_level": 0,
+   "allergens": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "product_sku_idx",
+    "where": "deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "sku": "sample"
+    },
+    "inside": {
+     "deleted_at": null
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "product_barcode_idx",
+    "where": "deleted_at is null and barcode is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "barcode": "sample"
+    },
+    "inside": {
+     "deleted_at": null,
+     "barcode": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "deleted_at": {
+      "__any__": true
+     },
+     "barcode": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "addon_inventory_stock_movement": {
@@ -16850,7 +20454,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "product_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "RECEIPT",
+   "quantity": 1,
+   "at": "2026-01-01 08:00:00.000000",
+   "by_user": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_inventory_sale": {
   "source": "addon_inventory.sale (V2112__addon_inventory.sql)",
@@ -16951,7 +20565,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "channel": "SHOP",
+   "method": "sample",
+   "total_minor": 0,
+   "currency": "EGP",
+   "idempotency_key": "sample",
+   "at": "2026-01-01 08:00:00.000000",
+   "by_user": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_inventory_sale_line": {
   "source": "addon_inventory.sale_line (V2112__addon_inventory.sql)",
@@ -17010,7 +20637,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "sale_id": "00000000-0000-7000-8000-000000000001",
+   "product_id": "00000000-0000-7000-8000-000000000001",
+   "quantity": 1,
+   "unit_minor": 0
+  },
+  "emulated": []
  },
  "addon_hr_setting": {
   "source": "addon_hr.setting (V2113__addon_hr.sql)",
@@ -17029,7 +20665,12 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "annual_days": 0
+  },
+  "emulated": []
  },
  "addon_hr_leave_request": {
   "source": "addon_hr.leave_request (V2113__addon_hr.sql)",
@@ -17131,7 +20772,21 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "staff_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "ANNUAL",
+   "from_on": "2026-01-01",
+   "to_on": "2026-06-01",
+   "working_days": 0,
+   "status": "PENDING",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_canteen_wallet": {
   "source": "addon_canteen.wallet (V2114__addon_canteen.sql)",
@@ -17167,7 +20822,17 @@
    "student_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "balance_minor": 0,
+   "currency": "EGP",
+   "blocked_product_ids": {
+    "__json__": "{}"
+   }
+  },
+  "emulated": []
  },
  "addon_canteen_entry": {
   "source": "addon_canteen.entry (V2114__addon_canteen.sql)",
@@ -17234,7 +20899,19 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "TOP_UP",
+   "amount_minor": 1,
+   "items": {
+    "__json__": "{}"
+   },
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "addon_canteen_top_up": {
   "source": "addon_canteen.top_up (V2114__addon_canteen.sql)",
@@ -17295,6 +20972,34 @@
      "invoice_id"
     ],
     "where": "invoice_id is not null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "amount_minor": 1,
+   "status": "PENDING",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": [
+   {
+    "index": "top_up_invoice_idx",
+    "where": "invoice_id is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "invoice_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "invoice_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "invoice_id": null
+    },
+    "coalesced": []
    }
   ]
  },
@@ -17399,7 +21104,26 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "EVENT",
+   "title": {
+    "__json__": "{}"
+   },
+   "starts_at": "2026-01-01 08:00:00.000000",
+   "fee_minor": 0,
+   "currency": "EGP",
+   "requires_consent": false,
+   "audience_class_ids": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_events_consent": {
   "source": "addon_events.consent (V2115__addon_events.sql)",
@@ -17463,7 +21187,18 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "event_id": "00000000-0000-7000-8000-000000000001",
+   "student_id": "00000000-0000-7000-8000-000000000001",
+   "consent": false,
+   "round": 0,
+   "answered_at": "2026-01-01 08:00:00.000000",
+   "answered_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_certificates_template": {
   "source": "addon_certificates.template (V2116__addon_certificates.sql)",
@@ -17525,7 +21260,19 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "body": "sample",
+   "locale": "ar",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_certificates_certificate": {
   "source": "addon_certificates.certificate (V2116__addon_certificates.sql)",
@@ -17631,7 +21378,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "code": "sample",
+   "template_id": "00000000-0000-7000-8000-000000000001",
+   "holder_id": "00000000-0000-7000-8000-000000000001",
+   "holder_type": "STUDENT",
+   "holder_name": "sample",
+   "title": "sample",
+   "issued_on": "2026-01-01",
+   "issued_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_forms_form": {
   "source": "addon_forms.form (V2117__addon_forms.sql)",
@@ -17695,7 +21455,25 @@
    "id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "FORM",
+   "title": {
+    "__json__": "{}"
+   },
+   "anonymous": false,
+   "audience": {
+    "__json__": "{}"
+   },
+   "fields": {
+    "__json__": "{}"
+   },
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "addon_forms_participation": {
   "source": "addon_forms.participation (V2117__addon_forms.sql)",
@@ -17732,7 +21510,13 @@
     "onDelete": null
    }
   ],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "form_id": "00000000-0000-7000-8000-000000000001",
+   "person_hash": "sample"
+  },
+  "emulated": []
  },
  "addon_forms_response": {
   "source": "addon_forms.response (V2117__addon_forms.sql)",
@@ -17784,7 +21568,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "form_id": "00000000-0000-7000-8000-000000000001",
+   "answers": {
+    "__json__": "{}"
+   }
+  },
+  "emulated": []
  },
  "addon_liveclass_live_class": {
   "source": "addon_liveclass.live_class (V2118__addon_liveclass.sql)",
@@ -17916,6 +21709,72 @@
     ],
     "where": null
    }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "provider": "ZOOM",
+   "title": {
+    "__json__": "{}"
+   },
+   "timetable_entry_id": "00000000-0000-7000-8000-000000000001",
+   "branch_id": "00000000-0000-7000-8000-000000000001",
+   "teacher_id": "00000000-0000-7000-8000-000000000001",
+   "starts_at": "2026-01-01 08:00:00.000000",
+   "duration_minutes": 30,
+   "join_url": "sample",
+   "host_url": "sample",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "created_by": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": [
+   {
+    "index": "live_class_lesson_idx",
+    "where": "cancelled_at is null and timetable_entry_id is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "timetable_entry_id": "00000000-0000-7000-8000-000000000001",
+     "starts_at": "2026-01-01 08:00:00.000000"
+    },
+    "inside": {
+     "cancelled_at": null,
+     "timetable_entry_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "cancelled_at": {
+      "__any__": true
+     },
+     "timetable_entry_id": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   },
+   {
+    "index": "live_class_session_idx",
+    "where": "cancelled_at is null and tutoring_session_id is not null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "tutoring_session_id": "00000000-0000-7000-8000-000000000001"
+    },
+    "inside": {
+     "cancelled_at": null,
+     "tutoring_session_id": {
+      "__any__": true
+     }
+    },
+    "outside": {
+     "cancelled_at": {
+      "__any__": true
+     },
+     "tutoring_session_id": {
+      "__any__": true
+     }
+    },
+    "coalesced": []
+   }
   ]
  },
  "ai_agreement": {
@@ -17952,7 +21811,15 @@
    "tenant_id"
   ],
   "foreignKeys": [],
-  "indexes": []
+  "indexes": [],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "terms_version": "sample",
+   "accepted_by": "00000000-0000-7000-8000-000000000001",
+   "accepted_at": "2026-01-01 08:00:00.000000",
+   "daily_limit": 1
+  },
+  "emulated": []
  },
  "ai_request_log": {
   "source": "ai.request_log (V2120__ai.sql)",
@@ -18024,7 +21891,17 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "purpose": "sample",
+   "status": "RUNNING",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "identity_phone_directory": {
   "source": "identity.phone_directory (V2200__phone_sign_in.sql)",
@@ -18079,7 +21956,13 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "phone_hash": "sample",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "user_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "emulated": []
  },
  "identity_phone_challenge": {
   "source": "identity.phone_challenge (V2200__phone_sign_in.sql)",
@@ -18138,7 +22021,16 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "phone_e164": "sample",
+   "code_hash": "sample",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "expires_at": "2026-01-01 08:00:00.000000",
+   "attempts": 0
+  },
+  "emulated": []
  },
  "communication_announcement": {
   "source": "communication.announcement (V2210__announcements.sql)",
@@ -18215,7 +22107,27 @@
     ],
     "where": "sent_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "title": {
+    "__json__": "{}"
+   },
+   "body": {
+    "__json__": "{}"
+   },
+   "audience": {
+    "__json__": "{}"
+   },
+   "channels": {
+    "__json__": "{}"
+   },
+   "critical": false,
+   "created_by": "00000000-0000-7000-8000-000000000001",
+   "created_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "support_privacy_request": {
   "source": "support.privacy_request (V2211__privacy_request.sql)",
@@ -18325,7 +22237,20 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "ACCESS",
+   "subject_user_id": "00000000-0000-7000-8000-000000000001",
+   "requested_by": "00000000-0000-7000-8000-000000000001",
+   "status": "RECEIVED",
+   "due_at": "2026-01-01 08:00:00.000000",
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000",
+   "version": 0
+  },
+  "emulated": []
  },
  "reporting_report": {
   "source": "reporting.report (V2222__reporting_init.sql)",
@@ -18395,7 +22320,26 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "owner_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "source": "sample",
+   "definition": {
+    "__json__": "{}"
+   },
+   "shared_with_roles": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_question_pool": {
   "source": "assessment.question_pool (V2223__question_pools.sql)",
@@ -18456,7 +22400,19 @@
     ],
     "where": "deleted_at is null"
    }
-  ]
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "subject_id": "00000000-0000-7000-8000-000000000001",
+   "name": {
+    "__json__": "{}"
+   },
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": []
  },
  "assessment_question_pool_item": {
   "source": "assessment.question_pool_item (V2223__question_pools.sql)",
@@ -18508,7 +22464,14 @@
     ],
     "where": null
    }
-  ]
+  ],
+  "sample": {
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "pool_id": "00000000-0000-7000-8000-000000000001",
+   "question_id": "00000000-0000-7000-8000-000000000001",
+   "ordinal": 0
+  },
+  "emulated": []
  },
  "documents_template": {
   "source": "documents.template (V2224__document_templates.sql)",
@@ -18610,6 +22573,39 @@
      "locale"
     ],
     "where": "is_default and deleted_at is null"
+   }
+  ],
+  "sample": {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "tenant_id": "00000000-0000-7000-8000-000000000001",
+   "kind": "sample",
+   "name": "sample",
+   "locale": "ar",
+   "html": "sample",
+   "css": "sample",
+   "is_default": false,
+   "version": 0,
+   "created_at": "2026-01-01 08:00:00.000000",
+   "updated_at": "2026-01-01 08:00:00.000000"
+  },
+  "emulated": [
+   {
+    "index": "template_default_uq",
+    "where": "is_default and deleted_at is null",
+    "key": {
+     "tenant_id": "00000000-0000-7000-8000-000000000001",
+     "kind": "sample",
+     "locale": "ar"
+    },
+    "inside": {
+     "is_default": true,
+     "deleted_at": null
+    },
+    "outside": {
+     "is_default": false,
+     "deleted_at": null
+    },
+    "coalesced": []
    }
   ]
  }

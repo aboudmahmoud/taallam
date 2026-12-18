@@ -29,6 +29,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('academic_year_active_uq_on')->nullable()->virtualAs('if(status = \'ACTIVE\' and deleted_at is null, 1, null)');
+            $table->unique(['tenant_id', 'branch_id', 'academic_year_active_uq_on'], 'academic_year_active_uq');
         });
     }
 

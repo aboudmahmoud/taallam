@@ -35,6 +35,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('payment_reversal_open_uq_on')->nullable()->virtualAs('if(status = \'REQUESTED\', 1, null)');
+            $table->unique(['payment_id', 'payment_reversal_open_uq_on'], 'payment_reversal_open_uq');
         });
     }
 

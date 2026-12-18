@@ -25,6 +25,7 @@ return new class extends Migration
             $table->string('status', 64);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
+            $table->unique(['tenant_id', 'invoice_id'], 'top_up_invoice_idx');
         });
     }
 

@@ -38,6 +38,10 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
             $table->unique(['tenant_id', 'number'], 'ticket_tenant_id_number_key');
+            $table->rawIndex('`tenant_id`, `branch_id`, `status`, `created_at` desc', 'ticket_branch_idx');
+            $table->rawIndex('`tenant_id`, `raised_by`, `created_at` desc', 'ticket_raiser_idx');
+            $table->index(['tenant_id', 'assignee_id'], 'ticket_assignee_idx');
+            $table->index(['status', 'sla_notified_at', 'sla_due_at'], 'ticket_sla_idx');
         });
     }
 

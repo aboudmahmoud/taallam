@@ -31,6 +31,7 @@ return new class extends Migration
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['payment_id'], 'receipt_payment_id_key');
+            $table->unique(['tenant_id', 'branch_id', 'year', 'seq'], 'receipt_seq_uq');
             $table->unique(['tenant_id', 'number'], 'receipt_number_uq');
         });
     }

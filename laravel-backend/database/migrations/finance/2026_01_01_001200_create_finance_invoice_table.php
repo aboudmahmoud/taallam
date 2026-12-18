@@ -40,6 +40,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->unique(['tenant_id', 'source_key'], 'invoice_source_key_uq');
             $table->unique(['tenant_id', 'number'], 'invoice_number_uq');
             $table->index(['tenant_id', 'student_id', 'due_on'], 'invoice_student_idx');
             $table->index(['tenant_id', 'status', 'due_on'], 'invoice_due_idx');

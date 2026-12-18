@@ -29,6 +29,7 @@ return new class extends Migration
             $table->dateTime('requested_at', 6);
             $table->dateTime('starts_at', 6)->nullable();
             $table->dateTime('ends_at', 6)->nullable();
+            $table->rawIndex('`tenant_id`, `requested_at` desc', 'support_session_tenant_idx');
         });
     }
 

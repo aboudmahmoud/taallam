@@ -29,6 +29,7 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
             $table->bigInteger('version')->default(0);
+            $table->index(['tenant_id', 'status', 'due_at'], 'privacy_request_open_idx');
             $table->index(['tenant_id', 'requested_by'], 'privacy_request_by_idx');
         });
     }

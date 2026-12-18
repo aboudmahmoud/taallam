@@ -33,6 +33,10 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('conversation_direct_uq_on')->nullable()->virtualAs('if(direct_key is not null and deleted_at is null, 1, null)');
+            $table->boolean('conversation_context_uq_on')->nullable()->virtualAs('if(context_ref is not null and kind in (\'CLASS\', \'SUBJECT\', \'PARENTS\') and deleted_at is null, 1, null)');
+            $table->unique(['tenant_id', 'direct_key', 'conversation_direct_uq_on'], 'conversation_direct_uq');
+            $table->unique(['tenant_id', 'kind', 'context_ref', 'conversation_context_uq_on'], 'conversation_context_uq');
         });
     }
 

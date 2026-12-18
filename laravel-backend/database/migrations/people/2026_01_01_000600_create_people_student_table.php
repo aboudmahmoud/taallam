@@ -38,6 +38,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('student_national_id_uq_on')->nullable()->virtualAs('if(national_id_hash is not null and deleted_at is null, 1, null)');
+            $table->unique(['tenant_id', 'national_id_hash', 'student_national_id_uq_on'], 'student_national_id_uq');
             $table->unique(['tenant_id', 'student_code'], 'student_code_uq');
             $table->index(['tenant_id', 'branch_id', 'status'], 'student_branch_idx');
         });

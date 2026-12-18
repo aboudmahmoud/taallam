@@ -25,6 +25,7 @@ return new class extends Migration
             $table->date('rated_on');
             $table->uuid('rated_by');
             $table->dateTime('created_at', 6);
+            $table->rawIndex('`tenant_id`, `student_id`, `milestone_id`, `created_at` desc', 'milestone_rating_idx');
         });
     }
 

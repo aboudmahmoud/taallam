@@ -30,6 +30,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->index(['exam_id', 'deleted_at'], 'exam_question_exam_idx');
+            $table->index(['question_version_id', 'deleted_at'], 'exam_question_version_idx');
         });
     }
 

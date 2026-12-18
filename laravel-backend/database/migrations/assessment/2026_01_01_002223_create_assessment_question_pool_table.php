@@ -26,6 +26,7 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->index(['tenant_id', 'subject_id', 'deleted_at'], 'question_pool_subject_idx');
         });
     }
 

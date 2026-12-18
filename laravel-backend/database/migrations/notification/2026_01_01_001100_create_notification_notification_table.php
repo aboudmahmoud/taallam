@@ -31,6 +31,7 @@ return new class extends Migration
             $table->dateTime('read_at', 6)->nullable();
             $table->dateTime('created_at', 6);
             $table->unique(['tenant_id', 'user_id', 'dedup_key'], 'notification_tenant_id_user_id_dedup_key_key');
+            $table->rawIndex('`tenant_id`, `user_id`, `created_at` desc, `id` desc', 'notification_user_idx');
         });
     }
 

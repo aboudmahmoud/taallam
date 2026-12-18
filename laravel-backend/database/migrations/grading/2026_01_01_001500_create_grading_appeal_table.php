@@ -41,6 +41,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('appeal_open_uq_on')->nullable()->virtualAs('if(status <> \'WITHDRAWN\' and deleted_at is null, 1, null)');
+            $table->unique(['mark_id', 'appeal_open_uq_on'], 'appeal_open_uq');
+            $table->index(['invoice_id'], 'appeal_invoice_idx');
             $table->index(['tenant_id', 'status'], 'appeal_status_idx');
         });
     }

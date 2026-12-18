@@ -31,6 +31,9 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('enrollment_open_uq_on')->nullable()->virtualAs('if(left_on is null and deleted_at is null, 1, null)');
+            $table->rawIndex('`student_id`, `enrolled_on` desc', 'enrollment_student_idx');
+            $table->unique(['student_id', 'enrollment_open_uq_on'], 'enrollment_open_uq');
             $table->index(['class_section_id', 'enrolled_on', 'left_on'], 'enrollment_class_idx');
         });
     }

@@ -30,6 +30,7 @@ return new class extends Migration
             $table->text('error')->nullable();
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
+            $table->index(['tenant_id', 'status', 'not_before'], 'delivery_due_idx');
             $table->index(['notification_id'], 'delivery_notification_idx');
         });
     }

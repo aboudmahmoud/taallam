@@ -23,6 +23,8 @@ return new class extends Migration
             $table->dateTime('started_at', 6);
             $table->uuid('started_by');
             $table->dateTime('ended_at', 6)->nullable();
+            $table->boolean('trip_active_idx_on')->nullable()->virtualAs('if(ended_at is null, 1, null)');
+            $table->unique(['route_id', 'trip_active_idx_on'], 'trip_active_idx');
         });
     }
 

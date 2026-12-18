@@ -27,6 +27,10 @@ return new class extends Migration
             $table->json('evidence')->default(new Expression('(json_object())'));
             $table->dateTime('raised_at', 6);
             $table->dateTime('resolved_at', 6)->nullable();
+            $table->uuid('subject_id_nn')->nullable()->virtualAs('coalesce(subject_id, \'00000000-0000-0000-0000-000000000000\')');
+            $table->boolean('early_warning_open_idx_on')->nullable()->virtualAs('if(resolved_at is null, 1, null)');
+            $table->unique(['tenant_id', 'student_id', 'rule_key', 'subject_id_nn', 'early_warning_open_idx_on'], 'early_warning_open_idx');
+            $table->rawIndex('`tenant_id`, `student_id`, `raised_at` desc', 'early_warning_student_idx');
         });
     }
 

@@ -23,6 +23,8 @@ return new class extends Migration
             $table->date('ends_on')->nullable();
             $table->text('template')->nullable();
             $table->dateTime('created_at', 6);
+            $table->boolean('subscription_open_uq_on')->nullable()->virtualAs('if(ends_on is null, 1, null)');
+            $table->unique(['tenant_id', 'subscription_open_uq_on'], 'subscription_open_uq');
         });
     }
 

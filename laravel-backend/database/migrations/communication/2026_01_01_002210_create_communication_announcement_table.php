@@ -29,6 +29,7 @@ return new class extends Migration
             $table->integer('recipients')->nullable();
             $table->uuid('created_by');
             $table->dateTime('created_at', 6);
+            $table->index(['tenant_id', 'sent_at', 'scheduled_at'], 'announcement_due_idx');
         });
     }
 

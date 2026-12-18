@@ -28,6 +28,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
+            $table->unique(['plan_id', 'lesson_id', 'alive'], 'plan_item_unique');
         });
     }
 

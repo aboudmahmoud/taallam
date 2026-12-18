@@ -30,6 +30,8 @@ return new class extends Migration
             $table->dateTime('ended_at', 6)->nullable();
             $table->uuid('graded_by')->nullable();
             $table->dateTime('graded_at', 6)->nullable();
+            $table->boolean('registration_live_uq_on')->nullable()->virtualAs('if(status in (\'REGISTERED\', \'WAITLISTED\', \'COMPLETED\'), 1, null)');
+            $table->unique(['tenant_id', 'student_id', 'course_id', 'term_id', 'registration_live_uq_on'], 'registration_live_uq');
             $table->index(['tenant_id', 'section_id', 'status', 'registered_at'], 'registration_section_idx');
             $table->index(['tenant_id', 'student_id'], 'registration_student_idx');
         });

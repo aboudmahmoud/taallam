@@ -34,6 +34,10 @@ return new class extends Migration
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('cancelled_at', 6)->nullable();
+            $table->boolean('live_class_lesson_idx_on')->nullable()->virtualAs('if(cancelled_at is null and timetable_entry_id is not null, 1, null)');
+            $table->boolean('live_class_session_idx_on')->nullable()->virtualAs('if(cancelled_at is null and tutoring_session_id is not null, 1, null)');
+            $table->unique(['tenant_id', 'timetable_entry_id', 'starts_at', 'live_class_lesson_idx_on'], 'live_class_lesson_idx');
+            $table->unique(['tenant_id', 'tutoring_session_id', 'live_class_session_idx_on'], 'live_class_session_idx');
             $table->index(['tenant_id', 'starts_at'], 'live_class_starts_idx');
         });
     }

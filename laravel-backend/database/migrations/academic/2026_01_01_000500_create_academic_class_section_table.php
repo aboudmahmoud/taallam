@@ -31,6 +31,8 @@ return new class extends Migration
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
+            $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
+            $table->unique(['tenant_id', 'academic_year_id', 'code', 'alive'], 'class_section_code_uq');
             $table->index(['grade_node_id', 'academic_year_id'], 'class_section_grade_idx');
         });
     }

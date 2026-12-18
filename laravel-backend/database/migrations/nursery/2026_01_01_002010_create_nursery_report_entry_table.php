@@ -26,6 +26,7 @@ return new class extends Migration
             $table->uuid('photo_file_id')->nullable();
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();
+            $table->index(['tenant_id', 'photo_file_id'], 'report_entry_photo_idx');
             $table->index(['report_id'], 'report_entry_report_idx');
         });
     }
