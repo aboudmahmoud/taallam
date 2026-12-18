@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Modules\Identity\Tokens\EcJwk;
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
@@ -32,7 +33,14 @@ abstract class TestCase extends BaseTestCase
             'P\\Tests\\',
         ]]);
         config(['tenancy.checked_job_namespaces' => ['App\\', 'Tests\\Fixtures\\']]);
+
+        // Without a local .env.testing (CI), one signing key per test process, as the Kotlin tests.
+        if (trim((string) config('taallam.security.jwt.jwk')) === '') {
+            config(['taallam.security.jwt.jwk' => self::$testJwk ??= EcJwk::generate('integration-tests')->toJson()]);
+        }
     }
+
+    private static ?string $testJwk = null;
 
     /** For tests that manage their own data instead of RefreshDatabase. */
     public function migrateOnce(): void

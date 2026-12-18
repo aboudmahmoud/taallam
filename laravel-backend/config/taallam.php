@@ -49,8 +49,10 @@ return [
     'security' => [
         'jwt' => [
             'issuer' => env('TAALLAM_JWT_ISSUER', 'https://taallam.app'),
-            // ES256 private JWK (JSON). Required outside stage mode.
+            // ES256 private JWK (JSON). Required in production; stage and beta fall back to an ephemeral key.
             'jwk' => env('TAALLAM_JWT_JWK', ''),
+            // Laravel only: public JWK or JWK Set of earlier signing keys, still accepted during a key rotation.
+            'previous_jwks' => env('TAALLAM_JWT_PREVIOUS_JWKS', ''),
             'access_ttl' => env('TAALLAM_SECURITY_JWT_ACCESSTTL', 'PT10M'),
         ],
         // Base64 32-byte key for field encryption (AES-256-GCM v1) and derived keys (files, links).

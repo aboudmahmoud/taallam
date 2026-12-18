@@ -125,6 +125,7 @@ final class IsolationHarness
 
             return;
         }
+        self::ensureTenants();
         new $class; // boots the model and its global scopes
         if (! $class::hasGlobalScope(TenantScope::class)) {
             $this->problems[] = 'TenantScope is not registered';
@@ -168,6 +169,18 @@ final class IsolationHarness
         $this->check('the tenant B row is untouched', fn (): bool => $before !== null && $after === $before);
     }
 
+    /** Tenant rows for A and B: tenant tables reference tenancy_tenant. */
+    public static function ensureTenants(): void
+    {
+        $now = now()->utc()->format('Y-m-d H:i:s.u');
+        foreach ([self::TENANT_A => 'isolation-a', self::TENANT_B => 'isolation-b'] as $id => $code) {
+            DB::table('tenancy_tenant')->insertOrIgnore([
+                'id' => $id, 'code' => $code, 'name' => '{"ar":"عزل"}', 'institution_type' => 'SCHOOL', 'deployment' => 'SHARED',
+                'settings' => '{}', 'status' => 'ACTIVE', 'version' => 0, 'created_at' => $now, 'updated_at' => $now,
+            ]);
+        }
+    }
+
     /** A row of `$tenant` (tenant_id given, as code that copies it from a request would). */
     private function make(?string $tenant): Model
     {
@@ -179,12 +192,15 @@ final class IsolationHarness
         return $model;
     }
 
-    /** A column the factory fills, to write a harmless value with. */
+    /**
+     * A column the factory fills, to write a harmless value with. Read in tenant A: raw() makes
+     * the rows a factory refers to (the user of a session …).
+     */
     private function updatableColumn(): string
     {
         /** @var Factory<Model> $factory */
         $factory = ($this->class)::factory();
-        $raw = $factory->raw();
+        $raw = $this->in(self::TENANT_A, fn (): array => $factory->raw()) ?? [];
 
         return (string) (array_key_first($raw) ?? TenantScope::COLUMN);
     }
