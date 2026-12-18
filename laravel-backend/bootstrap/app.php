@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Platform\Tenancy\Middleware\ResolveTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,7 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: '',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Global, so that the context (and the request id) also exist for 404/405 responses.
+        $middleware->prepend(ResolveTenantContext::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // API-only application: every error is rendered as JSON (problem+json arrives in P01).

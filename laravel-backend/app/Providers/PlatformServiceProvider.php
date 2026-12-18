@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\Platform\Tenancy\AnonymousOnly;
+use App\Platform\Tenancy\Contracts\RequestAuthenticator;
+use App\Platform\Tenancy\Contracts\TenantCodeResolver;
+use App\Platform\Tenancy\TenantContext;
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * Wires the platform kernel (03 §3 app/Platform).
+ */
+final class PlatformServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        // Scoped: a fresh, empty context per request and per queued job (the worker forgets scoped instances).
+        $this->app->scoped(TenantContext::class);
+
+        $this->app->singletonIf(RequestAuthenticator::class, AnonymousOnly::class);
+        $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
+    }
+}
