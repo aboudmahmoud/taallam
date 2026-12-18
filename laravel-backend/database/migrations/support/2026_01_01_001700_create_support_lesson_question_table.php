@@ -23,8 +23,8 @@ return new class extends Migration
             $table->uuid('class_section_id');
             $table->uuid('student_id');
             $table->uuid('asked_by');
-            $table->string('body', 191);
-            $table->string('status', 191)->default('OPEN');
+            $table->text('body');
+            $table->string('status', 64)->default('OPEN');
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);
             $table->index(['tenant_id', 'lesson_id', 'class_section_id', 'created_at'], 'lesson_question_idx');

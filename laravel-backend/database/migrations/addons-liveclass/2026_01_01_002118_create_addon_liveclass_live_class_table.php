@@ -18,8 +18,8 @@ return new class extends Migration
         Schema::create('addon_liveclass_live_class', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('provider', 191);
-            $table->string('provider_ref', 191)->nullable();
+            $table->string('provider', 64);
+            $table->string('provider_ref', 191)->collation('utf8mb4_bin')->nullable();
             $table->json('title');
             $table->uuid('timetable_entry_id')->nullable();
             $table->uuid('tutoring_session_id')->nullable();
@@ -29,8 +29,8 @@ return new class extends Migration
             $table->uuid('elective_group_id')->nullable();
             $table->dateTime('starts_at', 6);
             $table->integer('duration_minutes');
-            $table->string('join_url', 191);
-            $table->string('host_url', 191);
+            $table->string('join_url', 2048);
+            $table->string('host_url', 2048);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('cancelled_at', 6)->nullable();

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('grade_node_id');
             $table->uuid('academic_year_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
             $table->integer('capacity')->nullable();
             $table->uuid('homeroom_teacher_id')->nullable();

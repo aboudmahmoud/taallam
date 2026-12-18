@@ -19,8 +19,8 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('branch_id')->nullable();
-            $table->string('period', 191);
-            $table->string('status', 191);
+            $table->string('period', 32);
+            $table->string('status', 64);
             $table->bigInteger('total_minor');
             $table->char('currency', 3);
             $table->uuid('prepared_by')->nullable();

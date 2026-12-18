@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('imports_import_run', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('entity', 191);
+            $table->string('entity', 64);
             $table->uuid('file_id');
             $table->json('options');
             $table->boolean('dry_run');

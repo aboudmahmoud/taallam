@@ -18,11 +18,11 @@ return new class extends Migration
         Schema::create('notification_template', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('event_key', 191);
-            $table->string('channel', 191);
-            $table->string('locale', 191);
-            $table->string('subject', 191)->nullable();
-            $table->string('body', 191);
+            $table->string('event_key', 64)->collation('utf8mb4_bin');
+            $table->string('channel', 64);
+            $table->string('locale', 16);
+            $table->string('subject', 255)->nullable();
+            $table->text('body');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

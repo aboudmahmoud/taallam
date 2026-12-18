@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('branch_id');
             $table->json('name');
-            $table->string('vehicle_plate', 191)->nullable();
+            $table->string('vehicle_plate', 32)->nullable();
             $table->uuid('driver_staff_id')->nullable();
             $table->uuid('supervisor_staff_id')->nullable();
             $table->integer('capacity')->nullable();

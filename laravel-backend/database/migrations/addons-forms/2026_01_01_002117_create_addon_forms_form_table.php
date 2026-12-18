@@ -19,7 +19,7 @@ return new class extends Migration
         Schema::create('addon_forms_form', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('title');
             $table->boolean('anonymous');
             $table->json('audience')->default(new Expression('(json_array())'));

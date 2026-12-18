@@ -23,9 +23,9 @@ return new class extends Migration
             $table->bigInteger('amount_minor');
             $table->char('currency', 3);
             $table->date('spent_on');
-            $table->string('description', 191)->nullable();
+            $table->text('description')->nullable();
             $table->uuid('attachment_file_id')->nullable();
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->uuid('submitted_by')->nullable();
             $table->uuid('approved_by')->nullable();
             $table->dateTime('decided_at', 6)->nullable();

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date('on_date');
             $table->uuid('substitute_teacher_id');
             $table->uuid('room_id')->nullable();
-            $table->string('reason', 191)->nullable();
+            $table->text('reason')->nullable();
             $table->bigInteger('change_seq')->default(0);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

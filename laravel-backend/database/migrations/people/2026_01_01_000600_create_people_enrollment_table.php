@@ -21,10 +21,10 @@ return new class extends Migration
             $table->uuid('student_id');
             $table->uuid('academic_year_id');
             $table->uuid('class_section_id');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->date('enrolled_on');
             $table->date('left_on')->nullable();
-            $table->string('reason', 191)->nullable();
+            $table->text('reason')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

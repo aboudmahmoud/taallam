@@ -20,17 +20,17 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('staff_id');
             $table->uuid('branch_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->date('from_on');
             $table->date('to_on');
             $table->integer('working_days');
-            $table->string('reason', 191)->nullable();
-            $table->string('status', 191)->default('PENDING');
+            $table->text('reason')->nullable();
+            $table->string('status', 64)->default('PENDING');
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('decided_at', 6)->nullable();
             $table->uuid('decided_by')->nullable();
-            $table->string('comment', 191)->nullable();
+            $table->text('comment')->nullable();
             $table->index(['tenant_id', 'staff_id', 'from_on'], 'leave_staff_idx');
         });
     }

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -18,11 +19,11 @@ return new class extends Migration
         Schema::create('documents_template', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('kind', 191);
-            $table->string('name', 191);
-            $table->string('locale', 191);
-            $table->string('html', 191);
-            $table->string('css', 191)->default('');
+            $table->string('kind', 64);
+            $table->string('name', 200);
+            $table->string('locale', 16);
+            $table->mediumText('html');
+            $table->mediumText('css')->default(new Expression('(\'\')'));
             $table->boolean('is_default')->default(false);
             $table->bigInteger('version')->default(1);
             $table->dateTime('created_at', 6);

@@ -24,11 +24,11 @@ return new class extends Migration
             $table->uuid('subject_id');
             $table->uuid('unit_id')->nullable();
             $table->uuid('lesson_id')->nullable();
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('title');
             $table->json('body')->nullable();
             $table->json('file_ids')->default(new Expression('(json_array())'));
-            $table->string('video_url', 191)->nullable();
+            $table->string('video_url', 2048)->nullable();
             $table->integer('published_version')->nullable();
             $table->boolean('draft_changed')->default(true);
             $table->uuid('copied_from')->nullable();

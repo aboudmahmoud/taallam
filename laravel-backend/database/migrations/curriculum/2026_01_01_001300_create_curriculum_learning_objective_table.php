@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('lesson_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('text');
-            $table->string('bloom_level', 191)->nullable();
+            $table->string('bloom_level', 64)->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

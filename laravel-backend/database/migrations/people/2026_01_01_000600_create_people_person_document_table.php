@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('owner_id');
-            $table->string('owner_type', 191);
-            $table->string('doc_type', 191);
+            $table->string('owner_type', 64);
+            $table->string('doc_type', 64);
             $table->uuid('file_id');
             $table->date('expires_on')->nullable();
-            $table->string('verification', 191);
+            $table->string('verification', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

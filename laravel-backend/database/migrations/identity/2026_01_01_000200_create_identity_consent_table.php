@@ -20,8 +20,8 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('subject_user_id');
             $table->uuid('granted_by_user_id');
-            $table->string('purpose', 191);
-            $table->string('policy_version', 191);
+            $table->string('purpose', 64);
+            $table->string('policy_version', 32);
             $table->dateTime('granted_at', 6);
             $table->dateTime('revoked_at', 6)->nullable();
             $table->bigInteger('version')->default(0);

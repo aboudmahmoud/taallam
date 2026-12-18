@@ -12,7 +12,12 @@
    },
    "aggregate_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 100,
+     "collation": null
+    }
    },
    "aggregate_id": {
     "type": "uuid",
@@ -20,7 +25,12 @@
    },
    "event_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 150,
+     "collation": null
+    }
    },
    "payload": {
     "type": "jsonb",
@@ -40,9 +50,15 @@
    },
    "last_error": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    }
   },
+  "handMade": true,
   "primaryKey": [
    "id"
   ],
@@ -63,7 +79,12 @@
   "columns": {
    "consumer": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": "utf8mb4_bin"
+    }
    },
    "event_id": {
     "type": "uuid",
@@ -74,6 +95,7 @@
     "nullable": false
    }
   },
+  "handMade": true,
   "primaryKey": [
    "consumer",
    "event_id"
@@ -94,11 +116,21 @@
    },
    "key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "request_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "status": {
     "type": "int",
@@ -106,17 +138,28 @@
    },
    "response_body": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "content_type": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": true,
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -138,11 +181,21 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "progress": {
     "type": "int",
@@ -173,6 +226,7 @@
     "nullable": false
    }
   },
+  "handMade": true,
   "primaryKey": [
    "id"
   ],
@@ -202,7 +256,12 @@
    },
    "dedup_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "due_at": {
     "type": "timestamptz",
@@ -210,11 +269,21 @@
    },
    "event_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 150,
+     "collation": null
+    }
    },
    "aggregate_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 100,
+     "collation": null
+    }
    },
    "aggregate_id": {
     "type": "uuid",
@@ -226,7 +295,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -237,6 +311,7 @@
     "nullable": true
    }
   },
+  "handMade": true,
   "primaryKey": [
    "id"
   ],
@@ -278,11 +353,21 @@
    },
    "op_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "result": {
     "type": "jsonb",
@@ -293,6 +378,7 @@
     "nullable": false
    }
   },
+  "handMade": true,
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -319,7 +405,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -327,11 +418,21 @@
    },
    "institution_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "deployment": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "settings": {
     "type": "jsonb",
@@ -339,11 +440,21 @@
    },
    "plan_key": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -370,6 +481,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -389,7 +501,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -401,7 +518,12 @@
    },
    "phone": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -428,6 +550,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -465,7 +588,12 @@
    },
    "flag_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "enabled": {
     "type": "boolean",
@@ -496,6 +624,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -523,27 +652,57 @@
    },
    "display_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "phone_e164": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "email": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_0900_ai_ci"
+    }
    },
    "login_code": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "locale": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "person_type": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "person_id": {
     "type": "uuid",
@@ -551,15 +710,30 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "password_hash": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": "utf8mb4_bin"
+    }
    },
    "totp_secret": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": "utf8mb4_bin"
+    }
    },
    "mfa_enabled": {
     "type": "boolean",
@@ -602,6 +776,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -666,7 +841,12 @@
    },
    "role_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -705,6 +885,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -738,9 +919,15 @@
    },
    "permission": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "role_id",
    "permission"
@@ -777,7 +964,12 @@
    },
    "scope_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "scope_id": {
     "type": "uuid",
@@ -816,6 +1008,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -871,15 +1064,30 @@
    },
    "device_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": "utf8mb4_bin"
+    }
    },
    "device_name": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "ip": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 45,
+     "collation": null
+    }
    },
    "active_assignment_id": {
     "type": "uuid",
@@ -922,6 +1130,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -974,7 +1183,12 @@
    },
    "token_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "expires_at": {
     "type": "timestamptz",
@@ -1009,6 +1223,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1043,15 +1258,30 @@
    },
    "destination": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "purpose": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "code_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "expires_at": {
     "type": "timestamptz",
@@ -1090,6 +1320,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1136,11 +1367,21 @@
    },
    "purpose": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "policy_version": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "granted_at": {
     "type": "timestamptz",
@@ -1175,6 +1416,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1224,11 +1466,21 @@
    },
    "action": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "entity_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "entity_id": {
     "type": "uuid",
@@ -1244,21 +1496,37 @@
    },
    "ip": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 45,
+     "collation": null
+    }
    },
    "user_agent": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "request_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": true,
   "primaryKey": [
    "id"
   ],
@@ -1303,15 +1571,30 @@
    },
    "purpose": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "file_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "mime": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "declared_size": {
     "type": "bigint",
@@ -1323,15 +1606,30 @@
    },
    "sha256": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "storage_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 1024,
+     "collation": "utf8mb4_bin"
+    }
    },
    "upload_expires_at": {
     "type": "timestamptz",
@@ -1339,7 +1637,12 @@
    },
    "reject_reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -1366,6 +1669,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1412,7 +1716,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -1439,6 +1748,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1511,6 +1821,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1555,7 +1866,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "name": {
     "type": "jsonb",
@@ -1594,6 +1910,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1637,7 +1954,12 @@
    },
    "type_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "label": {
     "type": "jsonb",
@@ -1672,6 +1994,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1713,7 +2036,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -1748,6 +2076,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1805,7 +2134,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -1813,7 +2147,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "capacity": {
     "type": "int",
@@ -1844,6 +2183,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1882,7 +2222,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -1925,6 +2270,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -1986,7 +2332,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -1994,7 +2345,12 @@
    },
    "category": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "credit_hours": {
     "type": "numeric(5,2)",
@@ -2002,11 +2358,21 @@
    },
    "color": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "language": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -2033,6 +2399,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2101,6 +2468,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2139,7 +2507,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -2186,6 +2559,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2220,13 +2594,19 @@
    },
    "scope_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "next_value": {
     "type": "bigint",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "scope_key"
@@ -2251,7 +2631,12 @@
    },
    "student_code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "full_name": {
     "type": "jsonb",
@@ -2263,31 +2648,66 @@
    },
    "gender": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "national_id_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "national_id_hash": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "national_id_last4": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 8,
+     "collation": "utf8mb4_bin"
+    }
    },
    "nationality": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 100,
+     "collation": null
+    }
    },
    "religion": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "address": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 500,
+     "collation": null
+    }
    },
    "photo_file_id": {
     "type": "uuid",
@@ -2295,7 +2715,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "user_id": {
     "type": "uuid",
@@ -2326,6 +2751,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2386,19 +2812,39 @@
    },
    "phone_e164": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "email": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_0900_ai_ci"
+    }
    },
    "national_id_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "occupation": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "user_id": {
     "type": "uuid",
@@ -2429,6 +2875,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2474,7 +2921,12 @@
    },
    "relation": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "is_primary": {
     "type": "boolean",
@@ -2517,6 +2969,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2581,7 +3034,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "enrolled_on": {
     "type": "date",
@@ -2593,7 +3051,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -2620,6 +3083,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2679,11 +3143,21 @@
    },
    "owner_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "doc_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "file_id": {
     "type": "uuid",
@@ -2695,7 +3169,12 @@
    },
    "verification": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -2722,6 +3201,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2762,27 +3242,57 @@
    },
    "blood_type": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "allergies_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "conditions_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "medications_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "alert_summary": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "emergency_contacts_enc": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -2809,6 +3319,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2840,7 +3351,12 @@
    },
    "staff_code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "full_name": {
     "type": "jsonb",
@@ -2848,15 +3364,30 @@
    },
    "phone_e164": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "email": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_0900_ai_ci"
+    }
    },
    "job_title": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "user_id": {
     "type": "uuid",
@@ -2891,6 +3422,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -2933,7 +3465,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "starts_on": {
     "type": "date",
@@ -2945,7 +3482,12 @@
    },
    "pay_basis": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "monthly_minor": {
     "type": "bigint",
@@ -2957,7 +3499,12 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -2984,6 +3531,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3024,11 +3572,21 @@
    },
    "title": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 500,
+     "collation": null
+    }
    },
    "institution": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "year": {
     "type": "int",
@@ -3059,6 +3617,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3130,6 +3689,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3166,7 +3726,12 @@
    },
    "stage_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -3205,6 +3770,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3234,7 +3800,12 @@
    },
    "number": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "branch_id": {
     "type": "uuid",
@@ -3250,7 +3821,12 @@
    },
    "applicant_enc": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "applicant_name": {
     "type": "jsonb",
@@ -3258,15 +3834,30 @@
    },
    "guardian_enc": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "guardian_phone": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "previous_school": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "document_file_ids": {
     "type": "jsonb",
@@ -3278,7 +3869,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "student_id": {
     "type": "uuid",
@@ -3313,6 +3909,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3379,7 +3976,12 @@
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "actor_id": {
     "type": "uuid",
@@ -3390,6 +3992,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3439,11 +4042,21 @@
    },
    "result": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "notes": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -3470,6 +4083,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3545,6 +4159,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3613,6 +4228,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3677,7 +4293,12 @@
    },
    "role": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "valid_from": {
     "type": "date",
@@ -3712,6 +4333,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3759,7 +4381,12 @@
    },
    "entity": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "file_id": {
     "type": "uuid",
@@ -3790,6 +4417,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3848,6 +4476,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3924,6 +4553,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -3978,7 +4608,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "effective_from": {
     "type": "date",
@@ -4013,6 +4648,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4107,6 +4743,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4207,7 +4844,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "change_seq": {
     "type": "bigint",
@@ -4238,6 +4880,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4304,7 +4947,12 @@
    },
    "mode": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "taken_by": {
     "type": "uuid",
@@ -4347,6 +4995,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4403,7 +5052,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "minutes_late": {
     "type": "int",
@@ -4411,7 +5065,12 @@
    },
    "excuse_reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "excuse_id": {
     "type": "uuid",
@@ -4419,7 +5078,12 @@
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "taken_at": {
     "type": "timestamptz",
@@ -4454,6 +5118,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4503,7 +5168,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "document_file_id": {
     "type": "uuid",
@@ -4538,6 +5208,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4588,11 +5259,21 @@
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -4619,6 +5300,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4648,23 +5330,48 @@
    },
    "event_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "channel": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "locale": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "subject": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -4687,6 +5394,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4710,27 +5418,57 @@
    },
    "event_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "category": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 500,
+     "collation": null
+    }
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "deep_link": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "priority": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "payload": {
     "type": "jsonb",
@@ -4738,7 +5476,12 @@
    },
    "dedup_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "read_at": {
     "type": "timestamptz",
@@ -4749,6 +5492,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4784,7 +5528,12 @@
    },
    "channel": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "device_id": {
     "type": "uuid",
@@ -4792,11 +5541,21 @@
    },
    "content": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "attempts": {
     "type": "int",
@@ -4808,15 +5567,30 @@
    },
    "provider": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "provider_msg_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "error": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -4827,6 +5601,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4887,6 +5662,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "user_id"
@@ -4911,29 +5687,55 @@
    },
    "device_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": "utf8mb4_bin"
+    }
    },
    "platform": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "push_token": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "app_version": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "locale": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "last_seen_at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -4975,7 +5777,12 @@
    },
    "receipt_footer": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -5002,6 +5809,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5021,7 +5829,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -5029,7 +5842,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "optional": {
     "type": "boolean",
@@ -5064,6 +5882,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5113,7 +5932,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "total_minor": {
     "type": "bigint",
@@ -5144,6 +5968,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5208,6 +6033,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5277,6 +6103,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5343,6 +6170,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5386,7 +6214,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -5413,6 +6246,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5457,7 +6291,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "name": {
     "type": "jsonb",
@@ -5465,7 +6304,12 @@
    },
    "value_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "value": {
     "type": "numeric(14,4)",
@@ -5512,6 +6356,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5547,11 +6392,21 @@
    },
    "justification": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "requested_by": {
     "type": "uuid",
@@ -5567,7 +6422,12 @@
    },
    "review_comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "applied_minor": {
     "type": "bigint",
@@ -5598,6 +6458,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5631,13 +6492,19 @@
    },
    "scope": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "next_value": {
     "type": "bigint",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "scope"
@@ -5666,7 +6533,12 @@
    },
    "number": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "assignment_id": {
     "type": "uuid",
@@ -5702,15 +6574,30 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "source_key": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "overdue_notified_at": {
     "type": "timestamptz",
@@ -5745,6 +6632,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5861,6 +6749,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -5944,11 +6833,21 @@
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -5975,6 +6874,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6024,7 +6924,12 @@
    },
    "method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "amount_minor": {
     "type": "bigint",
@@ -6036,23 +6941,48 @@
    },
    "reference": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "gateway": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "gateway_txn_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "idempotency_key": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "posted_at": {
     "type": "timestamptz",
@@ -6072,7 +7002,12 @@
    },
    "checkout_url": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "invoice_ids": {
     "type": "jsonb",
@@ -6103,6 +7038,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6215,6 +7151,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6282,7 +7219,12 @@
    },
    "number": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "offline": {
     "type": "boolean",
@@ -6313,6 +7255,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6369,11 +7312,21 @@
    },
    "device_id": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": "utf8mb4_bin"
+    }
    },
    "prefix": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": "utf8mb4_bin"
+    }
    },
    "from_no": {
     "type": "bigint",
@@ -6408,6 +7361,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6448,7 +7402,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "amount_minor": {
     "type": "bigint",
@@ -6460,11 +7419,21 @@
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "requested_by": {
     "type": "uuid",
@@ -6480,7 +7449,12 @@
    },
    "review_comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "shift_id": {
     "type": "uuid",
@@ -6511,6 +7485,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6555,7 +7530,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "source_id": {
     "type": "uuid",
@@ -6586,6 +7566,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6656,6 +7637,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6702,6 +7684,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6741,7 +7724,12 @@
    },
    "description": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "attachment_file_id": {
     "type": "uuid",
@@ -6749,7 +7737,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "submitted_by": {
     "type": "uuid",
@@ -6792,6 +7785,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6833,11 +7827,21 @@
    },
    "period": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "total_minor": {
     "type": "bigint",
@@ -6884,6 +7888,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6973,6 +7978,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -6992,11 +7998,21 @@
   "columns": {
    "merchant_ref": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "gateway": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "tenant_id": {
     "type": "uuid",
@@ -7011,6 +8027,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "merchant_ref"
   ],
@@ -7030,11 +8047,21 @@
    },
    "gateway": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "event_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "payment_id": {
     "type": "uuid",
@@ -7045,6 +8072,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7076,7 +8104,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -7103,6 +8136,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7138,7 +8172,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "title": {
     "type": "jsonb",
@@ -7173,6 +8212,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7217,7 +8257,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "title": {
     "type": "jsonb",
@@ -7256,6 +8301,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7303,7 +8349,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "text": {
     "type": "jsonb",
@@ -7311,7 +8362,12 @@
    },
    "bloom_level": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -7338,6 +8394,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7390,7 +8447,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -7417,6 +8479,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7504,6 +8567,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7568,11 +8632,21 @@
    },
    "notes": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "client_op_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "version": {
     "type": "bigint",
@@ -7599,6 +8673,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7659,6 +8734,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -7698,7 +8774,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -7714,7 +8795,12 @@
    },
    "video_url": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "published_version": {
     "type": "int",
@@ -7753,6 +8839,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7800,7 +8887,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -7816,7 +8908,12 @@
    },
    "video_url": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "published_at": {
     "type": "timestamptz",
@@ -7851,6 +8948,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7913,6 +9011,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -7967,7 +9066,12 @@
    },
    "mode": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -7994,6 +9098,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8084,7 +9189,12 @@
    },
    "late_policy": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "late_penalty_pct_per_day": {
     "type": "numeric(5,2)",
@@ -8123,6 +9233,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8170,7 +9281,12 @@
    },
    "text": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "file_ids": {
     "type": "jsonb",
@@ -8210,7 +9326,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "graded_at": {
     "type": "timestamptz",
@@ -8245,6 +9366,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8302,7 +9424,12 @@
    },
    "type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "difficulty": {
     "type": "int",
@@ -8310,7 +9437,12 @@
    },
    "bloom_level": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "default_marks": {
     "type": "numeric(6,2)",
@@ -8318,7 +9450,12 @@
    },
    "lang": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "tags": {
     "type": "jsonb",
@@ -8326,7 +9463,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "author_id": {
     "type": "uuid",
@@ -8334,7 +9476,12 @@
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "current_version": {
     "type": "int",
@@ -8350,7 +9497,12 @@
    },
    "search_text": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -8377,6 +9529,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8432,7 +9585,12 @@
    },
    "type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "stem": {
     "type": "jsonb",
@@ -8479,6 +9637,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8538,15 +9697,30 @@
    },
    "mode": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "lang": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "is_template": {
     "type": "boolean",
@@ -8598,7 +9772,12 @@
    },
    "review_note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "copied_from": {
     "type": "uuid",
@@ -8629,6 +9808,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8707,6 +9887,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8790,6 +9971,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -8852,7 +10034,12 @@
    },
    "label": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "seed": {
     "type": "bigint",
@@ -8891,6 +10078,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9003,6 +10191,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9091,6 +10280,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9140,15 +10330,30 @@
    },
    "variant_label": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "device_id": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": "utf8mb4_bin"
+    }
    },
    "user_id": {
     "type": "uuid",
@@ -9215,6 +10420,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9297,7 +10503,12 @@
    },
    "feedback": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "graded_by": {
     "type": "uuid",
@@ -9308,6 +10519,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "attempt_id",
    "exam_question_id"
@@ -9340,7 +10552,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "at": {
     "type": "timestamptz",
@@ -9355,6 +10572,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9420,7 +10638,12 @@
    },
    "category_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "grading_period_id": {
     "type": "uuid",
@@ -9448,11 +10671,21 @@
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "batch_status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "release_on": {
     "type": "date",
@@ -9484,7 +10717,12 @@
    },
    "review_note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -9511,6 +10749,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9569,15 +10808,30 @@
    },
    "special": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "published": {
     "type": "boolean",
@@ -9608,6 +10862,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9662,7 +10917,12 @@
    },
    "old_special": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "new_value": {
     "type": "numeric(7,2)",
@@ -9670,11 +10930,21 @@
    },
    "new_special": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "appeal_id": {
     "type": "uuid",
@@ -9690,7 +10960,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "decided_at": {
     "type": "timestamptz",
@@ -9721,6 +10996,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9761,15 +11037,30 @@
    },
    "action": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "from_status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "to_status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "actor_id": {
     "type": "uuid",
@@ -9777,13 +11068,19 @@
    },
    "comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9833,7 +11130,12 @@
    },
    "track": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "scheme_version": {
     "type": "int",
@@ -9841,7 +11143,12 @@
    },
    "scale_kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "pass_threshold": {
     "type": "numeric(5,2)",
@@ -9849,7 +11156,12 @@
    },
    "rounding": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "decimals": {
     "type": "int",
@@ -9857,15 +11169,30 @@
    },
    "rank_method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "absent_policy": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "excused_policy": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "categories": {
     "type": "jsonb",
@@ -9900,6 +11227,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9951,6 +11279,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -9990,7 +11319,12 @@
    },
    "period_kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "period_ref": {
     "type": "uuid",
@@ -9998,7 +11332,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "percent": {
     "type": "numeric(7,4)",
@@ -10014,7 +11353,12 @@
    },
    "letter": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "gpa": {
     "type": "numeric(4,2)",
@@ -10057,6 +11401,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10116,7 +11461,12 @@
    },
    "locale": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "release_at": {
     "type": "timestamptz",
@@ -10124,7 +11474,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -10151,6 +11506,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10186,7 +11542,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "fee_minor": {
     "type": "bigint",
@@ -10194,7 +11555,12 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "invoice_id": {
     "type": "uuid",
@@ -10202,7 +11568,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "remarker_ids": {
     "type": "jsonb",
@@ -10218,7 +11589,12 @@
    },
    "decision_reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "decided_by": {
     "type": "uuid",
@@ -10257,6 +11633,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10314,7 +11691,12 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "updated_at": {
     "type": "timestamptz",
@@ -10325,6 +11707,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -10344,7 +11727,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -10368,7 +11756,12 @@
    },
    "direct_key": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "next_seq": {
     "type": "bigint",
@@ -10403,6 +11796,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10454,7 +11848,12 @@
    },
    "role": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "last_read_seq": {
     "type": "bigint",
@@ -10473,6 +11872,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "conversation_id",
    "user_id"
@@ -10526,7 +11926,12 @@
    },
    "client_msg_id": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "sender_id": {
     "type": "uuid",
@@ -10534,11 +11939,21 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "body": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "attachments": {
     "type": "jsonb",
@@ -10573,6 +11988,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10632,6 +12048,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "user_id",
@@ -10673,15 +12090,30 @@
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -10696,6 +12128,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10744,6 +12177,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -10775,7 +12209,12 @@
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "criteria": {
     "type": "jsonb",
@@ -10791,13 +12230,19 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -10817,7 +12262,12 @@
   "columns": {
    "session_id": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "tenant_id": {
     "type": "uuid",
@@ -10829,13 +12279,19 @@
    },
    "instance_id": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "last_seen": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "session_id"
   ],
@@ -10876,6 +12332,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "year"
@@ -10900,7 +12357,12 @@
    },
    "number": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "raised_by": {
     "type": "uuid",
@@ -10912,27 +12374,57 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "category": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "subject": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "priority": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "assignee_id": {
     "type": "uuid",
@@ -10971,6 +12463,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11037,7 +12530,12 @@
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "internal": {
     "type": "boolean",
@@ -11048,6 +12546,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11105,11 +12604,21 @@
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -11120,6 +12629,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11159,13 +12669,19 @@
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11215,7 +12731,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "starts_on": {
     "type": "date",
@@ -11258,6 +12779,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11319,7 +12841,12 @@
    },
    "category": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "held_on": {
     "type": "date",
@@ -11346,6 +12873,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "assessment_id"
@@ -11415,13 +12943,19 @@
    },
    "special": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "counted": {
     "type": "boolean",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "assessment_id",
@@ -11486,9 +13020,15 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "session_id",
@@ -11576,6 +13116,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "homework_id",
@@ -11663,6 +13204,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "attempt_id",
@@ -11721,13 +13263,24 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "method": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "payment_id"
@@ -11762,7 +13315,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "amount_minor": {
     "type": "bigint",
@@ -11773,6 +13331,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "reversal_id"
@@ -11807,7 +13366,12 @@
    },
    "rule_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "subject_id": {
     "type": "uuid",
@@ -11815,7 +13379,12 @@
    },
    "severity": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "message": {
     "type": "jsonb",
@@ -11834,6 +13403,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -11910,6 +13480,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -11961,7 +13532,12 @@
    },
    "notes": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "shared_with_teacher": {
     "type": "boolean",
@@ -11972,6 +13548,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12010,7 +13587,12 @@
    },
    "audience": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "opens_on": {
     "type": "date",
@@ -12029,6 +13611,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12071,6 +13654,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12133,7 +13717,12 @@
    },
    "pricing": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "price_minor": {
     "type": "bigint",
@@ -12169,7 +13758,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -12196,6 +13790,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12251,11 +13846,21 @@
    },
    "online_url": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "version": {
     "type": "bigint",
@@ -12282,6 +13887,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12333,11 +13939,21 @@
    },
    "full_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "phone_e164": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "birth_date": {
     "type": "date",
@@ -12349,7 +13965,12 @@
    },
    "guardian_phone": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "guardian_user_id": {
     "type": "uuid",
@@ -12392,6 +14013,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12446,7 +14068,12 @@
    },
    "learner_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "booked_by": {
     "type": "uuid",
@@ -12454,11 +14081,21 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "pay_at": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "hold_expires_at": {
     "type": "timestamptz",
@@ -12494,7 +14131,12 @@
    },
    "cancel_reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "cancelled_at": {
     "type": "timestamptz",
@@ -12502,7 +14144,12 @@
    },
    "idempotency_key": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "version": {
     "type": "bigint",
@@ -12529,6 +14176,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12639,9 +14287,15 @@
    },
    "method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "booking_id"
   ],
@@ -12673,7 +14327,12 @@
    },
    "period": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "gross_minor": {
     "type": "bigint",
@@ -12689,7 +14348,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "approved_by": {
     "type": "uuid",
@@ -12728,6 +14392,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -12762,6 +14427,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "settlement_id",
    "session_id"
@@ -12797,6 +14463,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -12829,6 +14496,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "student_id",
@@ -12857,6 +14525,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -12896,6 +14565,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "content_id",
@@ -12930,6 +14600,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "student_id",
@@ -12957,7 +14628,12 @@
    },
    "plan_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -12965,7 +14641,12 @@
    },
    "pricing": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "price_minor": {
     "type": "bigint",
@@ -12973,11 +14654,21 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "billing_cycle": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "modules": {
     "type": "jsonb",
@@ -12992,6 +14683,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13023,13 +14715,19 @@
    },
    "template": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13096,6 +14794,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "day"
@@ -13144,11 +14843,21 @@
    },
    "currency": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "char",
+     "length": 3,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "due_on": {
     "type": "date",
@@ -13163,6 +14872,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13205,11 +14915,21 @@
    },
    "operator_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "reason": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "duration_minutes": {
     "type": "int",
@@ -13217,7 +14937,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "decided_by": {
     "type": "uuid",
@@ -13225,7 +14950,12 @@
    },
    "decision_comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "requested_at": {
     "type": "timestamptz",
@@ -13240,6 +14970,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13287,6 +15018,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -13314,15 +15046,30 @@
    },
    "mood": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "notes": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "sent_at": {
     "type": "timestamptz",
@@ -13337,6 +15084,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13371,7 +15119,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "at": {
     "type": "time",
@@ -13394,6 +15147,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13443,15 +15197,30 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "description": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "action_taken": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "at": {
     "type": "timestamptz",
@@ -13470,6 +15239,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13507,6 +15277,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13545,6 +15316,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13580,11 +15352,21 @@
    },
    "rating": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "rated_on": {
     "type": "date",
@@ -13599,6 +15381,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13642,15 +15425,30 @@
    },
    "full_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "relation": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "phone": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "photo_file_id": {
     "type": "uuid",
@@ -13673,6 +15471,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13710,7 +15509,12 @@
    },
    "code_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "expires_at": {
     "type": "timestamptz",
@@ -13729,6 +15533,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13768,11 +15573,21 @@
    },
    "person_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "on_day": {
     "type": "date",
@@ -13787,6 +15602,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13805,6 +15621,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -13832,7 +15649,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "title": {
     "type": "jsonb",
@@ -13859,6 +15681,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13886,7 +15709,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "instructor_id": {
     "type": "uuid",
@@ -13909,6 +15737,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -13961,6 +15790,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14009,6 +15839,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "term_id"
@@ -14045,11 +15876,21 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "final_letter": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "gpa_points": {
     "type": "numeric(4,2)",
@@ -14076,6 +15917,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14151,7 +15993,12 @@
    },
    "method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "amount_minor": {
     "type": "bigint",
@@ -14163,7 +16010,12 @@
    },
    "reference": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "description": {
     "type": "jsonb",
@@ -14171,11 +16023,21 @@
    },
    "source_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "number": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "at": {
     "type": "timestamptz",
@@ -14191,9 +16053,15 @@
    },
    "void_reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14247,7 +16115,12 @@
    },
    "vehicle_plate": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "driver_staff_id": {
     "type": "uuid",
@@ -14278,6 +16151,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14301,7 +16175,12 @@
    },
    "name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "lat": {
     "type": "doubleprecision",
@@ -14316,6 +16195,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14360,6 +16240,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "student_id"
@@ -14408,7 +16289,12 @@
    },
    "direction": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "started_at": {
     "type": "timestamptz",
@@ -14423,6 +16309,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14478,6 +16365,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "trip_id",
    "at"
@@ -14513,6 +16401,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "trip_id",
    "stop_id"
@@ -14551,6 +16440,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -14570,7 +16460,12 @@
    },
    "title": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 500,
+     "collation": null
+    }
    },
    "authors": {
     "type": "jsonb",
@@ -14578,15 +16473,30 @@
    },
    "isbn": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "language": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "search_text": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -14601,6 +16511,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14634,13 +16545,24 @@
    },
    "barcode": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14685,7 +16607,12 @@
    },
    "borrower_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "loaned_on": {
     "type": "date",
@@ -14712,6 +16639,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14757,11 +16685,21 @@
    },
    "sku": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "barcode": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "name": {
     "type": "jsonb",
@@ -14769,7 +16707,12 @@
    },
    "category": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "price_minor": {
     "type": "bigint",
@@ -14808,6 +16751,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14850,7 +16794,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "quantity": {
     "type": "int",
@@ -14858,7 +16807,12 @@
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "sale_id": {
     "type": "uuid",
@@ -14873,6 +16827,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -14918,11 +16873,21 @@
    },
    "channel": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "method": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "total_minor": {
     "type": "bigint",
@@ -14942,11 +16907,21 @@
    },
    "receipt_number": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "idempotency_key": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "at": {
     "type": "timestamptz",
@@ -14961,6 +16936,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15005,6 +16981,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15047,6 +17024,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -15074,7 +17052,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "from_on": {
     "type": "date",
@@ -15090,11 +17073,21 @@
    },
    "reason": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -15114,9 +17107,15 @@
    },
    "comment": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15162,6 +17161,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id",
    "student_id"
@@ -15186,7 +17186,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "amount_minor": {
     "type": "bigint",
@@ -15213,6 +17218,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15259,7 +17265,12 @@
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -15270,6 +17281,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15303,7 +17315,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -15323,7 +17340,12 @@
    },
    "location": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 255,
+     "collation": null
+    }
    },
    "fee_minor": {
     "type": "bigint",
@@ -15362,6 +17384,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15403,7 +17426,12 @@
    },
    "note": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "invoice_id": {
     "type": "uuid",
@@ -15422,6 +17450,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15453,15 +17482,30 @@
    },
    "body": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "locale": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "signatory": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -15476,6 +17520,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15495,7 +17540,12 @@
    },
    "code": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": "utf8mb4_bin"
+    }
    },
    "template_id": {
     "type": "uuid",
@@ -15507,15 +17557,30 @@
    },
    "holder_type": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "holder_name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "title": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 500,
+     "collation": null
+    }
    },
    "issued_on": {
     "type": "date",
@@ -15534,6 +17599,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15580,7 +17646,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "title": {
     "type": "jsonb",
@@ -15619,6 +17690,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15638,9 +17710,15 @@
    },
    "person_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    }
   },
+  "handMade": false,
   "primaryKey": [
    "form_id",
    "person_hash"
@@ -15684,6 +17762,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15720,11 +17799,21 @@
    },
    "provider": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "provider_ref": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 191,
+     "collation": "utf8mb4_bin"
+    }
    },
    "title": {
     "type": "jsonb",
@@ -15764,11 +17853,21 @@
    },
    "join_url": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "host_url": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 2048,
+     "collation": null
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -15783,6 +17882,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15827,7 +17927,12 @@
    },
    "terms_version": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": null
+    }
    },
    "accepted_by": {
     "type": "uuid",
@@ -15842,6 +17947,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "tenant_id"
   ],
@@ -15861,7 +17967,12 @@
    },
    "purpose": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "user_id": {
     "type": "uuid",
@@ -15869,11 +17980,21 @@
    },
    "model": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "varchar",
+     "length": 100,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "input_tokens": {
     "type": "bigint",
@@ -15888,6 +18009,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -15909,7 +18031,12 @@
   "columns": {
    "phone_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "tenant_id": {
     "type": "uuid",
@@ -15920,6 +18047,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "phone_hash",
    "tenant_id",
@@ -15962,11 +18090,21 @@
    },
    "phone_e164": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 32,
+     "collation": "utf8mb4_bin"
+    }
    },
    "code_hash": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 128,
+     "collation": "utf8mb4_bin"
+    }
    },
    "created_at": {
     "type": "timestamptz",
@@ -15985,6 +18123,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -16053,6 +18192,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -16090,7 +18230,12 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "subject_user_id": {
     "type": "uuid",
@@ -16102,11 +18247,21 @@
    },
    "details": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "status": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "due_at": {
     "type": "timestamptz",
@@ -16114,7 +18269,12 @@
    },
    "response": {
     "type": "text",
-    "nullable": true
+    "nullable": true,
+    "mysql": {
+     "type": "text",
+     "length": null,
+     "collation": null
+    }
    },
    "result_file_id": {
     "type": "uuid",
@@ -16133,6 +18293,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -16187,7 +18348,12 @@
    },
    "source": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "definition": {
     "type": "jsonb",
@@ -16214,6 +18380,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -16274,6 +18441,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],
@@ -16310,6 +18478,7 @@
     "nullable": false
    }
   },
+  "handMade": false,
   "primaryKey": [
    "pool_id",
    "question_id"
@@ -16354,23 +18523,48 @@
    },
    "kind": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 64,
+     "collation": null
+    }
    },
    "name": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 200,
+     "collation": null
+    }
    },
    "locale": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "varchar",
+     "length": 16,
+     "collation": null
+    }
    },
    "html": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "mediumtext",
+     "length": null,
+     "collation": null
+    }
    },
    "css": {
     "type": "text",
-    "nullable": false
+    "nullable": false,
+    "mysql": {
+     "type": "mediumtext",
+     "length": null,
+     "collation": null
+    }
    },
    "is_default": {
     "type": "boolean",
@@ -16401,6 +18595,7 @@
     "nullable": true
    }
   },
+  "handMade": false,
   "primaryKey": [
    "id"
   ],

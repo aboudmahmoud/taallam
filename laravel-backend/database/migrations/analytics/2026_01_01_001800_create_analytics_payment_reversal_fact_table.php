@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('reversal_id');
             $table->uuid('payment_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->bigInteger('amount_minor');
             $table->date('reversed_on');
             $table->primary(['tenant_id', 'reversal_id']);

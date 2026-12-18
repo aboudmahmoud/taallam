@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('route_id');
-            $table->string('name', 191);
+            $table->string('name', 200);
             $table->double('lat');
             $table->double('lng');
             $table->integer('ordinal');

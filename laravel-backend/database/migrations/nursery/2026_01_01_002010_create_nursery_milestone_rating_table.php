@@ -20,8 +20,8 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->uuid('milestone_id');
-            $table->string('rating', 191);
-            $table->string('note', 191)->nullable();
+            $table->string('rating', 64);
+            $table->text('note')->nullable();
             $table->date('rated_on');
             $table->uuid('rated_by');
             $table->dateTime('created_at', 6);

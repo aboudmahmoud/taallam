@@ -18,12 +18,12 @@ return new class extends Migration
         Schema::create('addon_certificates_certificate', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->uuid('template_id');
             $table->uuid('holder_id');
-            $table->string('holder_type', 191);
-            $table->string('holder_name', 191);
-            $table->string('title', 191);
+            $table->string('holder_type', 64);
+            $table->string('holder_name', 200);
+            $table->string('title', 500);
             $table->date('issued_on');
             $table->uuid('file_id')->nullable();
             $table->uuid('issued_by');

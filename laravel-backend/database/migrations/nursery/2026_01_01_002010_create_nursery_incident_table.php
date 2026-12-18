@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('student_id');
-            $table->string('kind', 191);
-            $table->string('description', 191);
-            $table->string('action_taken', 191)->nullable();
+            $table->string('kind', 64);
+            $table->text('description');
+            $table->text('action_taken')->nullable();
             $table->dateTime('at', 6);
             $table->boolean('family_notified');
             $table->dateTime('created_at', 6);

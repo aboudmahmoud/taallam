@@ -22,7 +22,7 @@ return new class extends Migration
             $table->uuid('branch_id');
             $table->uuid('student_id');
             $table->uuid('owner_id');
-            $table->string('status', 191)->default('ACTIVE');
+            $table->string('status', 64)->default('ACTIVE');
             $table->date('starts_on');
             $table->date('reviews_on');
             $table->boolean('parent_visible')->default(false);

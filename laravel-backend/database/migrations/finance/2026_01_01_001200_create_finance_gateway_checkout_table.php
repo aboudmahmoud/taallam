@@ -16,8 +16,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('finance_gateway_checkout', function (Blueprint $table): void {
-            $table->string('merchant_ref', 191)->primary();
-            $table->string('gateway', 191);
+            $table->string('merchant_ref', 191)->collation('utf8mb4_bin')->primary();
+            $table->string('gateway', 64);
             $table->uuid('tenant_id');
             $table->uuid('payment_id');
             $table->dateTime('created_at', 6);

@@ -22,10 +22,10 @@ return new class extends Migration
             $table->uuid('session_id');
             $table->uuid('offering_id');
             $table->uuid('learner_id');
-            $table->string('learner_type', 191);
+            $table->string('learner_type', 64);
             $table->uuid('booked_by')->nullable();
-            $table->string('status', 191);
-            $table->string('pay_at', 191);
+            $table->string('status', 64);
+            $table->string('pay_at', 64);
             $table->dateTime('hold_expires_at', 6)->nullable();
             $table->dateTime('waitlisted_at', 6)->nullable();
             $table->dateTime('promoted_at', 6)->nullable();
@@ -34,9 +34,9 @@ return new class extends Migration
             $table->char('currency', 3);
             $table->bigInteger('share_minor');
             $table->bigInteger('refund_minor')->default(0);
-            $table->string('cancel_reason', 191)->nullable();
+            $table->text('cancel_reason')->nullable();
             $table->dateTime('cancelled_at', 6)->nullable();
-            $table->string('idempotency_key', 191)->nullable();
+            $table->string('idempotency_key', 64)->collation('utf8mb4_bin')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

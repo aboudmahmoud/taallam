@@ -22,9 +22,9 @@ return new class extends Migration
             $table->uuid('grading_period_id');
             $table->integer('revision');
             $table->uuid('file_id');
-            $table->string('locale', 191);
+            $table->string('locale', 16);
             $table->dateTime('release_at', 6);
-            $table->string('reason', 191)->nullable();
+            $table->text('reason')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

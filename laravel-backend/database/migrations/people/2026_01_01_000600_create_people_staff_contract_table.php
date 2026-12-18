@@ -19,13 +19,13 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('staff_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->date('starts_on');
             $table->date('ends_on')->nullable();
-            $table->string('pay_basis', 191);
+            $table->string('pay_basis', 64);
             $table->bigInteger('monthly_minor')->nullable();
             $table->bigInteger('per_session_minor')->nullable();
-            $table->string('currency', 191);
+            $table->char('currency', 3);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

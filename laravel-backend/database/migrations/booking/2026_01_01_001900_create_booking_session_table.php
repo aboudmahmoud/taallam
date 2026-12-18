@@ -22,8 +22,8 @@ return new class extends Migration
             $table->dateTime('starts_at', 6);
             $table->dateTime('ends_at', 6);
             $table->uuid('room_id')->nullable();
-            $table->string('online_url', 191)->nullable();
-            $table->string('status', 191)->default('SCHEDULED');
+            $table->string('online_url', 2048)->nullable();
+            $table->string('status', 64)->default('SCHEDULED');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

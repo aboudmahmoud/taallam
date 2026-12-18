@@ -20,9 +20,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('student_id');
-            $table->string('rule_key', 191);
+            $table->string('rule_key', 64)->collation('utf8mb4_bin');
             $table->uuid('subject_id')->nullable();
-            $table->string('severity', 191);
+            $table->string('severity', 64);
             $table->json('message');
             $table->json('evidence')->default(new Expression('(json_object())'));
             $table->dateTime('raised_at', 6);

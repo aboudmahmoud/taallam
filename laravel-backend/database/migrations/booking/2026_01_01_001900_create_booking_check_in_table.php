@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->dateTime('at', 6);
             $table->uuid('by_user_id');
-            $table->string('method', 191);
+            $table->string('method', 64);
         });
     }
 

@@ -22,8 +22,8 @@ return new class extends Migration
             $table->uuid('branch_id')->nullable();
             $table->date('paid_on');
             $table->bigInteger('amount_minor');
-            $table->string('currency', 191);
-            $table->string('method', 191)->nullable();
+            $table->char('currency', 3);
+            $table->string('method', 64)->nullable();
             $table->primary(['tenant_id', 'payment_id']);
             $table->index(['tenant_id', 'paid_on'], 'payment_fact_day_idx');
         });

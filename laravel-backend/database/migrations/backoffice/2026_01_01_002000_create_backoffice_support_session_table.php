@@ -20,12 +20,12 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('operator_tenant_id');
             $table->uuid('operator_user_id');
-            $table->string('operator_name', 191);
-            $table->string('reason', 191);
+            $table->string('operator_name', 200);
+            $table->text('reason');
             $table->integer('duration_minutes');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->uuid('decided_by')->nullable();
-            $table->string('decision_comment', 191)->nullable();
+            $table->text('decision_comment')->nullable();
             $table->dateTime('requested_at', 6);
             $table->dateTime('starts_at', 6)->nullable();
             $table->dateTime('ends_at', 6)->nullable();

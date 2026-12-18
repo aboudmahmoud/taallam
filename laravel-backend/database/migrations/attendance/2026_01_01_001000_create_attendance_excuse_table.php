@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('student_id');
             $table->date('from_date');
             $table->date('to_date');
-            $table->string('reason', 191);
+            $table->text('reason');
             $table->uuid('document_file_id')->nullable();
             $table->uuid('submitted_by')->nullable();
             $table->bigInteger('version')->default(0);

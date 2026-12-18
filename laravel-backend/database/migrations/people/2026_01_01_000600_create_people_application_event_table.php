@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('application_id');
             $table->uuid('from_stage')->nullable();
             $table->uuid('to_stage');
-            $table->string('note', 191)->nullable();
+            $table->text('note')->nullable();
             $table->uuid('actor_id')->nullable();
             $table->dateTime('at', 6);
             $table->index(['application_id', 'at'], 'application_event_app_idx');

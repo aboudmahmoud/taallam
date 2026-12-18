@@ -21,9 +21,9 @@ return new class extends Migration
             $table->uuid('sitting_id');
             $table->uuid('student_id');
             $table->integer('number');
-            $table->string('variant_label', 191);
-            $table->string('status', 191);
-            $table->string('device_id', 191)->nullable();
+            $table->string('variant_label', 200);
+            $table->string('status', 64);
+            $table->string('device_id', 200)->collation('utf8mb4_bin')->nullable();
             $table->uuid('user_id')->nullable();
             $table->dateTime('started_at', 6);
             $table->dateTime('deadline_at', 6);

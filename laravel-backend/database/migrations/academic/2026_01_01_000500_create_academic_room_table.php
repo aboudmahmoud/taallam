@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('branch_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->integer('capacity')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

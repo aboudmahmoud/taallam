@@ -23,7 +23,7 @@ return new class extends Migration
             $table->uuid('subject_id');
             $table->uuid('class_section_id')->nullable();
             $table->uuid('elective_group_id')->nullable();
-            $table->string('role', 191);
+            $table->string('role', 64);
             $table->date('valid_from');
             $table->date('valid_to')->nullable();
             $table->bigInteger('version')->default(0);

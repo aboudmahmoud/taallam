@@ -23,8 +23,8 @@ return new class extends Migration
             $table->date('period_to');
             $table->bigInteger('quantity');
             $table->bigInteger('amount_minor');
-            $table->string('currency', 191);
-            $table->string('status', 191);
+            $table->char('currency', 3);
+            $table->string('status', 64);
             $table->date('due_on');
             $table->dateTime('issued_at', 6);
             $table->dateTime('settled_at', 6)->nullable();

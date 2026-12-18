@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('requested_by');
-            $table->string('reason', 191);
+            $table->text('reason');
             $table->json('criteria');
             $table->uuid('json_file_id')->nullable();
             $table->uuid('pdf_file_id')->nullable();
-            $table->string('status', 191)->default('RUNNING');
+            $table->string('status', 64)->default('RUNNING');
             $table->dateTime('created_at', 6);
         });
     }

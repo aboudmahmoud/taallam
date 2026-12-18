@@ -20,12 +20,12 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('branch_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('title');
             $table->json('description')->nullable();
             $table->dateTime('starts_at', 6);
             $table->dateTime('ends_at', 6)->nullable();
-            $table->string('location', 191)->nullable();
+            $table->string('location', 255)->nullable();
             $table->bigInteger('fee_minor')->default(0);
             $table->char('currency', 3);
             $table->boolean('requires_consent');

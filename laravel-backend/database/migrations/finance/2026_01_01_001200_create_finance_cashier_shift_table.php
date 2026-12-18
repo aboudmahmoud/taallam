@@ -28,8 +28,8 @@ return new class extends Migration
             $table->bigInteger('counted_minor')->nullable();
             $table->bigInteger('expected_minor')->nullable();
             $table->bigInteger('variance_minor')->nullable();
-            $table->string('note', 191)->nullable();
-            $table->string('status', 191);
+            $table->text('note')->nullable();
+            $table->string('status', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

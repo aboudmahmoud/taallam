@@ -26,9 +26,9 @@ return new class extends Migration
             $table->json('instructions')->nullable();
             $table->integer('duration_min');
             $table->decimal('total_marks', 7, 2)->default(0);
-            $table->string('mode', 191);
-            $table->string('lang', 191);
-            $table->string('status', 191);
+            $table->string('mode', 64);
+            $table->string('lang', 16);
+            $table->string('status', 64);
             $table->boolean('is_template')->default(false);
             $table->uuid('author_id')->nullable();
             $table->date('held_on')->nullable();
@@ -41,7 +41,7 @@ return new class extends Migration
             $table->dateTime('submitted_at', 6)->nullable();
             $table->uuid('approved_by')->nullable();
             $table->dateTime('approved_at', 6)->nullable();
-            $table->string('review_note', 191)->nullable();
+            $table->text('review_note')->nullable();
             $table->uuid('copied_from')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

@@ -20,14 +20,14 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('mark_id');
             $table->decimal('old_value', 7, 2)->nullable();
-            $table->string('old_special', 191)->nullable();
+            $table->string('old_special', 64)->nullable();
             $table->decimal('new_value', 7, 2)->nullable();
-            $table->string('new_special', 191)->nullable();
-            $table->string('reason', 191);
+            $table->string('new_special', 64)->nullable();
+            $table->text('reason');
             $table->uuid('appeal_id')->nullable();
             $table->uuid('actor_id');
             $table->uuid('approved_by')->nullable();
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->dateTime('decided_at', 6)->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

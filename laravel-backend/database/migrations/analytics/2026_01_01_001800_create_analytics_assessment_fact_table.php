@@ -26,7 +26,7 @@ return new class extends Migration
             $table->uuid('branch_id')->nullable();
             $table->uuid('academic_year_id')->nullable();
             $table->uuid('grading_period_id');
-            $table->string('category', 191)->nullable();
+            $table->string('category', 64)->nullable();
             $table->date('held_on')->nullable();
             $table->date('effective_on');
             $table->decimal('max_marks', 7, 2)->nullable();

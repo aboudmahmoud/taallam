@@ -22,7 +22,7 @@ return new class extends Migration
             $table->uuid('branch_id');
             $table->integer('year');
             $table->bigInteger('seq')->nullable();
-            $table->string('number', 191);
+            $table->string('number', 64)->collation('utf8mb4_bin');
             $table->boolean('offline')->default(false);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

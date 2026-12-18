@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('plan_id');
             $table->date('starts_on');
             $table->date('ends_on')->nullable();
-            $table->string('template', 191)->nullable();
+            $table->text('template')->nullable();
             $table->dateTime('created_at', 6);
         });
     }

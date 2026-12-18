@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->uuid('authorization_id');
-            $table->string('code_hash', 191);
+            $table->string('code_hash', 128)->collation('utf8mb4_bin');
             $table->dateTime('expires_at', 6);
             $table->integer('attempts')->default(0);
             $table->dateTime('used_at', 6)->nullable();

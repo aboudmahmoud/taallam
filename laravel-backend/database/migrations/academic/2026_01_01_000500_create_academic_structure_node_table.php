@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('branch_id');
             $table->uuid('parent_id')->nullable();
             $table->uuid('type_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
             $table->integer('sort_order')->default(0);
             $table->bigInteger('version')->default(0);

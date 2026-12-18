@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('user_id');
-            $table->string('full_name', 191);
-            $table->string('phone_e164', 191);
+            $table->string('full_name', 200);
+            $table->string('phone_e164', 32)->collation('utf8mb4_bin');
             $table->date('birth_date');
             $table->uuid('home_branch_id');
-            $table->string('guardian_phone', 191)->nullable();
+            $table->string('guardian_phone', 32)->nullable();
             $table->uuid('guardian_user_id')->nullable();
             $table->uuid('guardian_consent_id')->nullable();
             $table->uuid('guardian_challenge_id')->nullable();

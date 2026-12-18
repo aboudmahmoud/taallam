@@ -17,13 +17,13 @@ return new class extends Migration
     {
         Schema::create('tenancy_tenant', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
-            $table->string('institution_type', 191);
-            $table->string('deployment', 191);
+            $table->string('institution_type', 64);
+            $table->string('deployment', 64);
             $table->json('settings');
-            $table->string('plan_key', 191)->nullable();
-            $table->string('status', 191);
+            $table->string('plan_key', 64)->collation('utf8mb4_bin')->nullable();
+            $table->string('status', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

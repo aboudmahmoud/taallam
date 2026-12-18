@@ -20,8 +20,8 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->uuid('authorization_id');
-            $table->string('person_name', 191);
-            $table->string('method', 191);
+            $table->string('person_name', 200);
+            $table->string('method', 64);
             $table->date('on_day');
             $table->dateTime('at', 6);
             $table->uuid('verified_by');

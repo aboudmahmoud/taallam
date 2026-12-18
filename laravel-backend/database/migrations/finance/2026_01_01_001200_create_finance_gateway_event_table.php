@@ -18,8 +18,8 @@ return new class extends Migration
         Schema::create('finance_gateway_event', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('gateway', 191);
-            $table->string('event_key', 191);
+            $table->string('gateway', 64);
+            $table->string('event_key', 64)->collation('utf8mb4_bin');
             $table->uuid('payment_id')->nullable();
             $table->dateTime('received_at', 6);
             $table->unique(['gateway', 'event_key'], 'gateway_event_gateway_event_key_key');

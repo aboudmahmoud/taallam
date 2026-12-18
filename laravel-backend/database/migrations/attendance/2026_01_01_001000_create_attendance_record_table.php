@@ -20,11 +20,11 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('session_id');
             $table->uuid('student_id');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->integer('minutes_late')->nullable();
-            $table->string('excuse_reason', 191)->nullable();
+            $table->text('excuse_reason')->nullable();
             $table->uuid('excuse_id')->nullable();
-            $table->string('source', 191);
+            $table->string('source', 64);
             $table->dateTime('taken_at', 6);
             $table->boolean('locked')->default(false);
             $table->bigInteger('version')->default(0);

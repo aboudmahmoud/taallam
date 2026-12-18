@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('item_id');
             $table->uuid('teacher_id');
-            $table->string('mode', 191);
+            $table->string('mode', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

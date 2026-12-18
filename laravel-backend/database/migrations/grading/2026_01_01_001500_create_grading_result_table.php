@@ -21,13 +21,13 @@ return new class extends Migration
             $table->uuid('student_id');
             $table->uuid('subject_id');
             $table->uuid('class_section_id');
-            $table->string('period_kind', 191);
+            $table->string('period_kind', 64);
             $table->uuid('period_ref');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->decimal('percent', 7, 4)->nullable();
             $table->decimal('earned', 9, 2);
             $table->decimal('possible', 9, 2);
-            $table->string('letter', 191)->nullable();
+            $table->string('letter', 16)->nullable();
             $table->decimal('gpa', 4, 2)->nullable();
             $table->boolean('passed')->nullable();
             $table->integer('class_rank')->nullable();

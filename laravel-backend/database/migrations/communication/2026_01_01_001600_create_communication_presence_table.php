@@ -16,10 +16,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('communication_presence', function (Blueprint $table): void {
-            $table->string('session_id', 191)->primary();
+            $table->string('session_id', 64)->collation('utf8mb4_bin')->primary();
             $table->uuid('tenant_id');
             $table->uuid('user_id');
-            $table->string('instance_id', 191);
+            $table->string('instance_id', 64)->collation('utf8mb4_bin');
             $table->dateTime('last_seen', 6);
             $table->index(['tenant_id', 'user_id'], 'presence_user_idx');
         });

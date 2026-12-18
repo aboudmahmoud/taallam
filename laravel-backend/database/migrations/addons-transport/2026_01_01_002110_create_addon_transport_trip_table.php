@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('route_id');
-            $table->string('direction', 191);
+            $table->string('direction', 64);
             $table->dateTime('started_at', 6);
             $table->uuid('started_by');
             $table->dateTime('ended_at', 6)->nullable();

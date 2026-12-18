@@ -21,11 +21,11 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('item_id');
             $table->integer('number');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('title');
             $table->json('body')->nullable();
             $table->json('file_ids')->default(new Expression('(json_array())'));
-            $table->string('video_url', 191)->nullable();
+            $table->string('video_url', 2048)->nullable();
             $table->dateTime('published_at', 6);
             $table->uuid('published_by')->nullable();
             $table->bigInteger('version')->default(0);

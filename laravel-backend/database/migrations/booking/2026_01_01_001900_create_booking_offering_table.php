@@ -24,7 +24,7 @@ return new class extends Migration
             $table->uuid('teacher_id');
             $table->json('title');
             $table->json('description')->nullable();
-            $table->string('pricing', 191);
+            $table->string('pricing', 64);
             $table->bigInteger('price_minor');
             $table->char('currency', 3);
             $table->integer('capacity');
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->integer('full_refund_hours')->default(24);
             $table->integer('partial_refund_hours')->default(6);
             $table->decimal('partial_refund_pct', 5, 2)->default(50);
-            $table->string('status', 191)->default('ACTIVE');
+            $table->string('status', 64)->default('ACTIVE');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

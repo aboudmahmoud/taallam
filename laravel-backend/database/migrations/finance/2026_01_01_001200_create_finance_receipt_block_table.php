@@ -20,8 +20,8 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('shift_id');
             $table->uuid('branch_id');
-            $table->string('device_id', 191);
-            $table->string('prefix', 191);
+            $table->string('device_id', 200)->collation('utf8mb4_bin');
+            $table->string('prefix', 16)->collation('utf8mb4_bin');
             $table->bigInteger('from_no');
             $table->bigInteger('to_no');
             $table->bigInteger('version')->default(0);

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->uuid('guardian_id');
-            $table->string('relation', 191);
+            $table->string('relation', 64);
             $table->boolean('is_primary')->default(false);
             $table->boolean('financially_responsible')->default(false);
             $table->boolean('can_pickup')->default(false);

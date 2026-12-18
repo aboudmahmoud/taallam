@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('student_id');
-            $table->string('full_name', 191);
-            $table->string('relation', 191)->nullable();
-            $table->string('phone', 191);
+            $table->string('full_name', 200);
+            $table->string('relation', 64)->nullable();
+            $table->string('phone', 32);
             $table->uuid('photo_file_id')->nullable();
             $table->date('valid_to')->nullable();
             $table->dateTime('created_at', 6);

@@ -17,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('ai_agreement', function (Blueprint $table): void {
             $table->uuid('tenant_id')->primary();
-            $table->string('terms_version', 191);
+            $table->string('terms_version', 32);
             $table->uuid('accepted_by');
             $table->dateTime('accepted_at', 6);
             $table->integer('daily_limit')->default(50);

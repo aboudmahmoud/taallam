@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->json('title');
-            $table->string('body', 191);
-            $table->string('locale', 191);
-            $table->string('signatory', 191)->nullable();
+            $table->text('body');
+            $table->string('locale', 16);
+            $table->string('signatory', 200)->nullable();
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
             $table->dateTime('deleted_at', 6)->nullable();

@@ -18,13 +18,13 @@ return new class extends Migration
         Schema::create('support_privacy_request', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->uuid('subject_user_id');
             $table->uuid('requested_by');
-            $table->string('details', 191)->nullable();
-            $table->string('status', 191)->default('RECEIVED');
+            $table->text('details')->nullable();
+            $table->string('status', 64)->default('RECEIVED');
             $table->dateTime('due_at', 6);
-            $table->string('response', 191)->nullable();
+            $table->text('response')->nullable();
             $table->uuid('result_file_id')->nullable();
             $table->dateTime('created_at', 6);
             $table->dateTime('updated_at', 6);

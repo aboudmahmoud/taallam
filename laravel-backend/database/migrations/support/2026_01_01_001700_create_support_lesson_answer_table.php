@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('question_id');
             $table->uuid('author_id');
-            $table->string('body', 191);
+            $table->text('body');
             $table->dateTime('created_at', 6);
             $table->index(['question_id', 'created_at'], 'lesson_answer_idx');
         });

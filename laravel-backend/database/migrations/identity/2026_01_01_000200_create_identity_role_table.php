@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('identity_role', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('role_key', 191);
+            $table->string('role_key', 64)->collation('utf8mb4_bin');
             $table->json('name');
             $table->boolean('system');
             $table->boolean('requires_mfa')->default(false);

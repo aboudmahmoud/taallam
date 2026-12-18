@@ -17,8 +17,8 @@ return new class extends Migration
     {
         Schema::create('identity_phone_challenge', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('phone_e164', 191);
-            $table->string('code_hash', 191);
+            $table->string('phone_e164', 32)->collation('utf8mb4_bin');
+            $table->string('code_hash', 128)->collation('utf8mb4_bin');
             $table->dateTime('created_at', 6);
             $table->dateTime('expires_at', 6);
             $table->integer('attempts')->default(0);

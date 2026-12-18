@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('assessment_id');
-            $table->string('action', 191);
-            $table->string('from_status', 191);
-            $table->string('to_status', 191);
+            $table->string('action', 64);
+            $table->string('from_status', 64);
+            $table->string('to_status', 64);
             $table->uuid('actor_id');
-            $table->string('comment', 191)->nullable();
+            $table->text('comment')->nullable();
             $table->dateTime('at', 6);
             $table->index(['assessment_id', 'at'], 'batch_event_assessment_idx');
         });

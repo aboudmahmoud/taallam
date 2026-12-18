@@ -19,12 +19,12 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('student_id');
-            $table->string('blood_type', 191)->nullable();
-            $table->string('allergies_enc', 191)->nullable();
-            $table->string('conditions_enc', 191)->nullable();
-            $table->string('medications_enc', 191)->nullable();
-            $table->string('alert_summary', 191)->nullable();
-            $table->string('emergency_contacts_enc', 191)->nullable();
+            $table->string('blood_type', 64)->nullable();
+            $table->text('allergies_enc')->nullable();
+            $table->text('conditions_enc')->nullable();
+            $table->text('medications_enc')->nullable();
+            $table->text('alert_summary')->nullable();
+            $table->text('emergency_contacts_enc')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

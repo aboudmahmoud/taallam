@@ -19,10 +19,10 @@ return new class extends Migration
         Schema::create('addon_inventory_product', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('sku', 191);
-            $table->string('barcode', 191)->nullable();
+            $table->string('sku', 64)->collation('utf8mb4_bin');
+            $table->string('barcode', 64)->collation('utf8mb4_bin')->nullable();
             $table->json('name');
-            $table->string('category', 191);
+            $table->string('category', 64);
             $table->bigInteger('price_minor');
             $table->char('currency', 3);
             $table->integer('stock')->default(0);

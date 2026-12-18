@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->uuid('branch_id');
-            $table->string('number', 191);
+            $table->string('number', 64)->collation('utf8mb4_bin');
             $table->uuid('assignment_id')->nullable();
             $table->uuid('installment_id')->nullable();
             $table->date('issued_on');
@@ -29,9 +29,9 @@ return new class extends Migration
             $table->bigInteger('discount_minor')->default(0);
             $table->bigInteger('paid_minor')->default(0);
             $table->char('currency', 3);
-            $table->string('status', 191);
-            $table->string('source', 191);
-            $table->string('source_key', 191)->nullable();
+            $table->string('status', 64);
+            $table->string('source', 64);
+            $table->string('source_key', 64)->collation('utf8mb4_bin')->nullable();
             $table->dateTime('overdue_notified_at', 6)->nullable();
             $table->dateTime('reminded_at', 6)->nullable();
             $table->bigInteger('version')->default(0);

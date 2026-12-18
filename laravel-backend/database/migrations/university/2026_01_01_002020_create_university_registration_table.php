@@ -22,8 +22,8 @@ return new class extends Migration
             $table->uuid('student_id');
             $table->uuid('course_id');
             $table->uuid('term_id');
-            $table->string('status', 191);
-            $table->string('final_letter', 191)->nullable();
+            $table->string('status', 64);
+            $table->string('final_letter', 16)->nullable();
             $table->decimal('gpa_points', 4, 2)->nullable();
             $table->dateTime('registered_at', 6);
             $table->uuid('registered_by')->nullable();

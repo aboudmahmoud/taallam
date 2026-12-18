@@ -21,9 +21,9 @@ return new class extends Migration
             $table->uuid('message_id');
             $table->uuid('conversation_id');
             $table->uuid('reporter_id')->nullable();
-            $table->string('reason', 191);
-            $table->string('note', 191)->nullable();
-            $table->string('status', 191)->default('OPEN');
+            $table->text('reason');
+            $table->text('note')->nullable();
+            $table->string('status', 64)->default('OPEN');
             $table->dateTime('created_at', 6);
             $table->uuid('resolved_by')->nullable();
             $table->dateTime('resolved_at', 6)->nullable();

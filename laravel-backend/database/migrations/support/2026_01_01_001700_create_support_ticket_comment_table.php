@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('ticket_id');
             $table->uuid('author_id');
-            $table->string('body', 191);
+            $table->text('body');
             $table->boolean('internal')->default(false);
             $table->dateTime('created_at', 6);
             $table->index(['ticket_id', 'created_at'], 'ticket_comment_idx');

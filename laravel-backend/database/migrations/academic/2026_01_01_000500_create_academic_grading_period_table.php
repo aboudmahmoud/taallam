@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('academic_year_id');
             $table->uuid('term_id')->nullable();
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('name');
             $table->date('starts_on');
             $table->date('ends_on');

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('question_id');
             $table->integer('number');
-            $table->string('type', 191);
+            $table->string('type', 64);
             $table->json('stem');
             $table->json('options')->default(new Expression('(json_array())'));
             $table->json('answer_spec')->nullable();

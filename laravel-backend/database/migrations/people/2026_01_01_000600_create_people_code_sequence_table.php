@@ -17,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('people_code_sequence', function (Blueprint $table): void {
             $table->uuid('tenant_id');
-            $table->string('scope_key', 191);
+            $table->string('scope_key', 64)->collation('utf8mb4_bin');
             $table->bigInteger('next_value');
             $table->primary(['tenant_id', 'scope_key']);
         });

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('attempt_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->dateTime('at', 6);
             $table->json('detail')->nullable();
             $table->dateTime('received_at', 6);

@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('tenancy_feature_flag', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('flag_key', 191);
+            $table->string('flag_key', 64)->collation('utf8mb4_bin');
             $table->boolean('enabled');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

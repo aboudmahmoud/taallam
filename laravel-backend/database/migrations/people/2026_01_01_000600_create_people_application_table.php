@@ -18,18 +18,18 @@ return new class extends Migration
         Schema::create('people_application', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('number', 191);
+            $table->string('number', 64)->collation('utf8mb4_bin');
             $table->uuid('branch_id');
             $table->uuid('academic_year_id');
             $table->uuid('target_grade_node_id');
-            $table->string('applicant_enc', 191);
+            $table->text('applicant_enc');
             $table->json('applicant_name');
-            $table->string('guardian_enc', 191);
-            $table->string('guardian_phone', 191);
-            $table->string('previous_school', 191)->nullable();
+            $table->text('guardian_enc');
+            $table->string('guardian_phone', 32);
+            $table->string('previous_school', 200)->nullable();
             $table->json('document_file_ids')->nullable();
             $table->uuid('stage_id');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->uuid('student_id')->nullable();
             $table->dateTime('submitted_at', 6);
             $table->bigInteger('version')->default(0);

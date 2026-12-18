@@ -18,10 +18,10 @@ return new class extends Migration
         Schema::create('tenancy_branch', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
             $table->json('address')->nullable();
-            $table->string('phone', 191)->nullable();
+            $table->string('phone', 32)->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

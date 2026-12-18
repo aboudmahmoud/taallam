@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('event_id');
             $table->uuid('student_id');
             $table->boolean('consent');
-            $table->string('note', 191)->nullable();
+            $table->text('note')->nullable();
             $table->uuid('invoice_id')->nullable();
             $table->integer('round')->default(1);
             $table->dateTime('answered_at', 6);

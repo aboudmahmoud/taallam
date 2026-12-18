@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('report_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->time('at');
             $table->json('data')->default(new Expression('(json_object())'));
             $table->uuid('photo_file_id')->nullable();

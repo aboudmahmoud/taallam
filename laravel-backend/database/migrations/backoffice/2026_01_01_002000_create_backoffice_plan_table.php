@@ -18,12 +18,12 @@ return new class extends Migration
     {
         Schema::create('backoffice_plan', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('plan_key', 191);
+            $table->string('plan_key', 64)->collation('utf8mb4_bin');
             $table->json('name');
-            $table->string('pricing', 191);
+            $table->string('pricing', 64);
             $table->bigInteger('price_minor');
-            $table->string('currency', 191);
-            $table->string('billing_cycle', 191);
+            $table->char('currency', 3);
+            $table->string('billing_cycle', 64);
             $table->json('modules');
             $table->json('limits')->default(new Expression('(json_object())'));
             $table->dateTime('created_at', 6);

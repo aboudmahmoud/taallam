@@ -20,9 +20,9 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->date('day');
-            $table->string('mood', 191)->nullable();
-            $table->string('notes', 191)->nullable();
-            $table->string('status', 191)->default('DRAFT');
+            $table->string('mood', 64)->nullable();
+            $table->text('notes')->nullable();
+            $table->string('status', 64)->default('DRAFT');
             $table->dateTime('sent_at', 6)->nullable();
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();

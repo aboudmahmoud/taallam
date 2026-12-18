@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('branch_id');
-            $table->string('staff_code', 191);
+            $table->string('staff_code', 64)->collation('utf8mb4_bin');
             $table->json('full_name');
-            $table->string('phone_e164', 191)->nullable();
-            $table->string('email', 191)->nullable();
-            $table->string('job_title', 191);
+            $table->string('phone_e164', 32)->collation('utf8mb4_bin')->nullable();
+            $table->string('email', 191)->collation('utf8mb4_0900_ai_ci')->nullable();
+            $table->string('job_title', 200);
             $table->uuid('user_id')->nullable();
             $table->integer('max_weekly_periods')->nullable();
             $table->bigInteger('version')->default(0);

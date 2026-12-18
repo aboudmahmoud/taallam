@@ -23,7 +23,7 @@ return new class extends Migration
             $table->date('on_date');
             $table->integer('period_no')->nullable();
             $table->uuid('subject_id')->nullable();
-            $table->string('mode', 191);
+            $table->string('mode', 64);
             $table->uuid('taken_by')->nullable();
             $table->uuid('teacher_id')->nullable();
             $table->dateTime('submitted_at', 6);

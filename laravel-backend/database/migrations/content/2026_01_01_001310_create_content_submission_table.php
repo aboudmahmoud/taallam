@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('homework_id');
             $table->uuid('student_id');
-            $table->string('text', 191)->nullable();
+            $table->text('text')->nullable();
             $table->json('file_ids')->default(new Expression('(json_array())'));
             $table->dateTime('submitted_at', 6);
             $table->uuid('submitted_by')->nullable();
@@ -31,7 +31,7 @@ return new class extends Migration
             $table->decimal('marks', 7, 2)->nullable();
             $table->decimal('penalty_applied', 7, 2)->nullable();
             $table->json('feedback')->nullable();
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->dateTime('graded_at', 6)->nullable();
             $table->uuid('graded_by')->nullable();
             $table->bigInteger('version')->default(0);

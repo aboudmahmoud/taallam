@@ -23,7 +23,7 @@ return new class extends Migration
             $table->uuid('grade_node_id');
             $table->json('name');
             $table->char('currency', 3);
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->bigInteger('total_minor');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

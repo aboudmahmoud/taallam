@@ -21,10 +21,10 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('conversation_id');
             $table->bigInteger('seq');
-            $table->string('client_msg_id', 191);
+            $table->string('client_msg_id', 64)->collation('utf8mb4_bin');
             $table->uuid('sender_id');
-            $table->string('kind', 191);
-            $table->string('body', 191)->nullable();
+            $table->string('kind', 64);
+            $table->text('body')->nullable();
             $table->json('attachments')->default(new Expression('(json_array())'));
             $table->uuid('reply_to_id')->nullable();
             $table->json('mention_ids')->default(new Expression('(json_object())'));

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('copy_id');
             $table->uuid('borrower_id');
-            $table->string('borrower_type', 191);
+            $table->string('borrower_type', 64);
             $table->date('loaned_on');
             $table->date('due_on');
             $table->date('returned_on')->nullable();

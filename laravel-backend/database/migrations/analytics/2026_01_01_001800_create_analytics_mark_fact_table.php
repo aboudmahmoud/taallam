@@ -25,7 +25,7 @@ return new class extends Migration
             $table->uuid('academic_year_id')->nullable();
             $table->decimal('earned', 9, 2)->nullable();
             $table->decimal('possible', 9, 2);
-            $table->string('special', 191)->nullable();
+            $table->string('special', 64)->nullable();
             $table->boolean('counted');
             $table->primary(['tenant_id', 'assessment_id', 'student_id']);
             $table->index(['tenant_id', 'student_id', 'subject_id', 'effective_on'], 'mark_fact_student_idx');

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->uuid('structure_id');
             $table->uuid('plan_id');
             $table->json('optional_items')->default(new Expression('(json_array())'));
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

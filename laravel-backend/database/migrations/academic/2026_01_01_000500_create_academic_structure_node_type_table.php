@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('academic_structure_node_type', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('type_key', 191);
+            $table->string('type_key', 64)->collation('utf8mb4_bin');
             $table->json('label');
             $table->integer('depth');
             $table->bigInteger('version')->default(0);

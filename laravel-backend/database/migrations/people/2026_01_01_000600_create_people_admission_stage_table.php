@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('people_admission_stage', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('stage_key', 191);
+            $table->string('stage_key', 64)->collation('utf8mb4_bin');
             $table->json('name');
             $table->integer('ordinal');
             $table->boolean('terminal');

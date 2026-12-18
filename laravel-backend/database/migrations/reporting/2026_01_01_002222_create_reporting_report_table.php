@@ -21,7 +21,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('owner_id');
             $table->json('name');
-            $table->string('source', 191);
+            $table->string('source', 64);
             $table->json('definition');
             $table->json('shared_with_roles')->default(new Expression('(json_array())'));
             $table->bigInteger('version')->default(0);

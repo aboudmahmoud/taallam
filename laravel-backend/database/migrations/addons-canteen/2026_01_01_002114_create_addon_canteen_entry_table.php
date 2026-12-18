@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('student_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->bigInteger('amount_minor');
             $table->uuid('sale_id')->nullable();
             $table->uuid('top_up_id')->nullable();

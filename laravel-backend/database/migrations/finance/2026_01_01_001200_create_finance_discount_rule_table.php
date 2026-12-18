@@ -19,9 +19,9 @@ return new class extends Migration
         Schema::create('finance_discount_rule', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('name');
-            $table->string('value_type', 191);
+            $table->string('value_type', 64);
             $table->decimal('value', 14, 4);
             $table->json('conditions')->default(new Expression('(json_object())'));
             $table->json('fee_item_ids')->default(new Expression('(json_array())'));

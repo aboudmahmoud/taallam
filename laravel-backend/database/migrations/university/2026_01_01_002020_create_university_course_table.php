@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('department_node_id');
             $table->uuid('branch_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('title');
             $table->decimal('credit_hours', 4, 2);
             $table->json('prerequisite')->nullable();

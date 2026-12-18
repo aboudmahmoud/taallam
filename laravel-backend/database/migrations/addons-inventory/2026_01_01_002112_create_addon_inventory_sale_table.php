@@ -20,14 +20,14 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('branch_id');
             $table->uuid('student_id')->nullable();
-            $table->string('channel', 191);
-            $table->string('method', 191);
+            $table->string('channel', 64);
+            $table->string('method', 64);
             $table->bigInteger('total_minor');
             $table->char('currency', 3);
             $table->uuid('counter_sale_id')->nullable();
             $table->uuid('invoice_id')->nullable();
-            $table->string('receipt_number', 191)->nullable();
-            $table->string('idempotency_key', 191);
+            $table->string('receipt_number', 64)->collation('utf8mb4_bin')->nullable();
+            $table->string('idempotency_key', 64)->collation('utf8mb4_bin');
             $table->dateTime('at', 6);
             $table->uuid('by_user');
             $table->dateTime('voided_at', 6)->nullable();

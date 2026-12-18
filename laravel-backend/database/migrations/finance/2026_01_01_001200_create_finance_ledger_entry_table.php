@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('student_id');
             $table->date('entry_date');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->uuid('source_id');
             $table->json('description');
             $table->bigInteger('debit_minor')->default(0);

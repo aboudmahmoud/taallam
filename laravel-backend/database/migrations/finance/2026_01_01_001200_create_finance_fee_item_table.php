@@ -18,9 +18,9 @@ return new class extends Migration
         Schema::create('finance_fee_item', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->boolean('optional')->default(false);
             $table->boolean('taxable')->default(false);
             $table->bigInteger('version')->default(0);

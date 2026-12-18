@@ -19,11 +19,11 @@ return new class extends Migration
         Schema::create('addon_library_item', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('title', 191);
+            $table->string('title', 500);
             $table->json('authors')->default(new Expression('(json_array())'));
-            $table->string('isbn', 191)->nullable();
-            $table->string('language', 191)->nullable();
-            $table->string('search_text', 191);
+            $table->string('isbn', 32)->collation('utf8mb4_bin')->nullable();
+            $table->string('language', 16)->nullable();
+            $table->text('search_text');
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();

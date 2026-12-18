@@ -22,12 +22,12 @@ return new class extends Migration
             $table->uuid('rule_id');
             $table->bigInteger('amount_minor');
             $table->char('currency', 3);
-            $table->string('justification', 191)->nullable();
-            $table->string('status', 191);
+            $table->text('justification')->nullable();
+            $table->string('status', 64);
             $table->uuid('requested_by')->nullable();
             $table->uuid('reviewed_by')->nullable();
             $table->dateTime('reviewed_at', 6)->nullable();
-            $table->string('review_comment', 191)->nullable();
+            $table->text('review_comment')->nullable();
             $table->bigInteger('applied_minor')->default(0);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

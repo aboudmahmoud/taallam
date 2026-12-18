@@ -18,12 +18,12 @@ return new class extends Migration
         Schema::create('academic_subject', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('code', 191);
+            $table->string('code', 64)->collation('utf8mb4_bin');
             $table->json('name');
-            $table->string('category', 191);
+            $table->string('category', 64);
             $table->decimal('credit_hours', 5, 2)->nullable();
-            $table->string('color', 191)->nullable();
-            $table->string('language', 191)->nullable();
+            $table->string('color', 32)->nullable();
+            $table->string('language', 16)->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('conversation_id');
             $table->uuid('user_id');
             $table->uuid('tenant_id');
-            $table->string('role', 191);
+            $table->string('role', 64);
             $table->bigInteger('last_read_seq')->default(0);
             $table->dateTime('muted_until', 6)->nullable();
             $table->dateTime('joined_at', 6);

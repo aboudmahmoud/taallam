@@ -21,9 +21,9 @@ return new class extends Migration
             $table->uuid('assessment_id');
             $table->uuid('student_id');
             $table->decimal('value', 7, 2)->nullable();
-            $table->string('special', 191)->nullable();
-            $table->string('comment', 191)->nullable();
-            $table->string('source', 191);
+            $table->string('special', 64)->nullable();
+            $table->text('comment')->nullable();
+            $table->string('source', 64);
             $table->boolean('published')->default(false);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

@@ -27,7 +27,7 @@ return new class extends Migration
             $table->boolean('needs_manual')->default(false);
             $table->decimal('manual_marks', 7, 2)->nullable();
             $table->json('rubric_scores')->nullable();
-            $table->string('feedback', 191)->nullable();
+            $table->text('feedback')->nullable();
             $table->uuid('graded_by')->nullable();
             $table->dateTime('graded_at', 6)->nullable();
             $table->primary(['attempt_id', 'exam_question_id']);

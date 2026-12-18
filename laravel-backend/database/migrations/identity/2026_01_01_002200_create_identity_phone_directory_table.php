@@ -16,7 +16,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('identity_phone_directory', function (Blueprint $table): void {
-            $table->string('phone_hash', 191);
+            $table->string('phone_hash', 128)->collation('utf8mb4_bin');
             $table->uuid('tenant_id');
             $table->uuid('user_id');
             $table->primary(['phone_hash', 'tenant_id', 'user_id']);

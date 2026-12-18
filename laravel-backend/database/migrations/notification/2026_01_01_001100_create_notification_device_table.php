@@ -19,14 +19,14 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('user_id');
-            $table->string('device_key', 191);
-            $table->string('platform', 191);
-            $table->string('push_token', 191);
-            $table->string('app_version', 191)->nullable();
-            $table->string('locale', 191)->nullable();
+            $table->string('device_key', 200)->collation('utf8mb4_bin');
+            $table->string('platform', 64);
+            $table->text('push_token');
+            $table->string('app_version', 32)->nullable();
+            $table->string('locale', 16)->nullable();
             $table->dateTime('last_seen_at', 6);
             $table->unique(['tenant_id', 'user_id', 'device_key'], 'device_tenant_id_user_id_device_key_key');
-            $table->index(['tenant_id', 'push_token'], 'device_token_idx');
+            $table->rawIndex('`tenant_id`, `push_token`(255)', 'device_token_idx');
         });
     }
 

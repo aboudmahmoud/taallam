@@ -19,11 +19,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('teacher_id');
-            $table->string('period', 191);
+            $table->string('period', 32);
             $table->bigInteger('gross_minor');
             $table->bigInteger('share_minor');
             $table->char('currency', 3);
-            $table->string('status', 191)->default('DRAFT');
+            $table->string('status', 64)->default('DRAFT');
             $table->uuid('approved_by')->nullable();
             $table->dateTime('approved_at', 6)->nullable();
             $table->dateTime('paid_at', 6)->nullable();

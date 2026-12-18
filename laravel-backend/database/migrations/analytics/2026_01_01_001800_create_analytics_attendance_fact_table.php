@@ -23,7 +23,7 @@ return new class extends Migration
             $table->uuid('class_section_id');
             $table->uuid('branch_id');
             $table->uuid('subject_id')->nullable();
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->primary(['tenant_id', 'session_id', 'student_id']);
             $table->index(['tenant_id', 'student_id', 'on_date'], 'attendance_fact_student_idx');
             $table->index(['tenant_id', 'class_section_id', 'on_date'], 'attendance_fact_class_idx');

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('tenant_id')->primary();
             $table->integer('appeal_window_days')->default(7);
             $table->bigInteger('appeal_fee_minor')->default(0);
-            $table->string('currency', 191)->default('EGP');
+            $table->char('currency', 3)->default('EGP');
             $table->dateTime('updated_at', 6);
             $table->uuid('updated_by')->nullable();
         });

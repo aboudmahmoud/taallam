@@ -18,16 +18,16 @@ return new class extends Migration
         Schema::create('identity_user_account', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('display_name', 191);
-            $table->string('phone_e164', 191)->nullable();
-            $table->string('email', 191)->nullable();
-            $table->string('login_code', 191)->nullable();
-            $table->string('locale', 191)->default('ar');
-            $table->string('person_type', 191)->nullable();
+            $table->string('display_name', 200);
+            $table->string('phone_e164', 32)->collation('utf8mb4_bin')->nullable();
+            $table->string('email', 191)->collation('utf8mb4_0900_ai_ci')->nullable();
+            $table->string('login_code', 64)->collation('utf8mb4_bin')->nullable();
+            $table->string('locale', 16)->default('ar');
+            $table->string('person_type', 64)->nullable();
             $table->uuid('person_id')->nullable();
-            $table->string('status', 191);
-            $table->string('password_hash', 191)->nullable();
-            $table->string('totp_secret', 191)->nullable();
+            $table->string('status', 64);
+            $table->string('password_hash', 255)->collation('utf8mb4_bin')->nullable();
+            $table->string('totp_secret', 255)->collation('utf8mb4_bin')->nullable();
             $table->boolean('mfa_enabled')->default(false);
             $table->integer('failed_logins')->default(0);
             $table->dateTime('locked_until', 6)->nullable();

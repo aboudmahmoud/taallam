@@ -18,13 +18,13 @@ return new class extends Migration
         Schema::create('communication_conversation', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->json('title')->nullable();
             $table->uuid('context_ref')->nullable();
             $table->uuid('branch_id')->nullable();
             $table->boolean('read_only')->default(false);
             $table->boolean('supervised')->default(false);
-            $table->string('direct_key', 191)->nullable();
+            $table->string('direct_key', 191)->collation('utf8mb4_bin')->nullable();
             $table->bigInteger('next_seq')->default(0);
             $table->dateTime('last_message_at', 6)->nullable();
             $table->bigInteger('version')->default(0);

@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('user_id');
-            $table->string('device_id', 191)->nullable();
-            $table->string('device_name', 191)->nullable();
-            $table->string('ip', 191)->nullable();
+            $table->string('device_id', 200)->collation('utf8mb4_bin')->nullable();
+            $table->string('device_name', 200)->nullable();
+            $table->string('ip', 45)->nullable();
             $table->uuid('active_assignment_id')->nullable();
             $table->dateTime('expires_at', 6);
             $table->dateTime('revoked_at', 6)->nullable();

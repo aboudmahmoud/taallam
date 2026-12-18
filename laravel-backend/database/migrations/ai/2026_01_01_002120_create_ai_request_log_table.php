@@ -18,10 +18,10 @@ return new class extends Migration
         Schema::create('ai_request_log', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('purpose', 191);
+            $table->string('purpose', 64);
             $table->uuid('user_id')->nullable();
-            $table->string('model', 191)->nullable();
-            $table->string('status', 191);
+            $table->string('model', 100)->nullable();
+            $table->string('status', 64);
             $table->bigInteger('input_tokens')->default(0);
             $table->bigInteger('output_tokens')->default(0);
             $table->dateTime('at', 6);

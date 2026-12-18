@@ -30,7 +30,7 @@ return new class extends Migration
             $table->json('file_ids')->default(new Expression('(json_array())'));
             $table->dateTime('due_at', 6);
             $table->decimal('max_marks', 7, 2);
-            $table->string('late_policy', 191);
+            $table->string('late_policy', 64);
             $table->decimal('late_penalty_pct_per_day', 5, 2)->default(0);
             $table->boolean('allow_resubmit')->default(false);
             $table->json('target_student_ids')->nullable();

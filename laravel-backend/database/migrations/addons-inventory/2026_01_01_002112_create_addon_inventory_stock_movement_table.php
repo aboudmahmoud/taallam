@@ -19,9 +19,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('product_id');
-            $table->string('kind', 191);
+            $table->string('kind', 64);
             $table->integer('quantity');
-            $table->string('note', 191)->nullable();
+            $table->text('note')->nullable();
             $table->uuid('sale_id')->nullable();
             $table->dateTime('at', 6);
             $table->uuid('by_user');

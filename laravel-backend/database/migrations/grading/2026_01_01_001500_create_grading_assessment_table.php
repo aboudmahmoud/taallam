@@ -25,15 +25,15 @@ return new class extends Migration
             $table->uuid('class_section_id')->nullable();
             $table->uuid('elective_group_id')->nullable();
             $table->uuid('grade_node_id')->nullable();
-            $table->string('category_key', 191);
+            $table->string('category_key', 64)->collation('utf8mb4_bin');
             $table->uuid('grading_period_id');
             $table->json('title');
             $table->date('held_on')->nullable();
             $table->decimal('max_marks', 7, 2);
             $table->uuid('exam_id')->nullable();
             $table->uuid('sitting_id')->nullable();
-            $table->string('source', 191);
-            $table->string('batch_status', 191);
+            $table->string('source', 64);
+            $table->string('batch_status', 64);
             $table->date('release_on')->nullable();
             $table->uuid('submitted_by')->nullable();
             $table->dateTime('submitted_at', 6)->nullable();
@@ -41,7 +41,7 @@ return new class extends Migration
             $table->dateTime('approved_at', 6)->nullable();
             $table->uuid('published_by')->nullable();
             $table->dateTime('published_at', 6)->nullable();
-            $table->string('review_note', 191)->nullable();
+            $table->text('review_note')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

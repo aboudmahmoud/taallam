@@ -23,8 +23,8 @@ return new class extends Migration
             $table->uuid('teacher_id');
             $table->date('taught_on');
             $table->integer('period_no')->nullable();
-            $table->string('notes', 191)->nullable();
-            $table->string('client_op_id', 191)->nullable();
+            $table->text('notes')->nullable();
+            $table->string('client_op_id', 64)->collation('utf8mb4_bin')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

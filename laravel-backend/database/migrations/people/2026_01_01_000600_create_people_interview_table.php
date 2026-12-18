@@ -21,8 +21,8 @@ return new class extends Migration
             $table->uuid('application_id');
             $table->dateTime('at', 6);
             $table->uuid('interviewer_id');
-            $table->string('result', 191);
-            $table->string('notes', 191)->nullable();
+            $table->string('result', 64);
+            $table->text('notes')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

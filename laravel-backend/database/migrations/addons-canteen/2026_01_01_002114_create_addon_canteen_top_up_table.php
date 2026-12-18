@@ -22,7 +22,7 @@ return new class extends Migration
             $table->bigInteger('amount_minor');
             $table->uuid('invoice_id')->nullable();
             $table->uuid('counter_sale_id')->nullable();
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by');
         });

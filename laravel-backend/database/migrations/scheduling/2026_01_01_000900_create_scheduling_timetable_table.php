@@ -22,7 +22,7 @@ return new class extends Migration
             $table->uuid('academic_year_id');
             $table->uuid('term_id')->nullable();
             $table->uuid('period_template_id');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->date('effective_from');
             $table->dateTime('published_at', 6)->nullable();
             $table->bigInteger('version')->default(0);

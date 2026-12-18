@@ -21,7 +21,7 @@ return new class extends Migration
             $table->bigInteger('late_fee_minor')->default(0);
             $table->integer('late_fee_grace_days')->default(7);
             $table->integer('reminder_days_before')->default(3);
-            $table->string('receipt_footer', 191)->nullable();
+            $table->text('receipt_footer')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

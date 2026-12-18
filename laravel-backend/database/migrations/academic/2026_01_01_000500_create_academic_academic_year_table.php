@@ -22,7 +22,7 @@ return new class extends Migration
             $table->json('name');
             $table->date('starts_on');
             $table->date('ends_on');
-            $table->string('status', 191);
+            $table->string('status', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

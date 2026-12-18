@@ -19,8 +19,8 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('staff_id');
-            $table->string('title', 191);
-            $table->string('institution', 191)->nullable();
+            $table->string('title', 500);
+            $table->string('institution', 200)->nullable();
             $table->integer('year')->nullable();
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);

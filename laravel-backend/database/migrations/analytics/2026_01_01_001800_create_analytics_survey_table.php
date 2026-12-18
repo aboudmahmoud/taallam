@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->json('title');
             $table->json('questions');
-            $table->string('audience', 191);
+            $table->string('audience', 64);
             $table->date('opens_on');
             $table->date('closes_on');
             $table->dateTime('created_at', 6);

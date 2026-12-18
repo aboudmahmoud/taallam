@@ -17,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('identity_role_permission', function (Blueprint $table): void {
             $table->uuid('role_id');
-            $table->string('permission', 191);
+            $table->string('permission', 191)->collation('utf8mb4_bin');
             $table->primary(['role_id', 'permission']);
         });
     }

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
             $table->uuid('exam_id');
-            $table->string('label', 191);
+            $table->string('label', 64)->collation('utf8mb4_bin');
             $table->bigInteger('seed');
             $table->json('question_order');
             $table->json('answer_key');

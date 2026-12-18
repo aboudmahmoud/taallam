@@ -22,7 +22,7 @@ return new class extends Migration
             $table->uuid('class_section_id');
             $table->uuid('subject_id');
             $table->uuid('term_id');
-            $table->string('status', 191)->default('DRAFT');
+            $table->string('status', 64)->default('DRAFT');
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

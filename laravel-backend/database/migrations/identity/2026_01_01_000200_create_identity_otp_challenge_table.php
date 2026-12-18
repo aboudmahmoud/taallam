@@ -18,9 +18,9 @@ return new class extends Migration
         Schema::create('identity_otp_challenge', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->uuid('tenant_id');
-            $table->string('destination', 191);
-            $table->string('purpose', 191);
-            $table->string('code_hash', 191);
+            $table->string('destination', 191)->collation('utf8mb4_bin');
+            $table->string('purpose', 64);
+            $table->string('code_hash', 128)->collation('utf8mb4_bin');
             $table->dateTime('expires_at', 6);
             $table->integer('attempts')->default(0);
             $table->dateTime('consumed_at', 6)->nullable();

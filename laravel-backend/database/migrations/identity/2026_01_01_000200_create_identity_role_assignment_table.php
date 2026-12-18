@@ -20,7 +20,7 @@ return new class extends Migration
             $table->uuid('tenant_id');
             $table->uuid('user_id');
             $table->uuid('role_id');
-            $table->string('scope_type', 191);
+            $table->string('scope_type', 64);
             $table->uuid('scope_id')->nullable();
             $table->date('valid_from');
             $table->date('valid_to')->nullable();

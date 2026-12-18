@@ -23,8 +23,8 @@ return new class extends Migration
             $table->date('on_date');
             $table->dateTime('check_in', 6)->nullable();
             $table->dateTime('check_out', 6)->nullable();
-            $table->string('source', 191);
-            $table->string('status', 191);
+            $table->string('source', 64);
+            $table->string('status', 64);
             $table->bigInteger('version')->default(0);
             $table->dateTime('created_at', 6);
             $table->uuid('created_by')->nullable();

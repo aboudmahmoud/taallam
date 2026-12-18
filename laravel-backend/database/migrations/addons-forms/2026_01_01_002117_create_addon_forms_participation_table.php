@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('addon_forms_participation', function (Blueprint $table): void {
             $table->uuid('tenant_id');
             $table->uuid('form_id');
-            $table->string('person_hash', 191);
+            $table->string('person_hash', 128)->collation('utf8mb4_bin');
             $table->primary(['form_id', 'person_hash']);
         });
     }

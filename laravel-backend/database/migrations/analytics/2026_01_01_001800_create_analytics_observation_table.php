@@ -26,7 +26,7 @@ return new class extends Migration
             $table->uuid('form_id')->nullable();
             $table->json('scores');
             $table->decimal('mean_score', 5, 2);
-            $table->string('notes', 191)->nullable();
+            $table->text('notes')->nullable();
             $table->boolean('shared_with_teacher')->default(true);
             $table->dateTime('created_at', 6);
             $table->index(['tenant_id', 'teacher_id', 'observed_on'], 'observation_teacher_idx');
