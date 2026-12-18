@@ -30,6 +30,12 @@ php8.4 vendor/bin/pest            # tests
 php8.4 vendor/bin/pint --test     # code style
 ```
 
+## Configuration
+
+`config/taallam.php` mirrors every `taallam.*` key of the Kotlin backend (application.yml and the
+`@Value` placeholders) with the same defaults and environment variable names; the list of Kotlin
+keys is `tests/Feature/fixtures/kotlin-config-keys.txt` and a test checks each has a counterpart.
+
 ## Local database
 
 Development uses the MySQL 8 installed on the machine (8.4 in CI and production). The session
