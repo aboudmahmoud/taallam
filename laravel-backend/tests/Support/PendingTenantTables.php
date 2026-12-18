@@ -14,7 +14,6 @@ final class PendingTenantTables
 {
     /** @var array<string, string> table => module */
     public const array TABLES = [
-        'identity_phone_directory' => 'identity',
         'academic_academic_year' => 'academic',
         'academic_calendar_event' => 'academic',
         'academic_class_section' => 'academic',

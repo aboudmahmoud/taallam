@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
+use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Tenancy\TenancyApi;
 
 return [
@@ -18,6 +19,8 @@ return [
         // Sign-in resolves the tenant named by the token or the request before a context exists.
         IdentityAuthenticator::class,
         AuthService::class,
+        // Phone sign-in sends the code in the context of the institution that knows the phone.
+        PhoneSignIn::class,
         // Provisioning finishes a new tenant as the system (branch, flags, provisioned event).
         TenancyApi::class,
     ],

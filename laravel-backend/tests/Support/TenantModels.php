@@ -26,6 +26,7 @@ final class TenantModels
         'platform_sync_op',
         'audit_audit_event',
         'identity_student_activity',
+        'identity_phone_directory',
     ];
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\MfaController;
 use App\Modules\Identity\Http\Controllers\OtpController;
+use App\Modules\Identity\Http\Controllers\PhoneSignInController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,3 +21,5 @@ Route::post('auth/password/change', [AuthController::class, 'changePassword'])->
 Route::post('auth/otp/request', [OtpController::class, 'requestOtp'])->middleware('perm:public');
 Route::post('auth/mfa/totp', [MfaController::class, 'enrollTotp'])->middleware('perm:authenticated');
 Route::post('auth/mfa/totp/verify', [MfaController::class, 'verifyTotp'])->middleware('perm:authenticated');
+Route::post('auth/phone/request', [PhoneSignInController::class, 'requestPhoneCode'])->middleware('perm:public');
+Route::post('auth/phone/accounts', [PhoneSignInController::class, 'phoneAccounts'])->middleware('perm:public');

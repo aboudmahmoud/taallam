@@ -7,6 +7,7 @@ namespace App\Modules\Identity\Http\Controllers;
 use App\Modules\Identity\Auth\Audience;
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\DeviceInfo;
+use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Identity\Auth\TokenPair;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Models\RoleAssignment;
@@ -32,6 +33,7 @@ final readonly class AuthController
         private TenancyApi $tenancy,
         private TenantContext $context,
         private RunMode $mode,
+        private PhoneSignIn $phones,
     ) {}
 
     /**
@@ -75,7 +77,7 @@ final readonly class AuthController
             'password' => $this->auth->loginWithPassword($tenant, $required('login'), $required('password'), Input::string($body, 'totpCode'), $device),
             'otp' => $this->auth->loginWithOtp($tenant, strtolower($required('challengeId')), $required('code'), $device),
             'quick' => $this->auth->loginQuick($tenant, strtolower($required('userId')), $device),
-            'phone' => $this->phoneGrant(),
+            'phone' => $this->phoneGrant($body, $tenant, $device),
             default => $this->auth->refresh($tenant, $required('refreshToken')),
         };
     }
@@ -147,8 +149,14 @@ final readonly class AuthController
         return response()->noContent();
     }
 
-    private function phoneGrant(): TokenPair
+    /** @param array<string, mixed> $body */
+    private function phoneGrant(array $body, string $tenant, DeviceInfo $device): TokenPair
     {
-        throw new InvalidArgumentException('grantType phone is not available yet');
+        $required = static fn (string $key): string => Input::string($body, $key) ?? throw new InvalidArgumentException("{$key} is required");
+
+        return $this->phones->signIn(
+            strtolower($required('challengeId')), $required('code'), $tenant, strtolower($required('userId')),
+            Audience::tryFrom(Input::string($body, 'audience') ?? ''), $device,
+        );
     }
 }
