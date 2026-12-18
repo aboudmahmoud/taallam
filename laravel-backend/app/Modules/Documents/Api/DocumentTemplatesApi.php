@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Documents;
+namespace App\Modules\Documents\Api;
 
-use App\Modules\Documents\Api\BuiltInPage;
-use App\Modules\Documents\Api\DocumentKind;
+use App\Modules\Documents\DocumentsApi;
 use App\Modules\Documents\Templates\TemplateService;
 
 /**

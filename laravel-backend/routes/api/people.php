@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\People\Http\Controllers\AdmissionsController;
+use App\Modules\People\Http\Controllers\IdCardsController;
 use App\Modules\People\Http\Controllers\StaffController;
 use App\Modules\People\Http\Controllers\StudentRecordsController;
 use App\Modules\People\Http\Controllers\StudentsController;
@@ -36,3 +37,5 @@ Route::post('admissions/applications', [AdmissionsController::class, 'store'])->
 Route::post('admissions/applications/{id}/transition', [AdmissionsController::class, 'transition'])->middleware('perm:admissions:application:update');
 Route::post('admissions/applications/{id}/interviews', [AdmissionsController::class, 'interview'])->middleware('perm:admissions:application:update');
 Route::post('admissions/applications/{id}/enroll', [AdmissionsController::class, 'enroll'])->middleware('perm:admissions:application:approve');
+Route::get('students/{id}/id-card', [IdCardsController::class, 'show'])->middleware('perm:people:student:view');
+Route::post('id-cards/verify', [IdCardsController::class, 'verify'])->middleware('perm:people:student:scan');

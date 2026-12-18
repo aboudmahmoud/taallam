@@ -7,6 +7,7 @@ namespace App\Modules\People;
 use App\Modules\People\Api\PayTerms;
 use App\Modules\People\Api\StaffInfo;
 use App\Modules\People\Api\StudentSummary;
+use App\Modules\People\IdCards\IdCardService;
 use App\Modules\People\Models\Enrollment;
 use App\Modules\People\Models\Guardian;
 use App\Modules\People\Models\Staff;
@@ -19,12 +20,12 @@ use Carbon\CarbonImmutable;
 
 /**
  * Public interface of the people module (Kotlin `PeopleApi`) for curriculum, attendance,
- * grading, finance and imports. Callers apply their own data-scope rules first. Card
- * verification and the teaching-scope methods arrive with P04-T06 and P05.
+ * grading, finance and imports. Callers apply their own data-scope rules first. The
+ * teaching-scope methods arrive with P05.
  */
 final readonly class PeopleApi
 {
-    public function __construct(private StudentService $students, private StudentRecords $records) {}
+    public function __construct(private StudentService $students, private StudentRecords $records, private IdCardService $cards) {}
 
     /**
      * @param  list<string>  $ids
@@ -241,5 +242,11 @@ final readonly class PeopleApi
     private static function info(Staff $s): StaffInfo
     {
         return new StaffInfo($s->id, $s->staff_code, $s->full_name, $s->branch_id, $s->user_id, $s->max_weekly_periods);
+    }
+
+    /** Resolves a scanned ID card (attendance scans): signature, tenant and branch scope are checked. */
+    public function verifyStudentCard(string $payload): StudentSummary
+    {
+        return $this->cards->verify($payload);
     }
 }
