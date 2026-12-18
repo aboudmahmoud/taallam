@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Identity\IdentityServiceProvider;
+use App\Modules\Notification\NotificationServiceProvider;
 use App\Modules\Tenancy\TenancyServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\ModuleServiceProvider;
@@ -14,4 +15,5 @@ return [
     ModuleServiceProvider::class,
     TenancyServiceProvider::class,
     IdentityServiceProvider::class,
+    NotificationServiceProvider::class,
 ];

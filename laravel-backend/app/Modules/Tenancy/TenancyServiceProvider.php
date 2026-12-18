@@ -13,6 +13,7 @@ final class TenancyServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TenancyApi::class);
-        $this->app->scoped(TenantCodeResolver::class, fn (): TenancyApi => $this->app->make(TenancyApi::class));
+        // Not cached itself: always the TenancyApi of the current request.
+        $this->app->bind(TenantCodeResolver::class, fn (): TenancyApi => $this->app->make(TenancyApi::class));
     }
 }

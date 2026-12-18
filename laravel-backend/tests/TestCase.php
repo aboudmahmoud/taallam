@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Modules\Identity\Tokens\EcJwk;
+use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
@@ -41,6 +42,26 @@ abstract class TestCase extends BaseTestCase
     }
 
     private static ?string $testJwk = null;
+
+    /**
+     * Each HTTP call of a test is a new request, as under PHP-FPM: controllers (and the run mode
+     * they were built with) and the memoised tenant data start afresh. Other scoped instances
+     * stay, since tests replace some of them (the authenticator) for all their requests.
+     *
+     * @param  array<mixed>  $parameters
+     * @param  array<mixed>  $cookies
+     * @param  array<mixed>  $files
+     * @param  array<mixed>  $server
+     */
+    public function call($method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null)
+    {
+        $this->app->forgetInstance(TenancyApi::class);
+        foreach ($this->app->make('router')->getRoutes() as $route) {
+            $route->flushController();
+        }
+
+        return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+    }
 
     /** For tests that manage their own data instead of RefreshDatabase. */
     public function migrateOnce(): void

@@ -6,8 +6,12 @@ use App\Modules\Identity\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| Identity endpoints, mounted under /api/v1 (Kotlin AuthController, UsersController).
-| GET /.well-known/jwks.json is in routes/api.php (outside /api/v1).
+| Identity endpoints, mounted under /api/v1 (Kotlin AuthController, UsersController), each with
+| the permission of its `x-permission`. GET /.well-known/jwks.json is in routes/api.php.
 */
 
-Route::get('public/sign-in-mode', [AuthController::class, 'signInMode']);
+Route::get('public/sign-in-mode', [AuthController::class, 'signInMode'])->middleware('perm:public');
+Route::post('auth/token', [AuthController::class, 'token'])->middleware('perm:public');
+Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('perm:authenticated');
+Route::get('auth/me', [AuthController::class, 'me'])->middleware('perm:authenticated');
+Route::post('auth/password/change', [AuthController::class, 'changePassword'])->middleware('perm:authenticated');

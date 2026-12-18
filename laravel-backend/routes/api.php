@@ -11,4 +11,4 @@ use Illuminate\Support\Facades\Route;
 | by App\Providers\ModuleServiceProvider.
 */
 
-Route::get('.well-known/jwks.json', JwksController::class);
+Route::get('.well-known/jwks.json', JwksController::class)->middleware('perm:public');

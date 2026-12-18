@@ -40,6 +40,18 @@ final class TenantDB
     }
 
     /**
+     * `insert … on conflict do nothing`: rows get the tenant stamped. Returns how many were new.
+     *
+     * @param  array<mixed>  $values  one row or a list of rows
+     */
+    public static function insertOrIgnore(string $table, array $values): int
+    {
+        resolve(TenantContext::class)->tenantId();
+
+        return DB::table($table)->insertOrIgnore(TenantScope::stamp($values));
+    }
+
+    /**
      * @template T
      *
      * @param  Closure(): T  $callback

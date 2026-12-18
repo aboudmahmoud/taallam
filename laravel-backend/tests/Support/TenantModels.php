@@ -25,6 +25,7 @@ final class TenantModels
         'platform_idempotency_key',
         'platform_sync_op',
         'audit_audit_event',
+        'identity_student_activity',
     ];
 
     /**

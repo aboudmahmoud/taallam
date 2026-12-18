@@ -10,7 +10,9 @@ use App\Modules\Identity\Api\SupportAccessResolver;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\NoSupportAccess;
 use App\Modules\Identity\Console\GenerateJwk;
+use App\Modules\Identity\Consumers\TenantProvisioning;
 use App\Modules\Identity\Tokens\TokenService;
+use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\RunMode;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use Illuminate\Support\ServiceProvider;
@@ -26,8 +28,10 @@ final class IdentityServiceProvider extends ServiceProvider
         $this->app->singletonIf(SupportAccessResolver::class, NoSupportAccess::class);
     }
 
-    public function boot(): void
+    public function boot(OutboxConsumers $consumers): void
     {
+        $consumers->register(TenantProvisioning::class);
+
         // As Kotlin, a production server does not serve without its signing key. Console runs
         // only fail when they issue or verify a token.
         if (! $this->app->runningInConsole()) {

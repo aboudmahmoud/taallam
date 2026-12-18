@@ -14,6 +14,7 @@ final class PendingTenantTables
 {
     /** @var array<string, string> table => module */
     public const array TABLES = [
+        'identity_phone_directory' => 'identity',
         'academic_academic_year' => 'academic',
         'academic_calendar_event' => 'academic',
         'academic_class_section' => 'academic',
@@ -162,8 +163,6 @@ final class PendingTenantTables
         'grading_scheme' => 'grading',
         'grading_scheme_version' => 'grading',
         'grading_setting' => 'grading',
-        'identity_phone_directory' => 'identity',
-        'identity_student_activity' => 'identity',
         'imports_import_run' => 'imports',
         'notification_delivery' => 'notification',
         'notification_device' => 'notification',
