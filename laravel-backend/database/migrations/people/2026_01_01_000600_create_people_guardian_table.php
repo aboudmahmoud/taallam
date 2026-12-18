@@ -33,6 +33,7 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'guardian_tenant_id_uq');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'phone_e164', 'alive'], 'guardian_phone_uq');
+            $table->text('search_words')->nullable(); // FULLTEXT guardian_search_idx: platform.search_vector(coalesce(full_name->>'ar', '') || ' ' || coalesce(full_name->>'en', ''))
         });
     }
 

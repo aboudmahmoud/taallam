@@ -47,6 +47,7 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'question_tenant_id_uq');
             $table->index(['tenant_id', 'subject_id', 'status', 'deleted_at'], 'question_subject_idx');
             $table->index(['tenant_id', 'author_id', 'deleted_at'], 'question_author_idx');
+            $table->text('search_words')->nullable(); // FULLTEXT question_search_idx: platform.search_vector(search_text)
         });
 
         // CHECK constraints of PostgreSQL, in one statement (04 §4.6)

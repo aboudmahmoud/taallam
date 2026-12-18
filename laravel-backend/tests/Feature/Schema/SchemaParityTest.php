@@ -49,6 +49,9 @@ it('migrates every Flyway table with its columns, keys and types', function (str
     }
 
     foreach ($actual as $name => $mysql) {
+        if ($name === 'search_words' && $expected['fulltext'] !== null) {
+            continue; // the FULLTEXT column replacing the GIN / tsvector search (P02-T07)
+        }
         if (! array_key_exists($name, $expected['columns'])) {
             expect($mysql->extra)->toMatch('/(VIRTUAL|STORED) GENERATED/', "{$table}.{$name} is not in Flyway and not a generated helper");
         }

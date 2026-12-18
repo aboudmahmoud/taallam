@@ -41,6 +41,7 @@ return new class extends Migration
             $table->unique(['tenant_id', 'id'], 'student_tenant_id_uq');
             $table->boolean('student_national_id_uq_on')->nullable()->virtualAs('if(national_id_hash is not null and deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'national_id_hash', 'student_national_id_uq_on'], 'student_national_id_uq');
+            $table->text('search_words')->nullable(); // FULLTEXT student_search_idx: platform.search_vector(coalesce(full_name->>'ar', '') || ' ' || coalesce(full_name->>'en', '') || ' ' || student_code)
             $table->unique(['tenant_id', 'student_code'], 'student_code_uq');
             $table->index(['tenant_id', 'branch_id', 'status'], 'student_branch_idx');
         });

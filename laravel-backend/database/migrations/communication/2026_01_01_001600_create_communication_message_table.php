@@ -36,6 +36,7 @@ return new class extends Migration
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['conversation_id', 'seq'], 'message_conversation_id_seq_key');
             $table->unique(['conversation_id', 'sender_id', 'client_msg_id'], 'message_conversation_id_sender_id_client_msg_id_key');
+            $table->text('search_words')->nullable(); // FULLTEXT message_search_idx: search
             $table->index(['tenant_id', 'sent_at'], 'message_sent_idx');
         });
 

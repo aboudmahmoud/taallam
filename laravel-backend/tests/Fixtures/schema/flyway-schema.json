@@ -59,6 +59,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -110,6 +111,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "consumer",
@@ -181,6 +183,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -258,6 +261,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -354,6 +358,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [
    {
     "name": "platform_delayed_event_chk1",
@@ -458,6 +463,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -571,6 +577,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -658,6 +665,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -764,6 +772,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -928,6 +937,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1122,6 +1132,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1198,6 +1209,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "role_id",
@@ -1286,6 +1298,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1424,6 +1437,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1531,6 +1545,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1643,6 +1658,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1754,6 +1770,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -1881,6 +1898,7 @@
    }
   },
   "handMade": true,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -2033,6 +2051,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -2128,6 +2147,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "academic_academic_year_chk1",
@@ -2240,6 +2260,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "academic_term_chk1",
@@ -2351,6 +2372,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "academic_grading_period_chk1",
@@ -2458,6 +2480,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -2572,6 +2595,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -2716,6 +2740,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -2837,6 +2862,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "academic_class_section_chk1",
@@ -3008,6 +3034,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -3109,6 +3136,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -3214,6 +3242,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "academic_calendar_event_chk1",
@@ -3282,6 +3311,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -3434,6 +3464,7 @@
    }
   },
   "handMade": false,
+  "fulltext": "student_search_idx",
   "checks": [],
   "primaryKey": [
    "id"
@@ -3595,6 +3626,7 @@
    }
   },
   "handMade": false,
+  "fulltext": "guardian_search_idx",
   "checks": [],
   "primaryKey": [
    "id"
@@ -3720,6 +3752,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -3870,6 +3903,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "people_enrollment_chk1",
@@ -4027,6 +4061,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4159,6 +4194,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4273,6 +4309,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4417,6 +4454,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "people_staff_contract_chk1",
@@ -4523,6 +4561,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4607,6 +4646,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4700,6 +4740,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4872,6 +4913,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -4979,6 +5021,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5080,6 +5123,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5170,6 +5214,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5253,6 +5298,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5371,6 +5417,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "curriculum_teaching_assignment_chk1",
@@ -5480,6 +5527,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5554,6 +5602,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -5644,6 +5693,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "scheduling_period_slot_day_of_week_chk",
@@ -5787,6 +5837,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "scheduling_timetable_chk1",
@@ -5902,6 +5953,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "scheduling_timetable_entry_chk1",
@@ -6152,6 +6204,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -6299,6 +6352,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "attendance_session_chk1",
@@ -6467,6 +6521,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "attendance_record_chk1",
@@ -6582,6 +6637,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "attendance_excuse_chk1",
@@ -6692,6 +6748,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "attendance_staff_attendance_chk1",
@@ -6805,6 +6862,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "notification_template_chk1",
@@ -6921,6 +6979,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -7047,6 +7106,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "notification_delivery_chk1",
@@ -7127,6 +7187,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -7210,6 +7271,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -7295,6 +7357,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_setting_chk1",
@@ -7385,6 +7448,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_fee_item_chk1",
@@ -7510,6 +7574,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_fee_structure_chk1",
@@ -7602,6 +7667,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_fee_structure_line_chk1",
@@ -7691,6 +7757,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -7773,6 +7840,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_installment_chk1",
@@ -7868,6 +7936,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_fee_assignment_chk1",
@@ -8021,6 +8090,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_discount_rule_chk1",
@@ -8166,6 +8236,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_discount_grant_chk1",
@@ -8257,6 +8328,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -8392,6 +8464,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_invoice_chk1",
@@ -8562,6 +8635,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_invoice_line_chk1",
@@ -8710,6 +8784,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_cashier_shift_chk1",
@@ -8916,6 +8991,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_payment_chk1",
@@ -9098,6 +9174,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_payment_allocation_chk1",
@@ -9222,6 +9299,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -9363,6 +9441,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_receipt_block_chk1",
@@ -9508,6 +9587,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_payment_reversal_chk1",
@@ -9634,6 +9714,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_ledger_entry_chk1",
@@ -9731,6 +9812,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_exchange_rate_chk1",
@@ -9796,6 +9878,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -9909,6 +9992,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_expense_chk1",
@@ -10037,6 +10121,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_payroll_run_chk1",
@@ -10170,6 +10255,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10238,6 +10324,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "merchant_ref"
@@ -10292,6 +10379,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10365,6 +10453,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10474,6 +10563,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10579,6 +10669,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "curriculum_syllabus_lesson_planned_periods_chk",
@@ -10696,6 +10787,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10796,6 +10888,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -10919,6 +11012,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11058,6 +11152,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11152,6 +11247,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "curriculum_setting_coverage_tolerance_weeks_chk",
@@ -11269,6 +11365,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11398,6 +11495,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11481,6 +11579,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11599,6 +11698,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -11765,6 +11865,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "content_homework_max_marks_chk",
@@ -11931,6 +12032,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -12131,6 +12233,7 @@
    }
   },
   "handMade": false,
+  "fulltext": "question_search_idx",
   "checks": [
    {
     "name": "assessment_question_difficulty_chk",
@@ -12269,6 +12372,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -12460,6 +12564,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "assessment_exam_duration_min_chk",
@@ -12573,6 +12678,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -12672,6 +12778,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "assessment_exam_question_marks_chk",
@@ -12801,6 +12908,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -12951,6 +13059,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "assessment_sitting_duration_min_chk",
@@ -13082,6 +13191,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "assessment_sitting_accommodation_extra_minutes_chk",
@@ -13266,6 +13376,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -13402,6 +13513,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "attempt_id",
@@ -13470,6 +13582,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -13658,6 +13771,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "grading_assessment_max_marks_chk",
@@ -13797,6 +13911,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "grading_mark_value_chk",
@@ -13976,6 +14091,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14074,6 +14190,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14234,6 +14351,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "grading_scheme_decimals_chk",
@@ -14340,6 +14458,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14475,6 +14594,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14600,6 +14720,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14742,6 +14863,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -14857,6 +14979,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "grading_setting_appeal_window_days_chk",
@@ -14964,6 +15087,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "communication_conversation_kind_chk",
@@ -15101,6 +15225,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "communication_participant_role_chk",
@@ -15234,6 +15359,7 @@
    }
   },
   "handMade": false,
+  "fulltext": "message_search_idx",
   "checks": [
    {
     "name": "communication_message_kind_chk",
@@ -15321,6 +15447,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -15410,6 +15537,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "communication_message_report_reason_chk",
@@ -15480,6 +15608,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id"
@@ -15556,6 +15685,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "communication_export_status_chk",
@@ -15624,6 +15754,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "session_id"
@@ -15675,6 +15806,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -15813,6 +15945,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "support_ticket_kind_chk",
@@ -15932,6 +16065,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -16027,6 +16161,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "support_lesson_question_status_chk",
@@ -16099,6 +16234,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -16208,6 +16344,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "support_improvement_plan_status_chk",
@@ -16332,6 +16469,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16424,6 +16562,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16509,6 +16648,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16608,6 +16748,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16703,6 +16844,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16795,6 +16937,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16855,6 +16998,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -16937,6 +17081,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "analytics_early_warning_severity_chk",
@@ -17057,6 +17202,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id"
@@ -17139,6 +17285,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -17217,6 +17364,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "analytics_survey_audience_chk",
@@ -17286,6 +17434,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -17437,6 +17586,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "booking_offering_chk1",
@@ -17588,6 +17738,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "booking_session_chk1",
@@ -17737,6 +17888,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -17949,6 +18101,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "booking_booking_chk1",
@@ -18142,6 +18295,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "booking_check_in_chk1",
@@ -18254,6 +18408,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "booking_settlement_chk1",
@@ -18309,6 +18464,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "settlement_id",
@@ -18356,6 +18512,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18398,6 +18555,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18434,6 +18592,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18482,6 +18641,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18525,6 +18685,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18615,6 +18776,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "backoffice_plan_pricing_chk",
@@ -18692,6 +18854,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -18787,6 +18950,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -18878,6 +19042,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "backoffice_platform_invoice_status_chk",
@@ -18998,6 +19163,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "backoffice_support_session_duration_minutes_chk",
@@ -19070,6 +19236,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id"
@@ -19143,6 +19310,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_daily_report_mood_chk",
@@ -19225,6 +19393,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_report_entry_kind_chk",
@@ -19336,6 +19505,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_incident_kind_chk",
@@ -19392,6 +19562,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -19441,6 +19612,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_milestone_chk1",
@@ -19525,6 +19697,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_milestone_rating_rating_chk",
@@ -19633,6 +19806,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -19706,6 +19880,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -19787,6 +19962,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "nursery_pickup_method_chk",
@@ -19824,6 +20000,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id"
@@ -19892,6 +20069,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "university_course_credit_hours_chk",
@@ -19968,6 +20146,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "university_section_capacity_chk",
@@ -20038,6 +20217,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "university_section_meeting_day_of_week_chk",
@@ -20107,6 +20287,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "university_registration_window_chk1",
@@ -20199,6 +20380,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "university_registration_status_chk",
@@ -20383,6 +20565,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "finance_counter_sale_method_chk",
@@ -20504,6 +20687,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_transport_route_capacity_chk",
@@ -20565,6 +20749,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_transport_stop_lat_chk",
@@ -20631,6 +20816,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "tenant_id",
@@ -20710,6 +20896,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_transport_trip_direction_chk",
@@ -20799,6 +20986,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "trip_id",
@@ -20845,6 +21033,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "trip_id",
@@ -20894,6 +21083,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_library_setting_fine_per_day_minor_chk",
@@ -20981,6 +21171,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_library_item_language_chk",
@@ -21049,6 +21240,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_library_copy_status_chk",
@@ -21141,6 +21333,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_library_loan_borrower_type_chk",
@@ -21293,6 +21486,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_inventory_product_category_chk",
@@ -21443,6 +21637,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_inventory_stock_movement_kind_chk",
@@ -21573,6 +21768,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_inventory_sale_channel_chk",
@@ -21637,6 +21833,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_inventory_sale_line_quantity_chk",
@@ -21697,6 +21894,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_hr_setting_annual_days_chk",
@@ -21799,6 +21997,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_hr_leave_request_kind_chk",
@@ -21873,6 +22072,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_canteen_wallet_daily_limit_minor_chk",
@@ -21946,6 +22146,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_canteen_entry_kind_chk",
@@ -22031,6 +22232,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_canteen_top_up_amount_minor_chk",
@@ -22172,6 +22374,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_events_event_kind_chk",
@@ -22271,6 +22474,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -22354,6 +22558,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_certificates_template_locale_chk",
@@ -22451,6 +22656,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_certificates_certificate_holder_type_chk",
@@ -22562,6 +22768,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_forms_form_kind_chk",
@@ -22614,6 +22821,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "form_id",
@@ -22666,6 +22874,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -22797,6 +23006,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "addon_liveclass_live_class_provider_chk",
@@ -22942,6 +23152,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "ai_agreement_daily_limit_chk",
@@ -23018,6 +23229,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "ai_request_log_status_chk",
@@ -23072,6 +23284,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "phone_hash",
@@ -23157,6 +23370,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -23236,6 +23450,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -23359,6 +23574,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "support_privacy_request_kind_chk",
@@ -23470,6 +23686,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -23551,6 +23768,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "id"
@@ -23601,6 +23819,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [],
   "primaryKey": [
    "pool_id",
@@ -23728,6 +23947,7 @@
    }
   },
   "handMade": false,
+  "fulltext": null,
   "checks": [
    {
     "name": "documents_template_locale_chk",

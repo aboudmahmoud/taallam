@@ -95,7 +95,7 @@ def column_line(table, col):
     elif t.startswith('char('):
         line = f"$table->char({php(name)}, {t[5:-1]})"
     elif t == 'tsvector':
-        return None  # replaced by a normalised text column with a FULLTEXT index (P02-T07)
+        return None  # replaced by search_words and a FULLTEXT index (fulltext_lines)
     else:
         raise ValueError(f'no mapping for {table.qualified}.{name} {t}')
 
@@ -168,6 +168,7 @@ def table_body(table, indexes, tenant_parent=False):
             emulated.append(emulated_index(table, idx, generated))
     lines.extend(generated.values())
     lines.extend(emulated)
+    lines.extend(fulltext_lines(table, indexes))
     for idx in indexes:
         if is_simple(idx) and any(e in PREFIX_INDEXED for e in idx.exprs):
             parts = ', '.join(f'`{e}`({PREFIX_INDEXED[e]})' if e in PREFIX_INDEXED else f'`{e}`' for e in idx.exprs)
@@ -178,6 +179,20 @@ def table_body(table, indexes, tenant_parent=False):
             kind = 'unique' if idx.unique else 'index'
             lines.append(f"$table->{kind}({php_list(idx.exprs)}, {php(idx.name)});")
     return lines
+
+SEARCH_COLUMN = 'search_words'
+
+def fulltext_lines(table, indexes):
+    """PostgreSQL full-text search (GIN over platform.search_vector, or the generated tsvector
+    of communication.message) → a `search_words` TEXT column the application fills with
+    ArabicNormalizer (04 §4.7)."""
+    gins = [i for i in indexes if i.using == 'gin']
+    if not gins:
+        return []
+    if len(gins) > 1:
+        raise ValueError(f'{table.mysql}: one FULLTEXT index per table expected')
+    # The FULLTEXT index itself is added by the fulltext migration, with stopwords off.
+    return [f"$table->text({php(SEARCH_COLUMN)})->nullable(); // FULLTEXT {gins[0].name}: {gins[0].exprs[0]}"]
 
 def generated_column_line(table, name, like, expression):
     """A VIRTUAL generated column typed like column `like` (or a nullable flag)."""
@@ -454,6 +469,7 @@ def snapshot(backend, path):
             'source': f'{t.qualified} ({t.source})',
             'columns': {c.name: column_snapshot(t, c) for c in t.columns if c.type != 'tsvector'},
             'handMade': t.qualified in HAND_MADE,
+            'fulltext': next((i.name for i in indexes if i.table == t.qualified and i.using == 'gin'), None),
             'checks': [{'name': n, 'expression': e} for n, e in table_checks(t)],
             'primaryKey': t.primary_key,
             'foreignKeys': [{'columns': fk[0], 'references': tables[fk[1]].mysql, 'onDelete': fk[3],
