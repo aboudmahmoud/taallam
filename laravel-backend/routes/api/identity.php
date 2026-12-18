@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Identity\Http\Controllers\AuthController;
+use App\Modules\Identity\Http\Controllers\OtpController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,3 +16,4 @@ Route::post('auth/token', [AuthController::class, 'token'])->middleware('perm:pu
 Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('perm:authenticated');
 Route::get('auth/me', [AuthController::class, 'me'])->middleware('perm:authenticated');
 Route::post('auth/password/change', [AuthController::class, 'changePassword'])->middleware('perm:authenticated');
+Route::post('auth/otp/request', [OtpController::class, 'requestOtp'])->middleware('perm:public');
