@@ -6,6 +6,7 @@ use App\Platform\Http\Middleware\Idempotency;
 use App\Platform\Http\Middleware\ParseIfMatch;
 use App\Platform\Http\Middleware\RejectMalformedJson;
 use App\Platform\Http\Middleware\RequireIdempotencyKey;
+use App\Platform\Http\Middleware\RequireRunMode;
 use App\Platform\Http\Problems\ProblemException;
 use App\Platform\Http\Problems\ProblemRenderer;
 use App\Platform\Tenancy\Middleware\ResolveTenantContext;
@@ -32,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'idempotency.required' => RequireIdempotencyKey::class,
             'if-match' => ParseIfMatch::class,
+            'run-mode' => RequireRunMode::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

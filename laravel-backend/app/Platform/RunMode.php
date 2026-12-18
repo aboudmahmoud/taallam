@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Platform;
 
+use App\Providers\PlatformServiceProvider;
 use InvalidArgumentException;
 
 /**
@@ -33,10 +34,28 @@ enum RunMode: string
             ?? throw new InvalidArgumentException("taallam.mode is '{$value}'; it must be stage, beta or production");
     }
 
+    /** The configured mode; unset or blank is production. Bound once at boot ({@see PlatformServiceProvider}). */
     public static function current(): self
     {
-        $mode = config('taallam.mode', 'production');
+        $mode = config('taallam.mode');
 
-        return self::of(is_string($mode) ? $mode : 'production');
+        return is_string($mode) && trim($mode) !== '' ? self::of($mode) : self::Production;
+    }
+
+    /**
+     * Whether `$tenantCode` opens without credentials (one tap): only in stage mode and only
+     * for the demonstration tenants of `taallam.stage.tenants` (Kotlin AuthService).
+     */
+    public function opensWithoutCredentials(string $tenantCode): bool
+    {
+        return $this === self::Stage && in_array($tenantCode, self::stageTenants(), true);
+    }
+
+    /** @return list<string> */
+    public static function stageTenants(): array
+    {
+        $tenants = config('taallam.stage.tenants', []);
+
+        return is_array($tenants) ? array_values(array_filter($tenants, is_string(...))) : [];
     }
 }

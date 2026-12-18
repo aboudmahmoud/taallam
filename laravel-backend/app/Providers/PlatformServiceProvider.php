@@ -37,6 +37,8 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
         $this->app->singleton(OutboxConsumers::class);
+        // A mode that is not stage, beta or production stops the application, as in Kotlin.
+        $this->app->instance(RunMode::class, RunMode::current());
         $this->app->singleton(FieldEncryptor::class, fn (): FieldEncryptor => self::fieldEncryptor());
     }
 
