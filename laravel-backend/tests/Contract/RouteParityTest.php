@@ -13,8 +13,8 @@ use Tests\Support\OpenApiContract;
 | (05 Appendix A, copied to fixtures/expected-operations.json) must be registered here.
 |
 | A module's operations are skipped until the module has a routes/api/{owner}.php file;
-| from then on every operation it owns must exist. When the permission and feature
-| middleware land (P01), this test also asserts them per operation.
+| from then on every operation it owns must exist, guarded by the perm: middleware of its
+| x-permission (and the feature: middleware of its x-feature, before it).
 */
 
 /**
@@ -30,18 +30,6 @@ const PENDING_OPERATIONS = [
     'GET /api/v1/consents' => 'identity, P03-T07',
     'POST /api/v1/consents' => 'identity, P03-T07',
     'POST /api/v1/consents/{id}/revoke' => 'identity, P03-T07',
-    'GET /api/v1/permissions' => 'identity, P03-T06',
-    'DELETE /api/v1/role-assignments/{id}' => 'identity, P03-T06',
-    'GET /api/v1/roles' => 'identity, P03-T06',
-    'POST /api/v1/roles' => 'identity, P03-T06',
-    'DELETE /api/v1/roles/{id}' => 'identity, P03-T06',
-    'PUT /api/v1/roles/{id}' => 'identity, P03-T06',
-    'GET /api/v1/users' => 'identity, P03-T06',
-    'POST /api/v1/users' => 'identity, P03-T06',
-    'GET /api/v1/users/{id}' => 'identity, P03-T06',
-    'PATCH /api/v1/users/{id}' => 'identity, P03-T06',
-    'GET /api/v1/users/{id}/role-assignments' => 'identity, P03-T06',
-    'POST /api/v1/users/{id}/role-assignments' => 'identity, P03-T06',
 ];
 
 /**
@@ -105,5 +93,10 @@ it('registers the operation', function (array $op): void {
     );
 
     expect($route)->not->toBeNull("{$op['method']} {$op['path']} ({$op['operationId']}) is not registered");
-    // TODO(P01): assert the RequirePermission ({$op['permission']}) and RequireFeature middleware.
+
+    // The x-permission of the operation is its perm: middleware, and its x-feature (checked first) its feature: middleware.
+    $middleware = array_values(array_filter($route->gatherMiddleware(), is_string(...)));
+    $guards = array_values(array_filter($middleware, fn (string $m): bool => str_starts_with($m, 'perm:') || str_starts_with($m, 'feature:')));
+    $expected = [...($op['feature'] === null ? [] : ['feature:'.$op['feature']]), 'perm:'.$op['permission']];
+    expect($guards)->toBe($expected, "{$op['method']} {$op['path']} must be guarded by ".implode(', ', $expected));
 })->with($dataset);

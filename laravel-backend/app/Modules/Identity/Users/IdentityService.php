@@ -21,6 +21,7 @@ use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Tenancy\TenantDB;
+use App\Platform\Versioning\Versioning;
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
 
@@ -180,6 +181,146 @@ final readonly class IdentityService
 
             return $same->id ?? $this->assign($userId, $role->id, $scopeType, $scopeId, $today, null)->id;
         });
+    }
+
+    /** @return list<UserAccount> ordered by id */
+    public function searchUsers(?string $q): array
+    {
+        $query = UserAccount::query()->orderBy('id');
+        $q = $q === null ? '' : trim($q);
+        if ($q !== '') {
+            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
+            $query->where(static fn ($w) => $w->whereRaw('lower(display_name) like lower(?)', [$like])
+                ->orWhere('phone_e164', 'like', $like)
+                ->orWhereRaw('lower(email) like lower(?)', [$like]));
+        }
+
+        return array_values($query->get()->all());
+    }
+
+    public function updateUser(string $id, ?string $displayName, ?string $phone, ?string $email, ?string $locale, ?UserStatus $status, ?int $expectedVersion): UserAccount
+    {
+        return TenantDB::transaction(function () use ($id, $displayName, $phone, $email, $locale, $status, $expectedVersion): UserAccount {
+            $u = $this->getUser($id);
+            Versioning::checkModel($u, $expectedVersion);
+            $before = ['displayName' => $u->display_name, 'phone' => $u->phone_e164, 'email' => $u->email, 'status' => $u->status->value];
+            $u->display_name = $displayName ?? $u->display_name;
+            $u->phone_e164 = $phone ?? $u->phone_e164;
+            $u->email = $email ?? $u->email;
+            $u->locale = $locale ?? $u->locale;
+            $u->status = $status ?? $u->status;
+            $u->save();
+            $this->audit->record('user.updated', 'User', $u->id, $before, ['displayName' => $u->display_name, 'phone' => $u->phone_e164, 'email' => $u->email, 'status' => $u->status->value]);
+
+            return $u;
+        });
+    }
+
+    /** @return list<Role> ordered by key */
+    public function listRoles(): array
+    {
+        return array_values(Role::query()->with('permissionRows')->orderBy('role_key')->get()->all());
+    }
+
+    /**
+     * @param  array<string, string>  $name
+     * @param  list<string>  $permissions
+     */
+    public function createRole(string $key, array $name, array $permissions, bool $requiresMfa): Role
+    {
+        return TenantDB::transaction(function () use ($key, $name, $permissions, $requiresMfa): Role {
+            if (Role::query()->where('role_key', $key)->exists()) {
+                throw new ConflictProblem('role-key-taken', "Role {$key} exists");
+            }
+            self::validatePermissions($permissions);
+            $role = Role::query()->create(['role_key' => $key, 'name' => $name, 'system' => false, 'requires_mfa' => $requiresMfa]);
+            $role->syncPermissions($permissions);
+            $sorted = array_values(array_unique($permissions));
+            sort($sorted);
+            $this->audit->record('role.created', 'Role', $role->id, after: ['key' => $key, 'permissions' => $sorted]);
+
+            return $role;
+        });
+    }
+
+    /**
+     * @param  array<string, string>  $name
+     * @param  list<string>  $permissions
+     */
+    public function updateRole(string $id, array $name, array $permissions, bool $requiresMfa, ?int $expectedVersion): Role
+    {
+        return TenantDB::transaction(function () use ($id, $name, $permissions, $requiresMfa, $expectedVersion): Role {
+            $role = Role::query()->find($id) ?? throw new NotFoundProblem('Role', $id);
+            Versioning::checkModel($role, $expectedVersion);
+            if ($role->system && $role->role_key === 'owner') {
+                throw new DomainProblem('system-role-locked', 'The owner role cannot be changed');
+            }
+            self::validatePermissions($permissions);
+            $before = $role->permissions();
+            $role->name = $name;
+            $role->requires_mfa = $requiresMfa;
+            // A change of the permissions alone is still a new version of the role.
+            $role->updated_at = now();
+            $role->save();
+            $role->syncPermissions($permissions);
+            $after = array_values(array_unique($permissions));
+            sort($after);
+            $this->audit->record('role.updated', 'Role', $role->id, ['permissions' => $before], ['permissions' => $after]);
+
+            return $role;
+        });
+    }
+
+    public function deleteRole(string $id): void
+    {
+        TenantDB::transaction(function () use ($id): void {
+            $role = Role::query()->find($id) ?? throw new NotFoundProblem('Role', $id);
+            if ($role->system) {
+                throw new DomainProblem('system-role-locked', 'System roles cannot be deleted');
+            }
+            $role->delete();
+            $this->audit->record('role.deleted', 'Role', $role->id);
+        });
+    }
+
+    /** @return list<RoleAssignment> */
+    public function assignmentsOf(string $userId): array
+    {
+        return array_values(RoleAssignment::query()->where('user_id', $userId)->orderBy('id')->get()->all());
+    }
+
+    public function revokeAssignment(string $id): void
+    {
+        TenantDB::transaction(function () use ($id): void {
+            $assignment = RoleAssignment::query()->find($id) ?? throw new NotFoundProblem('RoleAssignment', $id);
+            $assignment->valid_to = CarbonImmutable::now()->subDay()->startOfDay();
+            $assignment->save();
+            $assignment->delete();
+            $this->audit->record('role.revoked', 'RoleAssignment', $assignment->id);
+        });
+    }
+
+    /**
+     * Roles by id, deleted ones too.
+     *
+     * @param  iterable<string>  $ids
+     * @return array<string, Role>
+     */
+    public function rolesById(iterable $ids): array
+    {
+        $ids = [...$ids];
+
+        return $ids === [] ? [] : Role::withTrashed()->with('permissionRows')->whereIn('id', $ids)->get()->keyBy('id')->all();
+    }
+
+    /** @param list<string> $permissions */
+    private static function validatePermissions(array $permissions): void
+    {
+        foreach ($permissions as $p) {
+            if (preg_match('/^(\*|[a-z-]+(:(\*|[a-z-]+)){0,2})$/', $p) !== 1) {
+                throw new InvalidArgumentException("Invalid permission {$p}");
+            }
+        }
     }
 
     public function getUser(string $id): UserAccount
