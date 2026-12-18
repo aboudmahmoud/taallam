@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Platform\Modules\ModuleRegistry;
+use App\Platform\Tenancy\CallerGuard;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -51,5 +52,6 @@ arch('the platform does not depend on modules')
     ->expect('App\Platform')
     ->not->toUse('App\Modules');
 
+// CallerGuard reads the call stack on purpose to find who asks for elevated access.
 arch('no debugging calls are left in')
-    ->preset()->php();
+    ->preset()->php()->ignoring(CallerGuard::class);

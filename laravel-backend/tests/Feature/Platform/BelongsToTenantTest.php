@@ -20,11 +20,10 @@ const WT_B = '0190a4c2-0000-7000-8000-0000000000b1';
 
 function widgetIn(string $tenant, string $name): Widget
 {
-    $context = resolve(TenantContext::class);
-    $previous = $context->current();
+    $previous = resolve(TenantContext::class)->current();
     test()->actingInTenant($tenant);
     $widget = Widget::query()->create(['name' => $name]);
-    $context->set($previous);
+    test()->setContext($previous);
 
     return $widget;
 }

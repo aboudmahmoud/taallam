@@ -12,7 +12,8 @@ use Closure;
  * request and per queued job, and cleared explicitly at request start/end and around jobs.
  *
  * Reading the tenant without one throws {@see TenantContextMissing}: there is no "no tenant means all
- * tenants" path. Cross-tenant work goes through {@see SystemAccess}.
+ * tenants" path. Cross-tenant work goes through {@see SystemAccess}; setting a context is
+ * allowed only from allow-listed code ({@see CallerGuard}).
  */
 final class TenantContext
 {
@@ -54,8 +55,15 @@ final class TenantContext
         return $this->current?->platform === true;
     }
 
+    /**
+     * Only allow-listed code may set a context ({@see CallerGuard}); clearing is always allowed.
+     */
     public function set(?RequestContext $context): void
     {
+        if ($context !== null) {
+            CallerGuard::assertAllowed('Setting the tenant context');
+        }
+
         $this->current = $context;
     }
 
@@ -74,6 +82,7 @@ final class TenantContext
      */
     public function runWith(RequestContext $context, Closure $callback): mixed
     {
+        CallerGuard::assertAllowed('Running in another tenant context');
         $previous = $this->current;
         $this->current = $context;
 

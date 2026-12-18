@@ -9,6 +9,7 @@ use App\Platform\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Tests\Fixtures\Callers\AllowedCaller;
 use Tests\Support\OpenApiContract;
 
 abstract class TestCase extends BaseTestCase
@@ -19,6 +20,15 @@ abstract class TestCase extends BaseTestCase
 
         // Tables of the test fixtures, migrated with the application's own by RefreshDatabase.
         $this->app->make('migrator')->path(__DIR__.'/Fixtures/migrations');
+
+        // The tests themselves may set contexts; Tests\Fixtures\Callers\Rogue stays outside.
+        config(['tenancy.system_callers' => [
+            ...config('tenancy.system_callers'),
+            self::class,
+            'Tests\\Support\\',
+            AllowedCaller::class,
+            'P\\Tests\\',
+        ]]);
     }
 
     /**
@@ -37,11 +47,16 @@ abstract class TestCase extends BaseTestCase
     }
 
     /** Puts the test itself in a tenant (and optionally as a user). */
-    protected function actingInTenant(?string $tenantId, ?string $userId = null): TenantContext
+    public function actingInTenant(?string $tenantId, ?string $userId = null): TenantContext
     {
-        $context = $this->app->make(TenantContext::class);
-        $context->set(new RequestContext(tenantId: $tenantId, userId: $userId));
+        return $this->setContext(new RequestContext(tenantId: $tenantId, userId: $userId));
+    }
 
-        return $context;
+    public function setContext(?RequestContext $context): TenantContext
+    {
+        $tenantContext = $this->app->make(TenantContext::class);
+        $tenantContext->set($context);
+
+        return $tenantContext;
     }
 }
