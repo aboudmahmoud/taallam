@@ -74,6 +74,17 @@ final readonly class UsersController
             'roles' => ['nullable', 'array'],
             ...self::assignmentRules('roles.*.'),
         ]);
+        /** @var list<array<string, mixed>> $roles */
+        $roles = is_array($body['roles'] ?? null) ? array_values($body['roles']) : [];
+        if ($roles !== []) {
+            Authz::require('identity:role:assign');
+        }
+        // Deliberate deviation from Kotlin (whose create has no such guard): roles given with a new
+        // account are checked like POST /users/{id}/role-assignments, before the account exists,
+        // so nobody grants permissions they do not hold themself.
+        foreach ($roles as $role) {
+            $this->guardEscalation(strtolower((string) $role['roleId']));
+        }
         $id = $this->identity->ensureUser(new EnsureUser(
             displayName: (string) $body['displayName'],
             phone: Input::string($body, 'phone'),
@@ -84,11 +95,6 @@ final readonly class UsersController
             personType: PersonType::tryFrom(Input::string($body, 'personType') ?? ''),
             personId: self::uuid(Input::string($body, 'personId')),
         ));
-        /** @var list<array<string, mixed>> $roles */
-        $roles = is_array($body['roles'] ?? null) ? array_values($body['roles']) : [];
-        if ($roles !== []) {
-            Authz::require('identity:role:assign');
-        }
         foreach ($roles as $role) {
             $this->assignFrom($id, $role);
         }

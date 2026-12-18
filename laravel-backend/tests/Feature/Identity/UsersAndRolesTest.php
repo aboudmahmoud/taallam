@@ -109,10 +109,15 @@ it('assigns roles, refuses grants beyond the granter, and revokes at once', func
     $other = $this->postJson('/api/v1/users', ['displayName' => 'Other', 'phone' => '+201000000523'], $clerk)->assertCreated()->json('id');
     $this->postJson("/api/v1/users/{$other}/role-assignments", ['roleId' => $accountant, 'scopeType' => 'TENANT'], $clerk)->assertStatus(403);
     $this->postJson("/api/v1/users/{$other}/role-assignments", ['roleId' => $hrClerk, 'scopeType' => 'TENANT'], $clerk)->assertCreated();
-    // As in Kotlin, roles given with a new account only need identity:role:assign, not the role's
-    // permissions (UsersController.create has no escalation guard; reported as a Kotlin gap).
-    $this->postJson('/api/v1/users', ['displayName' => 'X', 'phone' => '+201000000524', 'roles' => [['roleId' => $accountant, 'scopeType' => 'TENANT']]], $clerk)
+    // Unlike Kotlin (deliberate): roles given with a new account are guarded like an assignment,
+    // and a refused request creates no account.
+    $refused = $this->postJson('/api/v1/users', ['displayName' => 'X', 'phone' => '+201000000524', 'roles' => [['roleId' => $accountant, 'scopeType' => 'TENANT']]], $clerk)
+        ->assertStatus(403);
+    expect($refused->json('code'))->toBe($this->postJson("/api/v1/users/{$other}/role-assignments", ['roleId' => $accountant, 'scopeType' => 'TENANT'], $clerk)->json('code'));
+    expect(array_column($this->getJson('/api/v1/users?q=%2B201000000524', $owner)->json('items'), 'phone'))->toBe([]);
+    $this->postJson('/api/v1/users', ['displayName' => 'Y', 'phone' => '+201000000525', 'roles' => [['roleId' => $hrClerk, 'scopeType' => 'TENANT']]], $clerk)
         ->assertCreated();
+    expect(array_column($this->getJson('/api/v1/users?q=%2B201000000525', $owner)->json('items'), 'phone'))->toBe(['+201000000525']);
 
     $this->postJson("/api/v1/users/{$other}/role-assignments", ['roleId' => roleId($owner, 'branch-manager'), 'scopeType' => 'BRANCH'], $owner)
         ->assertStatus(422)->assertJsonPath('code', 'scope-required');
