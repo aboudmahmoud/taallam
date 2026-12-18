@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support;
+
+use App\Platform\Tenancy\BelongsToTenant;
+use Illuminate\Database\Eloquent\Model;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use ReflectionClass;
+use SplFileInfo;
+
+/**
+ * Registry of Eloquent models found in app/ (and in the test fixtures), for the isolation
+ * harness and the raw-query rule.
+ */
+final class TenantModels
+{
+    /**
+     * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
+     */
+    public const array TABLES_WITHOUT_MODEL = [
+        'platform_job',
+        'platform_idempotency_key',
+        'platform_sync_op',
+        'audit_audit_event',
+    ];
+
+    /**
+     * @return list<class-string<Model>>
+     */
+    public static function all(bool $withFixtures = true): array
+    {
+        $roots = ['App\\' => dirname(__DIR__, 2).'/app'];
+        if ($withFixtures) {
+            $roots['Tests\\Fixtures\\'] = dirname(__DIR__).'/Fixtures';
+        }
+
+        $models = [];
+        foreach ($roots as $namespace => $dir) {
+            $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                /** @var SplFileInfo $file */
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+                $relative = substr($file->getPathname(), strlen($dir) + 1, -4);
+                $class = $namespace.str_replace('/', '\\', $relative);
+                if (! class_exists($class)) {
+                    continue;
+                }
+                $reflection = new ReflectionClass($class);
+                if ($reflection->isSubclassOf(Model::class) && ! $reflection->isAbstract()) {
+                    $models[] = $class;
+                }
+            }
+        }
+        sort($models);
+
+        return $models;
+    }
+
+    /**
+     * @return list<class-string<Model>>
+     */
+    public static function tenantOwned(bool $withFixtures = true): array
+    {
+        return array_values(array_filter(
+            self::all($withFixtures),
+            fn (string $class): bool => in_array(BelongsToTenant::class, class_uses_recursive($class), true),
+        ));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function tenantTables(bool $withFixtures = true): array
+    {
+        $tables = array_map(fn (string $class): string => new $class()->getTable(), self::tenantOwned($withFixtures));
+
+        return array_values(array_unique([...$tables, ...self::TABLES_WITHOUT_MODEL]));
+    }
+}

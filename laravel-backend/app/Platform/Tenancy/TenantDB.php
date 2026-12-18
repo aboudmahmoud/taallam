@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Platform\Tenancy;
+
+use Closure;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Query builder access to tenant-owned tables for code that cannot use a model (reports, bulk
+ * statements; 03 §5.1 L3). Modules may not use the DB facade (arch test); they use this instead.
+ *
+ *  - table(): `where {table}.tenant_id = <context tenant>` is always applied (no tenant → throws);
+ *  - insert(): rows get the tenant stamped, rows of another tenant are refused;
+ *  - transaction(): the module-side way to open a transaction (actions own their transactions).
+ *
+ * Raw SQL on tenant tables elsewhere is refused by the RawTenantQueries arch test unless the file
+ * carries the `@tenant-reviewed` marker and is covered by isolation tests.
+ */
+final class TenantDB
+{
+    public static function table(string $table, ?string $as = null): Builder
+    {
+        $tenant = resolve(TenantContext::class)->tenantId();
+        $alias = $as ?? $table;
+
+        return DB::table($as === null ? $table : $table.' as '.$as)->where($alias.'.'.TenantScope::COLUMN, $tenant);
+    }
+
+    /**
+     * @param  array<mixed>  $values  one row or a list of rows
+     */
+    public static function insert(string $table, array $values): bool
+    {
+        resolve(TenantContext::class)->tenantId();
+
+        return DB::table($table)->insert(TenantScope::stamp($values));
+    }
+
+    /**
+     * @template T
+     *
+     * @param  Closure(): T  $callback
+     * @param  int<1, max>  $attempts
+     * @return T
+     */
+    public static function transaction(Closure $callback, int $attempts = 1): mixed
+    {
+        return DB::transaction($callback, $attempts);
+    }
+}
