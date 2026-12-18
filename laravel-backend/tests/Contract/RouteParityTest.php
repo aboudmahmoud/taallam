@@ -24,8 +24,6 @@ use Tests\Support\OpenApiContract;
 const PENDING_OPERATIONS = [
     'POST /api/v1/auth/phone/accounts' => 'identity, P03-T05',
     'POST /api/v1/auth/phone/request' => 'identity, P03-T05',
-    'POST /api/v1/auth/mfa/totp' => 'identity, P03-T04',
-    'POST /api/v1/auth/mfa/totp/verify' => 'identity, P03-T04',
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
     'POST /api/v1/auth/context' => 'identity, P03-T07',

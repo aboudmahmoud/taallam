@@ -8,12 +8,14 @@ use App\Modules\Identity\Api\EnsureUser;
 use App\Modules\Identity\Api\ScopeType;
 use App\Modules\Identity\Auth\PasswordHasher;
 use App\Modules\Identity\Auth\PasswordPolicy;
+use App\Modules\Identity\Auth\Totp;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Models\RoleAssignment;
 use App\Modules\Identity\Models\UserAccount;
 use App\Modules\Identity\Models\UserStatus;
 use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Audit\AuditTrail;
+use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Http\Problems\ConflictProblem;
 use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
@@ -30,7 +32,44 @@ final readonly class IdentityService
         private AuditTrail $audit,
         private TenancyApi $tenancy,
         private TenantContext $context,
+        private FieldEncryptor $encryptor,
+        private Totp $totp,
     ) {}
+
+    /** Starts TOTP enrolment for the caller: a new secret (stored encrypted) and its otpauth URI. */
+    public function startTotpEnrollment(string $issuer): string
+    {
+        return TenantDB::transaction(function () use ($issuer): string {
+            $user = $this->getUser($this->context->require()->requireUser());
+            $secret = $this->totp->generateSecret();
+            $user->totp_secret = $this->encryptor->encrypt($secret);
+            $user->mfa_enabled = false;
+            $user->save();
+            $label = self::javaUrlEncode($issuer.':'.($user->email ?? $user->phone_e164 ?? $user->login_code ?? 'null'));
+
+            return "otpauth://totp/{$label}?secret={$secret}&issuer=".self::javaUrlEncode($issuer).'&digits=6&period=30';
+        });
+    }
+
+    public function confirmTotpEnrollment(string $code): void
+    {
+        TenantDB::transaction(function () use ($code): void {
+            $user = $this->getUser($this->context->require()->requireUser());
+            $secret = $this->encryptor->decrypt($user->totp_secret) ?? throw new DomainProblem('mfa-not-started', 'Start enrollment first');
+            if (! $this->totp->verify($secret, $code)) {
+                throw new DomainProblem('mfa-invalid', 'Invalid code');
+            }
+            $user->mfa_enabled = true;
+            $user->save();
+            $this->audit->record('auth.mfa-enabled', 'User', $user->id);
+        });
+    }
+
+    /** `java.net.URLEncoder.encode(…, UTF_8)`: as urlencode, but `*` stays as it is. */
+    private static function javaUrlEncode(string $text): string
+    {
+        return str_replace('%2A', '*', urlencode($text));
+    }
 
     /** Seeds the system roles for the context tenant (idempotent). */
     public function seedSystemRoles(): void
