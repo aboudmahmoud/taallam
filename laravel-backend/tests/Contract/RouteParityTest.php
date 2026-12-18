@@ -24,24 +24,6 @@ use Tests\Support\OpenApiContract;
 const PENDING_OPERATIONS = [
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
-    'GET /api/v1/calendar/events' => 'academic, P04-T02',
-    'POST /api/v1/calendar/events' => 'academic, P04-T02',
-    'GET /api/v1/classes' => 'academic, P04-T02',
-    'POST /api/v1/classes' => 'academic, P04-T02',
-    'GET /api/v1/classes/{id}' => 'academic, P04-T02',
-    'PUT /api/v1/classes/{id}' => 'academic, P04-T02',
-    'GET /api/v1/rooms' => 'academic, P04-T02',
-    'POST /api/v1/rooms' => 'academic, P04-T02',
-    'GET /api/v1/structure/node-types' => 'academic, P04-T02',
-    'PUT /api/v1/structure/node-types' => 'academic, P04-T02',
-    'GET /api/v1/structure/nodes' => 'academic, P04-T02',
-    'POST /api/v1/structure/nodes' => 'academic, P04-T02',
-    'DELETE /api/v1/structure/nodes/{id}' => 'academic, P04-T02',
-    'PUT /api/v1/structure/nodes/{id}' => 'academic, P04-T02',
-    'GET /api/v1/structure/nodes/{id}/subjects' => 'academic, P04-T02',
-    'PUT /api/v1/structure/nodes/{id}/subjects' => 'academic, P04-T02',
-    'GET /api/v1/subjects' => 'academic, P04-T02',
-    'POST /api/v1/subjects' => 'academic, P04-T02',
 ];
 
 /**

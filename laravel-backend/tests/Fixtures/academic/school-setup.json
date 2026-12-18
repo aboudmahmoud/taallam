@@ -1,0 +1,341 @@
+{
+  "nodeTypes": [
+    {
+      "key": "STAGE",
+      "label": {
+        "ar": "مرحلة",
+        "en": "Stage"
+      },
+      "depth": 0
+    },
+    {
+      "key": "GRADE",
+      "label": {
+        "ar": "صف",
+        "en": "Grade"
+      },
+      "depth": 1
+    }
+  ],
+  "year": {
+    "name": {
+      "ar": "العام الدراسي 2026/2027",
+      "en": "2026/2027"
+    },
+    "startsOn": "2026-09-01",
+    "endsOn": "2027-06-30"
+  },
+  "terms": [
+    {
+      "name": {
+        "ar": "الفصل الدراسي الأول",
+        "en": "Term 1"
+      },
+      "ordinal": 1,
+      "startsOn": "2026-09-01",
+      "endsOn": "2027-01-20"
+    },
+    {
+      "name": {
+        "ar": "الفصل الدراسي الثاني",
+        "en": "Term 2"
+      },
+      "ordinal": 2,
+      "startsOn": "2027-02-01",
+      "endsOn": "2027-06-30"
+    }
+  ],
+  "stages": [
+    {
+      "code": "KG",
+      "name": {
+        "ar": "رياض الأطفال",
+        "en": "Kindergarten"
+      },
+      "sortOrder": 0,
+      "grades": [
+        {
+          "code": "KG1",
+          "name": {
+            "ar": "رياض أطفال 1",
+            "en": "KG 1"
+          },
+          "sortOrder": 0
+        },
+        {
+          "code": "KG2",
+          "name": {
+            "ar": "رياض أطفال 2",
+            "en": "KG 2"
+          },
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "code": "PRI",
+      "name": {
+        "ar": "المرحلة الابتدائية",
+        "en": "Primary"
+      },
+      "sortOrder": 1,
+      "grades": [
+        {
+          "code": "G1",
+          "name": {
+            "ar": "الصف 1",
+            "en": "Grade 1"
+          },
+          "sortOrder": 0
+        },
+        {
+          "code": "G2",
+          "name": {
+            "ar": "الصف 2",
+            "en": "Grade 2"
+          },
+          "sortOrder": 1
+        },
+        {
+          "code": "G3",
+          "name": {
+            "ar": "الصف 3",
+            "en": "Grade 3"
+          },
+          "sortOrder": 2
+        },
+        {
+          "code": "G4",
+          "name": {
+            "ar": "الصف 4",
+            "en": "Grade 4"
+          },
+          "sortOrder": 3
+        },
+        {
+          "code": "G5",
+          "name": {
+            "ar": "الصف 5",
+            "en": "Grade 5"
+          },
+          "sortOrder": 4
+        },
+        {
+          "code": "G6",
+          "name": {
+            "ar": "الصف 6",
+            "en": "Grade 6"
+          },
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "code": "PREP",
+      "name": {
+        "ar": "المرحلة الإعدادية",
+        "en": "Preparatory"
+      },
+      "sortOrder": 2,
+      "grades": [
+        {
+          "code": "G7",
+          "name": {
+            "ar": "الصف 7",
+            "en": "Grade 7"
+          },
+          "sortOrder": 0
+        },
+        {
+          "code": "G8",
+          "name": {
+            "ar": "الصف 8",
+            "en": "Grade 8"
+          },
+          "sortOrder": 1
+        },
+        {
+          "code": "G9",
+          "name": {
+            "ar": "الصف 9",
+            "en": "Grade 9"
+          },
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "code": "SEC",
+      "name": {
+        "ar": "المرحلة الثانوية",
+        "en": "Secondary"
+      },
+      "sortOrder": 3,
+      "grades": [
+        {
+          "code": "G10",
+          "name": {
+            "ar": "الصف 10",
+            "en": "Grade 10"
+          },
+          "sortOrder": 0
+        },
+        {
+          "code": "G11",
+          "name": {
+            "ar": "الصف 11",
+            "en": "Grade 11"
+          },
+          "sortOrder": 1
+        },
+        {
+          "code": "G12",
+          "name": {
+            "ar": "الصف 12",
+            "en": "Grade 12"
+          },
+          "sortOrder": 2
+        }
+      ]
+    }
+  ],
+  "classesPerGrade": [
+    "A",
+    "B",
+    "C"
+  ],
+  "classCapacity": 30,
+  "subjects": [
+    {
+      "code": "ARB",
+      "name": {
+        "ar": "اللغة العربية",
+        "en": "Arabic"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "ENG",
+      "name": {
+        "ar": "اللغة الإنجليزية",
+        "en": "English"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "MATH",
+      "name": {
+        "ar": "الرياضيات",
+        "en": "Mathematics"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "SCI",
+      "name": {
+        "ar": "العلوم",
+        "en": "Science"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "SOC",
+      "name": {
+        "ar": "الدراسات الاجتماعية",
+        "en": "Social studies"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "REL",
+      "name": {
+        "ar": "التربية الدينية",
+        "en": "Religion"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "FRE",
+      "name": {
+        "ar": "اللغة الفرنسية",
+        "en": "French"
+      },
+      "category": "ELECTIVE"
+    },
+    {
+      "code": "GER",
+      "name": {
+        "ar": "اللغة الألمانية",
+        "en": "German"
+      },
+      "category": "ELECTIVE"
+    },
+    {
+      "code": "ICT",
+      "name": {
+        "ar": "تكنولوجيا المعلومات",
+        "en": "ICT"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "ART",
+      "name": {
+        "ar": "التربية الفنية",
+        "en": "Art"
+      },
+      "category": "ACTIVITY"
+    },
+    {
+      "code": "MUS",
+      "name": {
+        "ar": "التربية الموسيقية",
+        "en": "Music"
+      },
+      "category": "ACTIVITY"
+    },
+    {
+      "code": "PE",
+      "name": {
+        "ar": "التربية الرياضية",
+        "en": "Physical education"
+      },
+      "category": "ACTIVITY"
+    },
+    {
+      "code": "PHY",
+      "name": {
+        "ar": "الفيزياء",
+        "en": "Physics"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "CHE",
+      "name": {
+        "ar": "الكيمياء",
+        "en": "Chemistry"
+      },
+      "category": "CORE"
+    },
+    {
+      "code": "BIO",
+      "name": {
+        "ar": "الأحياء",
+        "en": "Biology"
+      },
+      "category": "CORE"
+    }
+  ],
+  "gradeSubjects": {
+    "weeklyPeriods": 4,
+    "codes": [
+      "ARB",
+      "ENG",
+      "MATH",
+      "SCI",
+      "REL",
+      "PE"
+    ]
+  }
+}
