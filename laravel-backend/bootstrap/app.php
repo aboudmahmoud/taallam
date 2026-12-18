@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Platform\Http\Middleware\Idempotency;
 use App\Platform\Http\Middleware\RejectMalformedJson;
+use App\Platform\Http\Middleware\RequireIdempotencyKey;
 use App\Platform\Http\Problems\ProblemException;
 use App\Platform\Http\Problems\ProblemRenderer;
 use App\Platform\Tenancy\Middleware\ResolveTenantContext;
@@ -24,6 +26,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Global, so that the context (and the request id) also exist for 404/405 responses.
         $middleware->prepend(ResolveTenantContext::class);
         $middleware->append(RejectMalformedJson::class);
+        // Global like the Kotlin filter: any unsafe request with Idempotency-Key, tenant and user.
+        $middleware->append(Idempotency::class);
+        $middleware->alias(['idempotency.required' => RequireIdempotencyKey::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // API-only application: every error is an application/problem+json body (05 §5).

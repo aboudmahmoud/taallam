@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Audit\DatabaseAuditTrail;
+use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Queue\RestoreTenantContext;
 use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
@@ -33,5 +34,9 @@ final class PlatformServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->make(RestoreTenantContext::class)->register($this->app->make('events'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([PurgeIdempotencyKeys::class]);
+        }
     }
 }
