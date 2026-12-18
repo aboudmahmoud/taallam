@@ -13,10 +13,10 @@ it('registers the module service provider', function (): void {
     expect(app()->getProviders(ModuleServiceProvider::class))->not->toBeEmpty();
 });
 
-it('renders unknown routes as JSON', function (): void {
+it('renders unknown routes as problem+json', function (): void {
     $this->get('/api/v1/does-not-exist')
         ->assertNotFound()
-        ->assertHeader('Content-Type', 'application/json');
+        ->assertHeader('Content-Type', 'application/problem+json');
 });
 
 it('mounts module routes under /api/v1', function (): void {

@@ -38,6 +38,8 @@ final readonly class ResolveTenantContext
 
         $header = $request->headers->get('X-Request-Id');
         $requestId = is_string($header) && trim($header) !== '' ? mb_substr($header, 0, 64) : (string) Str::uuid();
+        // Also kept on the request, so a problem rendered after the context is gone still carries it.
+        $request->attributes->set('requestId', $requestId);
         $language = strtolower((string) $request->headers->get('Accept-Language', ''));
         $locale = str_starts_with($language, 'en') ? 'en' : 'ar';
         app()->setLocale($locale);

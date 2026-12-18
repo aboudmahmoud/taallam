@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Platform\Http\Middleware\RejectMalformedJson;
+use App\Platform\Http\Problems\ProblemException;
+use App\Platform\Http\Problems\ProblemRenderer;
 use App\Platform\Tenancy\Middleware\ResolveTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,8 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Global, so that the context (and the request id) also exist for 404/405 responses.
         $middleware->prepend(ResolveTenantContext::class);
+        $middleware->append(RejectMalformedJson::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // API-only application: every error is rendered as JSON (problem+json arrives in P01).
+        // API-only application: every error is an application/problem+json body (05 §5).
         $exceptions->shouldRenderJsonWhen(fn (): bool => true);
+        $exceptions->dontReport([ProblemException::class]);
+        $exceptions->render(fn (Throwable $e, Request $request) => resolve(ProblemRenderer::class)->render($e, $request));
     })->create();
