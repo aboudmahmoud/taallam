@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Modules\Identity\Http\Controllers\AuthController;
+use App\Modules\Identity\Http\Controllers\ConsentsController;
 use App\Modules\Identity\Http\Controllers\MfaController;
 use App\Modules\Identity\Http\Controllers\OtpController;
 use App\Modules\Identity\Http\Controllers\PhoneSignInController;
+use App\Modules\Identity\Http\Controllers\SessionsController;
 use App\Modules\Identity\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,3 +39,10 @@ Route::post('roles', [UsersController::class, 'createRole'])->middleware('perm:i
 Route::put('roles/{id}', [UsersController::class, 'updateRole'])->middleware('perm:identity:role:update');
 Route::delete('roles/{id}', [UsersController::class, 'deleteRole'])->middleware('perm:identity:role:delete');
 Route::get('permissions', [UsersController::class, 'permissions'])->middleware('perm:identity:role:view');
+
+Route::post('auth/context', [SessionsController::class, 'switchContext'])->middleware('perm:authenticated');
+Route::get('auth/sessions', [SessionsController::class, 'sessions'])->middleware('perm:authenticated');
+Route::delete('auth/sessions/{id}', [SessionsController::class, 'revoke'])->middleware('perm:authenticated');
+Route::get('consents', [ConsentsController::class, 'list'])->middleware('perm:identity:consent:view');
+Route::post('consents', [ConsentsController::class, 'grant'])->middleware('perm:identity:consent:grant');
+Route::post('consents/{id}/revoke', [ConsentsController::class, 'revoke'])->middleware('perm:identity:consent:grant');

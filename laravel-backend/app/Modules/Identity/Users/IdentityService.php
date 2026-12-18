@@ -9,6 +9,8 @@ use App\Modules\Identity\Api\ScopeType;
 use App\Modules\Identity\Auth\PasswordHasher;
 use App\Modules\Identity\Auth\PasswordPolicy;
 use App\Modules\Identity\Auth\Totp;
+use App\Modules\Identity\Models\Consent;
+use App\Modules\Identity\Models\ConsentPurpose;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Models\RoleAssignment;
 use App\Modules\Identity\Models\UserAccount;
@@ -36,6 +38,43 @@ final readonly class IdentityService
         private FieldEncryptor $encryptor,
         private Totp $totp,
     ) {}
+
+    /** @return list<Consent> newest first */
+    public function consentsOf(string $subjectUserId): array
+    {
+        return array_values(Consent::query()->where('subject_user_id', $subjectUserId)->latest('granted_at')->orderByDesc('id')->get()->all());
+    }
+
+    public function grantConsent(string $subjectUserId, ConsentPurpose $purpose, string $policyVersion): Consent
+    {
+        return TenantDB::transaction(function () use ($subjectUserId, $purpose, $policyVersion): Consent {
+            $consent = Consent::query()->create([
+                'subject_user_id' => $subjectUserId,
+                'granted_by_user_id' => $this->context->require()->requireUser(),
+                'purpose' => $purpose,
+                'policy_version' => $policyVersion,
+                'granted_at' => CarbonImmutable::now(),
+            ]);
+            $this->audit->record('consent.granted', 'Consent', $consent->id, after: ['subject' => $subjectUserId, 'purpose' => $purpose->value]);
+
+            return $consent;
+        });
+    }
+
+    /** Only the person who granted it or its subject may withdraw a consent; to anyone else it does not exist. */
+    public function revokeConsent(string $id): void
+    {
+        TenantDB::transaction(function () use ($id): void {
+            $me = $this->context->require()->requireUser();
+            $consent = Consent::query()->find($id);
+            if ($consent === null || ($consent->granted_by_user_id !== $me && $consent->subject_user_id !== $me)) {
+                throw new NotFoundProblem('Consent', $id);
+            }
+            $consent->revoked_at = CarbonImmutable::now();
+            $consent->save();
+            $this->audit->record('consent.revoked', 'Consent', $consent->id);
+        });
+    }
 
     /** Starts TOTP enrolment for the caller: a new secret (stored encrypted) and its otpauth URI. */
     public function startTotpEnrollment(string $issuer): string

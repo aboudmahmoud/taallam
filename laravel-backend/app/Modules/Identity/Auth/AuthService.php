@@ -348,6 +348,50 @@ final readonly class AuthService
         });
     }
 
+    /** Switches the session to another role assignment of the caller and issues tokens for it. */
+    public function switchContext(string $assignmentId): TokenPair
+    {
+        $context = $this->context->require();
+
+        return TenantDB::transaction(function () use ($context, $assignmentId): TokenPair {
+            $now = CarbonImmutable::now();
+            $session = ($context->sessionId === null ? null : UserSession::query()->find($context->sessionId)) ?? throw new AuthenticationFailed;
+            $assignment = RoleAssignment::query()->find($assignmentId);
+            if ($assignment === null || $assignment->user_id !== $context->requireUser() || ! $assignment->isActiveOn($now)) {
+                throw new DomainProblem('not-found', 'Assignment not found');
+            }
+            $session->active_assignment_id = $assignment->id;
+            $session->save();
+            $user = UserAccount::query()->findOrFail($context->requireUser());
+            $this->audit->record('auth.context-switched', 'RoleAssignment', $assignment->id);
+
+            return $this->issuePair($context->requireTenant(), $user, $session, (string) Str::uuid7(), ['ctx'], $now);
+        });
+    }
+
+    /** Ends one of the caller's own sessions (another device). */
+    public function revokeSession(string $sessionId): void
+    {
+        $userId = $this->context->require()->requireUser();
+        TenantDB::transaction(static function () use ($sessionId, $userId): void {
+            $session = UserSession::query()->find($sessionId);
+            if ($session === null || $session->user_id !== $userId) {
+                throw new DomainProblem('not-found', 'Session not found');
+            }
+            $session->revoke(CarbonImmutable::now());
+            $session->save();
+        });
+    }
+
+    /** @return list<UserSession> the caller's open sessions */
+    public function mySessions(): array
+    {
+        return array_values(UserSession::query()
+            ->where('user_id', $this->context->require()->requireUser())
+            ->whereNull('revoked_at')->where('expires_at', '>', CarbonImmutable::now())
+            ->orderBy('id')->get()->all());
+    }
+
     /** Ends the caller's session (its access token stops working at once). */
     public function logout(): void
     {

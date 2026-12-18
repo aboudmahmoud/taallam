@@ -24,12 +24,6 @@ use Tests\Support\OpenApiContract;
 const PENDING_OPERATIONS = [
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
-    'POST /api/v1/auth/context' => 'identity, P03-T07',
-    'GET /api/v1/auth/sessions' => 'identity, P03-T07',
-    'DELETE /api/v1/auth/sessions/{id}' => 'identity, P03-T07',
-    'GET /api/v1/consents' => 'identity, P03-T07',
-    'POST /api/v1/consents' => 'identity, P03-T07',
-    'POST /api/v1/consents/{id}/revoke' => 'identity, P03-T07',
 ];
 
 /**
