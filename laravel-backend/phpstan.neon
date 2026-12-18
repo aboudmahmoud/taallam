@@ -9,4 +9,5 @@ parameters:
         - config
         - database
         - routes
+        - tests/Fixtures
     tmpDir: storage/framework/cache/phpstan
