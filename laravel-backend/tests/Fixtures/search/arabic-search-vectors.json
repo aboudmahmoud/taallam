@@ -1,0 +1,271 @@
+{
+  "source": "Python re-implementation of the PostgreSQL functions (no PostgreSQL available)",
+  "cases": [
+    {
+      "input": null,
+      "searchText": "",
+      "searchWords": " ",
+      "communication": "",
+      "prefixQuery": null
+    },
+    {
+      "input": "",
+      "searchText": "",
+      "searchWords": " ",
+      "communication": "",
+      "prefixQuery": null
+    },
+    {
+      "input": "   ",
+      "searchText": "",
+      "searchWords": " ",
+      "communication": "   ",
+      "prefixQuery": null
+    },
+    {
+      "input": "محمد أحمد",
+      "searchText": "محمد احمد",
+      "searchWords": " محمد احمد",
+      "communication": "محمد احمد",
+      "prefixQuery": "+محمد* +احمد*"
+    },
+    {
+      "input": "مُحَمَّد أَحْمَد",
+      "searchText": "محمد احمد",
+      "searchWords": " محمد احمد",
+      "communication": "محمد احمد",
+      "prefixQuery": "+محمد* +احمد*"
+    },
+    {
+      "input": "إبراهيم",
+      "searchText": "ابراهيم",
+      "searchWords": " ابراهيم",
+      "communication": "ابراهيم",
+      "prefixQuery": "+ابراهيم*"
+    },
+    {
+      "input": "آمنة",
+      "searchText": "امنه",
+      "searchWords": " امنه",
+      "communication": "امنه",
+      "prefixQuery": "+امنه*"
+    },
+    {
+      "input": "ٱلقرآن",
+      "searchText": "القران",
+      "searchWords": " قران",
+      "communication": "القران",
+      "prefixQuery": "+قران*"
+    },
+    {
+      "input": "فاطمة الزهراء",
+      "searchText": "فاطمه الزهراء",
+      "searchWords": " فاطمه زهراء",
+      "communication": "فاطمه الزهراء",
+      "prefixQuery": "+فاطمه* +زهراء*"
+    },
+    {
+      "input": "مصطفى",
+      "searchText": "مصطفي",
+      "searchWords": " مصطفي",
+      "communication": "مصطفي",
+      "prefixQuery": "+مصطفي*"
+    },
+    {
+      "input": "يحيى",
+      "searchText": "يحيي",
+      "searchWords": " يحيي",
+      "communication": "يحيي",
+      "prefixQuery": "+يحيي*"
+    },
+    {
+      "input": "عائشة",
+      "searchText": "عايشه",
+      "searchWords": " عايشه",
+      "communication": "عائشه",
+      "prefixQuery": "+عايشه*"
+    },
+    {
+      "input": "مؤمن",
+      "searchText": "مومن",
+      "searchWords": " مومن",
+      "communication": "مؤمن",
+      "prefixQuery": "+مومن*"
+    },
+    {
+      "input": "رؤى",
+      "searchText": "روي",
+      "searchWords": " روي",
+      "communication": "رؤي",
+      "prefixQuery": "+روي*"
+    },
+    {
+      "input": "الرياضيات",
+      "searchText": "الرياضيات",
+      "searchWords": " رياضيات",
+      "communication": "الرياضيات",
+      "prefixQuery": "+رياضيات*"
+    },
+    {
+      "input": "رياض",
+      "searchText": "رياض",
+      "searchWords": " رياض",
+      "communication": "رياض",
+      "prefixQuery": "+رياض*"
+    },
+    {
+      "input": "ال",
+      "searchText": "ال",
+      "searchWords": " ال",
+      "communication": "ال",
+      "prefixQuery": "+ال*"
+    },
+    {
+      "input": "الـــطالب",
+      "searchText": "الطالب",
+      "searchWords": " طالب",
+      "communication": "الطالب",
+      "prefixQuery": "+طالب*"
+    },
+    {
+      "input": "عبد الله",
+      "searchText": "عبد الله",
+      "searchWords": " عبد له",
+      "communication": "عبد الله",
+      "prefixQuery": "+عبد* +له*"
+    },
+    {
+      "input": "عبدالله",
+      "searchText": "عبدالله",
+      "searchWords": " عبدالله",
+      "communication": "عبدالله",
+      "prefixQuery": "+عبدالله*"
+    },
+    {
+      "input": "اللغة العربية",
+      "searchText": "اللغه العربيه",
+      "searchWords": " لغه عربيه",
+      "communication": "اللغه العربيه",
+      "prefixQuery": "+لغه* +عربيه*"
+    },
+    {
+      "input": "  محمد   علي  ",
+      "searchText": "محمد علي",
+      "searchWords": " محمد علي",
+      "communication": "  محمد   علي  ",
+      "prefixQuery": "+محمد* +علي*"
+    },
+    {
+      "input": "سارة/أحمد-علي",
+      "searchText": "ساره احمد علي",
+      "searchWords": " ساره احمد علي",
+      "communication": "ساره/احمد-علي",
+      "prefixQuery": "+ساره* +احمد* +علي*"
+    },
+    {
+      "input": "STU-2024/001",
+      "searchText": "stu 2024 001",
+      "searchWords": " stu 2024 001",
+      "communication": "stu-2024/001",
+      "prefixQuery": "+stu* +2024* +001*"
+    },
+    {
+      "input": "Mohamed Ali",
+      "searchText": "mohamed ali",
+      "searchWords": " mohamed ali",
+      "communication": "mohamed ali",
+      "prefixQuery": "+mohamed* +ali*"
+    },
+    {
+      "input": "O'Neil",
+      "searchText": "o neil",
+      "searchWords": " o neil",
+      "communication": "o'neil",
+      "prefixQuery": "+o* +neil*"
+    },
+    {
+      "input": "Ahmed_Hassan.2",
+      "searchText": "ahmed hassan 2",
+      "searchWords": " ahmed hassan 2",
+      "communication": "ahmed_hassan.2",
+      "prefixQuery": "+ahmed* +hassan* +2*"
+    },
+    {
+      "input": "الصف ٣ (أ)",
+      "searchText": "الصف ا",
+      "searchWords": " صف ا",
+      "communication": "الصف  (ا)",
+      "prefixQuery": "+صف* +ا*"
+    },
+    {
+      "input": "٢٠٢٤",
+      "searchText": "",
+      "searchWords": " ",
+      "communication": "",
+      "prefixQuery": null
+    },
+    {
+      "input": "ID: 29001011234567",
+      "searchText": "id 29001011234567",
+      "searchWords": " id 29001011234567",
+      "communication": "id: 29001011234567",
+      "prefixQuery": "+id* +29001011234567*"
+    },
+    {
+      "input": "C++ & Java",
+      "searchText": "c java",
+      "searchWords": " c java",
+      "communication": "c++ & java",
+      "prefixQuery": "+c* +java*"
+    },
+    {
+      "input": "سؤال؟ نعم، لا؛ ربما",
+      "searchText": "سوال نعم لا ربما",
+      "searchWords": " سوال نعم لا ربما",
+      "communication": "سؤال؟ نعم، لا؛ ربما",
+      "prefixQuery": "+سوال* +نعم* +لا* +ربما*"
+    },
+    {
+      "input": "a~b",
+      "searchText": "a~b",
+      "searchWords": " a~b",
+      "communication": "a~b",
+      "prefixQuery": "+ab*"
+    },
+    {
+      "input": "تَـــعْـــلَّـــم",
+      "searchText": "تعلم",
+      "searchWords": " تعلم",
+      "communication": "تعلم",
+      "prefixQuery": "+تعلم*"
+    },
+    {
+      "input": "مدرسة النور الدولية",
+      "searchText": "مدرسه النور الدوليه",
+      "searchWords": " مدرسه نور دوليه",
+      "communication": "مدرسه النور الدوليه",
+      "prefixQuery": "+مدرسه* +نور* +دوليه*"
+    },
+    {
+      "input": "ELEMENTARY ٥",
+      "searchText": "elementary",
+      "searchWords": " elementary",
+      "communication": "elementary ",
+      "prefixQuery": "+elementary*"
+    },
+    {
+      "input": "ﻻ",
+      "searchText": "ﻻ",
+      "searchWords": " ﻻ",
+      "communication": "ﻻ",
+      "prefixQuery": "+ﻻ*"
+    },
+    {
+      "input": "شهادة\tميلاد\nجديدة",
+      "searchText": "شهاده ميلاد جديده",
+      "searchWords": " شهاده ميلاد جديده",
+      "communication": "شهاده\tميلاد\nجديده",
+      "prefixQuery": "+شهاده* +ميلاد* +جديده*"
+    }
+  ]
+}
