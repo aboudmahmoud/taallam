@@ -14,16 +14,6 @@ final class PendingTenantTables
 {
     /** @var array<string, string> table => module */
     public const array TABLES = [
-        'academic_academic_year' => 'academic',
-        'academic_calendar_event' => 'academic',
-        'academic_class_section' => 'academic',
-        'academic_grade_subject' => 'academic',
-        'academic_grading_period' => 'academic',
-        'academic_room' => 'academic',
-        'academic_structure_node' => 'academic',
-        'academic_structure_node_type' => 'academic',
-        'academic_subject' => 'academic',
-        'academic_term' => 'academic',
         'addon_canteen_entry' => 'addons-canteen',
         'addon_canteen_top_up' => 'addons-canteen',
         'addon_canteen_wallet' => 'addons-canteen',
