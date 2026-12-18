@@ -113,7 +113,6 @@ final class PendingTenantTables
         'curriculum_syllabus_unit' => 'curriculum',
         'curriculum_teaching_assignment' => 'curriculum',
         'curriculum_teaching_plan' => 'curriculum',
-        'documents_template' => 'documents',
         'finance_cashier_shift' => 'finance',
         'finance_counter_sale' => 'finance',
         'finance_discount_grant' => 'finance',

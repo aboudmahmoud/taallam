@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Documents\DocumentsServiceProvider;
 use App\Modules\Files\FilesServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
@@ -19,5 +20,6 @@ return [
     IdentityServiceProvider::class,
     NotificationServiceProvider::class,
     FilesServiceProvider::class,
+    DocumentsServiceProvider::class,
     PeopleServiceProvider::class,
 ];
