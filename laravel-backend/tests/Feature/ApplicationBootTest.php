@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Providers\ModuleServiceProvider;
+use Illuminate\Support\Facades\File;
 
 it('boots and answers the health check', function (): void {
     $this->get('/up')->assertOk();
@@ -26,6 +27,6 @@ it('mounts module routes under /api/v1', function (): void {
         $this->refreshApplication();
         $this->get('/api/v1/ping-test')->assertOk()->assertExactJson(['ok' => true]);
     } finally {
-        unlink($file);
+        File::delete($file);
     }
 });

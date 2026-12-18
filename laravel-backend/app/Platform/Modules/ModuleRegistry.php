@@ -15,7 +15,7 @@ namespace App\Platform\Modules;
 final class ModuleRegistry
 {
     /** @var array<string, string> module key => path below app/Modules */
-    public const MODULES = [
+    public const array MODULES = [
         'tenancy' => 'Tenancy',
         'identity' => 'Identity',
         'audit' => 'Audit',

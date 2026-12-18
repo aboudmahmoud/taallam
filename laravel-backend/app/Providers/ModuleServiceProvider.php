@@ -13,7 +13,7 @@ use Illuminate\Support\ServiceProvider;
  */
 final class ModuleServiceProvider extends ServiceProvider
 {
-    public const API_PREFIX = 'api/v1';
+    public const string API_PREFIX = 'api/v1';
 
     public function register(): void
     {
