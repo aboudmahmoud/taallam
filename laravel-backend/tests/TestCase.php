@@ -29,6 +29,7 @@ abstract class TestCase extends BaseTestCase
             AllowedCaller::class,
             'P\\Tests\\',
         ]]);
+        config(['tenancy.checked_job_namespaces' => ['App\\', 'Tests\\Fixtures\\']]);
     }
 
     /**

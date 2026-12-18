@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Audit\DatabaseAuditTrail;
+use App\Platform\Queue\RestoreTenantContext;
 use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\Contracts\TenantCodeResolver;
@@ -26,5 +27,11 @@ final class PlatformServiceProvider extends ServiceProvider
 
         $this->app->singletonIf(RequestAuthenticator::class, AnonymousOnly::class);
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
+        $this->app->singleton(RestoreTenantContext::class);
+    }
+
+    public function boot(): void
+    {
+        $this->app->make(RestoreTenantContext::class)->register($this->app->make('events'));
     }
 }

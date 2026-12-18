@@ -13,4 +13,11 @@ return [
         'App\\Platform\\',
     ],
 
+    /*
+    | Queued jobs of these namespaces must be TenantAware or #[SystemJob] (P01-T05).
+    */
+    'checked_job_namespaces' => [
+        'App\\',
+    ],
+
 ];
