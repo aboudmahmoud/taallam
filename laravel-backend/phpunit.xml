@@ -37,6 +37,8 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- Test-only field key (the key of tests/Fixtures/crypto/field-encryptor-vectors.json). -->
+        <env name="TAALLAM_FIELD_KEY" value="dGFhbGxhbS10ZXN0LWZpZWxkLWtleS0zMi1ieXRlcyE="/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
     </php>
 </phpunit>

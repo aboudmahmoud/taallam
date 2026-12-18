@@ -9,13 +9,17 @@ use App\Platform\Audit\DatabaseAuditTrail;
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\RelayOutbox;
 use App\Platform\Console\ReleaseDelayedEvents;
+use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
+use App\Platform\RunMode;
 use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\Contracts\TenantCodeResolver;
 use App\Platform\Tenancy\TenantContext;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
+use RuntimeException;
 
 /**
  * Wires the platform kernel (03 §3 app/Platform).
@@ -33,14 +37,39 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
         $this->app->singleton(OutboxConsumers::class);
+        $this->app->singleton(FieldEncryptor::class, fn (): FieldEncryptor => self::fieldEncryptor());
     }
 
     public function boot(): void
     {
         $this->app->make(RestoreTenantContext::class)->register($this->app->make('events'));
 
+        // As Kotlin, a guarded (production) server does not serve without its field key. Console
+        // runs (composer's package:discover, migrations) only fail when they need the key.
+        if (! $this->app->runningInConsole()) {
+            $this->app->make(FieldEncryptor::class);
+        }
+
         if ($this->app->runningInConsole()) {
             $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class, ReleaseDelayedEvents::class]);
         }
+    }
+
+    /**
+     * The field key is required when the sign-in is guarded (production); elsewhere an
+     * ephemeral key is used with a warning, as in Kotlin `CoreBeans`.
+     */
+    public static function fieldEncryptor(): FieldEncryptor
+    {
+        $key = config('taallam.security.field_key');
+        if (is_string($key) && trim($key) !== '') {
+            return new FieldEncryptor(trim($key));
+        }
+        if (RunMode::current()->guarded()) {
+            throw new RuntimeException('Set TAALLAM_FIELD_KEY (openssl rand -base64 32): without it, encrypted data is lost at the next restart');
+        }
+        Log::warning('taallam.security.field_key is not set: using an ephemeral key (development only; encrypted data will not survive restarts)');
+
+        return new FieldEncryptor(FieldEncryptor::generateKey());
     }
 }
