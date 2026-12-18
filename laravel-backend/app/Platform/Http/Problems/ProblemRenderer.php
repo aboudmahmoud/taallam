@@ -147,7 +147,7 @@ final readonly class ProblemRenderer
         $detail = match (true) {
             $e instanceof MethodNotAllowedHttpException && $request !== null => "Method '{$request->getMethod()}' is not supported.",
             $e instanceof NotFoundHttpException && $request !== null && str_starts_with($e->getMessage(), 'The route ') => 'No static resource '.ltrim($request->getPathInfo(), '/').'.',
-            default => Problem::reasonPhrase($status),
+            default => $e->getMessage() !== '' ? $e->getMessage() : Problem::reasonPhrase($status),
         };
 
         return new Problem($status, null, $detail, [], $headers);
