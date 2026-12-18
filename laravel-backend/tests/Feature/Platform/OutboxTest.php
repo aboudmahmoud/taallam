@@ -12,12 +12,12 @@ use App\Platform\Tenancy\Exceptions\TenantContextMissing;
 use App\Platform\Tenancy\SystemAccess;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Time\Instant;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Fixtures\Consumers\CatchAllConsumer;
 use Tests\Fixtures\Consumers\RecordingConsumer;
 use Tests\Fixtures\Events\WidgetCreated;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

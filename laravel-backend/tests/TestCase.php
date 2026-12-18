@@ -6,11 +6,13 @@ namespace Tests;
 
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\TenantContext;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Fixtures\Callers\AllowedCaller;
 use Tests\Support\OpenApiContract;
+use Tests\Support\SchemaFingerprint;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -30,6 +32,15 @@ abstract class TestCase extends BaseTestCase
             'P\\Tests\\',
         ]]);
         config(['tenancy.checked_job_namespaces' => ['App\\', 'Tests\\Fixtures\\']]);
+    }
+
+    /** For tests that manage their own data instead of RefreshDatabase. */
+    public function migrateOnce(): void
+    {
+        if (! RefreshDatabaseState::$migrated) {
+            SchemaFingerprint::migrateIfChanged(fn () => $this->artisan('migrate:fresh'));
+            RefreshDatabaseState::$migrated = true;
+        }
     }
 
     /**

@@ -14,12 +14,12 @@ use App\Platform\Http\Problems\UnauthenticatedProblem;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Auth\AuthenticationException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\Fixtures\Models\Widget;
 use Tests\Support\Fakes\HeaderAuthenticator;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

@@ -7,12 +7,12 @@ use App\Platform\Http\Problems\StaleVersionProblem;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\TenantDB;
 use App\Platform\Versioning\Versioning;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\Fixtures\Models\VersionedWidget;
 use Tests\Support\Fakes\HeaderAuthenticator;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

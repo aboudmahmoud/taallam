@@ -8,11 +8,11 @@ use App\Platform\Http\Pagination\Keyset;
 use App\Platform\Http\Pagination\PageRequest;
 use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\Fixtures\Models\Widget;
 use Tests\Support\Fakes\HeaderAuthenticator;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\Isolation\IsolationHarness;
+use Tests\Support\RefreshDatabase;
 use Tests\Support\TenantModels;
 
 /*
@@ -48,7 +48,7 @@ it('fails for a model that forgot BelongsToTenant', function (): void {
 
 it('fails for a tenant table nobody accounts for', function (): void {
     expect(IsolationHarness::coverageProblems([]))->toContain(
-        'table test_widget has tenant_id but no tenant model, nor an entry in TABLES_WITHOUT_MODEL or TABLES_WITHOUT_TENANT_SCOPE',
+        'table test_widget has tenant_id but no tenant model, nor an entry in TABLES_WITHOUT_MODEL, PendingTenantTables or TABLES_WITHOUT_TENANT_SCOPE',
     );
 });
 

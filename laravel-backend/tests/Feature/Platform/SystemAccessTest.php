@@ -7,11 +7,11 @@ use App\Platform\Tenancy\Exceptions\SystemAccessDenied;
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\SystemAccess;
 use App\Platform\Tenancy\TenantContext;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Fixtures\Callers\AllowedCaller;
 use Tests\Fixtures\Callers\RogueCaller;
 use Tests\Fixtures\Models\Widget;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

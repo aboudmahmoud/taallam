@@ -7,7 +7,6 @@ use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Outbox\OutboxRelay;
 use App\Platform\Outbox\OutboxWriter;
 use App\Platform\Tenancy\TenantContext;
-use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Fixtures\Consumers\CatchAllConsumer;
@@ -42,10 +41,7 @@ function commitEvents(int $count): void
 }
 
 beforeEach(function (): void {
-    if (! RefreshDatabaseState::$migrated) {
-        $this->artisan('migrate:fresh');
-        RefreshDatabaseState::$migrated = true;
-    }
+    $this->migrateOnce();
     emptyOutboxTables();
     $consumers = resolve(OutboxConsumers::class);
     $consumers->register(RecordingConsumer::class);

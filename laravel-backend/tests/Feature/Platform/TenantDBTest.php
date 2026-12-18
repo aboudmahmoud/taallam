@@ -7,8 +7,8 @@ use App\Platform\Tenancy\Exceptions\TenantContextMissing;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Tenancy\TenantDB;
 use Illuminate\Database\Query\Builder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

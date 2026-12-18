@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\PendingTenantTables;
 use Tests\Support\TenantModels;
 use Throwable;
 
@@ -75,7 +76,7 @@ final class IsolationHarness
     public static function coverageProblems(array $models): array
     {
         $problems = [];
-        $scopedTables = TenantModels::TABLES_WITHOUT_MODEL;
+        $scopedTables = [...TenantModels::TABLES_WITHOUT_MODEL, ...array_keys(PendingTenantTables::TABLES)];
 
         foreach ($models as $class) {
             $table = new $class()->getTable();
@@ -88,12 +89,15 @@ final class IsolationHarness
                 if (! method_exists($class, 'factory')) {
                     $problems[] = "{$class} has no factory; the isolation harness cannot make its rows";
                 }
+                if (array_key_exists($table, PendingTenantTables::TABLES)) {
+                    $problems[] = "{$table} has a model now: remove it from PendingTenantTables";
+                }
             }
         }
 
         foreach (self::tenantColumnTables() as $table) {
             if (! in_array($table, $scopedTables, true) && ! array_key_exists($table, self::TABLES_WITHOUT_TENANT_SCOPE)) {
-                $problems[] = "table {$table} has tenant_id but no tenant model, nor an entry in TABLES_WITHOUT_MODEL or TABLES_WITHOUT_TENANT_SCOPE";
+                $problems[] = "table {$table} has tenant_id but no tenant model, nor an entry in TABLES_WITHOUT_MODEL, PendingTenantTables or TABLES_WITHOUT_TENANT_SCOPE";
             }
         }
 

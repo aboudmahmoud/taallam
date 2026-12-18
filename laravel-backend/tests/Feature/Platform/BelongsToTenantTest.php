@@ -7,11 +7,11 @@ use App\Platform\Tenancy\Exceptions\CrossTenantWrite;
 use App\Platform\Tenancy\Exceptions\TenantContextMissing;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Tests\Fixtures\Models\Widget;
 use Tests\Support\Fakes\HeaderAuthenticator;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

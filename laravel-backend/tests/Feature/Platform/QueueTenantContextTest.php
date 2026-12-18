@@ -6,10 +6,10 @@ use App\Platform\Queue\MissingJobContext;
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Foundation\Bus\PendingDispatch;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Fixtures\Jobs\RecordTenant;
 use Tests\Fixtures\Jobs\SweepAllTenants;
 use Tests\Fixtures\Jobs\UndeclaredJob;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

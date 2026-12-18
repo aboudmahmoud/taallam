@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Tests\Fixtures\Models\Widget;
 use Tests\Support\Fakes\HeaderAuthenticator;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

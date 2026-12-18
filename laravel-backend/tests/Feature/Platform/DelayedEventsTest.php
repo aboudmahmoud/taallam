@@ -5,10 +5,10 @@ declare(strict_types=1);
 use App\Platform\Delayed\DelayedEventRelay;
 use App\Platform\Delayed\DelayedEvents;
 use App\Platform\Tenancy\Exceptions\CrossTenantWrite;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Fixtures\Events\WidgetCreated;
+use Tests\Support\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
