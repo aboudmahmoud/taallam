@@ -102,6 +102,8 @@ it('starts a rollover through the people module and refuses unknown rules', func
     [$owner, $branch] = yearsOwner('years-gamma', '+201000003003');
     $year = $this->postJson('/api/v1/academic-years', ['branchId' => $branch, 'name' => ['ar' => 'س'], 'startsOn' => '2026-09-01', 'endsOn' => '2027-06-30'], $owner)->json('id');
     $body = ['targetAcademicYearId' => $year, 'dryRun' => true];
+    // Without a runner (the people module unbound) the endpoint says so.
+    app()->offsetUnset(RolloverRunner::class);
     $this->postJson("/api/v1/academic-years/{$year}/rollover", $body, $owner)->assertStatus(422)->assertJsonPath('code', 'rollover-unavailable');
 
     app()->instance(RolloverRunner::class, new class implements RolloverRunner

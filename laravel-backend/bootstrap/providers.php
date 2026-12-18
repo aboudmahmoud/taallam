@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Files\FilesServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
+use App\Modules\People\PeopleServiceProvider;
 use App\Modules\Tenancy\TenancyServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\ModuleServiceProvider;
@@ -18,4 +19,5 @@ return [
     IdentityServiceProvider::class,
     NotificationServiceProvider::class,
     FilesServiceProvider::class,
+    PeopleServiceProvider::class,
 ];

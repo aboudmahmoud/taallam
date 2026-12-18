@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\People;
+
+use App\Modules\Academic\Api\EnrollmentCounter;
+use App\Modules\Academic\Api\RolloverRunner;
+use App\Modules\Identity\Api\ScopeDataProvider;
+use App\Modules\People\Integration\EnrollmentCounts;
+use App\Modules\People\Integration\PeopleScopeData;
+use App\Modules\People\Rollover\RolloverService;
+use Illuminate\Support\ServiceProvider;
+
+/** Wires the people module's implementations of other modules' ports. */
+final class PeopleServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->singleton(ScopeDataProvider::class, PeopleScopeData::class);
+        $this->app->singleton(EnrollmentCounter::class, EnrollmentCounts::class);
+        $this->app->singleton(RolloverRunner::class, RolloverService::class);
+    }
+}

@@ -27,6 +27,7 @@ final class TenantModels
         'audit_audit_event',
         'identity_student_activity',
         'identity_phone_directory',
+        'people_code_sequence',
     ];
 
     /**
