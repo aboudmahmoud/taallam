@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\People\Http\Controllers\AdmissionsController;
 use App\Modules\People\Http\Controllers\StaffController;
 use App\Modules\People\Http\Controllers\StudentRecordsController;
 use App\Modules\People\Http\Controllers\StudentsController;
@@ -29,3 +30,9 @@ Route::post('staff', [StaffController::class, 'store'])->middleware('perm:people
 Route::get('staff/{id}', [StaffController::class, 'show'])->middleware('perm:people:staff:view');
 Route::put('staff/{id}', [StaffController::class, 'update'])->middleware('perm:people:staff:update');
 Route::post('staff/{id}/contracts', [StaffController::class, 'addContract'])->middleware('perm:people:staff:update');
+Route::get('admissions/stages', [AdmissionsController::class, 'stages'])->middleware('perm:admissions:application:view');
+Route::get('admissions/applications', [AdmissionsController::class, 'index'])->middleware('perm:admissions:application:view');
+Route::post('admissions/applications', [AdmissionsController::class, 'store'])->middleware('perm:admissions:application:create');
+Route::post('admissions/applications/{id}/transition', [AdmissionsController::class, 'transition'])->middleware('perm:admissions:application:update');
+Route::post('admissions/applications/{id}/interviews', [AdmissionsController::class, 'interview'])->middleware('perm:admissions:application:update');
+Route::post('admissions/applications/{id}/enroll', [AdmissionsController::class, 'enroll'])->middleware('perm:admissions:application:approve');

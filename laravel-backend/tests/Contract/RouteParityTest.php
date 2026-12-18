@@ -24,12 +24,6 @@ use Tests\Support\OpenApiContract;
 const PENDING_OPERATIONS = [
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
-    'GET /api/v1/admissions/stages' => 'people, P04-T05',
-    'GET /api/v1/admissions/applications' => 'people, P04-T05',
-    'POST /api/v1/admissions/applications' => 'people, P04-T05',
-    'POST /api/v1/admissions/applications/{id}/transition' => 'people, P04-T05',
-    'POST /api/v1/admissions/applications/{id}/interviews' => 'people, P04-T05',
-    'POST /api/v1/admissions/applications/{id}/enroll' => 'people, P04-T05',
     'GET /api/v1/students/{id}/id-card' => 'people, P04-T06',
     'POST /api/v1/id-cards/verify' => 'people, P04-T06',
 ];
