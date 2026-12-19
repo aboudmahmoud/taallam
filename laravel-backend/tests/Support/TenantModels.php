@@ -51,6 +51,7 @@ final class TenantModels
         'grading_result',
         'grading_scheme_version',
         'grading_setting',
+        'communication_announcement',
         'communication_block',
         'communication_conversation',
         'communication_export',

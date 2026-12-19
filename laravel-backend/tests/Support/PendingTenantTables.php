@@ -67,7 +67,6 @@ final class PendingTenantTables
         'booking_session' => 'booking',
         'booking_settlement' => 'booking',
         'booking_settlement_line' => 'booking',
-        'communication_announcement' => 'communication',
         'nursery_daily_report' => 'nursery',
         'nursery_incident' => 'nursery',
         'nursery_milestone' => 'nursery',

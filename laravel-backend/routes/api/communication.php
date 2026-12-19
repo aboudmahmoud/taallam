@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Communication\Http\Controllers\AnnouncementController;
 use App\Modules\Communication\Http\Controllers\ChatController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,3 +31,7 @@ Route::middleware('feature:chat')->group(function (): void {
     Route::post('chat/moderation/reports/{id}/decision', [ChatController::class, 'decide'])->middleware('perm:chat:moderation:view');
     Route::post('chat/moderation/exports', [ChatController::class, 'export'])->middleware('perm:chat:moderation:export');
 });
+
+// Announcements of the office (M25): not behind the chat feature.
+Route::get('announcements', [AnnouncementController::class, 'list'])->middleware('perm:notifications:announcement:send');
+Route::post('announcements', [AnnouncementController::class, 'send'])->middleware('perm:notifications:announcement:send');
