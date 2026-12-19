@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
-use Tests\Support\Academic\People;
-use Tests\Support\Academic\School;
+use Illuminate\Support\Str;
+use Tests\Support\Academic\AttendanceClass;
 use Tests\Support\Identity\CapturingOtpSender;
 use Tests\Support\Identity\Provisioning;
 use Tests\Support\RefreshDatabase;
 
 /*
-| Attendance (Kotlin AbsenceNotificationIT, minus the delayed alert and offline ops, which come with P05-T08 and T06):
-| excuses, QR arrival, data scope, admin corrections locking records and staff check-in.
+| Attendance (Kotlin AbsenceNotificationIT, minus the delayed alert, which has its own test): excuses, QR arrival,
+| data scope, admin corrections locking records, staff check-in and the offline ops and collections.
 */
 
 uses(RefreshDatabase::class);
@@ -21,85 +21,12 @@ beforeEach(function (): void {
     $this->otp = CapturingOtpSender::install();
 });
 
-function attToday(): CarbonImmutable
-{
-    return CarbonImmutable::parse(CarbonImmutable::now('Africa/Cairo')->toDateString(), 'UTC');
-}
-
-/**
- * G1-A with three students, each with a guardian (parent phones +2010<base>000 1..3), and a MATH teacher.
- *
- * @return array{s: School, tenantId: string, teacher: string, teacherAuth: array<string, string>, students: list<string>, parents: list<string>}
- */
-function attSchool(string $code, int $base, CapturingOtpSender $otp): array
-{
-    $t = test();
-    $tenant = Provisioning::provision($code, "+20100000{$base}");
-    $auth = ['Authorization' => 'Bearer '.Provisioning::otpToken($tenant->id, $code, "+20100000{$base}", $otp)];
-    $today = attToday();
-    $s = School::setup($auth, $today->subDays(30)->toDateString(), $today->addDays(300)->toDateString(), ['G1'], ['MATH']);
-    $names = ['يوسف', 'مريم', 'عمر'];
-    $students = [];
-    $parents = [];
-    foreach ($names as $i => $name) {
-        $id = People::createStudent($s, $name);
-        People::enroll($s, $id, 'G1-A', $today->subDays(30)->toDateString());
-        $phone = "+2010{$base}000".($i + 1);
-        $t->postJson("/api/v1/students/{$id}/guardians", ['guardian' => ['fullName' => ['ar' => "ولي أمر {$name}"], 'phone' => $phone], 'relation' => 'FATHER', 'isPrimary' => true], $auth)
-            ->assertCreated();
-        $students[] = $id;
-        $parents[] = $phone;
-    }
-    $teacher = attStaff($s, 'المعلمة سلمى', "+2010{$base}0009", true);
-    $t->postJson('/api/v1/teaching-assignments', [
-        'academicYearId' => $s->yearId, 'teacherId' => $teacher, 'subjectId' => $s->subjects['MATH'], 'classSectionId' => $s->classes['G1-A'],
-        'validFrom' => $today->subDays(30)->toDateString(),
-    ], $auth)->assertCreated();
-
-    return [
-        's' => $s, 'tenantId' => $tenant->id, 'teacher' => $teacher, 'teacherAuth' => attTeacherAuth($s, $tenant->id, $code, $teacher, "+2010{$base}0009", $otp),
-        'students' => $students, 'parents' => $parents,
-    ];
-}
-
-function attStaff(School $s, string $name, string $phone, bool $math = false): string
-{
-    return (string) test()->postJson('/api/v1/staff', [
-        'branchId' => $s->branchId, 'fullName' => ['ar' => $name], 'phone' => $phone, 'jobTitle' => 'معلم',
-        'teachables' => $math ? [['subjectId' => $s->subjects['MATH']]] : [],
-    ], $s->auth)->assertCreated()->json('id');
-}
-
-/** @return array<string, string> */
-function attTeacherAuth(School $s, string $tenantId, string $code, string $staffId, string $phone, CapturingOtpSender $otp): array
-{
-    $t = test();
-    $userId = $t->getJson("/api/v1/staff/{$staffId}", $s->auth)->assertOk()->json('userId');
-    $role = collect($t->getJson('/api/v1/roles', $s->auth)->assertOk()->json())->firstWhere('key', 'teacher');
-    $t->postJson("/api/v1/users/{$userId}/role-assignments", ['roleId' => $role['id'], 'scopeType' => 'ASSIGNMENTS', 'scopeId' => $staffId], $s->auth)->assertCreated();
-
-    return ['Authorization' => 'Bearer '.Provisioning::otpToken($tenantId, $code, $phone, $otp)];
-}
-
-/**
- * @param  array{s: School, students: list<string>}  $c
- * @param  list<string>  $statuses
- * @return array<string, mixed>
- */
-function attSession(array $c, array $statuses, ?CarbonImmutable $day = null): array
-{
-    return [
-        'classSectionId' => $c['s']->classes['G1-A'], 'onDate' => ($day ?? attToday())->toDateString(), 'mode' => 'DAILY',
-        'records' => array_map(static fn (string $id, string $st): array => ['studentId' => $id, 'status' => $st], $c['students'], $statuses),
-    ];
-}
-
 it('turns absences into excuses and late arrivals and keeps each viewer to their scope', function (): void {
-    $c = attSchool('abs-beta', 8002, $this->otp);
+    $c = AttendanceClass::setup('abs-beta', 8002, $this->otp);
     $auth = $c['s']->auth;
-    $today = attToday();
+    $today = AttendanceClass::today();
     $classId = $c['s']->classes['G1-A'];
-    $this->postJson('/api/v1/attendance/sessions', attSession($c, ['ABSENT', 'ABSENT', 'PRESENT']), $c['teacherAuth'])->assertCreated()
+    $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['ABSENT', 'ABSENT', 'PRESENT']), $c['teacherAuth'])->assertCreated()
         ->assertJsonPath('mode', 'DAILY')->assertJsonCount(3, 'records');
     expect(DB::table('platform_delayed_event')->where('status', 'PENDING')->count())->toBe(2);
 
@@ -138,21 +65,21 @@ it('turns absences into excuses and late arrivals and keeps each viewer to their
     $this->getJson('/api/v1/attendance/summary', $auth)->assertStatus(422)->assertJsonPath('code', 'owner-required');
 
     // A teacher who does not teach the class cannot take its attendance; nobody records tomorrow.
-    $stranger = attStaff($c['s'], 'معلم آخر', '+201080020008', true);
-    $strangerAuth = attTeacherAuth($c['s'], $c['tenantId'], 'abs-beta', $stranger, '+201080020008', $this->otp);
-    $this->postJson('/api/v1/attendance/sessions', attSession($c, ['PRESENT', 'PRESENT', 'PRESENT']), $strangerAuth)->assertNotFound();
-    $this->postJson('/api/v1/attendance/sessions', attSession($c, ['PRESENT', 'PRESENT', 'PRESENT'], $today->addDay()), $c['teacherAuth'])
+    $stranger = AttendanceClass::staff($c['s'], 'معلم آخر', '+201080020008', true);
+    $strangerAuth = AttendanceClass::teacherAuth($c['s'], $c['tenantId'], 'abs-beta', $stranger, '+201080020008', $this->otp);
+    $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT']), $strangerAuth)->assertNotFound();
+    $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT'], $today->addDay()), $c['teacherAuth'])
         ->assertStatus(422)->assertJsonPath('code', 'future-date');
-    $this->postJson('/api/v1/attendance/sessions', [...attSession($c, ['PRESENT', 'PRESENT', 'PRESENT']), 'mode' => 'PERIOD'], $c['teacherAuth'])
+    $this->postJson('/api/v1/attendance/sessions', [...AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT']), 'mode' => 'PERIOD'], $c['teacherAuth'])
         ->assertStatus(422)->assertJsonPath('code', 'period-required');
-    $this->postJson('/api/v1/attendance/sessions', [...attSession($c, ['PRESENT', 'PRESENT', 'PRESENT']), 'mode' => 'WEEKLY'], $c['teacherAuth'])->assertStatus(400);
+    $this->postJson('/api/v1/attendance/sessions', [...AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT']), 'mode' => 'WEEKLY'], $c['teacherAuth'])->assertStatus(400);
 });
 
 it('locks admin corrections against teachers and records staff check-in', function (): void {
-    $c = attSchool('abs-gamma', 8003, $this->otp);
+    $c = AttendanceClass::setup('abs-gamma', 8003, $this->otp);
     $auth = $c['s']->auth;
-    $today = attToday();
-    $first = $this->postJson('/api/v1/attendance/sessions', attSession($c, ['PRESENT', 'PRESENT', 'PRESENT']), $c['teacherAuth'])->assertCreated()->json();
+    $today = AttendanceClass::today();
+    $first = $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT']), $c['teacherAuth'])->assertCreated()->json();
     $r1 = collect($first['records'])->firstWhere('studentId', $c['students'][0]);
     expect($r1['version'])->toBe(0)->and($r1['source'])->toBe('MANUAL');
 
@@ -162,7 +89,7 @@ it('locks admin corrections against teachers and records staff check-in', functi
     // Stale If-Match → 412.
     $this->patchJson("/api/v1/attendance/records/{$r1['id']}", ['status' => 'LATE'], [...$auth, 'If-Match' => '"0"'])->assertStatus(412);
     // A teacher's resubmission keeps the admin's value; the others change.
-    $this->postJson('/api/v1/attendance/sessions', attSession($c, ['PRESENT', 'ABSENT', 'PRESENT']), $c['teacherAuth'])->assertCreated();
+    $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['PRESENT', 'ABSENT', 'PRESENT']), $c['teacherAuth'])->assertCreated();
     $records = collect($this->getJson("/api/v1/attendance/sessions?classId={$c['s']->classes['G1-A']}&from={$today->toDateString()}&to={$today->toDateString()}", $auth)
         ->assertOk()->json('0.records'))->pluck('status', 'studentId');
     expect($records[$c['students'][0]])->toBe('ABSENT')->and($records[$c['students'][1]])->toBe('ABSENT');
@@ -172,7 +99,7 @@ it('locks admin corrections against teachers and records staff check-in', functi
     $in = $this->postJson('/api/v1/staff-attendance', ['direction' => 'IN'], $c['teacherAuth'])->assertOk()->json();
     expect($in['staffId'])->toBe($c['teacher'])->and($in['checkIn'])->not->toBeNull()->and($in['onDate'])->toBe($today->toDateString());
     $this->postJson('/api/v1/staff-attendance', ['direction' => 'OUT'], $c['teacherAuth'])->assertOk();
-    $other = attStaff($c['s'], 'موظف', '+201080030007');
+    $other = AttendanceClass::staff($c['s'], 'موظف', '+201080030007');
     $this->postJson('/api/v1/staff-attendance', ['staffId' => $other, 'direction' => 'IN'], $c['teacherAuth'])->assertForbidden();
     $this->postJson('/api/v1/staff-attendance', ['staffId' => $other, 'direction' => 'IN'], $auth)->assertOk();
     $this->postJson('/api/v1/staff-attendance', ['direction' => 'IN', 'qrPayload' => 'x'], $auth)->assertStatus(422)->assertJsonPath('code', 'staff-badge-unsupported');
@@ -181,4 +108,58 @@ it('locks admin corrections against teachers and records staff check-in', functi
         ->and(collect($list)->firstWhere('staffId', $c['teacher'])['checkOut'])->not->toBeNull();
     // Teachers check in but do not list staff attendance.
     $this->getJson('/api/v1/staff-attendance', $c['teacherAuth'])->assertForbidden();
+});
+
+it('replays offline attendance ops once and serves rosters and sessions for offline use', function (): void {
+    $c = AttendanceClass::setup('abs-delta', 8004, $this->otp);
+    $auth = $c['s']->auth;
+    $today = AttendanceClass::today();
+    $now = static fn (): string => CarbonImmutable::now('UTC')->format('Y-m-d\TH:i:s.u\Z'); // microseconds, like Instant.now()
+    $first = $this->postJson('/api/v1/attendance/sessions', AttendanceClass::session($c, ['PRESENT', 'PRESENT', 'PRESENT']), $c['teacherAuth'])->assertCreated()->json();
+    $r1 = collect($first['records'])->firstWhere('studentId', $c['students'][0]);
+    // The office corrects student 1 to ABSENT: the record is locked against teachers.
+    $this->patchJson("/api/v1/attendance/records/{$r1['id']}", ['status' => 'ABSENT'], $auth)->assertOk();
+
+    // Offline ops from the teacher's phone.
+    $submitOp = ['opId' => (string) Str::uuid7(), 'type' => 'attendance.submit', 'createdAt' => $now(), 'payload' => AttendanceClass::session($c, ['PRESENT', 'ABSENT', 'PRESENT'])];
+    $updateOp = ['opId' => (string) Str::uuid7(), 'type' => 'attendance.update', 'createdAt' => $now(), 'payload' => ['recordId' => $r1['id'], 'status' => 'PRESENT']];
+    $forbiddenOp = ['opId' => (string) Str::uuid7(), 'type' => 'payment.cash', 'createdAt' => $now(), 'payload' => new stdClass];
+    $checkOp = ['opId' => (string) Str::uuid7(), 'type' => 'staff.check', 'createdAt' => $now(), 'payload' => ['direction' => 'IN']];
+    $results = $this->postJson('/api/v1/sync/ops', [$submitOp, $updateOp, $forbiddenOp, $checkOp], $c['teacherAuth'])->assertOk()->json();
+    expect(array_column($results, 'status'))->toBe(['APPLIED', 'CONFLICT', 'REJECTED', 'APPLIED'])
+        ->and($results[0]['opId'])->toBe($submitOp['opId'])
+        ->and($results[1]['serverVersion']['status'])->toBe('ABSENT') // the admin's value stands
+        ->and($results[2]['problem'])->toBe(['status' => 422, 'code' => 'unsupported-op', 'detail' => 'Operation payment.cash is not supported'])
+        ->and($results[3]['result']['staffId'])->toBe($c['teacher']);
+
+    // Replaying the batch (lost response) answers DUPLICATE with the first outcome.
+    $replay = $this->postJson('/api/v1/sync/ops', [$submitOp], $c['teacherAuth'])->assertOk()->json();
+    expect($replay[0]['status'])->toBe('DUPLICATE')->and($replay[0]['result']['records'])->toHaveCount(3);
+    $records = collect($this->getJson("/api/v1/attendance/sessions?classId={$c['s']->classes['G1-A']}&from={$today->toDateString()}&to={$today->toDateString()}", $auth)
+        ->assertOk()->json('0.records'))->pluck('status', 'studentId');
+    expect($records[$c['students'][0]])->toBe('ABSENT')->and($records[$c['students'][1]])->toBe('ABSENT');
+    // A payload that does not bind is rejected, not a server error; a batch over 100 ops is refused whole.
+    $bad = ['opId' => (string) Str::uuid7(), 'type' => 'attendance.update', 'createdAt' => $now(), 'payload' => ['recordId' => 'nope']];
+    $this->postJson('/api/v1/sync/ops', [$bad], $c['teacherAuth'])->assertOk()->assertJsonPath('0.problem.code', 'malformed-payload')->assertJsonPath('0.problem.status', 400);
+    $this->postJson('/api/v1/sync/ops', array_fill(0, 101, $bad), $c['teacherAuth'])->assertStatus(422)->assertJsonPath('code', 'too-many-ops');
+    // Op ids are per user: the office may use the same id for its own op.
+    $this->postJson('/api/v1/sync/ops', [[...$submitOp, 'payload' => AttendanceClass::session($c, ['ABSENT', 'ABSENT', 'ABSENT'])]], $auth)->assertOk()->assertJsonPath('0.status', 'APPLIED');
+
+    // Rosters for offline use: a snapshot with a content hash as the cursor.
+    $rosters = $this->getJson('/api/v1/sync/rosters', $c['teacherAuth'])->assertOk()->json();
+    expect($rosters['items'])->toHaveCount(1)
+        ->and(array_column($rosters['items'][0]['students'], 'id'))->toEqualCanonicalizing($c['students'])
+        ->and($rosters['items'][0]['onDate'])->toBe($today->toDateString());
+    $this->getJson("/api/v1/sync/rosters?since={$rosters['nextCursor']}", $c['teacherAuth'])->assertOk()->assertJsonPath('items', []);
+    // The office has no teacher scope: nothing to sync.
+    $this->getJson('/api/v1/sync/rosters', $auth)->assertOk()->assertJsonPath('items', []);
+
+    // Sessions changed since the cursor.
+    $sessions = $this->getJson('/api/v1/sync/attendance', $c['teacherAuth'])->assertOk()->json();
+    expect($sessions['items'])->toHaveCount(1)->and($sessions['items'][0]['records'])->toHaveCount(3);
+    $this->getJson("/api/v1/sync/attendance?since={$sessions['nextCursor']}", $c['teacherAuth'])->assertOk()->assertJsonPath('items', []);
+    // A parent has no attendance:record:create.
+    $parent = ['Authorization' => 'Bearer '.Provisioning::otpToken($c['tenantId'], 'abs-delta', $c['parents'][0], $this->otp)];
+    $this->getJson('/api/v1/sync/rosters', $parent)->assertForbidden();
+    $this->postJson('/api/v1/sync/ops', [$submitOp], $parent)->assertOk()->assertJsonPath('0.status', 'REJECTED')->assertJsonPath('0.problem.code', 'forbidden');
 });

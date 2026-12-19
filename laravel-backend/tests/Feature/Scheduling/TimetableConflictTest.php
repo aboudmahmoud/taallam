@@ -301,3 +301,27 @@ it("shows parents their child's lessons only", function (): void {
     $this->getJson("/api/v1/calendar/view?ownerType=CLASS&ownerId={$w['s']->classes['G1-A']}&from={$d}&to={$d}", $parent)->assertNotFound();
     $this->getJson("/api/v1/timetables/{$w['timetableId']}/entries", $parent)->assertForbidden();
 });
+
+it('lets teachers sync their timetable offline with tombstones for removed lessons', function (): void {
+    $w = ttWeek('tt-delta', 7004, $this->otp);
+    ttPublishWeek($w);
+    $teacher = $w['teachers'][0];
+    $teacherAuth = ttTeacherAuth($w['s'], $w['tenantId'], 'tt-delta', $teacher, sprintf('+2010%d%04d', 7004, 1), $this->otp);
+    $page1 = $this->getJson('/api/v1/sync/timetable?limit=500', $teacherAuth)->assertOk()->json();
+    expect($page1['items'])->toHaveCount(30) // one lesson in each of the 30 slots
+        ->and(array_unique(array_column($page1['items'], 'teacherId')))->toBe([$teacher])
+        ->and($page1['items'][0]['subjectName']['ar'])->not->toBe('')
+        ->and($page1['items'][0]['startsAt'])->toMatch('/^\d{2}:\d{2}$/')
+        ->and($page1['hasMore'])->toBeFalse();
+    $cursor = $page1['nextCursor'];
+    $this->getJson("/api/v1/sync/timetable?since={$cursor}", $teacherAuth)->assertOk()->assertJsonPath('items', [])->assertJsonPath('tombstones', []);
+    // Paging: two items at a time.
+    $this->getJson('/api/v1/sync/timetable?limit=2', $teacherAuth)->assertOk()->assertJsonPath('hasMore', true);
+
+    // Removing a lesson reaches the device as a tombstone.
+    $removed = $page1['items'][0]['id'];
+    $this->deleteJson("/api/v1/timetables/{$w['timetableId']}/entries/{$removed}", [], $w['s']->auth)->assertNoContent();
+    expect($this->getJson("/api/v1/sync/timetable?since={$cursor}", $teacherAuth)->assertOk()->json('tombstones'))->toContain($removed);
+    $this->getJson('/api/v1/sync/timetable?since=garbage', $teacherAuth)->assertStatus(422)->assertJsonPath('code', 'invalid-cursor');
+    $this->getJson('/api/v1/sync/homework', $teacherAuth)->assertStatus(422)->assertJsonPath('code', 'unsupported-collection');
+});

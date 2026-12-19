@@ -13,6 +13,9 @@ use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
 use App\Platform\RunMode;
+use App\Platform\Sync\SyncCollection;
+use App\Platform\Sync\SyncOpHandler;
+use App\Platform\Sync\SyncService;
 use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\Contracts\TenantCodeResolver;
@@ -37,6 +40,8 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
         $this->app->singleton(OutboxConsumers::class);
+        $this->app->when(SyncService::class)->needs('$collections')->giveTagged(SyncCollection::TAG);
+        $this->app->when(SyncService::class)->needs('$handlers')->giveTagged(SyncOpHandler::TAG);
         // A mode that is not stage, beta or production stops the application, as in Kotlin.
         $this->app->instance(RunMode::class, RunMode::current());
         $this->app->singleton(FieldEncryptor::class, fn (): FieldEncryptor => self::fieldEncryptor());

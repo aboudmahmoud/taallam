@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Imports\Sheets\Xlsx;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Str;
 use Tests\Support\Academic\School;
 use Tests\Support\Identity\CapturingOtpSender;
 use Tests\Support\Identity\Provisioning;
@@ -12,7 +13,7 @@ use Tests\Support\RefreshDatabase;
 /*
 | AT-5.1 (Kotlin CoverageIT): a plan of 12 lessons over 6 weeks; by week 3 (6 planned) only 4 taught → BEHIND; after 6
 | taught → ON_TRACK. Also: lessons in use cannot be removed, teachers see only their classes, SYLLABUS import. The offline
-| mark-taught replay is covered with the sync ops (P05-T06).
+| mark-taught replay goes through the offline sync ops.
 */
 
 uses(RefreshDatabase::class);
@@ -98,7 +99,11 @@ it('reports coverage behind at week three with four of six taught and on track a
     expect($behind)->toHaveCount(1)
         ->and($behind[0])->toMatchArray(['plannedToDate' => 6, 'taughtToDate' => 4, 'totalLessons' => 12, 'weeksDelta' => -1.0, 'status' => 'BEHIND', 'teacherId' => $c['teacherId']]);
 
-    $teach(4, $week1->addDays(7));
+    // Lesson 5 taught offline; the phone replays the op after a lost response.
+    $op = ['opId' => (string) Str::uuid7(), 'type' => 'curriculum.mark-taught', 'createdAt' => CarbonImmutable::now('UTC')->toIso8601ZuluString(),
+        'payload' => ['planId' => $planId, 'lessonId' => $lessons[4], 'taughtOn' => $week1->addDays(7)->toDateString()]];
+    $this->postJson('/api/v1/sync/ops', [$op], $c['teacher'])->assertOk()->assertJsonPath('0.status', 'APPLIED')->assertJsonPath('0.result.lessonId', $lessons[4]);
+    $this->postJson('/api/v1/sync/ops', [$op], $c['teacher'])->assertOk()->assertJsonPath('0.status', 'DUPLICATE')->assertJsonPath('0.result.lessonId', $lessons[4]);
     $teach(5, $week1->addDays(8));
     expect($coverage()[0])->toMatchArray(['taughtToDate' => 6, 'weeksDelta' => 0.0, 'status' => 'ON_TRACK']);
 

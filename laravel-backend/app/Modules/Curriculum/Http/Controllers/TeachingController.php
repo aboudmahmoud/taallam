@@ -202,7 +202,7 @@ final readonly class TeachingController
     }
 
     /** @return array<string, mixed> */
-    private static function delivery(LessonDelivery $d): array
+    public static function delivery(LessonDelivery $d): array
     {
         return [
             'id' => $d->id, 'lessonId' => $d->lesson_id, 'taughtOn' => $d->taught_on->toDateString(), 'periodNo' => $d->period_no, 'notes' => $d->notes,
