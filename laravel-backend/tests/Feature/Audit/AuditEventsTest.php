@@ -69,3 +69,30 @@ it('filters and pages the audit log newest first', function (): void {
     $stranger = auditOwner($other->id, 'aud-other', '+201000000304');
     expect($this->getJson('/api/v1/audit-events?action=test.event', $stranger)->json('items'))->toBe([]);
 });
+
+it('writes deferred events together at the end, in order, and drops them when the work fails', function (): void {
+    $tenant = Provisioning::provision('aud-defer', '+201000000304');
+    Accounts::in($tenant->id, function () use ($tenant): void {
+        $audit = resolve(AuditTrail::class);
+        $count = fn (): int => DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->where('action', 'test.deferred')->count();
+
+        $result = $audit->deferred(function () use ($audit, $count): string {
+            foreach (range(1, 3) as $i) {
+                $audit->record('test.deferred', 'Thing', null, after: ['n' => $i]);
+            }
+            expect($count())->toBe(0);
+
+            return 'done';
+        });
+        expect($result)->toBe('done')->and($count())->toBe(3)
+            ->and(DB::table('audit_audit_event')->where('action', 'test.deferred')->orderBy('id')->pluck('after')->map(static fn (string $a): int => json_decode($a, true)['n'])->all())->toBe([1, 2, 3]);
+
+        expect(fn () => $audit->deferred(function () use ($audit): never {
+            $audit->record('test.deferred', 'Thing', null);
+            throw new RuntimeException('row failed');
+        }))->toThrow(RuntimeException::class)->and($count())->toBe(3);
+        // Back to writing at once.
+        $audit->record('test.deferred', 'Thing', null);
+        expect($count())->toBe(4);
+    });
+});

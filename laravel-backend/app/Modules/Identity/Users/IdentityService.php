@@ -224,7 +224,8 @@ final class IdentityService
                 static fn (RoleAssignment $a): bool => $a->role_id === $role->id && $a->scope_type === $scopeType && $a->scope_id === $scopeId && $a->isActiveOn($today),
             );
 
-            return $same->id ?? $this->assignRole($userId, $role, $scopeType, $scopeId, $today, null)->id;
+            // Module callers pass the id ensureUser just gave them (never a request value), so the user is not looked up again.
+            return $same->id ?? $this->assignRole($userId, $role, $scopeType, $scopeId, $today, null, knownUser: true)->id;
         });
     }
 
@@ -382,10 +383,12 @@ final class IdentityService
         });
     }
 
-    private function assignRole(string $userId, Role $role, ScopeType $scopeType, ?string $scopeId, ?CarbonImmutable $validFrom, ?CarbonImmutable $validTo): RoleAssignment
+    private function assignRole(string $userId, Role $role, ScopeType $scopeType, ?string $scopeId, ?CarbonImmutable $validFrom, ?CarbonImmutable $validTo, bool $knownUser = false): RoleAssignment
     {
-        return TenantDB::transaction(function () use ($userId, $role, $scopeType, $scopeId, $validFrom, $validTo): RoleAssignment {
-            $this->getUser($userId);
+        return TenantDB::transaction(function () use ($userId, $role, $scopeType, $scopeId, $validFrom, $validTo, $knownUser): RoleAssignment {
+            if (! $knownUser) {
+                $this->getUser($userId);
+            }
             if (in_array($scopeType, [ScopeType::Branch, ScopeType::Department], true) && $scopeId === null) {
                 throw new DomainProblem('scope-required', "{$scopeType->value} scope needs a scopeId");
             }

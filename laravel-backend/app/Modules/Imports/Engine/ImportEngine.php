@@ -7,6 +7,7 @@ namespace App\Modules\Imports\Engine;
 use App\Modules\Files\Api\FilePurpose;
 use App\Modules\Files\FilesApi;
 use App\Modules\Imports\Sheets\SheetReader;
+use App\Platform\Audit\AuditTrail;
 use App\Platform\Http\Problems\ConflictProblem;
 use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
@@ -35,7 +36,7 @@ final readonly class ImportEngine
     private const string RUNS = 'imports_import_run';
 
     /** @param iterable<ImportHandler> $handlers */
-    public function __construct(private iterable $handlers, private FilesApi $files, private JobService $jobs, private TenantContext $context) {}
+    public function __construct(private iterable $handlers, private FilesApi $files, private JobService $jobs, private TenantContext $context, private AuditTrail $audit) {}
 
     public function handler(string $entity): ImportHandler
     {
@@ -91,7 +92,8 @@ final readonly class ImportEngine
                     $reports[] = self::row($row->number, 'INVALID', $errors[$i], null);
                 } else {
                     try {
-                        $c = TenantDB::flatTransaction(static fn (): mixed => $session->commit($row));
+                        // A row's audit events go in one statement, inside the row's transaction.
+                        $c = TenantDB::flatTransaction(fn (): mixed => $this->audit->deferred(static fn (): mixed => $session->commit($row)));
                         if ($c->outcome !== ImportRowOutcome::Skipped) {
                             $committed++;
                         }

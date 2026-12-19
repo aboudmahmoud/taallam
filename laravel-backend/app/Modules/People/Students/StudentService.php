@@ -39,8 +39,11 @@ use Carbon\CarbonImmutable;
  * Students, guardians, links and enrolments (Kotlin `StudentService`, R2.1–R2.7). Every read of
  * a single student goes through {@see visible()}: out-of-scope records are 404, never 403.
  */
-final readonly class StudentService
+final class StudentService
 {
+    /** @var array<string, array{pattern: string, branch: string}> tenant|branch → the code pattern and branch code (bulk imports ask for every row) */
+    private array $codeParts = [];
+
     public const array STATUSES = ['APPLICANT', 'ACTIVE', 'WITHDRAWN', 'TRANSFERRED', 'GRADUATED', 'ALUMNI'];
 
     public const array GENDERS = ['MALE', 'FEMALE'];
@@ -50,17 +53,17 @@ final readonly class StudentService
     public const array LIFECYCLE_ACTIONS = ['TRANSFER_CLASS', 'TRANSFER_BRANCH', 'TRANSFER_OUT', 'WITHDRAW', 'GRADUATE', 'REACTIVATE'];
 
     public function __construct(
-        private AcademicApi $academic,
-        private TenancyApi $tenancy,
-        private IdentityApi $identity,
-        private FilesApi $files,
-        private CodeSequences $sequences,
-        private NationalIds $nids,
-        private StudentScopes $scopes,
-        private ScopeResolver $dataScope,
-        private OutboxWriter $outbox,
-        private AuditTrail $audit,
-        private TenantContext $context,
+        private readonly AcademicApi $academic,
+        private readonly TenancyApi $tenancy,
+        private readonly IdentityApi $identity,
+        private readonly FilesApi $files,
+        private readonly CodeSequences $sequences,
+        private readonly NationalIds $nids,
+        private readonly StudentScopes $scopes,
+        private readonly ScopeResolver $dataScope,
+        private readonly OutboxWriter $outbox,
+        private readonly AuditTrail $audit,
+        private readonly TenantContext $context,
     ) {}
 
     // ---- students ----
@@ -166,7 +169,8 @@ final readonly class StudentService
             }
             $s = new Student(['branch_id' => $input['branchId'], 'student_code' => $code, 'status' => 'ACTIVE']);
             $this->apply($s, $input, $nid);
-            $s->save();
+            // The account first, so the student row is written once with its user (one insert instead of insert + update).
+            $s->id = $s->newUniqueId();
             $s->user_id = $this->identity->ensureUser(new EnsureUser(
                 displayName: $input['fullName']['ar'], loginCode: $code, personType: PersonType::Student, personId: $s->id,
             ));
@@ -239,10 +243,19 @@ final readonly class StudentService
 
     private function generateCode(string $branchId): string
     {
-        $tenant = $this->tenancy->tenantInfo($this->context->require()->requireTenant()) ?? throw new \RuntimeException('Tenant not found');
+        $tenantId = $this->context->require()->requireTenant();
+        $parts = $this->codeParts[$tenantId.'|'.$branchId] ??= $this->codeParts($tenantId, $branchId);
+
+        return $this->sequences->generate('student', $parts['pattern'], $parts['branch'], self::today());
+    }
+
+    /** @return array{pattern: string, branch: string} */
+    private function codeParts(string $tenantId, string $branchId): array
+    {
+        $tenant = $this->tenancy->tenantInfo($tenantId) ?? throw new \RuntimeException('Tenant not found');
         foreach ($this->tenancy->branches() as $branch) {
             if ($branch->id === $branchId) {
-                return $this->sequences->generate('student', $tenant->settings->studentCodePattern, $branch->code, self::today());
+                return ['pattern' => $tenant->settings->studentCodePattern, 'branch' => $branch->code];
             }
         }
 
@@ -307,7 +320,8 @@ final readonly class StudentService
             } else {
                 throw new DomainProblem('guardian-required', 'Give guardianId or guardian');
             }
-            $link = StudentGuardian::query()->where('student_id', $s->id)->where('guardian_id', $g->id)->first()
+            $existing = StudentGuardian::query()->where('student_id', $s->id)->get();
+            $link = $existing->first(static fn (StudentGuardian $l): bool => $l->guardian_id === $g->id)
                 ?? new StudentGuardian(['student_id' => $s->id, 'guardian_id' => $g->id, 'is_primary' => false, 'financially_responsible' => false, 'can_pickup' => false, 'can_view' => true]);
             $link->relation = $input['relation'];
             foreach (['isPrimary' => 'is_primary', 'financiallyResponsible' => 'financially_responsible', 'canPickup' => 'can_pickup', 'canView' => 'can_view'] as $key => $column) {
@@ -315,7 +329,6 @@ final readonly class StudentService
                     $link->{$column} = $input[$key];
                 }
             }
-            $existing = StudentGuardian::query()->where('student_id', $s->id)->get();
             $others = $existing->filter(static fn (StudentGuardian $l): bool => $l->id !== $link->id);
             if ($others->every(static fn (StudentGuardian $l): bool => ! $l->is_primary)) {
                 $link->is_primary = true;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Platform\Audit;
 
 use App\Platform\Tenancy\TenantContext;
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -15,9 +16,30 @@ use Illuminate\Support\Str;
  * @tenant-reviewed The tenant is set explicitly from the context (or the target tenant of a system
  * or platform access); nothing is read.
  */
-final readonly class DatabaseAuditTrail implements AuditTrail
+final class DatabaseAuditTrail implements AuditTrail
 {
-    public function __construct(private TenantContext $context) {}
+    /** @var list<array<string, mixed>>|null rows waiting for the end of {@see deferred()}; null when writing at once */
+    private ?array $pending = null;
+
+    public function __construct(private readonly TenantContext $context) {}
+
+    public function deferred(Closure $work): mixed
+    {
+        if ($this->pending !== null) {
+            return $work();
+        }
+        $this->pending = [];
+        try {
+            $result = $work();
+            foreach (array_chunk($this->pending ?? [], 200) as $rows) {
+                DB::table('audit_audit_event')->insert($rows);
+            }
+
+            return $result;
+        } finally {
+            $this->pending = null;
+        }
+    }
 
     public function record(string $action, string $entityType, ?string $entityId, ?array $before = null, ?array $after = null, ?string $tenantId = null): void
     {
@@ -25,7 +47,7 @@ final readonly class DatabaseAuditTrail implements AuditTrail
         $request = app()->bound('request') ? resolve('request') : null;
         $request = $request instanceof Request && ! app()->runningInConsole() ? $request : null;
 
-        DB::table('audit_audit_event')->insert([
+        $row = [
             'id' => (string) Str::uuid7(),
             'tenant_id' => $tenantId ?? $current->tenantId ?? self::NO_TENANT,
             'actor_user_id' => $current?->userId,
@@ -39,6 +61,12 @@ final readonly class DatabaseAuditTrail implements AuditTrail
             'user_agent' => $request?->userAgent(),
             'request_id' => $current?->requestId,
             'at' => now()->utc()->format('Y-m-d H:i:s.u'),
-        ]);
+        ];
+        if ($this->pending !== null) {
+            $this->pending[] = $row;
+
+            return;
+        }
+        DB::table('audit_audit_event')->insert($row);
     }
 }
