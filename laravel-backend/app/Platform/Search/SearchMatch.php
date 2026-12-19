@@ -7,10 +7,10 @@ namespace App\Platform\Search;
 use Illuminate\Contracts\Database\Query\Builder;
 
 /**
- * `platform.search_vector(text) @@ platform.search_query(q)` without FULLTEXT (Kotlin `SearchSql`): every word of the
- * query, as {@see ArabicNormalizer::words()} folds it, must start a word of the text. FULLTEXT `MATCH` would not see rows
- * written in the same transaction, so a `search_words` column is matched with `like '% w%'` per word; text without such
- * a column is matched in memory with {@see matches()}.
+ * `platform.search_vector(text) @@ platform.search_query(q)` (Kotlin `SearchSql`): every word of the query, as
+ * {@see ArabicNormalizer::words()} folds it, must start a word of the text. A `search_words` column is matched with
+ * `like '% w%'` per word, after its FULLTEXT index narrowed the rows ({@see FullText}); text without such a column is
+ * matched in memory with {@see matches()}.
  */
 final class SearchMatch
 {
@@ -38,6 +38,7 @@ final class SearchMatch
         if ($words === []) {
             return $query->whereRaw('false');
         }
+        FullText::narrow($query, $column, $words, true);
         foreach ($words as $w) {
             $query->where($column, 'like', '% '.addcslashes($w, '%_\\').'%');
         }

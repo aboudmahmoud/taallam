@@ -25,6 +25,7 @@ use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Http\Problems\ForbiddenProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
 use App\Platform\Search\ArabicNormalizer;
+use App\Platform\Search\FullText;
 use App\Platform\Tenancy\AccessScope;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Tenancy\TenantDB;
@@ -402,13 +403,14 @@ final readonly class ChatService
                 return [];
             }
             $mine = TenantDB::table('communication_participant')->where('user_id', $this->me())->whereNull('left_at')->pluck('conversation_id')->all();
-            // Every word whole, as plainto_tsquery over the `simple` tsvector. Word-bounded LIKE inside the caller's own
-            // conversations rather than MATCH: InnoDB shows FULLTEXT changes only after commit.
+            // Every word whole, as plainto_tsquery over the `simple` tsvector: the FULLTEXT index narrows, the word-bounded
+            // LIKE inside the caller's own conversations decides.
             $query = $this->messageQuery()->whereNull('m.deleted_at')
                 ->whereIn('m.conversation_id', $mine === [] ? [''] : $mine)->latest('m.sent_at')->limit(max(1, min(200, $limit ?? 50)));
             if ($conversationId !== null) {
                 $query->where('m.conversation_id', $conversationId);
             }
+            FullText::narrow($query, 'm.search_words', array_map(static fn (string $w): string => substr($w, 1), explode(' ', $words)), false);
             foreach (explode(' ', $words) as $w) {
                 $query->whereRaw("concat(' ', m.search_words, ' ') like ?", ['% '.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], substr($w, 1)).' %']);
             }

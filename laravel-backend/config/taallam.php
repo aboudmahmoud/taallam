@@ -61,6 +61,12 @@ return [
         'otp_requests_per_minute' => (int) env('TAALLAM_SECURITY_OTP_PER_MINUTE', 0),
     ],
 
+    'search' => [
+        // Laravel only: narrow word searches with the FULLTEXT indexes. Off where searches run inside the transaction
+        // that wrote the rows (the test suite), since InnoDB shows FULLTEXT changes only after commit.
+        'fulltext' => (bool) env('TAALLAM_SEARCH_FULLTEXT', true),
+    ],
+
     'cors' => [
         'allowed_origins' => $list(env('TAALLAM_CORS_ORIGINS', 'http://localhost:5173')),
     ],

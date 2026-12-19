@@ -42,10 +42,11 @@ it('answers dashboards within two seconds for 5000 students', function (): void 
     $day = $today->toDateString();
 
     [$marks, $attendance] = GradingClass::asSystem($tenant->id, static function () use ($tenant, $s, $subject, $realClass, $day): array {
-        DB::statement('create temporary table load_digit (n int primary key)');
-        DB::insert('insert into load_digit values (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)');
+        // MySQL cannot open one temporary table twice in a query, so the digits are a CTE.
         DB::statement('create temporary table load_n (n int primary key)');
-        DB::insert('insert into load_n select a.n + 10 * b.n + 100 * c.n + 1000 * d.n from load_digit a, load_digit b, load_digit c, load_digit d');
+        DB::insert('insert into load_n with d (n) as (select 0 union all select 1 union all select 2 union all select 3 union all select 4 union all select 5
+            union all select 6 union all select 7 union all select 8 union all select 9)
+            select a.n + 10 * b.n + 100 * c.n + 1000 * e.n from d a, d b, d c, d e');
         DB::statement('create temporary table load_class (n int primary key, id char(36))');
         DB::insert('insert into load_class select n, if(n = 0, ?, uuid()) from load_n where n < 200', [$realClass]);
         DB::statement('create temporary table load_student (n int primary key, id char(36), class_id char(36), key (class_id))');
@@ -79,6 +80,8 @@ it('answers dashboards within two seconds for 5000 students', function (): void 
         'student-subjects' => static fn (): string => '/api/v1/analytics/students/'.$students[array_rand($students)].'/subjects?periodKind=RANGE',
         'early-warnings' => "/api/v1/analytics/early-warnings?classId={$realClass}",
     ];
+    // Seeding can outlast the 10-minute access token on a slow machine: sign in again for the measured part.
+    $owner = ['Authorization' => 'Bearer '.Provisioning::otpToken($tenant->id, $code, '+201000009301', $this->otp)];
     $times = [];
     for ($round = 0; $round < 8; $round++) {
         foreach ($mix as $name => $path) {

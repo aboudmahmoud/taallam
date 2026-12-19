@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Platform\Search\ArabicNormalizer;
+use App\Platform\Search\SearchMatch;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\Schema;
@@ -126,3 +127,14 @@ it('has the four FULLTEXT indexes of the PostgreSQL search', function (): void {
             ->and($index?->col)->toBe('search_words');
     }
 });
+
+it('narrows the word search with the index and finds exactly what the LIKE alone finds', function (string $query): void {
+    students(FT_NAMES);
+    $search = fn (): array => SearchMatch::where(DB::table('people_student')->where('tenant_id', FT_TENANT), 'search_words', $query)
+        ->orderBy('student_code')->pluck('student_code')->all();
+    config(['taallam.search.fulltext' => false]);
+    $plain = $search();
+    config(['taallam.search.fulltext' => true]);
+
+    expect($search())->toBe($plain)->and($plain)->toBe(expectedByPostgres($query, FT_NAMES));
+})->with(['محمد', 'محمد احمد', 'فاطمه', 'رحمن', 'will', 'hunt', 'stu-005', 'مو', 'غير موجود']);
