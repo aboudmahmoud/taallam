@@ -24,8 +24,6 @@ final class PendingTenantTables
         'addon_forms_form' => 'addons-forms',
         'addon_forms_participation' => 'addons-forms',
         'addon_forms_response' => 'addons-forms',
-        'addon_hr_leave_request' => 'addons-hr',
-        'addon_hr_setting' => 'addons-hr',
         'addon_liveclass_live_class' => 'addons-liveclass',
     ];
 }

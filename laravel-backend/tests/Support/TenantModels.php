@@ -21,6 +21,9 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // HR add-on: leave requests and settings, read and written through TenantDB
+        'addon_hr_leave_request',
+        'addon_hr_setting',
         // inventory add-on: products, stock movements and sales, read and written through TenantDB
         'addon_inventory_product',
         'addon_inventory_sale',

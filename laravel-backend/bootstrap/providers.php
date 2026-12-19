@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
+use App\Modules\Addons\Hr\HrServiceProvider;
 use App\Modules\Addons\Inventory\InventoryServiceProvider;
 use App\Modules\Addons\Library\LibraryServiceProvider;
 use App\Modules\Addons\Transport\TransportServiceProvider;
@@ -64,4 +65,5 @@ return [
     TransportServiceProvider::class,
     LibraryServiceProvider::class,
     InventoryServiceProvider::class,
+    HrServiceProvider::class,
 ];
