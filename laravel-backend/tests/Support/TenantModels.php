@@ -21,6 +21,10 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // forms add-on: forms, participation hashes and responses, read and written through TenantDB
+        'addon_forms_form',
+        'addon_forms_participation',
+        'addon_forms_response',
         // certificates add-on: templates and issued certificates, read and written through TenantDB
         'addon_certificates_certificate',
         'addon_certificates_template',

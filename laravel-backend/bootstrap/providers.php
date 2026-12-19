@@ -6,6 +6,7 @@ use App\Modules\Academic\AcademicServiceProvider;
 use App\Modules\Addons\Canteen\CanteenServiceProvider;
 use App\Modules\Addons\Certificates\CertificatesServiceProvider;
 use App\Modules\Addons\Events\EventsServiceProvider;
+use App\Modules\Addons\Forms\FormsServiceProvider;
 use App\Modules\Addons\Hr\HrServiceProvider;
 use App\Modules\Addons\Inventory\InventoryServiceProvider;
 use App\Modules\Addons\Library\LibraryServiceProvider;
@@ -72,4 +73,5 @@ return [
     CanteenServiceProvider::class,
     EventsServiceProvider::class,
     CertificatesServiceProvider::class,
+    FormsServiceProvider::class,
 ];

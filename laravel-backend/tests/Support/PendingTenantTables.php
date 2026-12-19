@@ -14,9 +14,6 @@ final class PendingTenantTables
 {
     /** @var array<string, string> table => module */
     public const array TABLES = [
-        'addon_forms_form' => 'addons-forms',
-        'addon_forms_participation' => 'addons-forms',
-        'addon_forms_response' => 'addons-forms',
         'addon_liveclass_live_class' => 'addons-liveclass',
     ];
 }
