@@ -36,6 +36,11 @@ final class TenantModels
         'notification_notification',
         'notification_preference',
         'notification_template',
+        'finance_ledger_entry',
+        'finance_number_sequence',
+        'finance_gateway_checkout',
+        'finance_gateway_event',
+        'finance_counter_sale',
     ];
 
     /**

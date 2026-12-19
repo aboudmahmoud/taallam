@@ -52,6 +52,21 @@ final class TenantDB
     }
 
     /**
+     * `insert … on duplicate key update`: rows get the tenant stamped; `$update` columns (or expressions) are set on a
+     * duplicate. Returns the affected-row count MySQL reports.
+     *
+     * @param  array<mixed>  $values  one row or a list of rows
+     * @param  non-empty-list<non-empty-string>  $uniqueBy
+     * @param  array<array-key, mixed>  $update
+     */
+    public static function upsert(string $table, array $values, array $uniqueBy, array $update): int
+    {
+        resolve(TenantContext::class)->tenantId();
+
+        return DB::table($table)->upsert(TenantScope::stamp($values), $uniqueBy, $update);
+    }
+
+    /**
      * @template T
      *
      * @param  Closure(): T  $callback
