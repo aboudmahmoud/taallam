@@ -20,6 +20,7 @@ final class DirectoryLookup
     /** table => key column */
     private const array DIRECTORIES = [
         'identity_phone_directory' => 'phone_hash',
+        'finance_gateway_checkout' => 'merchant_ref',
     ];
 
     public static function byKey(string $table, string $key): Builder

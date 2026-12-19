@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Files\FilesService;
+use App\Modules\Finance\Payments\OnlinePayments;
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
@@ -29,6 +30,8 @@ return [
         FilesService::class,
         // Notification delivery runs after the request, as the system user of the notification's tenant.
         DeliveryDispatcher::class,
+        // A gateway's signed notification names its checkout; the routing row says which tenant it belongs to.
+        OnlinePayments::class,
     ],
 
     /*
