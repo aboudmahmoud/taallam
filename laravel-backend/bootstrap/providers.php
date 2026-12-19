@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
 use App\Modules\Ai\AiServiceProvider;
+use App\Modules\Analytics\AnalyticsServiceProvider;
 use App\Modules\Assessment\AssessmentServiceProvider;
 use App\Modules\Attendance\AttendanceServiceProvider;
 use App\Modules\Communication\CommunicationServiceProvider;
@@ -46,4 +47,5 @@ return [
     AssessmentServiceProvider::class,
     CommunicationServiceProvider::class,
     SupportServiceProvider::class,
+    AnalyticsServiceProvider::class,
 ];

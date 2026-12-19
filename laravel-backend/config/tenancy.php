@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Analytics\Projections\AnalyticsRebuild;
 use App\Modules\Communication\Moderation\ChatSweeps;
 use App\Modules\Communication\Realtime\ChatRealtime;
 use App\Modules\Files\FilesService;
@@ -46,6 +47,8 @@ return [
         ChatRealtime::class,
         // Overdue tickets and plan reviews, in every active tenant.
         SupportSweeps::class,
+        // Replays the outbox into the analytics read models.
+        AnalyticsRebuild::class,
     ],
 
     /*
