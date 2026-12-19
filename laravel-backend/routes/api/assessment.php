@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Assessment\Http\Controllers\ExamPrintingController;
 use App\Modules\Assessment\Http\Controllers\ExamsController;
+use App\Modules\Assessment\Http\Controllers\OnlineExamController;
 use App\Modules\Assessment\Http\Controllers\QuestionImportController;
 use App\Modules\Assessment\Http\Controllers\QuestionsController;
 use Illuminate\Support\Facades\Route;
@@ -36,3 +37,16 @@ Route::post('exams/{id}/copy', [ExamsController::class, 'copy'])->middleware('pe
 Route::get('exams/{id}/variants', [ExamsController::class, 'variants'])->middleware('perm:exams:exam:view');
 Route::post('exams/{id}/print', [ExamPrintingController::class, 'print'])->middleware('perm:exams:exam:print');
 Route::post('exams/{id}/seating', [ExamPrintingController::class, 'seating'])->middleware('perm:exams:exam:print');
+Route::get('exams/{id}/sittings', [OnlineExamController::class, 'sittings'])->middleware('perm:exams:sitting:view');
+Route::post('exams/{id}/sittings', [OnlineExamController::class, 'schedule'])->middleware('perm:exams:sitting:create');
+Route::get('sittings/{id}/monitor', [OnlineExamController::class, 'monitor'])->middleware('perm:exams:sitting:monitor');
+Route::put('sittings/{id}/accommodations', [OnlineExamController::class, 'accommodations'])->middleware('perm:exams:sitting:update');
+Route::get('me/exams', [OnlineExamController::class, 'mine'])->middleware('perm:exams:attempt:take');
+Route::get('students/{studentId}/exams', [OnlineExamController::class, 'ofStudent'])->middleware('perm:grading:result:view');
+Route::post('sittings/{id}/attempts', [OnlineExamController::class, 'start'])->middleware('perm:exams:attempt:take');
+Route::get('attempts/{id}', [OnlineExamController::class, 'resume'])->middleware('perm:exams:attempt:take');
+Route::post('attempts/{id}/answers', [OnlineExamController::class, 'save'])->middleware('perm:exams:attempt:take');
+Route::post('attempts/{id}/events', [OnlineExamController::class, 'events'])->middleware('perm:exams:attempt:take');
+Route::post('attempts/{id}/submit', [OnlineExamController::class, 'submit'])->middleware('perm:exams:attempt:take');
+Route::get('grading-queue', [OnlineExamController::class, 'queue'])->middleware('perm:exams:essay:grade');
+Route::post('attempts/{id}/essay-grades', [OnlineExamController::class, 'gradeEssay'])->middleware('perm:exams:essay:grade');
