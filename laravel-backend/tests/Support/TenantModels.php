@@ -30,6 +30,7 @@ final class TenantModels
         'people_code_sequence',
         'people_application_event',
         'imports_import_run',
+        'curriculum_setting',
     ];
 
     /**
