@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Finance\Http\Controllers\BackOfficeController;
 use App\Modules\Finance\Http\Controllers\FeesController;
 use App\Modules\Finance\Http\Controllers\PaymentsController;
 use Illuminate\Support\Facades\Route;
@@ -32,3 +33,14 @@ Route::post('receipt-blocks', [PaymentsController::class, 'reserveBlock'])->midd
 Route::get('cashier-shifts', [PaymentsController::class, 'shifts'])->middleware('perm:finance:shift:view');
 Route::post('cashier-shifts', [PaymentsController::class, 'openShift'])->middleware('perm:finance:shift:operate');
 Route::post('cashier-shifts/{id}/close', [PaymentsController::class, 'closeShift'])->middleware('perm:finance:shift:operate');
+
+Route::get('exchange-rates', [BackOfficeController::class, 'rates'])->middleware('perm:finance:exchange-rate:view');
+Route::post('exchange-rates', [BackOfficeController::class, 'createRate'])->middleware('perm:finance:exchange-rate:update');
+Route::get('expense-categories', [BackOfficeController::class, 'categories'])->middleware('perm:finance:expense:view');
+Route::post('expense-categories', [BackOfficeController::class, 'createCategory'])->middleware('perm:finance:expense:create');
+Route::get('expenses', [BackOfficeController::class, 'expenses'])->middleware('perm:finance:expense:view');
+Route::post('expenses', [BackOfficeController::class, 'createExpense'])->middleware('perm:finance:expense:create');
+Route::post('expenses/{id}/review', [BackOfficeController::class, 'reviewExpense'])->middleware('perm:finance:expense:approve');
+Route::get('payroll-runs', [BackOfficeController::class, 'runs'])->middleware('perm:finance:payroll:view');
+Route::post('payroll-runs', [BackOfficeController::class, 'prepare'])->middleware('perm:finance:payroll:create');
+Route::post('payroll-runs/{id}/workflow', [BackOfficeController::class, 'workflow'])->middleware('perm:finance:payroll:approve');
