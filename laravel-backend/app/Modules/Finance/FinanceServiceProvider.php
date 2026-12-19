@@ -5,14 +5,21 @@ declare(strict_types=1);
 namespace App\Modules\Finance;
 
 use App\Modules\Finance\Api\ExternalPayers;
+use App\Modules\Finance\Consumers\ReceiptNotifier;
 use App\Modules\Finance\Support\FinanceAccess;
+use App\Platform\Outbox\OutboxConsumers;
 use Illuminate\Support\ServiceProvider;
 
-/** Wires the finance module: external payers other modules tag. */
+/** Wires the finance module: external payers other modules tag, and the receipt notifier. */
 final class FinanceServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $this->app->when(FinanceAccess::class)->needs('$externals')->giveTagged(ExternalPayers::TAG);
+    }
+
+    public function boot(OutboxConsumers $consumers): void
+    {
+        $consumers->register(ReceiptNotifier::class);
     }
 }

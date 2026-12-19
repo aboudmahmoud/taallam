@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Finance\Http\Controllers\FeesController;
+use App\Modules\Finance\Http\Controllers\PaymentsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('fee-items', [FeesController::class, 'items'])->middleware('perm:finance:fee:view');
@@ -20,3 +21,14 @@ Route::get('invoices', [FeesController::class, 'invoices'])->middleware('perm:fi
 Route::post('invoices', [FeesController::class, 'createInvoice'])->middleware('perm:finance:invoice:create');
 Route::get('finance/settings', [FeesController::class, 'getSettings'])->middleware('perm:finance:fee:view');
 Route::put('finance/settings', [FeesController::class, 'putSettings'])->middleware('perm:finance:fee:create');
+
+Route::get('payments', [PaymentsController::class, 'index'])->middleware('perm:finance:payment:view');
+Route::post('payments', [PaymentsController::class, 'record'])->middleware('perm:finance:payment:collect');
+Route::post('payments/{id}/reversals', [PaymentsController::class, 'requestReversal'])->middleware('perm:finance:payment:reverse-request');
+Route::get('payment-reversals', [PaymentsController::class, 'reversals'])->middleware('perm:finance:payment:view');
+Route::post('payment-reversals/{id}/review', [PaymentsController::class, 'reviewReversal'])->middleware('perm:finance:payment:reverse-approve');
+Route::post('receipts/{id}/send', [PaymentsController::class, 'sendReceipt'])->middleware('perm:finance:payment:collect');
+Route::post('receipt-blocks', [PaymentsController::class, 'reserveBlock'])->middleware('perm:finance:payment:collect');
+Route::get('cashier-shifts', [PaymentsController::class, 'shifts'])->middleware('perm:finance:shift:view');
+Route::post('cashier-shifts', [PaymentsController::class, 'openShift'])->middleware('perm:finance:shift:operate');
+Route::post('cashier-shifts/{id}/close', [PaymentsController::class, 'closeShift'])->middleware('perm:finance:shift:operate');

@@ -22,9 +22,6 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
-    'GET /api/v1/cashier-shifts' => 'P06 finance, later task',
-    'POST /api/v1/cashier-shifts' => 'P06 finance, later task',
-    'POST /api/v1/cashier-shifts/{id}/close' => 'P06 finance, later task',
     'GET /api/v1/exchange-rates' => 'P06 finance, later task',
     'POST /api/v1/exchange-rates' => 'P06 finance, later task',
     'GET /api/v1/expense-categories' => 'P06 finance, later task',
@@ -34,19 +31,12 @@ const PENDING_OPERATIONS = [
     'POST /api/v1/expenses/{id}/review' => 'P06 finance, later task',
     'GET /api/v1/finance/reports/{report}' => 'P06 finance, later task',
     'GET /api/v1/payment-gateways' => 'P06 finance, later task',
-    'GET /api/v1/payment-reversals' => 'P06 finance, later task',
-    'POST /api/v1/payment-reversals/{id}/review' => 'P06 finance, later task',
-    'GET /api/v1/payments' => 'P06 finance, later task',
-    'POST /api/v1/payments' => 'P06 finance, later task',
     'POST /api/v1/payments/online' => 'P06 finance, later task',
     'POST /api/v1/payments/webhooks/{gateway}' => 'P06 finance, later task',
-    'POST /api/v1/payments/{id}/reversals' => 'P06 finance, later task',
     'GET /api/v1/payroll-runs' => 'P06 finance, later task',
     'POST /api/v1/payroll-runs' => 'P06 finance, later task',
     'POST /api/v1/payroll-runs/{id}/workflow' => 'P06 finance, later task',
-    'POST /api/v1/receipt-blocks' => 'P06 finance, later task',
     'GET /api/v1/receipts/{id}' => 'P06 finance, later task',
-    'POST /api/v1/receipts/{id}/send' => 'P06 finance, later task',
 ];
 
 /**
