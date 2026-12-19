@@ -21,6 +21,11 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // library add-on: items, copies, loans and settings, read and written through TenantDB
+        'addon_library_copy',
+        'addon_library_item',
+        'addon_library_loan',
+        'addon_library_setting',
         // transport add-on: routes, stops, riders, trips and positions, read and written through TenantDB
         'addon_transport_position',
         'addon_transport_rider',

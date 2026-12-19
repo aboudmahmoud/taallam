@@ -30,10 +30,6 @@ final class PendingTenantTables
         'addon_inventory_sale' => 'addons-inventory',
         'addon_inventory_sale_line' => 'addons-inventory',
         'addon_inventory_stock_movement' => 'addons-inventory',
-        'addon_library_copy' => 'addons-library',
-        'addon_library_item' => 'addons-library',
-        'addon_library_loan' => 'addons-library',
-        'addon_library_setting' => 'addons-library',
         'addon_liveclass_live_class' => 'addons-liveclass',
     ];
 }
