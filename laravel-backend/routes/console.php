@@ -12,6 +12,7 @@ use App\Modules\Communication\Console\PurgeChatMessages;
 use App\Modules\Communication\Console\SendDueAnnouncements;
 use App\Modules\Finance\Console\RunFinanceDaily;
 use App\Modules\Notification\Console\SweepNotifications;
+use App\Modules\Support\Console\SweepSupport;
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\PurgeSyncOps;
 use App\Platform\Console\RelayOutbox;
@@ -27,3 +28,4 @@ Schedule::command(RunFinanceDaily::class)->cron((string) config('taallam.finance
 Schedule::command(AutoSubmitAttempts::class)->everyThirtySeconds()->withoutOverlapping();
 Schedule::command(PurgeChatMessages::class)->everySixHours()->withoutOverlapping();
 Schedule::command(SendDueAnnouncements::class)->everyMinute()->withoutOverlapping();
+Schedule::command(SweepSupport::class)->everyTenMinutes()->withoutOverlapping();

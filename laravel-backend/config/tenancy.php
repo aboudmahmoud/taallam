@@ -11,6 +11,7 @@ use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Notification\Delivery\DeliveryDispatcher;
+use App\Modules\Support\Tickets\SupportSweeps;
 use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Realtime\Gateway\StompGateway;
 
@@ -43,6 +44,8 @@ return [
         // The gateway runs each frame in its session's context; chat events and presence arrive outside any session.
         StompGateway::class,
         ChatRealtime::class,
+        // Overdue tickets and plan reviews, in every active tenant.
+        SupportSweeps::class,
     ],
 
     /*

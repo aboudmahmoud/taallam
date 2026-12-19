@@ -18,6 +18,7 @@ use App\Modules\Imports\ImportsServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
 use App\Modules\People\PeopleServiceProvider;
 use App\Modules\Scheduling\SchedulingServiceProvider;
+use App\Modules\Support\SupportServiceProvider;
 use App\Modules\Tenancy\TenancyServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\ModuleServiceProvider;
@@ -44,4 +45,5 @@ return [
     AiServiceProvider::class,
     AssessmentServiceProvider::class,
     CommunicationServiceProvider::class,
+    SupportServiceProvider::class,
 ];
