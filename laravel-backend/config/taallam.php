@@ -91,6 +91,7 @@ return [
         'heartbeat_ms' => (int) env('TAALLAM_REALTIME_HEARTBEATMS', 10000),
         'presence_seconds' => (int) env('TAALLAM_REALTIME_PRESENCESECONDS', 30),
         'keep_seconds' => (int) env('TAALLAM_REALTIME_KEEPSECONDS', 300),
+        'redis_connection' => env('TAALLAM_REALTIME_REDISCONNECTION', 'default'),
     ],
 
     'sync' => [
