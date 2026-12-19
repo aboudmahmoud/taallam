@@ -8,6 +8,8 @@ use App\Modules\Identity\Api\ChatIdentity;
 use App\Modules\Identity\Api\EnsureUser;
 use App\Modules\Identity\Api\ScopeType;
 use App\Modules\Identity\Api\UserContact;
+use App\Modules\Identity\Auth\Signup;
+use App\Modules\Identity\Auth\TokenPair;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Models\RoleAssignment;
 use App\Modules\Identity\Models\UserAccount;
@@ -21,7 +23,39 @@ use Carbon\CarbonImmutable;
  */
 final readonly class IdentityApi
 {
-    public function __construct(private IdentityService $identity) {}
+    public function __construct(private IdentityService $identity, private Signup $signup) {}
+
+    /** Sends a one-time code to an E.164 phone or e-mail for `$purpose` (LOGIN, SIGNUP); returns the challenge id. */
+    public function sendOtp(string $destination, string $purpose, string $locale): string
+    {
+        return $this->signup->sendOtp($destination, $purpose, $locale);
+    }
+
+    /** Verifies and consumes a code; returns the destination it was sent to, or throws `otp-invalid` (the attempt still counts). */
+    public function verifyOtp(string $challengeId, string $code, string $purpose): string
+    {
+        return $this->signup->verifyOtp($challengeId, $code, $purpose);
+    }
+
+    /**
+     * Starts a session for a user who has just been verified, in the context tenant.
+     */
+    public function issueTokens(string $userId, ?string $deviceName, ?string $ip): TokenPair
+    {
+        return $this->signup->issueTokens($userId, $deviceName, $ip);
+    }
+
+    /** Records consent given by `$grantedByUserId` (a guardian) for `$subjectUserId`; returns the consent id. */
+    public function recordConsent(string $subjectUserId, string $grantedByUserId, string $purpose, string $policyVersion): string
+    {
+        return $this->signup->recordConsent($subjectUserId, $grantedByUserId, $purpose, $policyVersion);
+    }
+
+    /** Whether `$subjectUserId` has an unrevoked consent for `$purpose`. */
+    public function hasConsent(string $subjectUserId, string $purpose): bool
+    {
+        return $this->signup->hasConsent($subjectUserId, $purpose);
+    }
 
     /** Creates (or returns the existing user with the same phone/email/login code). Returns the user id. */
     public function ensureUser(EnsureUser $request): string

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use App\Modules\Analytics\Projections\AnalyticsRebuild;
 use App\Modules\Analytics\Warnings\EarlyWarnings;
+use App\Modules\Booking\Bookings\TutoringFinance;
+use App\Modules\Booking\Bookings\TutoringSweeps;
+use App\Modules\Booking\Learners\LearnerService;
+use App\Modules\Booking\Offerings\OfferingService;
 use App\Modules\Communication\Moderation\ChatSweeps;
 use App\Modules\Communication\Realtime\ChatRealtime;
 use App\Modules\Files\FilesService;
@@ -52,6 +56,13 @@ return [
         AnalyticsRebuild::class,
         // The daily early-warning pass, in every active tenant.
         EarlyWarnings::class,
+        // The public tutoring catalog and learner signup name their tenant by its code.
+        OfferingService::class,
+        LearnerService::class,
+        // Tutoring bills as the tenant once the booking rules have decided who may act (Kotlin runAsTenant).
+        TutoringFinance::class,
+        // Seat holds, waitlists and finished sessions, in every active tenant.
+        TutoringSweeps::class,
     ],
 
     /*

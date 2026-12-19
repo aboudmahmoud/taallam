@@ -278,6 +278,14 @@ final readonly class AuthService
         });
     }
 
+    /** Issues tokens, in the context tenant, for a user another flow has just verified (external learner signup). */
+    public function issueInTenant(string $userId, DeviceInfo $device): TokenPair
+    {
+        $user = UserAccount::query()->find($userId) ?? throw new AuthenticationFailed;
+
+        return $this->startSession($this->context->require()->requireTenant(), $user, $device, ['otp'], CarbonImmutable::now());
+    }
+
     /** Verifies and consumes a code in the context tenant; returns the destination it was sent to. */
     public function verifyOtp(string $challengeId, string $code, OtpPurpose $purpose): string
     {
