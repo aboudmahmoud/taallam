@@ -42,6 +42,7 @@ final class TenantModels
         'finance_gateway_event',
         'finance_counter_sale',
         'content_content_view',
+        'assessment_question_pool_item',
     ];
 
     /**

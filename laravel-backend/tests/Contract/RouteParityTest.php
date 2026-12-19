@@ -22,6 +22,34 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
+    'POST /api/v1/questions/import/word' => 'P07-T04, later task',
+    'GET /api/v1/questions/import/word-template' => 'P07-T04, later task',
+    'GET /api/v1/exams' => 'P07-T05, later task',
+    'POST /api/v1/exams' => 'P07-T05, later task',
+    'DELETE /api/v1/exams/{id}' => 'P07-T05, later task',
+    'GET /api/v1/exams/{id}' => 'P07-T05, later task',
+    'PUT /api/v1/exams/{id}' => 'P07-T05, later task',
+    'POST /api/v1/exams/{id}/blueprint' => 'P07-T05, later task',
+    'POST /api/v1/exams/{id}/copy' => 'P07-T05, later task',
+    'POST /api/v1/exams/{id}/review' => 'P07-T05, later task',
+    'PUT /api/v1/exams/{id}/structure' => 'P07-T05, later task',
+    'GET /api/v1/exams/{id}/variants' => 'P07-T05, later task',
+    'POST /api/v1/exams/{id}/print' => 'P07-T06, later task',
+    'POST /api/v1/exams/{id}/seating' => 'P07-T06, later task',
+    'GET /api/v1/attempts/{id}' => 'P07-T07, later task',
+    'POST /api/v1/attempts/{id}/answers' => 'P07-T07, later task',
+    'POST /api/v1/attempts/{id}/events' => 'P07-T07, later task',
+    'POST /api/v1/attempts/{id}/submit' => 'P07-T07, later task',
+    'GET /api/v1/exams/{id}/sittings' => 'P07-T07, later task',
+    'POST /api/v1/exams/{id}/sittings' => 'P07-T07, later task',
+    'GET /api/v1/me/exams' => 'P07-T07, later task',
+    'PUT /api/v1/sittings/{id}/accommodations' => 'P07-T07, later task',
+    'POST /api/v1/sittings/{id}/attempts' => 'P07-T07, later task',
+    'GET /api/v1/sittings/{id}/monitor' => 'P07-T07, later task',
+    'GET /api/v1/students/{studentId}/exams' => 'P07-T07, later task',
+    'POST /api/v1/attempts/{id}/essay-grades' => 'P07-T08, later task',
+    'GET /api/v1/grading-queue' => 'P07-T08, later task',
+    'POST /api/v1/questions/ai-drafts' => 'P07-T08, later task',
 ];
 
 /**

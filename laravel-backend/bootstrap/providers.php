@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
+use App\Modules\Assessment\AssessmentServiceProvider;
 use App\Modules\Attendance\AttendanceServiceProvider;
 use App\Modules\Content\ContentServiceProvider;
 use App\Modules\Curriculum\CurriculumServiceProvider;
@@ -36,4 +37,5 @@ return [
     AttendanceServiceProvider::class,
     FinanceServiceProvider::class,
     ContentServiceProvider::class,
+    AssessmentServiceProvider::class,
 ];
