@@ -22,11 +22,6 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
-    'GET /api/v1/appeals' => 'P08: appeals and grading settings',
-    'POST /api/v1/appeals' => 'P08: appeals and grading settings',
-    'POST /api/v1/appeals/{id}/transition' => 'P08: appeals and grading settings',
-    'GET /api/v1/grading/settings' => 'P08: appeals and grading settings',
-    'PUT /api/v1/grading/settings' => 'P08: appeals and grading settings',
 ];
 
 /**

@@ -50,6 +50,7 @@ final class TenantModels
         'grading_batch_event',
         'grading_result',
         'grading_scheme_version',
+        'grading_setting',
     ];
 
     /**

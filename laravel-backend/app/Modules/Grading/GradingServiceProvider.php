@@ -6,6 +6,7 @@ namespace App\Modules\Grading;
 
 use App\Modules\Files\Api\FileAccessResolver;
 use App\Modules\Grading\Cards\ReportCardFileAccess;
+use App\Modules\Grading\Consumers\AppealPayments;
 use App\Modules\Grading\Consumers\OnlineMarks;
 use App\Modules\Grading\Consumers\ReportCardReissuer;
 use App\Modules\Grading\Consumers\ResultsPublishedNotifier;
@@ -30,5 +31,6 @@ final class GradingServiceProvider extends ServiceProvider
         $consumers->register(OnlineMarks::class);
         $consumers->register(ResultsPublishedNotifier::class);
         $consumers->register(ReportCardReissuer::class);
+        $consumers->register(AppealPayments::class);
     }
 }
