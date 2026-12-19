@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Analytics\Projections;
 
+use App\Modules\Analytics\Warnings\EarlyWarnings;
 use App\Platform\Outbox\OutboxConsumer;
 use App\Platform\Outbox\OutboxMessage;
 
@@ -14,7 +15,7 @@ use App\Platform\Outbox\OutboxMessage;
  */
 final readonly class AnalyticsProjection implements OutboxConsumer
 {
-    public function __construct(private AnalyticsProjector $projector) {}
+    public function __construct(private AnalyticsProjector $projector, private EarlyWarnings $warnings) {}
 
     public static function name(): string
     {
@@ -28,6 +29,9 @@ final readonly class AnalyticsProjection implements OutboxConsumer
 
     public function handle(OutboxMessage $message): void
     {
-        $this->projector->apply($message);
+        $students = $this->projector->apply($message);
+        if ($students !== []) {
+            $this->warnings->evaluate($students);
+        }
     }
 }

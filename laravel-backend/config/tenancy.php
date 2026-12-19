@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Analytics\Projections\AnalyticsRebuild;
+use App\Modules\Analytics\Warnings\EarlyWarnings;
 use App\Modules\Communication\Moderation\ChatSweeps;
 use App\Modules\Communication\Realtime\ChatRealtime;
 use App\Modules\Files\FilesService;
@@ -49,6 +50,8 @@ return [
         SupportSweeps::class,
         // Replays the outbox into the analytics read models.
         AnalyticsRebuild::class,
+        // The daily early-warning pass, in every active tenant.
+        EarlyWarnings::class,
     ],
 
     /*

@@ -68,6 +68,8 @@ final class TenantModels
         'analytics_content_fact',
         'analytics_content_view_fact',
         'analytics_app_usage_fact',
+        'analytics_early_warning',
+        'analytics_teacher_weights',
         'communication_announcement',
         'communication_block',
         'communication_conversation',

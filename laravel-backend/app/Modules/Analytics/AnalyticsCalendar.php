@@ -30,7 +30,8 @@ final readonly class AnalyticsCalendar
 
     public function today(): CarbonImmutable
     {
-        return CarbonImmutable::now($this->zone())->startOfDay();
+        // The local date as a plain date (UTC midnight), so it compares with the dates of periods and buckets.
+        return CarbonImmutable::parse(CarbonImmutable::now($this->zone())->toDateString(), 'UTC');
     }
 
     /** The tenant-local day of an instant, as Y-m-d. */

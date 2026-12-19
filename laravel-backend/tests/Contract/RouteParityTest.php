@@ -22,15 +22,6 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
-    'GET /api/v1/analytics/early-warnings' => 'P10-T03',
-    'GET /api/v1/analytics/exams/{id}/item-analysis' => 'P10-T03',
-    'GET /api/v1/analytics/students/{id}/engagement' => 'P10-T03',
-    'GET /api/v1/analytics/students/{id}/mastery' => 'P10-T03',
-    'GET /api/v1/analytics/students/{id}/subjects' => 'P10-T03',
-    'GET /api/v1/analytics/subjects' => 'P10-T03',
-    'GET /api/v1/analytics/teacher-evaluation/weights' => 'P10-T03',
-    'PUT /api/v1/analytics/teacher-evaluation/weights' => 'P10-T03',
-    'GET /api/v1/analytics/teachers/{id}/evaluation' => 'P10-T03',
     'GET /api/v1/dashboards/{kind}' => 'P10-T04',
     'POST /api/v1/observations' => 'P10-T04',
     'GET /api/v1/surveys' => 'P10-T04',
