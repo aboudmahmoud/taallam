@@ -21,6 +21,8 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // live classes add-on: meetings for lessons and tutoring sessions, read and written through TenantDB
+        'addon_liveclass_live_class',
         // forms add-on: forms, participation hashes and responses, read and written through TenantDB
         'addon_forms_form',
         'addon_forms_participation',

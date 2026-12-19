@@ -10,6 +10,7 @@ use App\Modules\Addons\Forms\FormsServiceProvider;
 use App\Modules\Addons\Hr\HrServiceProvider;
 use App\Modules\Addons\Inventory\InventoryServiceProvider;
 use App\Modules\Addons\Library\LibraryServiceProvider;
+use App\Modules\Addons\LiveClass\LiveClassServiceProvider;
 use App\Modules\Addons\Transport\TransportServiceProvider;
 use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Analytics\AnalyticsServiceProvider;
@@ -74,4 +75,5 @@ return [
     EventsServiceProvider::class,
     CertificatesServiceProvider::class,
     FormsServiceProvider::class,
+    LiveClassServiceProvider::class,
 ];
