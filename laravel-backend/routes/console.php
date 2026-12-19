@@ -7,6 +7,7 @@ declare(strict_types=1);
 | from P01 on; see laravel-rebuild-plan/03 §4.5.
 */
 
+use App\Modules\Addons\Canteen\Console\SweepCanteen;
 use App\Modules\Analytics\Console\EvaluateEarlyWarnings;
 use App\Modules\Assessment\Console\AutoSubmitAttempts;
 use App\Modules\Backoffice\Console\MeterPlatform;
@@ -34,6 +35,7 @@ Schedule::command(PurgeChatMessages::class)->everySixHours()->withoutOverlapping
 Schedule::command(SendDueAnnouncements::class)->everyMinute()->withoutOverlapping();
 Schedule::command(SweepSupport::class)->everyTenMinutes()->withoutOverlapping();
 Schedule::command(SweepTutoring::class)->everyMinute()->withoutOverlapping();
+Schedule::command(SweepCanteen::class)->hourly()->withoutOverlapping();
 Schedule::command(EvaluateEarlyWarnings::class)->cron((string) config('taallam.analytics.warnings_cron', '30 5 * * *'))->timezone('Africa/Cairo')->withoutOverlapping();
 Schedule::command(MeterPlatform::class)->cron((string) config('taallam.platform.metering_cron', '30 2 * * *'))->timezone('Africa/Cairo')->withoutOverlapping();
 Schedule::command(SendNurseryReports::class)->everyFiveMinutes()->withoutOverlapping();

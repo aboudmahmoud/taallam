@@ -14,9 +14,6 @@ final class PendingTenantTables
 {
     /** @var array<string, string> table => module */
     public const array TABLES = [
-        'addon_canteen_entry' => 'addons-canteen',
-        'addon_canteen_top_up' => 'addons-canteen',
-        'addon_canteen_wallet' => 'addons-canteen',
         'addon_certificates_certificate' => 'addons-certificates',
         'addon_certificates_template' => 'addons-certificates',
         'addon_events_consent' => 'addons-events',

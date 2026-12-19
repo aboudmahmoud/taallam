@@ -200,6 +200,21 @@ final readonly class PosService
         TenantDB::table('addon_inventory_sale')->where('id', $saleId)->update(['voided_at' => Instant::toDb($this->clock->now())]);
     }
 
+    /**
+     * Locks a sale of `$channel` for a void.
+     *
+     * @return array{branchId: string, studentId: string|null, totalMinor: int, at: string, voided: bool}|null
+     */
+    public function lockSale(string $saleId, string $channel): ?array
+    {
+        $s = TenantDB::table('addon_inventory_sale')->where('id', $saleId)->where('channel', $channel)->lockForUpdate()->first();
+
+        return $s === null ? null : [
+            'branchId' => (string) $s->branch_id, 'studentId' => $s->student_id === null ? null : (string) $s->student_id, 'totalMinor' => (int) $s->total_minor,
+            'at' => (string) $s->at, 'voided' => $s->voided_at !== null,
+        ];
+    }
+
     /** @return list<Sale> */
     public function list(?CarbonImmutable $day): array
     {

@@ -21,6 +21,10 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // canteen add-on: wallets, entries and top-ups, read and written through TenantDB
+        'addon_canteen_entry',
+        'addon_canteen_top_up',
+        'addon_canteen_wallet',
         // HR add-on: leave requests and settings, read and written through TenantDB
         'addon_hr_leave_request',
         'addon_hr_setting',
