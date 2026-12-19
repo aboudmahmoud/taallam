@@ -8,6 +8,7 @@ use App\Modules\Tenancy\Api\TenantSettings;
 use App\Modules\Tenancy\Models\Branch;
 use App\Modules\Tenancy\Models\Tenant;
 use App\Modules\Tenancy\TenancyService;
+use App\Platform\Http\Binding;
 use App\Platform\Http\Input;
 use App\Platform\Http\Problems\MalformedBodyProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
@@ -32,7 +33,7 @@ final readonly class TenancyController
     /** @return array<string, mixed> */
     public function updateTenant(Request $request): array
     {
-        $body = $request->validate(['name' => ['nullable', 'array'], 'name.*' => ['nullable', 'string'], 'settings' => ['required', 'array']]);
+        $body = $request->validate(['settings' => ['required', 'array']]);
         try {
             /** @var array<string, mixed> $raw */
             $raw = $body['settings'];
@@ -41,8 +42,9 @@ final readonly class TenancyController
             // Jackson fails to build the settings, so Kotlin answers that the body is unreadable.
             throw new MalformedBodyProblem;
         }
-        /** @var array<string, string|null>|null $name */
-        $name = $body['name'] ?? null;
+        // Kotlin `LocalizedText?`: when given, `ar` is required (400 otherwise).
+        $text = Binding::optionalText($request->input('name'));
+        $name = $text === null ? null : Binding::store($text);
 
         return self::tenantView($this->service->updateSettings($name, $settings, Versioning::expected($request)));
     }
@@ -98,16 +100,12 @@ final readonly class TenancyController
     {
         $body = $request->validate([
             'code' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{1,20}$/'],
-            'name' => ['required', 'array'],
-            'name.*' => ['nullable', 'string'],
-            'address' => ['nullable', 'array'],
-            'address.*' => ['nullable', 'string'],
             'phone' => ['nullable', 'string'],
         ]);
-        /** @var array<string, string|null> $name */
-        $name = $body['name'];
-        /** @var array<string, string|null>|null $address */
-        $address = $body['address'] ?? null;
+        // Kotlin `LocalizedText` / `LocalizedText?`: `ar` is required (400 otherwise).
+        $name = Binding::store(Binding::text($request->input('name')));
+        $text = Binding::optionalText($request->input('address'));
+        $address = $text === null ? null : Binding::store($text);
 
         return ['code' => (string) $body['code'], 'name' => $name, 'address' => $address, 'phone' => Input::string($body, 'phone')];
     }

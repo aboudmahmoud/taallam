@@ -89,7 +89,7 @@ it('assigns roles, refuses grants beyond the granter, and revokes at once', func
     $tenant = Provisioning::provision('users-roles', '+201000000521');
     $owner = bearer($tenant->id, 'users-roles', '+201000000521');
     $hrClerk = $this->postJson('/api/v1/roles', [
-        'key' => 'hr-clerk', 'name' => ['en' => 'HR clerk'],
+        'key' => 'hr-clerk', 'name' => ['ar' => 'اسم', 'en' => 'HR clerk'],
         'permissions' => ['identity:user:view', 'identity:user:create', 'identity:role:view', 'identity:role:assign'],
     ], $owner)->assertCreated()->json('id');
     $clerkId = $this->postJson('/api/v1/users', [
@@ -138,14 +138,15 @@ it('manages custom roles, never the owner role or the system roles', function ()
 
     $role = $this->postJson('/api/v1/roles', ['key' => 'librarian', 'name' => ['ar' => 'أمين مكتبة', 'en' => 'Librarian'], 'permissions' => ['addons:library:*', 'people:student:view']], $owner)
         ->assertCreated()->assertJsonPath('permissions', ['addons:library:*', 'people:student:view'])->assertJsonPath('system', false);
-    $this->postJson('/api/v1/roles', ['key' => 'librarian', 'name' => ['en' => 'Again'], 'permissions' => []], $owner)->assertStatus(409)->assertJsonPath('code', 'role-key-taken');
-    $this->postJson('/api/v1/roles', ['key' => 'bad', 'name' => ['en' => 'Bad'], 'permissions' => ['Not A Permission']], $owner)->assertStatus(400);
+    $this->postJson('/api/v1/roles', ['key' => 'librarian', 'name' => ['ar' => 'اسم', 'en' => 'Again'], 'permissions' => []], $owner)->assertStatus(409)->assertJsonPath('code', 'role-key-taken');
+    $this->postJson('/api/v1/roles', ['key' => 'bad', 'name' => ['ar' => 'اسم', 'en' => 'Bad'], 'permissions' => ['Not A Permission']], $owner)->assertStatus(400);
+    $this->postJson('/api/v1/roles', ['key' => 'no-ar', 'name' => ['en' => 'No Arabic'], 'permissions' => []], $owner)->assertStatus(400)->assertJsonPath('code', 'malformed-body');
     // "*" never covers platform permissions, so the owner cannot hand them out.
-    $this->postJson('/api/v1/roles', ['key' => 'ops', 'name' => ['en' => 'Ops'], 'permissions' => ['platform:tenant:view']], $owner)->assertStatus(403);
+    $this->postJson('/api/v1/roles', ['key' => 'ops', 'name' => ['ar' => 'اسم', 'en' => 'Ops'], 'permissions' => ['platform:tenant:view']], $owner)->assertStatus(403);
 
-    $this->putJson('/api/v1/roles/'.$role->json('id'), ['key' => 'librarian', 'name' => ['en' => 'Librarian'], 'permissions' => ['addons:library:view']], $owner + ['If-Match' => '"0"'])
+    $this->putJson('/api/v1/roles/'.$role->json('id'), ['key' => 'librarian', 'name' => ['ar' => 'اسم', 'en' => 'Librarian'], 'permissions' => ['addons:library:view']], $owner + ['If-Match' => '"0"'])
         ->assertOk()->assertJsonPath('permissions', ['addons:library:view'])->assertJsonPath('version', 1);
-    $this->putJson('/api/v1/roles/'.roleId($owner, 'owner'), ['key' => 'owner', 'name' => ['en' => 'Owner'], 'permissions' => []], $owner)
+    $this->putJson('/api/v1/roles/'.roleId($owner, 'owner'), ['key' => 'owner', 'name' => ['ar' => 'اسم', 'en' => 'Owner'], 'permissions' => []], $owner)
         ->assertStatus(422)->assertJsonPath('code', 'system-role-locked');
     $this->deleteJson('/api/v1/roles/'.roleId($owner, 'teacher'), [], $owner)->assertStatus(422)->assertJsonPath('code', 'system-role-locked');
     $this->deleteJson('/api/v1/roles/'.$role->json('id'), [], $owner)->assertNoContent();

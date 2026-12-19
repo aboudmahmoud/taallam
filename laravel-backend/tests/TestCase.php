@@ -60,7 +60,31 @@ abstract class TestCase extends BaseTestCase
             $route->flushController();
         }
 
-        return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+        $response = parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+        self::auditContract((string) $method, (string) $uri, $response->baseResponse);
+
+        return $response;
+    }
+
+    /**
+     * Contract audit (P13-T03): with TAALLAM_CONTRACT_AUDIT set to a file, every API response of the whole suite is checked
+     * against the OpenAPI contract and each mismatch is written there as a JSON line, without failing the test.
+     */
+    private static function auditContract(string $method, string $uri, Response $response): void
+    {
+        $file = getenv('TAALLAM_CONTRACT_AUDIT');
+        $path = (string) parse_url($uri, PHP_URL_PATH);
+        if (! is_string($file) || $file === '' || ! str_starts_with($path, '/api/v1/') || str_starts_with($path, '/api/v1/_') || str_ends_with($path, '/content')) {
+            return;
+        }
+        try {
+            $operation = OpenApiContract::operationFor($method, $uri);
+            OpenApiContract::assertResponseMatches($method, $uri, $response);
+        } catch (\Throwable $e) {
+            $line = ['op' => isset($operation) ? strtoupper($method).' '.$operation->path() : strtoupper($method).' '.$path, 'status' => $response->getStatusCode(),
+                'why' => mb_substr(explode("\nBody:", $e->getMessage())[0], 0, 600), 'body' => mb_substr((string) $response->getContent(), 0, 300)];
+            file_put_contents($file, json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n", FILE_APPEND | LOCK_EX);
+        }
     }
 
     /** For tests that manage their own data instead of RefreshDatabase. */

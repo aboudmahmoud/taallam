@@ -17,6 +17,7 @@ use Nyholm\Psr7\Stream;
 use PHPUnit\Framework\AssertionFailedError;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * The frozen HTTP contract, `api/openapi/taallam.yaml` (read-only; 03 §2, 05).
@@ -154,6 +155,40 @@ final class OpenApiContract
 
     private static function validator(): ResponseValidator
     {
-        return self::$validator ??= (new ValidatorBuilder)->fromYamlFile(self::specPath())->getResponseValidator();
+        return self::$validator ??= (new ValidatorBuilder)->fromJson(self::openApi30Types())->getResponseValidator();
+    }
+
+    /**
+     * The spec with OpenAPI 3.1 type lists written the 3.0 way the validator reads: `type: [array, 'null']` becomes
+     * `type: array, nullable: true` (it otherwise rejects the schema with "items MUST be present if the type is
+     * array"). The contract itself is unchanged; only how this copy spells a nullable type.
+     */
+    private static function openApi30Types(): string
+    {
+        $fold = static function (mixed $node) use (&$fold): mixed {
+            if (is_array($node)) {
+                return array_map($fold, $node);
+            }
+            if (! $node instanceof \stdClass) {
+                return $node;
+            }
+            $out = new \stdClass;
+            foreach (get_object_vars($node) as $name => $value) {
+                $out->{$name} = $fold($value);
+            }
+            if (isset($out->type) && is_array($out->type)) {
+                $types = array_values(array_filter($out->type, static fn (mixed $t): bool => $t !== 'null'));
+                if (count($types) === 1) {
+                    $out->type = $types[0];
+                    if (count($types) !== count($node->type)) {
+                        $out->nullable = true;
+                    }
+                }
+            }
+
+            return $out;
+        };
+
+        return json_encode($fold(Yaml::parseFile(self::specPath(), Yaml::PARSE_OBJECT_FOR_MAP)), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }

@@ -47,6 +47,7 @@ it('shows and changes the institution settings with If-Match', function (): void
         ->and($updated->json('version'))->toBe($version + 1);
     $this->patchJson('/api/v1/tenant', ['settings' => $settings], $owner + ['If-Match' => "\"{$version}\""])->assertStatus(412);
     $this->patchJson('/api/v1/tenant', ['settings' => ['primaryColor' => 'red']], $owner)->assertStatus(400)->assertJsonPath('code', 'malformed-body');
+    $this->patchJson('/api/v1/tenant', ['name' => ['en' => 'No Arabic'], 'settings' => $settings], $owner)->assertStatus(400)->assertJsonPath('code', 'malformed-body');
 
     $audit = DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->where('action', 'tenant.settings-updated')->first();
     expect(json_decode((string) $audit->after, true)['settings'])->toStartWith('TenantSettings(currency=EGP, defaultLocale=en, timeZone=Africa/Cairo, weekendDays=[5, 6],');
@@ -65,12 +66,15 @@ it('manages branches', function (): void {
     $b = $this->postJson('/api/v1/branches', ['code' => 'NORTH', 'name' => ['ar' => 'الشمال', 'en' => 'North'], 'phone' => '+20220000000'], $owner)
         ->assertCreated();
     expect(array_keys($b->json()))->toBe(['id', 'code', 'name', 'address', 'phone', 'version']);
-    $this->postJson('/api/v1/branches', ['code' => 'NORTH', 'name' => ['en' => 'Again']], $owner)->assertStatus(409)->assertJsonPath('code', 'branch-code-taken');
-    $this->postJson('/api/v1/branches', ['code' => 'bad code!', 'name' => ['en' => 'X']], $owner)->assertStatus(422)->assertJsonPath('code', 'validation-failed');
+    $this->postJson('/api/v1/branches', ['code' => 'NORTH', 'name' => ['ar' => 'اسم', 'en' => 'Again']], $owner)->assertStatus(409)->assertJsonPath('code', 'branch-code-taken');
+    $this->postJson('/api/v1/branches', ['code' => 'bad code!', 'name' => ['ar' => 'اسم', 'en' => 'X']], $owner)->assertStatus(422)->assertJsonPath('code', 'validation-failed');
 
-    $this->putJson('/api/v1/branches/'.$b->json('id'), ['code' => 'NORTH', 'name' => ['en' => 'North B'], 'address' => ['en' => 'Street 1']], $owner + ['If-Match' => '"0"'])
+    $this->putJson('/api/v1/branches/'.$b->json('id'), ['code' => 'NORTH', 'name' => ['ar' => 'اسم', 'en' => 'North B'], 'address' => ['ar' => 'شارع 1', 'en' => 'Street 1']], $owner + ['If-Match' => '"0"'])
         ->assertOk()->assertJsonPath('name.en', 'North B')->assertJsonPath('address.en', 'Street 1')->assertJsonPath('version', 1);
-    $this->putJson('/api/v1/branches/'.$b->json('id'), ['code' => 'NORTH', 'name' => ['en' => 'C']], $owner + ['If-Match' => '"0"'])->assertStatus(412);
+    $this->putJson('/api/v1/branches/'.$b->json('id'), ['code' => 'NORTH', 'name' => ['ar' => 'اسم', 'en' => 'C']], $owner + ['If-Match' => '"0"'])->assertStatus(412);
+    // Kotlin binds name and address as LocalizedText: without `ar` the body is unreadable.
+    $this->postJson('/api/v1/branches', ['code' => 'SOUTH', 'name' => ['en' => 'South']], $owner)->assertStatus(400)->assertJsonPath('code', 'malformed-body');
+    $this->postJson('/api/v1/branches', ['code' => 'SOUTH', 'name' => ['ar' => 'الجنوب'], 'address' => ['en' => 'x']], $owner)->assertStatus(400)->assertJsonPath('code', 'malformed-body');
     expect(array_column($this->getJson('/api/v1/branches', $owner)->json(), 'code'))->toEqualCanonicalizing(['NORTH', 'main']);
 });
 

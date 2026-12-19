@@ -16,6 +16,7 @@ use App\Modules\Identity\Users\IdentityService;
 use App\Modules\Identity\Users\PermissionCatalog;
 use App\Modules\Identity\Users\RoleView;
 use App\Modules\Identity\Users\UserView;
+use App\Platform\Http\Binding;
 use App\Platform\Http\Input;
 use App\Platform\Http\Pagination\CursorPage;
 use App\Platform\Security\Authz;
@@ -213,14 +214,12 @@ final readonly class UsersController
     {
         $body = $request->validate([
             'key' => ['required', 'string'],
-            'name' => ['required', 'array'],
-            'name.*' => ['string'],
             'permissions' => ['present', 'array'],
             'permissions.*' => ['string'],
             'requiresMfa' => ['nullable', 'boolean'],
         ]);
-        /** @var array<string, string> $name */
-        $name = $body['name'];
+        // Kotlin `LocalizedText`: `ar` is required (400 otherwise).
+        $name = Binding::store(Binding::text($request->input('name')));
         /** @var list<string> $permissions */
         $permissions = array_values(array_unique(array_values($body['permissions'])));
 
