@@ -19,6 +19,7 @@ use App\Modules\Grading\GradingServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Imports\ImportsServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
+use App\Modules\Nursery\NurseryServiceProvider;
 use App\Modules\People\PeopleServiceProvider;
 use App\Modules\Reporting\ReportingServiceProvider;
 use App\Modules\Scheduling\SchedulingServiceProvider;
@@ -53,5 +54,6 @@ return [
     BookingServiceProvider::class,
     AnalyticsServiceProvider::class,
     BackofficeServiceProvider::class,
+    NurseryServiceProvider::class,
     ReportingServiceProvider::class,
 ];

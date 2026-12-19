@@ -21,6 +21,17 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // nursery: reports, incidents, milestones and pickups, read and written through TenantDB
+        'nursery_daily_report',
+        'nursery_incident',
+        'nursery_milestone',
+        'nursery_milestone_rating',
+        'nursery_pickup',
+        'nursery_pickup_authorization',
+        'nursery_pickup_code',
+        'nursery_report_entry',
+        'nursery_setting',
+        'nursery_skill_area',
         // back office: institutions' subscription, usage, invoices and support sessions, read across tenants on the platform path
         'backoffice_platform_invoice',
         'backoffice_subscription',

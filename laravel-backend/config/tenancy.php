@@ -21,6 +21,7 @@ use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Notification\Delivery\DeliveryDispatcher;
+use App\Modules\Nursery\Reports\DailyReportSender;
 use App\Modules\Support\Tickets\SupportSweeps;
 use App\Modules\Tenancy\Api\TenantAdministration;
 use App\Modules\Tenancy\TenancyApi;
@@ -34,6 +35,8 @@ return [
     | Add a module class here only after review, with an isolation test for its path.
     */
     'system_callers' => [
+        // Nursery (P11-T04): the daily reports go out at each nursery's own time.
+        DailyReportSender::class,
         // Back office (P11-T02/T03): the platform path over institutions, metering and support access with consent.
         TenantAdministration::class,
         SubscriptionService::class,
