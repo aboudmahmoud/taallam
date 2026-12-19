@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Audit\DatabaseAuditTrail;
 use App\Platform\Console\PurgeIdempotencyKeys;
+use App\Platform\Console\PurgeSyncOps;
 use App\Platform\Console\RelayOutbox;
 use App\Platform\Console\ReleaseDelayedEvents;
 use App\Platform\Crypto\FieldEncryptor;
@@ -89,7 +90,7 @@ final class PlatformServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class, ReleaseDelayedEvents::class, ServeRealtime::class]);
+            $this->commands([PurgeIdempotencyKeys::class, PurgeSyncOps::class, RelayOutbox::class, ReleaseDelayedEvents::class, ServeRealtime::class]);
         }
     }
 

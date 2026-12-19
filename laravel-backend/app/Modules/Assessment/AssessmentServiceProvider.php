@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Assessment;
 
+use App\Modules\Assessment\Console\AutoSubmitAttempts;
 use App\Modules\Assessment\Questions\QuestionImportHandler;
 use App\Modules\Assessment\Questions\QuestionSearch;
 use App\Modules\Assessment\Support\AssessmentAccess;
@@ -20,5 +21,13 @@ final class AssessmentServiceProvider extends ServiceProvider
         // One per request: it caches the teacher's subjects of the day.
         $this->app->scoped(AssessmentAccess::class);
         $this->app->tag([QuestionImportHandler::class], ImportHandler::TAG);
+    }
+
+    public function boot(): void
+    {
+        // Scheduled in routes/console.php: the scheduler runs it as `artisan …`, so it must be registered.
+        if ($this->app->runningInConsole()) {
+            $this->commands([AutoSubmitAttempts::class]);
+        }
     }
 }

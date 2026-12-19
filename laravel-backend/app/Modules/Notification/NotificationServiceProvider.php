@@ -7,6 +7,7 @@ namespace App\Modules\Notification;
 use App\Modules\Identity\Api\OtpSender;
 use App\Modules\Notification\Api\PushGateway;
 use App\Modules\Notification\Api\SmsGateway;
+use App\Modules\Notification\Console\SweepNotifications;
 use App\Modules\Notification\Push\FcmPushGateway;
 use App\Modules\Notification\Push\LoggingPushGateway;
 use App\Modules\Notification\Sms\LoggingSmsGateway;
@@ -46,5 +47,13 @@ final class NotificationServiceProvider extends ServiceProvider
 
             return $project !== '' && $credentials !== '' ? new FcmPushGateway($project, $credentials) : new LoggingPushGateway;
         });
+    }
+
+    public function boot(): void
+    {
+        // Scheduled in routes/console.php: the scheduler runs it as `artisan …`, so it must be registered.
+        if ($this->app->runningInConsole()) {
+            $this->commands([SweepNotifications::class]);
+        }
     }
 }
