@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\Imports\Sheets\Xlsx;
+use App\Platform\Sheets\Xlsx;
 use Carbon\CarbonImmutable;
 use Tests\Support\Academic\School;
 use Tests\Support\Identity\CapturingOtpSender;

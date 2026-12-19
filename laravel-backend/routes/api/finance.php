@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Finance\Http\Controllers\BackOfficeController;
 use App\Modules\Finance\Http\Controllers\FeesController;
+use App\Modules\Finance\Http\Controllers\FinanceDocumentsController;
 use App\Modules\Finance\Http\Controllers\OnlinePaymentsController;
 use App\Modules\Finance\Http\Controllers\PaymentsController;
 use Illuminate\Support\Facades\Route;
@@ -49,3 +50,6 @@ Route::post('payroll-runs/{id}/workflow', [BackOfficeController::class, 'workflo
 Route::get('payment-gateways', [OnlinePaymentsController::class, 'gateways'])->middleware('perm:finance:payment:pay-online');
 Route::post('payments/online', [OnlinePaymentsController::class, 'start'])->middleware('perm:finance:payment:pay-online');
 Route::post('payments/webhooks/{gateway}', [OnlinePaymentsController::class, 'webhook'])->middleware('perm:public');
+
+Route::get('receipts/{id}', [FinanceDocumentsController::class, 'receipt'])->middleware('perm:finance:payment:view');
+Route::get('finance/reports/{report}', [FinanceDocumentsController::class, 'report'])->middleware('perm:finance:report:view');

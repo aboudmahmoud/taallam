@@ -7,6 +7,7 @@ namespace App\Modules\Imports\Sheets;
 use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Imports\ImportColumn;
 use App\Platform\Imports\ImportRow;
+use App\Platform\Sheets\Xlsx;
 
 /** Reads the first sheet of an xlsx file or a UTF-8 CSV into rows keyed by column key (Kotlin `SheetReader`). */
 final class SheetReader

@@ -7,6 +7,7 @@ declare(strict_types=1);
 | from P01 on; see laravel-rebuild-plan/03 §4.5.
 */
 
+use App\Modules\Finance\Console\RunFinanceDaily;
 use App\Modules\Notification\Console\SweepNotifications;
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\PurgeSyncOps;
@@ -19,3 +20,4 @@ Schedule::command(PurgeSyncOps::class)->cron((string) config('taallam.sync.purge
 Schedule::command(RelayOutbox::class)->everySecond()->withoutOverlapping();
 Schedule::command(ReleaseDelayedEvents::class)->everyFiveSeconds()->withoutOverlapping();
 Schedule::command(SweepNotifications::class)->everyThirtySeconds()->withoutOverlapping();
+Schedule::command(RunFinanceDaily::class)->cron((string) config('taallam.finance.daily_cron', '10 2 * * *'))->timezone('Africa/Cairo')->withoutOverlapping();

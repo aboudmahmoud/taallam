@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\Imports\Sheets\Xlsx;
+use App\Platform\Sheets\Xlsx;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 use Tests\Support\Academic\School;

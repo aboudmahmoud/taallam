@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Files\FilesService;
+use App\Modules\Finance\Jobs\FinanceJobs;
 use App\Modules\Finance\Payments\OnlinePayments;
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
@@ -32,6 +33,8 @@ return [
         DeliveryDispatcher::class,
         // A gateway's signed notification names its checkout; the routing row says which tenant it belongs to.
         OnlinePayments::class,
+        // The daily finance run goes through every active tenant as its system.
+        FinanceJobs::class,
     ],
 
     /*

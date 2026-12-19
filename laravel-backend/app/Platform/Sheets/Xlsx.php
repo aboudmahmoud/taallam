@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Imports\Sheets;
+namespace App\Platform\Sheets;
 
 use App\Platform\Http\Problems\DomainProblem;
 use DateTimeInterface;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Imports\Sheets;
 
 use App\Platform\Imports\ImportColumn;
+use App\Platform\Sheets\Xlsx;
 
 /** The xlsx template of an entity: a data sheet with headers, and an instructions sheet (Kotlin `TemplateWriter`). */
 final class TemplateWriter
