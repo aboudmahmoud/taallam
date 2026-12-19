@@ -11,9 +11,11 @@ use App\Modules\Grading\Consumers\OnlineMarks;
 use App\Modules\Grading\Consumers\ReportCardReissuer;
 use App\Modules\Grading\Consumers\ResultsPublishedNotifier;
 use App\Modules\Grading\Marks\MarksImportHandler;
+use App\Modules\Grading\Results\ResultsDataset;
 use App\Modules\Grading\Support\GradingAccess;
 use App\Platform\Imports\ImportHandler;
 use App\Platform\Outbox\OutboxConsumers;
+use App\Platform\Reporting\Dataset;
 use Illuminate\Support\ServiceProvider;
 
 /** Marks, schemes, results, report cards and appeals (Kotlin module `grading`, R15–R18). */
@@ -21,6 +23,7 @@ final class GradingServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([ResultsDataset::class], Dataset::TAG);
         $this->app->scoped(GradingAccess::class);
         $this->app->tag([MarksImportHandler::class], ImportHandler::TAG);
         $this->app->tag([ReportCardFileAccess::class], FileAccessResolver::TAG);

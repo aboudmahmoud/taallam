@@ -18,6 +18,7 @@ use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Imports\ImportsServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
 use App\Modules\People\PeopleServiceProvider;
+use App\Modules\Reporting\ReportingServiceProvider;
 use App\Modules\Scheduling\SchedulingServiceProvider;
 use App\Modules\Support\SupportServiceProvider;
 use App\Modules\Tenancy\TenancyServiceProvider;
@@ -48,4 +49,5 @@ return [
     CommunicationServiceProvider::class,
     SupportServiceProvider::class,
     AnalyticsServiceProvider::class,
+    ReportingServiceProvider::class,
 ];

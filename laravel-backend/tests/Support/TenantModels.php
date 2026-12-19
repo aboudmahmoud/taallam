@@ -58,6 +58,7 @@ final class TenantModels
         'support_ticket',
         'support_ticket_comment',
         'support_ticket_counter',
+        'reporting_report',
         'analytics_assessment_fact',
         'analytics_mark_fact',
         'analytics_attendance_fact',

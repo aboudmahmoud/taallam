@@ -14,8 +14,13 @@ use App\Modules\People\Imports\StudentImportHandler;
 use App\Modules\People\Integration\EnrollmentCounts;
 use App\Modules\People\Integration\PeopleScopeData;
 use App\Modules\People\Integration\StudentFileAccess;
+use App\Modules\People\Reading\PeopleSearch;
+use App\Modules\People\Reading\StaffDataset;
+use App\Modules\People\Reading\StudentsDataset;
 use App\Modules\People\Rollover\RolloverService;
 use App\Platform\Imports\ImportHandler;
+use App\Platform\Reporting\Dataset;
+use App\Platform\Search\SearchProvider;
 use Illuminate\Support\ServiceProvider;
 
 /** Wires the people module's implementations of other modules' ports. */
@@ -23,6 +28,8 @@ final class PeopleServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([StudentsDataset::class, StaffDataset::class], Dataset::TAG);
+        $this->app->tag([PeopleSearch::class], SearchProvider::TAG);
         $this->app->singleton(ScopeDataProvider::class, PeopleScopeData::class);
         $this->app->singleton(EnrollmentCounter::class, EnrollmentCounts::class);
         $this->app->singleton(RolloverRunner::class, RolloverService::class);

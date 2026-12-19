@@ -11,8 +11,13 @@ use App\Modules\Finance\Console\RunFinanceDaily;
 use App\Modules\Finance\Consumers\ReceiptNotifier;
 use App\Modules\Finance\Gateways\PaymentGateway;
 use App\Modules\Finance\Gateways\PaymentGateways;
+use App\Modules\Finance\Reading\FinanceSearch;
+use App\Modules\Finance\Reading\InvoicesDataset;
+use App\Modules\Finance\Reading\PaymentsDataset;
 use App\Modules\Finance\Support\FinanceAccess;
 use App\Platform\Outbox\OutboxConsumers;
+use App\Platform\Reporting\Dataset;
+use App\Platform\Search\SearchProvider;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -23,6 +28,8 @@ final class FinanceServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([InvoicesDataset::class, PaymentsDataset::class], Dataset::TAG);
+        $this->app->tag([FinanceSearch::class], SearchProvider::TAG);
         $this->app->when(FinanceAccess::class)->needs('$externals')->giveTagged(ExternalPayers::TAG);
         $this->app->when(BackOfficeService::class)->needs('$leave')->giveTagged(StaffLeave::TAG);
         $this->app->bind(PaymentGateways::class, fn (): PaymentGateways => PaymentGateways::fromConfig($this->app->tagged(PaymentGateway::TAG)));

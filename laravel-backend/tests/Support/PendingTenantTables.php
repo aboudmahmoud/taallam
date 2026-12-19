@@ -62,7 +62,6 @@ final class PendingTenantTables
         'nursery_report_entry' => 'nursery',
         'nursery_setting' => 'nursery',
         'nursery_skill_area' => 'nursery',
-        'reporting_report' => 'reporting',
         'university_course' => 'university',
         'university_registration' => 'university',
         'university_registration_window' => 'university',
