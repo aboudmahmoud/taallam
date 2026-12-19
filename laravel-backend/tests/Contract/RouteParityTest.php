@@ -24,6 +24,19 @@ use Tests\Support\OpenApiContract;
 const PENDING_OPERATIONS = [
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
+    'GET /api/v1/coverage' => 'curriculum, P05-T02',
+    'GET /api/v1/curriculum/settings' => 'curriculum, P05-T02',
+    'PUT /api/v1/curriculum/settings' => 'curriculum, P05-T02',
+    'GET /api/v1/syllabi' => 'curriculum, P05-T02',
+    'POST /api/v1/syllabi' => 'curriculum, P05-T02',
+    'GET /api/v1/syllabi/{id}' => 'curriculum, P05-T02',
+    'PUT /api/v1/syllabi/{id}' => 'curriculum, P05-T02',
+    'GET /api/v1/teaching-plans' => 'curriculum, P05-T02',
+    'POST /api/v1/teaching-plans' => 'curriculum, P05-T02',
+    'GET /api/v1/teaching-plans/{id}' => 'curriculum, P05-T02',
+    'PUT /api/v1/teaching-plans/{id}' => 'curriculum, P05-T02',
+    'GET /api/v1/teaching-plans/{id}/deliveries' => 'curriculum, P05-T02',
+    'POST /api/v1/teaching-plans/{id}/deliveries' => 'curriculum, P05-T02',
 ];
 
 /**

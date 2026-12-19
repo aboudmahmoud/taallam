@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
+use App\Modules\Curriculum\CurriculumServiceProvider;
 use App\Modules\Documents\DocumentsServiceProvider;
 use App\Modules\Files\FilesServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
@@ -26,4 +27,5 @@ return [
     AcademicServiceProvider::class,
     PeopleServiceProvider::class,
     ImportsServiceProvider::class,
+    CurriculumServiceProvider::class,
 ];
