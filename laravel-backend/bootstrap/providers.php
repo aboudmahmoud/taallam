@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
+use App\Modules\Addons\Transport\TransportServiceProvider;
 use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Analytics\AnalyticsServiceProvider;
 use App\Modules\Assessment\AssessmentServiceProvider;
@@ -58,4 +59,5 @@ return [
     NurseryServiceProvider::class,
     UniversityServiceProvider::class,
     ReportingServiceProvider::class,
+    TransportServiceProvider::class,
 ];

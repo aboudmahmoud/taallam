@@ -35,11 +35,5 @@ final class PendingTenantTables
         'addon_library_loan' => 'addons-library',
         'addon_library_setting' => 'addons-library',
         'addon_liveclass_live_class' => 'addons-liveclass',
-        'addon_transport_position' => 'addons-transport',
-        'addon_transport_rider' => 'addons-transport',
-        'addon_transport_route' => 'addons-transport',
-        'addon_transport_stop' => 'addons-transport',
-        'addon_transport_stop_visit' => 'addons-transport',
-        'addon_transport_trip' => 'addons-transport',
     ];
 }

@@ -21,6 +21,13 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // transport add-on: routes, stops, riders, trips and positions, read and written through TenantDB
+        'addon_transport_position',
+        'addon_transport_rider',
+        'addon_transport_route',
+        'addon_transport_stop',
+        'addon_transport_stop_visit',
+        'addon_transport_trip',
         // university: catalogue, sections, windows, registrations and rules, read and written through TenantDB
         'university_course',
         'university_registration',
