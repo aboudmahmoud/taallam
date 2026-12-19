@@ -6,6 +6,7 @@ use App\Modules\Academic\AcademicServiceProvider;
 use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Assessment\AssessmentServiceProvider;
 use App\Modules\Attendance\AttendanceServiceProvider;
+use App\Modules\Communication\CommunicationServiceProvider;
 use App\Modules\Content\ContentServiceProvider;
 use App\Modules\Curriculum\CurriculumServiceProvider;
 use App\Modules\Documents\DocumentsServiceProvider;
@@ -42,4 +43,5 @@ return [
     ContentServiceProvider::class,
     AiServiceProvider::class,
     AssessmentServiceProvider::class,
+    CommunicationServiceProvider::class,
 ];

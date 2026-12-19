@@ -22,6 +22,8 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
+    'GET /api/v1/announcements' => 'P09-T03: announcements',
+    'POST /api/v1/announcements' => 'P09-T03: announcements',
 ];
 
 /**

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Communication\Moderation\ChatSweeps;
 use App\Modules\Files\FilesService;
 use App\Modules\Finance\Jobs\FinanceJobs;
 use App\Modules\Finance\Payments\OnlinePayments;
@@ -35,6 +36,8 @@ return [
         OnlinePayments::class,
         // The daily finance run goes through every active tenant as its system.
         FinanceJobs::class,
+        // Chat retention goes through every active tenant as its system.
+        ChatSweeps::class,
     ],
 
     /*

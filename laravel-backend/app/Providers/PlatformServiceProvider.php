@@ -12,6 +12,8 @@ use App\Platform\Console\ReleaseDelayedEvents;
 use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
+use App\Platform\Realtime\NullRealtimeBus;
+use App\Platform\Realtime\RealtimeBus;
 use App\Platform\RunMode;
 use App\Platform\Sync\SyncCollection;
 use App\Platform\Sync\SyncOpHandler;
@@ -40,6 +42,7 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
         $this->app->singleton(OutboxConsumers::class);
+        $this->app->singletonIf(RealtimeBus::class, NullRealtimeBus::class);
         $this->app->when(SyncService::class)->needs('$collections')->giveTagged(SyncCollection::TAG);
         $this->app->when(SyncService::class)->needs('$handlers')->giveTagged(SyncOpHandler::TAG);
         // A mode that is not stage, beta or production stops the application, as in Kotlin.

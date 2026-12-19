@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity;
 
+use App\Modules\Identity\Api\ChatIdentity;
 use App\Modules\Identity\Api\EnsureUser;
 use App\Modules\Identity\Api\ScopeType;
 use App\Modules\Identity\Api\UserContact;
+use App\Modules\Identity\Models\Role;
+use App\Modules\Identity\Models\RoleAssignment;
 use App\Modules\Identity\Models\UserAccount;
 use App\Modules\Identity\Models\UserStatus;
 use App\Modules\Identity\Users\IdentityService;
+use Carbon\CarbonImmutable;
 
 /**
  * Public interface of the identity module (Kotlin `IdentityApi`), used by people, admissions,
@@ -71,5 +75,111 @@ final readonly class IdentityApi
         }
 
         return $out;
+    }
+
+    /**
+     * Name, role keys held today and person of live (not disabled) accounts (Kotlin `chatIdentities`).
+     *
+     * @param  list<string>  $userIds
+     * @return array<string, ChatIdentity>
+     */
+    public function chatIdentities(array $userIds): array
+    {
+        $ids = array_values(array_unique($userIds));
+        if ($ids === []) {
+            return [];
+        }
+        $today = self::today();
+        $keys = [];
+        $assignments = RoleAssignment::query()->whereIn('user_id', $ids)->whereNull('deleted_at')->get();
+        $roles = Role::query()->whereIn('id', $assignments->pluck('role_id')->unique()->all())->whereNull('deleted_at')->pluck('role_key', 'id')->all();
+        foreach ($assignments as $a) {
+            if ($a->isActiveOn($today) && isset($roles[$a->role_id])) {
+                $keys[$a->user_id][(string) $roles[$a->role_id]] = true;
+            }
+        }
+        $out = [];
+        foreach (UserAccount::query()->whereIn('id', $ids)->whereNull('deleted_at')->where('status', '!=', UserStatus::Disabled)->get() as $u) {
+            $mine = array_map(strval(...), array_keys($keys[$u->id] ?? []));
+            sort($mine);
+            $out[$u->id] = new ChatIdentity($u->id, $u->display_name, $mine, $u->person_type, $u->person_id);
+        }
+
+        return $out;
+    }
+
+    /** The role key of one role assignment (the caller's active context), or null when it is gone. */
+    public function roleKeyOf(string $assignmentId): ?string
+    {
+        $a = RoleAssignment::query()->whereKey($assignmentId)->whereNull('deleted_at')->first();
+        $key = $a === null ? null : Role::query()->whereKey($a->role_id)->whereNull('deleted_at')->value('role_key');
+
+        return $key === null ? null : (string) $key;
+    }
+
+    /**
+     * Live accounts whose name, phone or e-mail contains $q, at most $limit (chat contacts for staff).
+     *
+     * @return list<string>
+     */
+    public function findUsers(string $q, int $limit): array
+    {
+        $q = trim($q);
+        if (mb_strlen($q) < 2) {
+            return [];
+        }
+        $found = array_filter($this->identity->searchUsers($q), static fn (UserAccount $u): bool => $u->deleted_at === null && $u->status !== UserStatus::Disabled);
+
+        return array_slice(array_values(array_map(static fn (UserAccount $u): string => $u->id, $found)), 0, max(1, min(100, $limit)));
+    }
+
+    /**
+     * Users holding one of $roleKeys today, for the whole institution or (with $branchId) for that branch.
+     *
+     * @param  list<string>  $roleKeys
+     * @return list<string>
+     */
+    public function usersWithRoles(array $roleKeys, ?string $branchId): array
+    {
+        return $this->holders($roleKeys, static fn (RoleAssignment $a): bool => $a->scope_type === ScopeType::Tenant
+            || ($branchId !== null && $a->scope_type === ScopeType::Branch && $a->scope_id === $branchId));
+    }
+
+    /**
+     * Users holding one of $roleKeys today, whatever the role covers.
+     *
+     * @param  list<string>  $roleKeys
+     * @return list<string>
+     */
+    public function usersHoldingRoles(array $roleKeys): array
+    {
+        return $this->holders($roleKeys, static fn (RoleAssignment $a): bool => true);
+    }
+
+    /**
+     * @param  list<string>  $roleKeys
+     * @param  callable(RoleAssignment): bool  $covers
+     * @return list<string>
+     */
+    private function holders(array $roleKeys, callable $covers): array
+    {
+        $wanted = $roleKeys === [] ? [] : Role::query()->whereIn('role_key', $roleKeys)->whereNull('deleted_at')->pluck('id')->all();
+        if ($wanted === []) {
+            return [];
+        }
+        $today = self::today();
+        $users = [];
+        foreach (RoleAssignment::query()->whereIn('role_id', $wanted)->whereNull('deleted_at')->orderBy('user_id')->get() as $a) {
+            if ($a->isActiveOn($today) && $covers($a)) {
+                $users[$a->user_id] = true;
+            }
+        }
+
+        return array_map(strval(...), array_keys($users));
+    }
+
+    private static function today(): CarbonImmutable
+    {
+        return CarbonImmutable::now('UTC')->startOfDay();
     }
 }
