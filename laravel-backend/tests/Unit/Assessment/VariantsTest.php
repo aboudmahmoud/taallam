@@ -119,7 +119,7 @@ it('makes variants differ and can keep the author order', function (): void {
 });
 
 it('derives the same variant seeds and orders as recorded (regression vector)', function (): void {
-    // Recorded from this port, whose PRNG matches the reference vectors above; to be compared with Kotlin before cut-over.
+    // Recorded from this port; KotlinVariantVectorsTest compares whole exams with Kotlin's algorithm.
     expect(Variants::seedOf(42, 'A'))->toBe(8652583828347440663)->and(Variants::seedOf(42, 'B'))->toBe(-3649047144495075973);
     $rng = new SplitMix64(Variants::seedOf(42, 'B'));
     expect($rng->shuffled(range(0, 9)))->toBe([7, 1, 8, 5, 6, 4, 9, 2, 0, 3]);
