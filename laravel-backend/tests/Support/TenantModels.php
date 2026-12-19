@@ -45,6 +45,8 @@ final class TenantModels
         'assessment_question_pool_item',
         'assessment_attempt_answer',
         'assessment_attempt_event',
+        'ai_agreement',
+        'ai_request_log',
     ];
 
     /**

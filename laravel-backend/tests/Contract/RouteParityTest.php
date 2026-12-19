@@ -22,7 +22,6 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
-    'POST /api/v1/questions/ai-drafts' => 'P07-T08, later task',
 ];
 
 /**

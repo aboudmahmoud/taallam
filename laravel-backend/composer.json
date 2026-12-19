@@ -10,11 +10,13 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4",
+        "anthropic-ai/sdk": "^1.23",
         "bacon/bacon-qr-code": "^3.1",
         "brick/math": "^1.0",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "lcobucci/jwt": "^5.5",
+        "nyholm/psr7": "^1.8",
         "pragmarx/google2fa": "^8.0",
         "predis/predis": "^3"
     },
@@ -27,7 +29,6 @@
         "league/openapi-psr7-validator": "^0.24",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "nyholm/psr7": "^1.8",
         "pestphp/pest": "^4",
         "pestphp/pest-plugin-laravel": "^4",
         "rector/rector": "^2.9",

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Assessment\Http\Controllers\AiDraftController;
 use App\Modules\Assessment\Http\Controllers\ExamPrintingController;
 use App\Modules\Assessment\Http\Controllers\ExamsController;
 use App\Modules\Assessment\Http\Controllers\OnlineExamController;
@@ -13,6 +14,7 @@ Route::get('questions', [QuestionsController::class, 'list'])->middleware('perm:
 Route::post('questions', [QuestionsController::class, 'create'])->middleware('perm:questions:question:create');
 Route::post('questions/import/word', [QuestionImportController::class, 'importWord'])->middleware('perm:questions:question:import');
 Route::get('questions/import/word-template', [QuestionImportController::class, 'wordTemplate'])->middleware('perm:questions:question:import');
+Route::post('questions/ai-drafts', [AiDraftController::class, 'generate'])->middleware(['feature:ai', 'perm:questions:question:ai-generate']);
 Route::get('questions/{id}', [QuestionsController::class, 'get'])->middleware('perm:questions:question:view');
 Route::get('questions/{id}/versions', [QuestionsController::class, 'versions'])->middleware('perm:questions:question:view');
 Route::put('questions/{id}', [QuestionsController::class, 'update'])->middleware('perm:questions:question:update');

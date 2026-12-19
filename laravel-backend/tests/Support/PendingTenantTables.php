@@ -41,8 +41,6 @@ final class PendingTenantTables
         'addon_transport_stop' => 'addons-transport',
         'addon_transport_stop_visit' => 'addons-transport',
         'addon_transport_trip' => 'addons-transport',
-        'ai_agreement' => 'ai',
-        'ai_request_log' => 'ai',
         'analytics_app_usage_fact' => 'analytics',
         'analytics_assessment_fact' => 'analytics',
         'analytics_attendance_fact' => 'analytics',

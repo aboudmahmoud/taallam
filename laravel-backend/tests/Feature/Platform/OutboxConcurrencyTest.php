@@ -93,7 +93,8 @@ it('queues each delivery exactly once under concurrent relay processes', functio
         ->and(DB::table('platform_outbox_event')->whereNull('published_at')->count())->toBe(0)
         ->and(DB::table('jobs')->where('queue', 'outbox')->count())->toBe($events * 2);
 
-    $this->artisan('queue:work', ['connection' => 'database', '--queue' => 'outbox', '--stop-when-empty' => true]);
+    // The worker stops once the process passes --memory; the whole suite runs in one process.
+    $this->artisan('queue:work', ['connection' => 'database', '--queue' => 'outbox', '--stop-when-empty' => true, '--memory' => 4096]);
 
     $rows = DB::table('test_delivery')->get();
     expect($rows)->toHaveCount($events * 2)
