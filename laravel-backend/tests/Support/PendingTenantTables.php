@@ -16,8 +16,6 @@ final class PendingTenantTables
     public const array TABLES = [
         'addon_certificates_certificate' => 'addons-certificates',
         'addon_certificates_template' => 'addons-certificates',
-        'addon_events_consent' => 'addons-events',
-        'addon_events_event' => 'addons-events',
         'addon_forms_form' => 'addons-forms',
         'addon_forms_participation' => 'addons-forms',
         'addon_forms_response' => 'addons-forms',

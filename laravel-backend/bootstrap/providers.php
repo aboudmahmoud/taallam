@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Academic\AcademicServiceProvider;
 use App\Modules\Addons\Canteen\CanteenServiceProvider;
+use App\Modules\Addons\Events\EventsServiceProvider;
 use App\Modules\Addons\Hr\HrServiceProvider;
 use App\Modules\Addons\Inventory\InventoryServiceProvider;
 use App\Modules\Addons\Library\LibraryServiceProvider;
@@ -68,4 +69,5 @@ return [
     InventoryServiceProvider::class,
     HrServiceProvider::class,
     CanteenServiceProvider::class,
+    EventsServiceProvider::class,
 ];

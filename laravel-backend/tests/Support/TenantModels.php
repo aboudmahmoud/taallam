@@ -21,6 +21,9 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // events add-on: events and consents, read and written through TenantDB
+        'addon_events_consent',
+        'addon_events_event',
         // canteen add-on: wallets, entries and top-ups, read and written through TenantDB
         'addon_canteen_entry',
         'addon_canteen_top_up',
