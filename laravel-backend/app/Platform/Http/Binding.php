@@ -94,6 +94,24 @@ final class Binding
         return $value === null ? null : self::date($value);
     }
 
+    /** An ISO-8601 instant with `Z` or an offset (Jackson `Instant`), in UTC. */
+    public static function instant(mixed $value): CarbonImmutable
+    {
+        if (! is_string($value) || preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/', $value) !== 1) {
+            throw new MalformedBodyProblem;
+        }
+        try {
+            return CarbonImmutable::parse($value)->utc();
+        } catch (Throwable) {
+            throw new MalformedBodyProblem;
+        }
+    }
+
+    public static function optionalInstant(mixed $value): ?CarbonImmutable
+    {
+        return $value === null ? null : self::instant($value);
+    }
+
     /** A UUID, lower-cased. */
     public static function uuid(mixed $value): string
     {
