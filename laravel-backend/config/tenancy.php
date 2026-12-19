@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Addons\Canteen\CanteenSweeps;
+use App\Modules\Addons\Certificates\CertificateService;
 use App\Modules\Analytics\Projections\AnalyticsRebuild;
 use App\Modules\Analytics\Warnings\EarlyWarnings;
 use App\Modules\Backoffice\Onboarding\InstitutionSeeding;
@@ -76,6 +77,8 @@ return [
         LearnerService::class,
         // Tutoring bills as the tenant once the booking rules have decided who may act (Kotlin runAsTenant).
         TutoringFinance::class,
+        // The public page checks a certificate in the tenant its code names.
+        CertificateService::class,
         // Unpaid canteen top-ups, in every active tenant.
         CanteenSweeps::class,
         // Seat holds, waitlists and finished sessions, in every active tenant.

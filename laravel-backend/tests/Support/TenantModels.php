@@ -21,6 +21,9 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // certificates add-on: templates and issued certificates, read and written through TenantDB
+        'addon_certificates_certificate',
+        'addon_certificates_template',
         // events add-on: events and consents, read and written through TenantDB
         'addon_events_consent',
         'addon_events_event',
