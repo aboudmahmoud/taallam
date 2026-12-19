@@ -26,10 +26,6 @@ final class PendingTenantTables
         'addon_forms_response' => 'addons-forms',
         'addon_hr_leave_request' => 'addons-hr',
         'addon_hr_setting' => 'addons-hr',
-        'addon_inventory_product' => 'addons-inventory',
-        'addon_inventory_sale' => 'addons-inventory',
-        'addon_inventory_sale_line' => 'addons-inventory',
-        'addon_inventory_stock_movement' => 'addons-inventory',
         'addon_liveclass_live_class' => 'addons-liveclass',
     ];
 }

@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace App\Modules\Finance;
 
 use App\Modules\Finance\Api\ChargeRequest;
+use App\Modules\Finance\Api\CounterReceipt;
+use App\Modules\Finance\Api\CounterSaleRequest;
 use App\Modules\Finance\Billing\Billing;
 use App\Modules\Finance\Billing\ChargeAdjustments;
+use App\Modules\Finance\Sales\CounterSales;
 
 /** Public interface of the finance module (Kotlin `FinanceApi` and `ChargeAdjustments`, M19–M22). Call inside a tenant transaction. */
 final readonly class FinanceApi
 {
-    public function __construct(private Billing $billing, private ChargeAdjustments $adjustments) {}
+    public function __construct(private Billing $billing, private ChargeAdjustments $adjustments, private CounterSales $counter) {}
 
     /** Creates (or returns, for a repeated source key) an invoice and returns its id. */
     public function charge(ChargeRequest $request): string
@@ -46,5 +49,17 @@ final readonly class FinanceApi
     public function requestRefund(string $invoiceId, int $amountMinor, string $reason): array
     {
         return $this->adjustments->requestRefund($invoiceId, $amountMinor, $reason);
+    }
+
+    /** Records a counter sale in the cashier's shift (or returns the receipt of a repeated source key). */
+    public function recordCounterSale(CounterSaleRequest $request): CounterReceipt
+    {
+        return $this->counter->record($request);
+    }
+
+    /** Cancels a counter sale and gives the money back, while the shift that took it is open. */
+    public function voidCounterSale(string $id, string $reason): void
+    {
+        $this->counter->void($id, $reason);
     }
 }
