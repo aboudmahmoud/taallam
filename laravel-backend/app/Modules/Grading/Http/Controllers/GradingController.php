@@ -4,21 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Grading\Http\Controllers;
 
-use App\Modules\Grading\Calc\AbsentPolicy;
 use App\Modules\Grading\Calc\CategoryKey;
-use App\Modules\Grading\Calc\ExcusedPolicy;
-use App\Modules\Grading\Calc\RankMethod;
-use App\Modules\Grading\Calc\Rounding;
-use App\Modules\Grading\Calc\ScaleKind;
 use App\Modules\Grading\Marks\MarkService;
 use App\Modules\Grading\Results\ResultService;
 use App\Modules\Grading\Results\SchemeInput;
-use App\Modules\Grading\Results\Schemes;
 use App\Modules\Grading\Support\Num;
 use App\Platform\Http\Binding;
 use App\Platform\Http\Problems\MalformedBodyProblem;
 use App\Platform\Versioning\Versioning;
-use Brick\Math\BigDecimal;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -157,18 +150,7 @@ final readonly class GradingController
     /** @param array<string, mixed> $b */
     private static function scheme(array $b): SchemeInput
     {
-        return new SchemeInput(
-            self::id($b['academicYearId'] ?? null), self::optionalId($b['gradeNodeId'] ?? null), self::optionalId($b['subjectId'] ?? null), Binding::optionalString($b['track'] ?? null),
-            ScaleKind::from(Binding::enum($b['scaleKind'] ?? 'PERCENT', array_column(ScaleKind::cases(), 'value'))),
-            isset($b['passThreshold']) ? Num::of($b['passThreshold']) : BigDecimal::of(50),
-            Rounding::from(Binding::enum($b['rounding'] ?? 'HALF_UP', array_column(Rounding::cases(), 'value'))),
-            isset($b['decimals']) ? Binding::int($b['decimals']) : 2,
-            RankMethod::from(Binding::enum($b['rankMethod'] ?? 'COMPETITION', array_column(RankMethod::cases(), 'value'))),
-            AbsentPolicy::from(Binding::enum($b['absentPolicy'] ?? 'ZERO', array_column(AbsentPolicy::cases(), 'value'))),
-            ExcusedPolicy::from(Binding::enum($b['excusedPolicy'] ?? 'EXCLUDE', array_column(ExcusedPolicy::cases(), 'value'))),
-            Schemes::categoriesFromBody(Binding::list($b['categories'] ?? null)),
-            Schemes::bandsFromBody(isset($b['bands']) ? Binding::list($b['bands']) : []),
-        );
+        return SchemeInput::fromBody($b);
     }
 
     /** @param array<string, mixed> $sheet */

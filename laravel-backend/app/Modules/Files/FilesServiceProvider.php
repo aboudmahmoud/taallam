@@ -10,6 +10,8 @@ use App\Modules\Files\Scanning\MalwareScanner;
 use App\Modules\Files\Storage\FileStorage;
 use App\Modules\Files\Storage\LocalEncryptedFileStorage;
 use App\Modules\Files\Storage\StreamCipher;
+use App\Modules\Files\Usage\FilesUsage;
+use App\Modules\Tenancy\Api\UsageMeter;
 use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Log;
@@ -24,6 +26,7 @@ final class FilesServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([FilesUsage::class], UsageMeter::TAG);
         $this->app->singleton(function (): FileStorage {
             $root = (string) config('taallam.files.root', 'data/files');
             if (! str_starts_with($root, '/')) {

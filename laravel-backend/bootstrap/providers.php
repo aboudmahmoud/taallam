@@ -7,6 +7,7 @@ use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Analytics\AnalyticsServiceProvider;
 use App\Modules\Assessment\AssessmentServiceProvider;
 use App\Modules\Attendance\AttendanceServiceProvider;
+use App\Modules\Backoffice\BackofficeServiceProvider;
 use App\Modules\Booking\BookingServiceProvider;
 use App\Modules\Communication\CommunicationServiceProvider;
 use App\Modules\Content\ContentServiceProvider;
@@ -51,5 +52,6 @@ return [
     SupportServiceProvider::class,
     BookingServiceProvider::class,
     AnalyticsServiceProvider::class,
+    BackofficeServiceProvider::class,
     ReportingServiceProvider::class,
 ];

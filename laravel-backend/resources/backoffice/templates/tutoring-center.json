@@ -1,0 +1,210 @@
+{
+  "institutionType": "TUTORING",
+  "name": {
+    "ar": "مركز دروس",
+    "en": "Tutoring center"
+  },
+  "summary": {
+    "ar": "مواد ومجموعات وحجوزات وتسويات للمعلمين",
+    "en": "Subjects, sessions, bookings and teacher settlements"
+  },
+  "academic": {
+    "nodeTypes": [
+      {
+        "key": "STAGE",
+        "label": {
+          "ar": "مرحلة",
+          "en": "Stage"
+        },
+        "depth": 0
+      },
+      {
+        "key": "GRADE",
+        "label": {
+          "ar": "صف",
+          "en": "Grade"
+        },
+        "depth": 1
+      }
+    ],
+    "yearStartMonth": 8,
+    "terms": [
+      {
+        "ar": "الفصل الأول",
+        "en": "Term 1"
+      },
+      {
+        "ar": "الفصل الثاني",
+        "en": "Term 2"
+      },
+      {
+        "ar": "الصيف",
+        "en": "Summer"
+      }
+    ],
+    "subjects": [
+      {
+        "code": "AR",
+        "name": {
+          "ar": "اللغة العربية",
+          "en": "Arabic"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "EN",
+        "name": {
+          "ar": "اللغة الإنجليزية",
+          "en": "English"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "MATH",
+        "name": {
+          "ar": "الرياضيات",
+          "en": "Mathematics"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "PHY",
+        "name": {
+          "ar": "الفيزياء",
+          "en": "Physics"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "CHEM",
+        "name": {
+          "ar": "الكيمياء",
+          "en": "Chemistry"
+        },
+        "category": "CORE"
+      },
+      {
+        "code": "BIO",
+        "name": {
+          "ar": "الأحياء",
+          "en": "Biology"
+        },
+        "category": "CORE"
+      }
+    ],
+    "weeklyPeriods": 1,
+    "classesPerGrade": [],
+    "rooms": [
+      {
+        "code": "R1",
+        "name": {
+          "ar": "قاعة 1",
+          "en": "Room 1"
+        },
+        "kind": "CLASSROOM",
+        "capacity": 30
+      },
+      {
+        "code": "R2",
+        "name": {
+          "ar": "قاعة 2",
+          "en": "Room 2"
+        },
+        "kind": "CLASSROOM",
+        "capacity": 30
+      }
+    ],
+    "nodes": [
+      {
+        "type": "STAGE",
+        "code": "PREP",
+        "name": {
+          "ar": "الإعدادي",
+          "en": "Preparatory"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "G7",
+            "name": {
+              "ar": "الصف الأول الإعدادي",
+              "en": "Grade 7"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G8",
+            "name": {
+              "ar": "الصف الثاني الإعدادي",
+              "en": "Grade 8"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G9",
+            "name": {
+              "ar": "الصف الثالث الإعدادي",
+              "en": "Grade 9"
+            }
+          }
+        ]
+      },
+      {
+        "type": "STAGE",
+        "code": "SEC",
+        "name": {
+          "ar": "الثانوي",
+          "en": "Secondary"
+        },
+        "children": [
+          {
+            "type": "GRADE",
+            "code": "G10",
+            "name": {
+              "ar": "الصف الأول الثانوي",
+              "en": "Grade 10"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G11",
+            "name": {
+              "ar": "الصف الثاني الثانوي",
+              "en": "Grade 11"
+            }
+          },
+          {
+            "type": "GRADE",
+            "code": "G12",
+            "name": {
+              "ar": "الصف الثالث الثانوي",
+              "en": "Grade 12"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "finance": {
+    "feeItems": [
+      {
+        "code": "SESSION",
+        "kind": "TUTORING",
+        "name": {
+          "ar": "حصة",
+          "en": "Session"
+        },
+        "optional": false
+      },
+      {
+        "code": "BOOKLET",
+        "kind": "BOOKS",
+        "name": {
+          "ar": "مذكرة",
+          "en": "Booklet"
+        },
+        "optional": true
+      }
+    ]
+  }
+}

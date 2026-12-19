@@ -14,7 +14,10 @@ use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Models\RoleAssignment;
 use App\Modules\Identity\Models\UserAccount;
 use App\Modules\Identity\Models\UserStatus;
+use App\Modules\Identity\Tokens\TokenService;
 use App\Modules\Identity\Users\IdentityService;
+use App\Modules\Identity\Users\PermissionCatalog;
+use App\Modules\Identity\Users\SystemRoles;
 use Carbon\CarbonImmutable;
 
 /**
@@ -210,6 +213,29 @@ final readonly class IdentityApi
         }
 
         return array_map(strval(...), array_keys($users));
+    }
+
+    /**
+     * A token for an operator inside a consenting institution that ends with the support session at the latest (Kotlin
+     * `SupportTokens.issue`).
+     *
+     * @return array{accessToken: string, expiresIn: int}
+     */
+    public function issueSupportToken(string $operatorUserId, string $tenantId, string $supportSessionId, CarbonImmutable $until, CarbonImmutable $now): array
+    {
+        $t = resolve(TokenService::class)->issueSupportToken($operatorUserId, $tenantId, $supportSessionId, $until, $now);
+
+        return ['accessToken' => $t->value, 'expiresIn' => $t->expiresInSeconds];
+    }
+
+    /**
+     * What support access allows inside an institution (Kotlin `SupportTokens.permissions`).
+     *
+     * @return list<string>
+     */
+    public function supportPermissions(): array
+    {
+        return SystemRoles::supportPermissions(PermissionCatalog::all());
     }
 
     private static function today(): CarbonImmutable

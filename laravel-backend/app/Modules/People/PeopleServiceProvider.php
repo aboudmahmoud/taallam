@@ -18,6 +18,8 @@ use App\Modules\People\Reading\PeopleSearch;
 use App\Modules\People\Reading\StaffDataset;
 use App\Modules\People\Reading\StudentsDataset;
 use App\Modules\People\Rollover\RolloverService;
+use App\Modules\People\Usage\PeopleUsage;
+use App\Modules\Tenancy\Api\UsageMeter;
 use App\Platform\Imports\ImportHandler;
 use App\Platform\Reporting\Dataset;
 use App\Platform\Search\SearchProvider;
@@ -28,6 +30,7 @@ final class PeopleServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([PeopleUsage::class], UsageMeter::TAG);
         $this->app->tag([StudentsDataset::class, StaffDataset::class], Dataset::TAG);
         $this->app->tag([PeopleSearch::class], SearchProvider::TAG);
         $this->app->singleton(ScopeDataProvider::class, PeopleScopeData::class);

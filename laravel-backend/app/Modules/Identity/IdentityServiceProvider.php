@@ -12,6 +12,8 @@ use App\Modules\Identity\Auth\NoSupportAccess;
 use App\Modules\Identity\Console\GenerateJwk;
 use App\Modules\Identity\Consumers\TenantProvisioning;
 use App\Modules\Identity\Tokens\TokenService;
+use App\Modules\Identity\Usage\IdentityUsage;
+use App\Modules\Tenancy\Api\UsageMeter;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\RunMode;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
@@ -22,6 +24,7 @@ final class IdentityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([IdentityUsage::class], UsageMeter::TAG);
         $this->app->singleton(TokenService::class, fn (): TokenService => TokenService::fromConfig($this->app->make(RunMode::class)));
         $this->app->scoped(RequestAuthenticator::class, IdentityAuthenticator::class);
         $this->app->singletonIf(ScopeDataProvider::class, NoScopeData::class);

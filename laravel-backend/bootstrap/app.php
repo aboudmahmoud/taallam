@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Platform\Http\Middleware\AuditSupportRequests;
 use App\Platform\Http\Middleware\Idempotency;
 use App\Platform\Http\Middleware\ParseIfMatch;
 use App\Platform\Http\Middleware\RejectMalformedJson;
@@ -34,6 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(RejectMalformedJson::class);
         // Global like the Kotlin filter: any unsafe request with Idempotency-Key, tenant and user.
         $middleware->append(Idempotency::class);
+        // Requests under support access go to the institution's audit log, refusals included (R33.3).
+        $middleware->append(AuditSupportRequests::class);
         // Bodies reach the handlers as sent, as in Kotlin: no trimming, and "" stays "" (a password may begin with a space).
         $middleware->remove([TrimStrings::class, ConvertEmptyStringsToNull::class]);
         $middleware->alias([

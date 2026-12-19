@@ -12,8 +12,10 @@ use Illuminate\Support\Facades\DB;
  * Query builder access to tenant-owned tables for code that cannot use a model (reports, bulk
  * statements; 03 §5.1 L3). Modules may not use the DB facade (arch test); they use this instead.
  *
- *  - table(): `where {table}.tenant_id = <context tenant>` is always applied (no tenant → throws);
- *  - insert(): rows get the tenant stamped, rows of another tenant are refused;
+ *  - table(): `where {table}.tenant_id = <context tenant>` is always applied (no tenant → throws), except on an
+ *    explicit platform path ({@see SystemAccess::asPlatform()}), where it reads across tenants as the models do;
+ *  - insert(): rows get the tenant stamped, rows of another tenant are refused (on a platform path each row names its
+ *    tenant; TenantScope::stamp checks it);
  *  - transaction(): the module-side way to open a transaction (actions own their transactions).
  *
  * Raw SQL on tenant tables elsewhere is refused by the RawTenantQueries arch test unless the file
@@ -23,10 +25,14 @@ final class TenantDB
 {
     public static function table(string $table, ?string $as = null): Builder
     {
-        $tenant = resolve(TenantContext::class)->tenantId();
-        $alias = $as ?? $table;
+        $context = resolve(TenantContext::class);
+        $query = DB::table($as === null ? $table : $table.' as '.$as);
+        // On an explicit platform path (SystemAccess::asPlatform, audited) there is no filter, as in TenantScope.
+        if (! $context->hasTenant() && $context->isPlatform()) {
+            return $query;
+        }
 
-        return DB::table($as === null ? $table : $table.' as '.$as)->where($alias.'.'.TenantScope::COLUMN, $tenant);
+        return $query->where(($as ?? $table).'.'.TenantScope::COLUMN, $context->tenantId());
     }
 
     /**
@@ -34,8 +40,6 @@ final class TenantDB
      */
     public static function insert(string $table, array $values): bool
     {
-        resolve(TenantContext::class)->tenantId();
-
         return DB::table($table)->insert(TenantScope::stamp($values));
     }
 
@@ -46,8 +50,6 @@ final class TenantDB
      */
     public static function insertOrIgnore(string $table, array $values): int
     {
-        resolve(TenantContext::class)->tenantId();
-
         return DB::table($table)->insertOrIgnore(TenantScope::stamp($values));
     }
 
@@ -61,8 +63,6 @@ final class TenantDB
      */
     public static function upsert(string $table, array $values, array $uniqueBy, array $update): int
     {
-        resolve(TenantContext::class)->tenantId();
-
         return DB::table($table)->upsert(TenantScope::stamp($values), $uniqueBy, $update);
     }
 

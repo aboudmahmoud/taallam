@@ -21,6 +21,11 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // back office: institutions' subscription, usage, invoices and support sessions, read across tenants on the platform path
+        'backoffice_platform_invoice',
+        'backoffice_subscription',
+        'backoffice_support_session',
+        'backoffice_usage_record',
         'platform_job',
         'platform_idempotency_key',
         'platform_sync_op',

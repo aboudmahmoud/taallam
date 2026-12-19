@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use App\Modules\Analytics\Console\EvaluateEarlyWarnings;
 use App\Modules\Assessment\Console\AutoSubmitAttempts;
+use App\Modules\Backoffice\Console\MeterPlatform;
 use App\Modules\Booking\Console\SweepTutoring;
 use App\Modules\Communication\Console\PurgeChatMessages;
 use App\Modules\Communication\Console\SendDueAnnouncements;
@@ -33,3 +34,4 @@ Schedule::command(SendDueAnnouncements::class)->everyMinute()->withoutOverlappin
 Schedule::command(SweepSupport::class)->everyTenMinutes()->withoutOverlapping();
 Schedule::command(SweepTutoring::class)->everyMinute()->withoutOverlapping();
 Schedule::command(EvaluateEarlyWarnings::class)->cron((string) config('taallam.analytics.warnings_cron', '30 5 * * *'))->timezone('Africa/Cairo')->withoutOverlapping();
+Schedule::command(MeterPlatform::class)->cron((string) config('taallam.platform.metering_cron', '30 2 * * *'))->timezone('Africa/Cairo')->withoutOverlapping();

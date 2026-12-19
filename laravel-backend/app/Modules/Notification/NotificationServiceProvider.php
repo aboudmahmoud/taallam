@@ -12,6 +12,8 @@ use App\Modules\Notification\Push\LoggingPushGateway;
 use App\Modules\Notification\Sms\LoggingSmsGateway;
 use App\Modules\Notification\Sms\MissingSmsGateway;
 use App\Modules\Notification\Sms\SmsOtpSender;
+use App\Modules\Notification\Usage\NotificationUsage;
+use App\Modules\Tenancy\Api\UsageMeter;
 use App\Platform\RunMode;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
@@ -26,6 +28,7 @@ final class NotificationServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([NotificationUsage::class], UsageMeter::TAG);
         $this->app->singleton(function (): SmsGateway {
             $channel = trim((string) config('taallam.notification.sms', ''));
 

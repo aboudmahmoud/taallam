@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use App\Modules\Analytics\Projections\AnalyticsRebuild;
 use App\Modules\Analytics\Warnings\EarlyWarnings;
+use App\Modules\Backoffice\Onboarding\InstitutionSeeding;
+use App\Modules\Backoffice\Plans\PlatformMetering;
+use App\Modules\Backoffice\Plans\SubscriptionService;
+use App\Modules\Backoffice\Support\SupportAccessService;
 use App\Modules\Booking\Bookings\TutoringFinance;
 use App\Modules\Booking\Bookings\TutoringSweeps;
 use App\Modules\Booking\Learners\LearnerService;
@@ -18,6 +22,7 @@ use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Notification\Delivery\DeliveryDispatcher;
 use App\Modules\Support\Tickets\SupportSweeps;
+use App\Modules\Tenancy\Api\TenantAdministration;
 use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Realtime\Gateway\StompGateway;
 
@@ -29,6 +34,12 @@ return [
     | Add a module class here only after review, with an isolation test for its path.
     */
     'system_callers' => [
+        // Back office (P11-T02/T03): the platform path over institutions, metering and support access with consent.
+        TenantAdministration::class,
+        SubscriptionService::class,
+        PlatformMetering::class,
+        InstitutionSeeding::class,
+        SupportAccessService::class,
         'App\\Platform\\',
         // Sign-in resolves the tenant named by the token or the request before a context exists.
         IdentityAuthenticator::class,
