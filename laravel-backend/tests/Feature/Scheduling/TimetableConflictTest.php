@@ -188,3 +188,116 @@ it('validates period templates and timetable references', function (): void {
     $this->postJson('/api/v1/timetables', [...$body, 'effectiveFrom' => '1990-01-01'], $owner)->assertStatus(422)->assertJsonPath('code', 'outside-year');
     $this->postJson('/api/v1/timetables', [...$body, 'termId' => $s->yearId, 'effectiveFrom' => '1990-01-01'], $owner)->assertNotFound();
 });
+
+/** @return array<string, string> the staff member's auth header after granting the teacher role with ASSIGNMENTS scope */
+function ttTeacherAuth(School $s, string $tenantId, string $code, string $staffId, string $phone, CapturingOtpSender $otp): array
+{
+    $t = test();
+    $userId = $t->getJson("/api/v1/staff/{$staffId}", $s->auth)->assertOk()->json('userId');
+    $role = collect($t->getJson('/api/v1/roles', $s->auth)->assertOk()->json())->firstWhere('key', 'teacher');
+    $t->postJson("/api/v1/users/{$userId}/role-assignments", ['roleId' => $role['id'], 'scopeType' => 'ASSIGNMENTS', 'scopeId' => $staffId], $s->auth)->assertCreated();
+
+    return ['Authorization' => 'Bearer '.Provisioning::otpToken($tenantId, $code, $phone, $otp)];
+}
+
+/** @param array{s: School, timetableId: string} $w */
+function ttPublishWeek(array $w): void
+{
+    foreach (ttFullWeek($w) as $e) {
+        test()->postJson("/api/v1/timetables/{$w['timetableId']}/entries", $e, $w['s']->auth)->assertCreated();
+    }
+    test()->postJson("/api/v1/timetables/{$w['timetableId']}/publish", [], $w['s']->auth)->assertOk();
+}
+
+it('shows lessons, substitutions and holidays in the calendar and exports iCal', function (): void {
+    $w = ttWeek('tt-beta', 7002, $this->otp);
+    $auth = $w['s']->auth;
+    ttPublishWeek($w);
+
+    // The next full school week: Sunday to Saturday.
+    $from = CarbonImmutable::now('UTC')->startOfDay()->addDay();
+    while ($from->dayOfWeekIso !== 7) {
+        $from = $from->addDay();
+    }
+    $to = $from->addDays(6);
+    $classId = $w['s']->classes['G1-A'];
+    $view = fn (string $query, array $headers) => $this->getJson("/api/v1/calendar/view?{$query}", $headers);
+    $week = $view("ownerType=CLASS&ownerId={$classId}&from={$from->toDateString()}&to={$to->toDateString()}", $auth)->assertOk()->json();
+    expect(array_filter($week, static fn (array $o): bool => $o['kind'] === 'LESSON'))->toHaveCount(30)
+        ->and($week[0]['title']['ar'])->not->toContain('·');
+
+    // Substitution on Monday period 1 of G1-A: the substitute is free, a busy teacher is not.
+    $monday = $from->addDay()->toDateString();
+    $entries = $this->getJson("/api/v1/timetables/{$w['timetableId']}/entries", $auth)->assertOk()->json();
+    $lesson = collect($entries)->first(static fn (array $e): bool => $e['classSectionId'] === $classId && $e['periodSlotId'] === $w['slots']['1-1']);
+    $regular = $lesson['teacherId'];
+    $busy = collect($w['teachers'])->first(static fn (string $t): bool => $t !== $regular);
+    $clash = $this->postJson('/api/v1/substitutions', ['entryId' => $lesson['id'], 'onDate' => $monday, 'substituteTeacherId' => $busy, 'reason' => 'إجازة'], $auth)->assertStatus(409);
+    expect($clash->json('conflicts.0'))->toMatchArray(['kind' => 'TEACHER', 'date' => $monday, 'resourceId' => $busy]);
+    $this->postJson('/api/v1/substitutions', ['entryId' => $lesson['id'], 'onDate' => $from->toDateString(), 'substituteTeacherId' => $w['spare']], $auth)
+        ->assertStatus(422)->assertJsonPath('code', 'wrong-day');
+    $this->postJson('/api/v1/substitutions', ['entryId' => $lesson['id'], 'onDate' => $monday, 'substituteTeacherId' => $regular], $auth)
+        ->assertStatus(422)->assertJsonPath('code', 'same-teacher');
+    $sub = $this->postJson('/api/v1/substitutions', ['entryId' => $lesson['id'], 'onDate' => $monday, 'substituteTeacherId' => $w['spare'], 'reason' => ' إجازة '], $auth)
+        ->assertCreated()->json();
+    expect($sub)->toMatchArray(['entryId' => $lesson['id'], 'onDate' => $monday, 'substituteTeacherId' => $w['spare'], 'roomId' => null, 'reason' => 'إجازة']);
+    $this->postJson('/api/v1/substitutions', ['entryId' => $lesson['id'], 'onDate' => $monday, 'substituteTeacherId' => $w['teachers'][0] === $regular ? $w['teachers'][1] : $w['teachers'][0]], $auth)
+        ->assertStatus(409);
+    expect($this->getJson("/api/v1/substitutions?from={$from->toDateString()}&to={$to->toDateString()}", $auth)->assertOk()->json())->toBe([$sub]);
+    $this->getJson("/api/v1/substitutions?from={$to->toDateString()}&to={$from->toDateString()}", $auth)->assertStatus(422)->assertJsonPath('code', 'invalid-range');
+
+    $classWeek = $view("ownerType=CLASS&ownerId={$classId}&from={$from->toDateString()}&to={$to->toDateString()}", $auth)->assertOk()->json();
+    $covered = array_values(array_filter($classWeek, static fn (array $o): bool => $o['kind'] === 'SUBSTITUTION'));
+    expect($covered)->toHaveCount(1)->and($covered[0]['teacherId'])->toBe($w['spare'])->and($covered[0]['refId'])->toBe($sub['id']);
+    expect($view("ownerType=TEACHER&ownerId={$regular}&from={$monday}&to={$monday}", $auth)->assertOk()->json())->toHaveCount(5); // six periods minus the covered one
+    $spareMonday = $view("ownerType=TEACHER&ownerId={$w['spare']}&from={$monday}&to={$monday}", $auth)->assertOk()->json();
+    expect(array_column($spareMonday, 'kind'))->toBe(['SUBSTITUTION'])->and($spareMonday[0]['title']['ar'])->toContain(' · ');
+
+    // The substitute is told in the app and sees the substitution in their own calendar, but not another teacher's.
+    $spareAuth = ttTeacherAuth($w['s'], $w['tenantId'], 'tt-beta', $w['spare'], sprintf('+2010%d%04d', 7002, 9), $this->otp);
+    $inbox = $this->getJson('/api/v1/notifications', $spareAuth)->assertOk()->json();
+    expect(array_column($inbox['items'], 'eventKey'))->toContain('scheduling.substitution-assigned')->and($inbox['unreadCount'])->toBeGreaterThanOrEqual(1);
+    expect(array_column($view("ownerType=ME&from={$monday}&to={$monday}", $spareAuth)->assertOk()->json(), 'kind'))->toBe(['SUBSTITUTION']);
+    $view("ownerType=TEACHER&ownerId={$regular}&from={$monday}&to={$monday}", $spareAuth)->assertNotFound();
+    expect($this->getJson("/api/v1/substitutions?from={$from->toDateString()}&to={$to->toDateString()}", $spareAuth)->assertOk()->json())->toHaveCount(1);
+
+    // A holiday on Tuesday removes that day's lessons.
+    $tuesday = $from->addDays(2)->toDateString();
+    $this->postJson('/api/v1/calendar/events', ['kind' => 'HOLIDAY', 'title' => ['ar' => 'إجازة رسمية'], 'startsOn' => $tuesday, 'endsOn' => $tuesday], $auth)->assertCreated();
+    $withHoliday = $view("ownerType=CLASS&ownerId={$classId}&from={$from->toDateString()}&to={$to->toDateString()}", $auth)->assertOk()->json();
+    expect(array_filter($withHoliday, static fn (array $o): bool => in_array($o['kind'], ['LESSON', 'SUBSTITUTION'], true)))->toHaveCount(24);
+    $holiday = array_values(array_filter($withHoliday, static fn (array $o): bool => $o['kind'] === 'HOLIDAY'));
+    expect($holiday)->toHaveCount(1)->and($holiday[0]['allDay'])->toBeTrue();
+    $view("ownerType=CLASS&ownerId={$classId}&from={$from->toDateString()}&to={$from->addDays(70)->toDateString()}", $auth)->assertStatus(422)->assertJsonPath('code', 'invalid-range');
+    $view('ownerType=CLASS', $auth)->assertStatus(422)->assertJsonPath('code', 'owner-required');
+
+    // iCal export: one VEVENT per occurrence, lines folded at 75 octets.
+    $ics = $this->get("/api/v1/calendar/ical?ownerType=CLASS&ownerId={$classId}&from={$from->toDateString()}&to={$to->toDateString()}", $auth)->assertOk();
+    expect($ics->headers->get('Content-Type'))->toStartWith('text/calendar')
+        ->and($ics->headers->get('Content-Disposition'))->toContain('taallam.ics');
+    $text = (string) $ics->getContent();
+    expect($text)->toStartWith("BEGIN:VCALENDAR\r\n")->toEndWith("END:VCALENDAR\r\n")
+        ->and(substr_count($text, 'BEGIN:VEVENT'))->toBe(count($withHoliday))
+        ->and(array_filter(explode("\r\n", $text), static fn (string $l): bool => strlen($l) > 75))->toBe([])
+        ->and($text)->toContain('DTSTART;VALUE=DATE:'.str_replace('-', '', $tuesday));
+});
+
+it("shows parents their child's lessons only", function (): void {
+    $w = ttWeek('tt-gamma', 7003, $this->otp);
+    ttPublishWeek($w);
+    $child = People::createStudent($w['s'], 'ليلى');
+    People::enroll($w['s'], $child, 'G2-B', CarbonImmutable::now('UTC')->subDays(30)->toDateString());
+    $this->postJson("/api/v1/students/{$child}/guardians", ['guardian' => ['fullName' => ['ar' => 'الأم'], 'phone' => '01007003777'], 'relation' => 'MOTHER'], $w['s']->auth)->assertCreated();
+    $parent = ['Authorization' => 'Bearer '.Provisioning::otpToken($w['tenantId'], 'tt-gamma', '+201007003777', $this->otp)];
+    $day = CarbonImmutable::now('UTC')->startOfDay()->addDay();
+    while (! in_array($day->dayOfWeekIso, TT_DAYS, true)) {
+        $day = $day->addDay();
+    }
+    $d = $day->toDateString();
+    $mine = $this->getJson("/api/v1/calendar/view?ownerType=ME&from={$d}&to={$d}", $parent)->assertOk()->json();
+    expect($mine)->toHaveCount(6)->and(array_unique(array_column($mine, 'classSectionId')))->toBe([$w['s']->classes['G2-B']]);
+    $this->getJson("/api/v1/calendar/view?ownerType=STUDENT&ownerId={$child}&from={$d}&to={$d}", $parent)->assertOk()->assertJsonCount(6);
+    // Another class and the full timetable are out of reach for a parent.
+    $this->getJson("/api/v1/calendar/view?ownerType=CLASS&ownerId={$w['s']->classes['G1-A']}&from={$d}&to={$d}", $parent)->assertNotFound();
+    $this->getJson("/api/v1/timetables/{$w['timetableId']}/entries", $parent)->assertForbidden();
+});
