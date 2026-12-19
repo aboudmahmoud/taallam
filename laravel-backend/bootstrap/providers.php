@@ -11,6 +11,7 @@ use App\Modules\Curriculum\CurriculumServiceProvider;
 use App\Modules\Documents\DocumentsServiceProvider;
 use App\Modules\Files\FilesServiceProvider;
 use App\Modules\Finance\FinanceServiceProvider;
+use App\Modules\Grading\GradingServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Imports\ImportsServiceProvider;
 use App\Modules\Notification\NotificationServiceProvider;
@@ -37,6 +38,7 @@ return [
     SchedulingServiceProvider::class,
     AttendanceServiceProvider::class,
     FinanceServiceProvider::class,
+    GradingServiceProvider::class,
     ContentServiceProvider::class,
     AiServiceProvider::class,
     AssessmentServiceProvider::class,

@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Grading\Http\Controllers\GradingController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('assessments', [GradingController::class, 'assessments'])->middleware('perm:grading:assessment:view');
+Route::post('assessments', [GradingController::class, 'createAssessment'])->middleware('perm:grading:assessment:create');
+Route::get('assessments/{id}/marks', [GradingController::class, 'sheet'])->middleware('perm:grading:mark:view');
+Route::put('assessments/{id}/marks', [GradingController::class, 'saveMarks'])->middleware('perm:grading:mark:enter');
+Route::post('assessments/{id}/workflow', [GradingController::class, 'workflow'])->middleware('perm:grading:mark:workflow');
+Route::get('assessments/{id}/workflow', [GradingController::class, 'workflowHistory'])->middleware('perm:grading:mark:view');
+Route::post('marks/{id}/amendments', [GradingController::class, 'amend'])->middleware('perm:grading:mark:amend');
+Route::get('marks/{id}/history', [GradingController::class, 'history'])->middleware('perm:grading:mark:view');
+Route::get('mark-amendments', [GradingController::class, 'pendingAmendments'])->middleware('perm:grading:mark:workflow');
+Route::post('mark-amendments/{id}/decision', [GradingController::class, 'decideAmendment'])->middleware('perm:grading:mark:workflow');
+
+Route::get('grading-schemes', [GradingController::class, 'schemes'])->middleware('perm:grading:scheme:view');
+Route::post('grading-schemes', [GradingController::class, 'createScheme'])->middleware('perm:grading:scheme:create');
+Route::put('grading-schemes/{id}', [GradingController::class, 'updateScheme'])->middleware('perm:grading:scheme:update');
+Route::post('grading-schemes/{id}/preview', [GradingController::class, 'preview'])->middleware('perm:grading:scheme:view');
+Route::get('results', [GradingController::class, 'results'])->middleware('perm:grading:result:view');

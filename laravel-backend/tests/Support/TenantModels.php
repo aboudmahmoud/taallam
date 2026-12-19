@@ -47,6 +47,9 @@ final class TenantModels
         'assessment_attempt_event',
         'ai_agreement',
         'ai_request_log',
+        'grading_batch_event',
+        'grading_result',
+        'grading_scheme_version',
     ];
 
     /**

@@ -22,6 +22,16 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
+    'GET /api/v1/appeals' => 'P08: report cards, papers and appeals',
+    'POST /api/v1/appeals' => 'P08: report cards, papers and appeals',
+    'POST /api/v1/appeals/{id}/transition' => 'P08: report cards, papers and appeals',
+    'GET /api/v1/grading/settings' => 'P08: report cards, papers and appeals',
+    'PUT /api/v1/grading/settings' => 'P08: report cards, papers and appeals',
+    'GET /api/v1/report-cards' => 'P08: report cards, papers and appeals',
+    'POST /api/v1/report-cards' => 'P08: report cards, papers and appeals',
+    'GET /api/v1/report-cards/print' => 'P08: report cards, papers and appeals',
+    'GET /api/v1/transcripts/{studentId}' => 'P08: report cards, papers and appeals',
+    'GET /api/v1/results/exams/{assessmentId}/students/{studentId}/paper' => 'P08: report cards, papers and appeals',
 ];
 
 /**
