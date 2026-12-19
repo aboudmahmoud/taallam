@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Analytics\Projections;
 
 use App\Modules\Analytics\Warnings\EarlyWarnings;
+use App\Platform\Cache\ResultCache;
 use App\Platform\Http\Problems\ForbiddenProblem;
 use App\Platform\Jobs\JobService;
 use App\Platform\Jobs\JobView;
@@ -29,6 +30,7 @@ final readonly class AnalyticsRebuild
         private TenantContext $context,
         private JobService $jobs,
         private EarlyWarnings $warnings,
+        private ResultCache $cache,
     ) {}
 
     /** The `analytics.rebuild` job, for a tenant-wide role. */
@@ -74,6 +76,7 @@ final readonly class AnalyticsRebuild
             }
         }
         $this->system->asSystem($tenantId, 'analytics rebuild', $this->warnings->evaluateAll(...));
+        $this->cache->clear($tenantId);
         Log::info("Analytics rebuilt for tenant {$tenantId} from {$done} events");
 
         return $done;
