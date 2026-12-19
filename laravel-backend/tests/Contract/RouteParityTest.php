@@ -22,6 +22,10 @@ use Tests\Support\OpenApiContract;
  * every entry is a known gap of the contract.
  */
 const PENDING_OPERATIONS = [
+    'GET /api/v1/substitutions' => 'scheduling, P05-T04',
+    'POST /api/v1/substitutions' => 'scheduling, P05-T04',
+    'GET /api/v1/calendar/view' => 'scheduling, P05-T04',
+    'GET /api/v1/calendar/ical' => 'scheduling, P05-T04',
     'POST /api/v1/sync/ops' => 'offline sync contract, P05',
     'GET /api/v1/sync/{collection}' => 'offline sync contract, P05',
 ];
