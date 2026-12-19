@@ -83,6 +83,16 @@ return [
         'operator_phone' => env('TAALLAM_PLATFORM_OPERATORPHONE', ''),
     ],
 
+    // Chat in real time (P09): the STOMP gateway (`php artisan realtime:serve`) and the bus between it and the API.
+    'realtime' => [
+        'bus' => env('TAALLAM_REALTIME_BUS', 'database'),
+        'host' => env('TAALLAM_REALTIME_HOST', '0.0.0.0'),
+        'port' => (int) env('TAALLAM_REALTIME_PORT', 8090),
+        'heartbeat_ms' => (int) env('TAALLAM_REALTIME_HEARTBEATMS', 10000),
+        'presence_seconds' => (int) env('TAALLAM_REALTIME_PRESENCESECONDS', 30),
+        'keep_seconds' => (int) env('TAALLAM_REALTIME_KEEPSECONDS', 300),
+    ],
+
     'sync' => [
         'purge_cron' => env('TAALLAM_SYNC_PURGECRON', '30 3 * * *'),
     ],

@@ -75,7 +75,7 @@ it('has exactly the Flyway tables besides the framework and test tables', functi
         static fn (object $r): string => (string) ($r->name ?? ''),
         DB::select('select table_name as name from information_schema.tables where table_schema = database()'),
     );
-    $framework = ['migrations', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs', 'platform_change_seq', 'testing_schema_fingerprint'];
+    $framework = ['migrations', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs', 'platform_change_seq', 'platform_realtime_event', 'testing_schema_fingerprint'];
 
     $unexpected = array_filter($tables, fn (string $t): bool => ! array_key_exists($t, Schema::flyway()) && ! in_array($t, $framework, true) && ! str_starts_with($t, 'test_'));
     expect(array_values($unexpected))->toBe([])

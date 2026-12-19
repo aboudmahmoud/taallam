@@ -219,6 +219,7 @@ GRANT SELECT, INSERT, UPDATE ON `platform_delayed_event` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `platform_idempotency_key` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON `platform_job` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON `platform_outbox_event` TO 'taallam_app'@'%';
+GRANT SELECT, INSERT, DELETE ON `platform_realtime_event` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, DELETE ON `platform_sync_op` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON `reporting_report` TO 'taallam_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON `scheduling_period_slot` TO 'taallam_app'@'%';

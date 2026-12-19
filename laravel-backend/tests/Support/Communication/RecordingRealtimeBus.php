@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Tests\Support\Communication;
 
 use App\Platform\Realtime\RealtimeBus;
+use App\Platform\Realtime\RealtimeFeed;
 
-/** Keeps every published realtime event, for assertions. */
+/** Keeps every published realtime event, for assertions; its feeds hand them out in memory. */
 final class RecordingRealtimeBus implements RealtimeBus
 {
     /** @var list<array{channel: string, payload: array<string, mixed>}> */
@@ -23,6 +24,11 @@ final class RecordingRealtimeBus implements RealtimeBus
     public function publish(string $channel, array $payload): void
     {
         $this->events[] = ['channel' => $channel, 'payload' => $payload];
+    }
+
+    public function subscribe(array $channels): RealtimeFeed
+    {
+        return new RecordingRealtimeFeed($this, $channels);
     }
 
     /** @return list<string> event types of one conversation, in order */

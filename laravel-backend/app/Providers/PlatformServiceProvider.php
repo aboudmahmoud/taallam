@@ -12,6 +12,10 @@ use App\Platform\Console\ReleaseDelayedEvents;
 use App\Platform\Crypto\FieldEncryptor;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\Queue\RestoreTenantContext;
+use App\Platform\Realtime\Console\ServeRealtime;
+use App\Platform\Realtime\Drivers\DatabaseRealtimeBus;
+use App\Platform\Realtime\Gateway\RealtimeApplication;
+use App\Platform\Realtime\Gateway\StompGateway;
 use App\Platform\Realtime\NullRealtimeBus;
 use App\Platform\Realtime\RealtimeBus;
 use App\Platform\RunMode;
@@ -22,6 +26,7 @@ use App\Platform\Tenancy\AnonymousOnly;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
 use App\Platform\Tenancy\Contracts\TenantCodeResolver;
 use App\Platform\Tenancy\TenantContext;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -42,7 +47,15 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->singletonIf(TenantCodeResolver::class, AnonymousOnly::class);
         $this->app->singleton(RestoreTenantContext::class);
         $this->app->singleton(OutboxConsumers::class);
-        $this->app->singletonIf(RealtimeBus::class, NullRealtimeBus::class);
+        $this->app->singletonIf(RealtimeBus::class, static fn (): RealtimeBus => match ((string) config('taallam.realtime.bus', 'database')) {
+            'null' => new NullRealtimeBus,
+            default => new DatabaseRealtimeBus((int) config('taallam.realtime.keep_seconds', 300)),
+        });
+        $this->app->bind(StompGateway::class, static fn (Application $app): StompGateway => new StompGateway(
+            $app->make(RealtimeApplication::class), $app->make(RequestAuthenticator::class), $app->make(TenantContext::class), $app->make(RealtimeBus::class),
+            array_values(array_map(strval(...), (array) config('taallam.cors.allowed_origins', []))), '/ws',
+            (int) config('taallam.realtime.heartbeat_ms', 10_000), (int) config('taallam.realtime.presence_seconds', 30),
+        ));
         $this->app->when(SyncService::class)->needs('$collections')->giveTagged(SyncCollection::TAG);
         $this->app->when(SyncService::class)->needs('$handlers')->giveTagged(SyncOpHandler::TAG);
         // A mode that is not stage, beta or production stops the application, as in Kotlin.
@@ -61,7 +74,7 @@ final class PlatformServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class, ReleaseDelayedEvents::class]);
+            $this->commands([PurgeIdempotencyKeys::class, RelayOutbox::class, ReleaseDelayedEvents::class, ServeRealtime::class]);
         }
     }
 

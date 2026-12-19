@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Communication\Moderation\ChatSweeps;
+use App\Modules\Communication\Realtime\ChatRealtime;
 use App\Modules\Files\FilesService;
 use App\Modules\Finance\Jobs\FinanceJobs;
 use App\Modules\Finance\Payments\OnlinePayments;
@@ -11,6 +12,7 @@ use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
 use App\Modules\Notification\Delivery\DeliveryDispatcher;
 use App\Modules\Tenancy\TenancyApi;
+use App\Platform\Realtime\Gateway\StompGateway;
 
 return [
 
@@ -38,6 +40,9 @@ return [
         FinanceJobs::class,
         // Chat retention goes through every active tenant as its system.
         ChatSweeps::class,
+        // The gateway runs each frame in its session's context; chat events and presence arrive outside any session.
+        StompGateway::class,
+        ChatRealtime::class,
     ],
 
     /*
