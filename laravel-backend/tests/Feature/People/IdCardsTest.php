@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Modules\People\IdCards\IdCardSigner;
-use App\Modules\People\IdCards\QrImage;
 use App\Platform\Crypto\FieldEncryptor;
+use App\Platform\Qr\QrImage;
 use Tests\Support\Academic\People;
 use Tests\Support\Academic\School;
 use Tests\Support\Documents\FakePdfEngine;

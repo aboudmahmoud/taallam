@@ -20,6 +20,7 @@ use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Http\Problems\DomainProblem;
 use App\Platform\Http\Problems\NotFoundProblem;
+use App\Platform\Qr\QrImage;
 use App\Platform\Tenancy\TenantContext;
 use App\Platform\Time\Instant;
 use Throwable;

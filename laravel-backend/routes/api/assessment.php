@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Assessment\Http\Controllers\ExamPrintingController;
 use App\Modules\Assessment\Http\Controllers\ExamsController;
 use App\Modules\Assessment\Http\Controllers\QuestionImportController;
 use App\Modules\Assessment\Http\Controllers\QuestionsController;
@@ -33,3 +34,5 @@ Route::post('exams/{id}/blueprint', [ExamsController::class, 'blueprint'])->midd
 Route::post('exams/{id}/review', [ExamsController::class, 'review'])->middleware('perm:exams:exam:view');
 Route::post('exams/{id}/copy', [ExamsController::class, 'copy'])->middleware('perm:exams:exam:create');
 Route::get('exams/{id}/variants', [ExamsController::class, 'variants'])->middleware('perm:exams:exam:view');
+Route::post('exams/{id}/print', [ExamPrintingController::class, 'print'])->middleware('perm:exams:exam:print');
+Route::post('exams/{id}/seating', [ExamPrintingController::class, 'seating'])->middleware('perm:exams:exam:print');

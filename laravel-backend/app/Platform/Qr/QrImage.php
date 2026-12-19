@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\People\IdCards;
+namespace App\Platform\Qr;
 
 use BaconQrCode\Common\ErrorCorrectionLevel;
 use BaconQrCode\Encoder\Encoder;
 
 /**
- * The card's QR code (ZXing settings of the Kotlin renderer: error correction M, a one-module margin) as a black and
- * white PNG written directly, so no image extension is needed.
+ * A QR code (ZXing settings of the Kotlin renderers: error correction M) as a black and white PNG written directly, so no
+ * image extension is needed. Used by student ID cards and exam bubble sheets.
  */
 final class QrImage
 {
@@ -29,20 +29,24 @@ final class QrImage
         return $rows;
     }
 
-    /** A PNG of about $size pixels a side (whole pixels per module, one module of margin). */
-    public static function png(string $payload, int $size = 400): string
+    /**
+     * A PNG with whole pixels per module and `$margin` modules of quiet zone: about `$size` pixels a side, or exactly
+     * `$modulePx` pixels per module when given.
+     */
+    public static function png(string $payload, int $size = 400, int $margin = 1, ?int $modulePx = null): string
     {
         $modules = self::modules($payload);
-        $count = count($modules) + 2;
-        $scale = max(1, intdiv($size, $count));
+        $n = count($modules);
+        $count = $n + 2 * $margin;
+        $scale = $modulePx ?? max(1, intdiv($size, $count));
         $side = $count * $scale;
         $raw = '';
         for ($y = 0; $y < $side; $y++) {
-            $my = intdiv($y, $scale) - 1;
+            $my = intdiv($y, $scale) - $margin;
             $bits = '';
             for ($x = 0; $x < $side; $x++) {
-                $mx = intdiv($x, $scale) - 1;
-                $dark = $my >= 0 && $my < $count - 2 && $mx >= 0 && $mx < $count - 2 && $modules[$my][$mx];
+                $mx = intdiv($x, $scale) - $margin;
+                $dark = $my >= 0 && $my < $n && $mx >= 0 && $mx < $n && $modules[$my][$mx];
                 $bits .= $dark ? '0' : '1'; // 1-bit grayscale: 0 is black
             }
             $bits = str_pad($bits, (int) ceil($side / 8) * 8, '1');
@@ -56,8 +60,8 @@ final class QrImage
             .$chunk('IEND', '');
     }
 
-    public static function dataUri(string $payload, int $size = 400): string
+    public static function dataUri(string $payload, int $size = 400, int $margin = 1, ?int $modulePx = null): string
     {
-        return 'data:image/png;base64,'.base64_encode(self::png($payload, $size));
+        return 'data:image/png;base64,'.base64_encode(self::png($payload, $size, $margin, $modulePx));
     }
 }
