@@ -21,6 +21,13 @@ final class TenantModels
      * Tenant-owned tables without a model (accessed by the platform with reviewed SQL).
      */
     public const array TABLES_WITHOUT_MODEL = [
+        // university: catalogue, sections, windows, registrations and rules, read and written through TenantDB
+        'university_course',
+        'university_registration',
+        'university_registration_window',
+        'university_section',
+        'university_section_meeting',
+        'university_setting',
         // nursery: reports, incidents, milestones and pickups, read and written through TenantDB
         'nursery_daily_report',
         'nursery_incident',

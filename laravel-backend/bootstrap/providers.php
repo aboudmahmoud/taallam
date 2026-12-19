@@ -25,6 +25,7 @@ use App\Modules\Reporting\ReportingServiceProvider;
 use App\Modules\Scheduling\SchedulingServiceProvider;
 use App\Modules\Support\SupportServiceProvider;
 use App\Modules\Tenancy\TenancyServiceProvider;
+use App\Modules\University\UniversityServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\ModuleServiceProvider;
 use App\Providers\PlatformServiceProvider;
@@ -55,5 +56,6 @@ return [
     AnalyticsServiceProvider::class,
     BackofficeServiceProvider::class,
     NurseryServiceProvider::class,
+    UniversityServiceProvider::class,
     ReportingServiceProvider::class,
 ];

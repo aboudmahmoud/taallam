@@ -41,11 +41,5 @@ final class PendingTenantTables
         'addon_transport_stop' => 'addons-transport',
         'addon_transport_stop_visit' => 'addons-transport',
         'addon_transport_trip' => 'addons-transport',
-        'university_course' => 'university',
-        'university_registration' => 'university',
-        'university_registration_window' => 'university',
-        'university_section' => 'university',
-        'university_section_meeting' => 'university',
-        'university_setting' => 'university',
     ];
 }
