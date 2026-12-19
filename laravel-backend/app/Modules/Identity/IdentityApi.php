@@ -53,4 +53,23 @@ final readonly class IdentityApi
 
         return $out;
     }
+
+    /**
+     * Accounts (not disabled) of people, by person (Kotlin `usersOfPersons`): a student's own login.
+     *
+     * @param  list<string>  $personIds
+     * @return array<string, list<string>>
+     */
+    public function usersOfPersons(array $personIds): array
+    {
+        $out = [];
+        if ($personIds !== []) {
+            $users = UserAccount::query()->whereIn('person_id', array_values(array_unique($personIds)))->where('status', '!=', UserStatus::Disabled)->orderBy('id')->get(['id', 'person_id']);
+            foreach ($users as $u) {
+                $out[(string) $u->person_id][] = $u->id;
+            }
+        }
+
+        return $out;
+    }
 }
