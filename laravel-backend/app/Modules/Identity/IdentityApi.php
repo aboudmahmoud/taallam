@@ -6,7 +6,9 @@ namespace App\Modules\Identity;
 
 use App\Modules\Identity\Api\EnsureUser;
 use App\Modules\Identity\Api\ScopeType;
+use App\Modules\Identity\Api\UserContact;
 use App\Modules\Identity\Models\UserAccount;
+use App\Modules\Identity\Models\UserStatus;
 use App\Modules\Identity\Users\IdentityService;
 
 /**
@@ -31,5 +33,24 @@ final readonly class IdentityApi
     public function displayName(string $userId): ?string
     {
         return UserAccount::query()->find($userId)?->display_name;
+    }
+
+    /**
+     * Name, phone, email and language of active or invited users (notifications).
+     *
+     * @param  list<string>  $userIds
+     * @return array<string, UserContact>
+     */
+    public function contacts(array $userIds): array
+    {
+        $out = [];
+        if ($userIds !== []) {
+            $users = UserAccount::query()->whereIn('id', array_values(array_unique($userIds)))->whereIn('status', [UserStatus::Active, UserStatus::Invited])->orderBy('id')->get();
+            foreach ($users as $u) {
+                $out[$u->id] = new UserContact($u->id, $u->display_name, $u->phone_e164, $u->email, $u->locale);
+            }
+        }
+
+        return $out;
     }
 }

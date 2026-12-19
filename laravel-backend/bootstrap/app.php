@@ -15,6 +15,8 @@ use App\Platform\Tenancy\Middleware\ResolveTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -32,6 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(RejectMalformedJson::class);
         // Global like the Kotlin filter: any unsafe request with Idempotency-Key, tenant and user.
         $middleware->append(Idempotency::class);
+        // Bodies reach the handlers as sent, as in Kotlin: no trimming, and "" stays "" (a password may begin with a space).
+        $middleware->remove([TrimStrings::class, ConvertEmptyStringsToNull::class]);
         $middleware->alias([
             'idempotency.required' => RequireIdempotencyKey::class,
             'if-match' => ParseIfMatch::class,

@@ -7,6 +7,7 @@ declare(strict_types=1);
 | from P01 on; see laravel-rebuild-plan/03 §4.5.
 */
 
+use App\Modules\Notification\Console\SweepNotifications;
 use App\Platform\Console\PurgeIdempotencyKeys;
 use App\Platform\Console\RelayOutbox;
 use App\Platform\Console\ReleaseDelayedEvents;
@@ -15,3 +16,4 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command(PurgeIdempotencyKeys::class)->hourly()->withoutOverlapping();
 Schedule::command(RelayOutbox::class)->everySecond()->withoutOverlapping();
 Schedule::command(ReleaseDelayedEvents::class)->everyFiveSeconds()->withoutOverlapping();
+Schedule::command(SweepNotifications::class)->everyThirtySeconds()->withoutOverlapping();

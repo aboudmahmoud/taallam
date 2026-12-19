@@ -6,6 +6,7 @@ use App\Modules\Files\FilesService;
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
+use App\Modules\Notification\Delivery\DeliveryDispatcher;
 use App\Modules\Tenancy\TenancyApi;
 
 return [
@@ -26,6 +27,8 @@ return [
         TenancyApi::class,
         // A signed download link names its tenant; the signature, not a caller, authorizes it.
         FilesService::class,
+        // Notification delivery runs after the request, as the system user of the notification's tenant.
+        DeliveryDispatcher::class,
     ],
 
     /*

@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Notification;
 
 use App\Modules\Identity\Api\OtpSender;
+use App\Modules\Notification\Api\PushGateway;
 use App\Modules\Notification\Api\SmsGateway;
+use App\Modules\Notification\Push\FcmPushGateway;
+use App\Modules\Notification\Push\LoggingPushGateway;
 use App\Modules\Notification\Sms\LoggingSmsGateway;
 use App\Modules\Notification\Sms\MissingSmsGateway;
 use App\Modules\Notification\Sms\SmsOtpSender;
@@ -33,5 +36,12 @@ final class NotificationServiceProvider extends ServiceProvider
             };
         });
         $this->app->singleton(OtpSender::class, SmsOtpSender::class);
+        // FCM when a project and a key file (kept outside the repository) are configured; otherwise pushes are logged.
+        $this->app->singleton(static function (): PushGateway {
+            $project = trim((string) config('taallam.push.fcm.project_id', ''));
+            $credentials = trim((string) config('taallam.push.fcm.credentials_file', ''));
+
+            return $project !== '' && $credentials !== '' ? new FcmPushGateway($project, $credentials) : new LoggingPushGateway;
+        });
     }
 }

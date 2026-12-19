@@ -31,6 +31,11 @@ final class TenantModels
         'people_application_event',
         'imports_import_run',
         'curriculum_setting',
+        'notification_delivery',
+        'notification_device',
+        'notification_notification',
+        'notification_preference',
+        'notification_template',
     ];
 
     /**
