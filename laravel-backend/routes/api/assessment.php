@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Assessment\Http\Controllers\ExamsController;
 use App\Modules\Assessment\Http\Controllers\QuestionsController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +19,14 @@ Route::post('question-pools', [QuestionsController::class, 'createPool'])->middl
 Route::get('question-pools/{id}', [QuestionsController::class, 'pool'])->middleware('perm:questions:question:view');
 Route::put('question-pools/{id}', [QuestionsController::class, 'updatePool'])->middleware('perm:questions:question:create');
 Route::delete('question-pools/{id}', [QuestionsController::class, 'deletePool'])->middleware('perm:questions:question:create');
+
+Route::get('exams', [ExamsController::class, 'list'])->middleware('perm:exams:exam:view');
+Route::post('exams', [ExamsController::class, 'create'])->middleware('perm:exams:exam:create');
+Route::get('exams/{id}', [ExamsController::class, 'get'])->middleware('perm:exams:exam:view');
+Route::put('exams/{id}', [ExamsController::class, 'update'])->middleware('perm:exams:exam:update');
+Route::delete('exams/{id}', [ExamsController::class, 'delete'])->middleware('perm:exams:exam:delete');
+Route::put('exams/{id}/structure', [ExamsController::class, 'structure'])->middleware('perm:exams:exam:update');
+Route::post('exams/{id}/blueprint', [ExamsController::class, 'blueprint'])->middleware('perm:exams:exam:update');
+Route::post('exams/{id}/review', [ExamsController::class, 'review'])->middleware('perm:exams:exam:view');
+Route::post('exams/{id}/copy', [ExamsController::class, 'copy'])->middleware('perm:exams:exam:create');
+Route::get('exams/{id}/variants', [ExamsController::class, 'variants'])->middleware('perm:exams:exam:view');
