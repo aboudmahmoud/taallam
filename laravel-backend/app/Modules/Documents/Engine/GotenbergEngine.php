@@ -27,6 +27,28 @@ final readonly class GotenbergEngine implements PdfEngine
         return $this->send('/forms/chromium/screenshot/html', $html, ['width' => (string) $widthPx, 'height' => (string) $heightPx, 'clip' => 'true', 'format' => 'png']);
     }
 
+    /** Gotenberg's `/forms/pdfengines/merge`: files are merged in the alphabetical order of their names. */
+    public function merge(array $pdfs): string
+    {
+        if (count($pdfs) === 1) {
+            return $pdfs[0];
+        }
+        $request = $this->http->connectTimeout(10)->timeout($this->timeoutSeconds)->asMultipart();
+        foreach ($pdfs as $i => $pdf) {
+            $request = $request->attach('files', $pdf, sprintf('%06d.pdf', $i + 1), ['Content-Type' => 'application/pdf']);
+        }
+        try {
+            $response = $request->post(rtrim($this->baseUrl, '/').'/forms/pdfengines/merge');
+        } catch (ConnectionException) {
+            throw new DomainProblem('renderer-failed', 'The PDF renderer could not be reached');
+        }
+        if ($response->status() !== 200) {
+            throw new DomainProblem('renderer-failed', 'The PDF renderer answered '.$response->status());
+        }
+
+        return $response->body();
+    }
+
     /** @param array<string, string> $fields */
     private function send(string $route, string $html, array $fields): string
     {

@@ -77,7 +77,6 @@ final class PendingTenantTables
         'communication_policy' => 'communication',
         'communication_presence' => 'communication',
         'grading_appeal' => 'grading',
-        'grading_report_card' => 'grading',
         'grading_setting' => 'grading',
         'nursery_daily_report' => 'nursery',
         'nursery_incident' => 'nursery',

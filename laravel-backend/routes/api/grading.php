@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Grading\Http\Controllers\GradingController;
+use App\Modules\Grading\Http\Controllers\ReportCardsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('assessments', [GradingController::class, 'assessments'])->middleware('perm:grading:assessment:view');
@@ -21,3 +22,9 @@ Route::post('grading-schemes', [GradingController::class, 'createScheme'])->midd
 Route::put('grading-schemes/{id}', [GradingController::class, 'updateScheme'])->middleware('perm:grading:scheme:update');
 Route::post('grading-schemes/{id}/preview', [GradingController::class, 'preview'])->middleware('perm:grading:scheme:view');
 Route::get('results', [GradingController::class, 'results'])->middleware('perm:grading:result:view');
+Route::get('results/exams/{assessmentId}/students/{studentId}/paper', [ReportCardsController::class, 'paper'])->middleware('perm:grading:result:view');
+
+Route::post('report-cards', [ReportCardsController::class, 'generate'])->middleware('perm:grading:report-card:generate');
+Route::get('report-cards', [ReportCardsController::class, 'list'])->middleware('perm:grading:report-card:view');
+Route::get('report-cards/print', [ReportCardsController::class, 'print'])->middleware('perm:grading:report-card:view');
+Route::get('transcripts/{studentId}', [ReportCardsController::class, 'transcript'])->middleware('perm:grading:report-card:view');

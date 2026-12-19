@@ -28,6 +28,12 @@ final readonly class ChromiumCliEngine implements PdfEngine
         return $this->run($html, 'out.png', static fn (string $out): array => ['--hide-scrollbars', "--window-size={$widthPx},{$heightPx}", '--screenshot='.$out]);
     }
 
+    /** Chromium cannot merge: the pages are joined in PHP ({@see PdfMerger}). */
+    public function merge(array $pdfs): string
+    {
+        return PdfMerger::merge($pdfs);
+    }
+
     /** @param callable(string): list<string> $output */
     private function run(string $html, string $file, callable $output): string
     {

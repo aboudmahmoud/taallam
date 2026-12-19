@@ -37,6 +37,17 @@ final class FakePdfEngine implements PdfEngine
         return "\x89PNG\r\n\x1a\n{$widthPx}x{$heightPx}\n".$html;
     }
 
+    /** @var list<list<string>> */
+    public array $merged = [];
+
+    /** Answers the parts one after another under one header, so tests can see which documents were joined and in what order. */
+    public function merge(array $pdfs): string
+    {
+        $this->merged[] = $pdfs;
+
+        return "%PDF-1.7\n%fake-merge\n".implode("\n%%next\n", $pdfs);
+    }
+
     public function last(): string
     {
         return $this->printed[count($this->printed) - 1] ?? '';

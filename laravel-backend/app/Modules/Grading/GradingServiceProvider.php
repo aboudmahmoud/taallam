@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Grading;
 
+use App\Modules\Files\Api\FileAccessResolver;
+use App\Modules\Grading\Cards\ReportCardFileAccess;
 use App\Modules\Grading\Consumers\OnlineMarks;
+use App\Modules\Grading\Consumers\ReportCardReissuer;
 use App\Modules\Grading\Consumers\ResultsPublishedNotifier;
 use App\Modules\Grading\Marks\MarksImportHandler;
 use App\Modules\Grading\Support\GradingAccess;
@@ -19,11 +22,13 @@ final class GradingServiceProvider extends ServiceProvider
     {
         $this->app->scoped(GradingAccess::class);
         $this->app->tag([MarksImportHandler::class], ImportHandler::TAG);
+        $this->app->tag([ReportCardFileAccess::class], FileAccessResolver::TAG);
     }
 
     public function boot(OutboxConsumers $consumers): void
     {
         $consumers->register(OnlineMarks::class);
         $consumers->register(ResultsPublishedNotifier::class);
+        $consumers->register(ReportCardReissuer::class);
     }
 }

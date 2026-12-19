@@ -89,6 +89,16 @@ HTML;
         return $this->engine()->print($html);
     }
 
+    /**
+     * Joins PDFs into one, page by page in order.
+     *
+     * @param  non-empty-list<string>  $pdfs
+     */
+    public function mergePdfs(array $pdfs): string
+    {
+        return $this->engine()->merge($pdfs);
+    }
+
     /** A PNG of the page (the digital ID card), $widthPx × $heightPx CSS pixels. */
     public function renderPng(string $html, int $widthPx, int $heightPx): string
     {
