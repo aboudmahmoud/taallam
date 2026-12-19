@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 use App\Platform\Audit\AuditTrail;
 use App\Platform\Tenancy\Exceptions\SystemAccessDenied;
+use App\Platform\Tenancy\Exceptions\TenantContextMissing;
 use App\Platform\Tenancy\RequestContext;
 use App\Platform\Tenancy\SystemAccess;
 use App\Platform\Tenancy\TenantContext;
+use App\Platform\Tenancy\TenantDB;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\Fixtures\Callers\AllowedCaller;
 use Tests\Fixtures\Callers\RogueCaller;
 use Tests\Fixtures\Models\Widget;
@@ -57,6 +60,25 @@ it('reads across tenants only on an explicit platform path, audited', function (
         ->and(resolve(AllowedCaller::class)->platformFlag())->toBeTrue()
         ->and(DB::table('audit_audit_event')->where('action', 'platform.access')->count())->toBe(2)
         ->and(DB::table('audit_audit_event')->where('action', 'platform.access')->value('tenant_id'))->toBe(AuditTrail::NO_TENANT);
+});
+
+it('lets the platform path write only rows that name their tenant (TenantScope::stamp)', function (): void {
+    $this->setContext(null);
+    $platform = resolve(SystemAccess::class);
+    $widgets = fn (): array => Widget::query()->orderBy('name')->pluck('tenant_id', 'name')->all();
+
+    $platform->asPlatform('seed two tenants', function (): void {
+        Widget::query()->insert([['id' => (string) Str::uuid7(), 'name' => 'a', 'tenant_id' => SA_A], ['id' => (string) Str::uuid7(), 'name' => 'b', 'tenant_id' => SA_B]]);
+        TenantDB::table('test_widget')->insert(['id' => (string) Str::uuid7(), 'name' => 'c', 'tenant_id' => SA_B]);
+    });
+
+    expect($platform->asPlatform('list', $widgets))->toBe(['a' => SA_A, 'b' => SA_B, 'c' => SA_B])
+        // A row that does not say whose it is never gets one by default.
+        ->and(fn () => $platform->asPlatform('no tenant', fn () => Widget::query()->insert(['id' => (string) Str::uuid7(), 'name' => 'x'])))->toThrow(TenantContextMissing::class)
+        ->and(fn () => $platform->asPlatform('no tenant', fn () => TenantDB::table('test_widget')->insert([['id' => (string) Str::uuid7(), 'name' => 'y', 'tenant_id' => SA_A], ['id' => (string) Str::uuid7(), 'name' => 'z']])))->toThrow(TenantContextMissing::class)
+        ->and($platform->asPlatform('list', $widgets))->toHaveCount(3)
+        // Outside the platform path, no context means no write at all, even naming a tenant.
+        ->and(fn () => TenantDB::table('test_widget')->insert(['id' => (string) Str::uuid7(), 'name' => 'w', 'tenant_id' => SA_A]))->toThrow(TenantContextMissing::class);
 });
 
 it('refuses every elevation from a class that is not allow-listed', function (string $method): void {

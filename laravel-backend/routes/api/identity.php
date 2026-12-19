@@ -21,10 +21,10 @@ Route::post('auth/token', [AuthController::class, 'token'])->middleware('perm:pu
 Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('perm:authenticated');
 Route::get('auth/me', [AuthController::class, 'me'])->middleware('perm:authenticated');
 Route::post('auth/password/change', [AuthController::class, 'changePassword'])->middleware('perm:authenticated');
-Route::post('auth/otp/request', [OtpController::class, 'requestOtp'])->middleware('perm:public');
+Route::post('auth/otp/request', [OtpController::class, 'requestOtp'])->middleware(['throttle:otp-requests', 'perm:public']);
 Route::post('auth/mfa/totp', [MfaController::class, 'enrollTotp'])->middleware('perm:authenticated');
 Route::post('auth/mfa/totp/verify', [MfaController::class, 'verifyTotp'])->middleware('perm:authenticated');
-Route::post('auth/phone/request', [PhoneSignInController::class, 'requestPhoneCode'])->middleware('perm:public');
+Route::post('auth/phone/request', [PhoneSignInController::class, 'requestPhoneCode'])->middleware(['throttle:otp-requests', 'perm:public']);
 Route::post('auth/phone/accounts', [PhoneSignInController::class, 'phoneAccounts'])->middleware('perm:public');
 
 Route::get('users', [UsersController::class, 'list'])->middleware('perm:identity:user:view');

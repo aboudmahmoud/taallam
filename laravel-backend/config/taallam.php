@@ -57,6 +57,8 @@ return [
         ],
         // Base64 32-byte key for field encryption (AES-256-GCM v1) and derived keys (files, links).
         'field_key' => env('TAALLAM_FIELD_KEY', ''),
+        // Laravel only: codes one address may ask for per minute, on top of the per-phone limits Kotlin has. 0 (the default, as Kotlin) turns it off.
+        'otp_requests_per_minute' => (int) env('TAALLAM_SECURITY_OTP_PER_MINUTE', 0),
     ],
 
     'cors' => [

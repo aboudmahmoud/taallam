@@ -17,6 +17,9 @@ use App\Modules\Tenancy\Api\UsageMeter;
 use App\Platform\Outbox\OutboxConsumers;
 use App\Platform\RunMode;
 use App\Platform\Tenancy\Contracts\RequestAuthenticator;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 /** Wires the identity module (Kotlin `IdentityConfig`). */
@@ -33,6 +36,12 @@ final class IdentityServiceProvider extends ServiceProvider
 
     public function boot(OutboxConsumers $consumers): void
     {
+        // A phone code costs an SMS: one address may ask for a few a minute (the contract's 429 with Retry-After). Not in beta.
+        RateLimiter::for('otp-requests', static function (Request $request): Limit {
+            $perMinute = (int) config('taallam.security.otp_requests_per_minute', 0);
+
+            return $perMinute <= 0 || RunMode::current() === RunMode::Beta ? Limit::none() : Limit::perMinute($perMinute)->by((string) $request->ip());
+        });
         $consumers->register(TenantProvisioning::class);
 
         // As Kotlin, a production server does not serve without its signing key. Console runs

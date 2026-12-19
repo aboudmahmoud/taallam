@@ -10,6 +10,7 @@ use App\Platform\Http\Middleware\RequireFeature;
 use App\Platform\Http\Middleware\RequireIdempotencyKey;
 use App\Platform\Http\Middleware\RequirePermission;
 use App\Platform\Http\Middleware\RequireRunMode;
+use App\Platform\Http\Middleware\SecurityHeaders;
 use App\Platform\Http\Problems\ProblemException;
 use App\Platform\Http\Problems\ProblemRenderer;
 use App\Platform\Tenancy\Middleware\ResolveTenantContext;
@@ -37,6 +38,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(Idempotency::class);
         // Requests under support access go to the institution's audit log, refusals included (R33.3).
         $middleware->append(AuditSupportRequests::class);
+        // The headers Spring Security added to every Kotlin response.
+        $middleware->append(SecurityHeaders::class);
         // Bodies reach the handlers as sent, as in Kotlin: no trimming, and "" stays "" (a password may begin with a space).
         $middleware->remove([TrimStrings::class, ConvertEmptyStringsToNull::class]);
         $middleware->alias([

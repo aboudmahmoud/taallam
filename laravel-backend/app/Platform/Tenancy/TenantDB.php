@@ -14,8 +14,9 @@ use Illuminate\Support\Facades\DB;
  *
  *  - table(): `where {table}.tenant_id = <context tenant>` is always applied (no tenant → throws), except on an
  *    explicit platform path ({@see SystemAccess::asPlatform()}), where it reads across tenants as the models do;
- *  - insert(): rows get the tenant stamped, rows of another tenant are refused (on a platform path each row names its
- *    tenant; TenantScope::stamp checks it);
+ *  - insert() here, or any insert, insertOrIgnore, insertGetId or upsert on a table() builder
+ *    ({@see TenantQueryBuilder}): rows get the tenant stamped, rows of another tenant are refused (on a platform path
+ *    each row names its tenant; TenantScope::stamp checks it);
  *  - transaction(): the module-side way to open a transaction (actions own their transactions).
  *
  * Raw SQL on tenant tables elsewhere is refused by the RawTenantQueries arch test unless the file
@@ -26,7 +27,9 @@ final class TenantDB
     public static function table(string $table, ?string $as = null): Builder
     {
         $context = resolve(TenantContext::class);
-        $query = DB::table($as === null ? $table : $table.' as '.$as);
+        $connection = DB::connection();
+        $query = new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor())
+            ->from($as === null ? $table : $table.' as '.$as);
         // On an explicit platform path (SystemAccess::asPlatform, audited) there is no filter, as in TenantScope.
         if (! $context->hasTenant() && $context->isPlatform()) {
             return $query;
