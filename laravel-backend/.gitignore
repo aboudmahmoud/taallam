@@ -27,3 +27,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /data
+
+# Deployment template (placeholders only, no secrets).
+!/deploy/hostinger/.env.production.example

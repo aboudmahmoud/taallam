@@ -6,6 +6,7 @@ use App\Modules\Addons\Canteen\CanteenSweeps;
 use App\Modules\Addons\Certificates\CertificateService;
 use App\Modules\Analytics\Projections\AnalyticsRebuild;
 use App\Modules\Analytics\Warnings\EarlyWarnings;
+use App\Modules\Assessment\Console\AutoSubmitAttempts;
 use App\Modules\Backoffice\Onboarding\InstitutionSeeding;
 use App\Modules\Backoffice\Plans\PlatformMetering;
 use App\Modules\Backoffice\Plans\SubscriptionService;
@@ -83,6 +84,8 @@ return [
         CanteenSweeps::class,
         // Seat holds, waitlists and finished sessions, in every active tenant.
         TutoringSweeps::class,
+        // Online attempts past their time are submitted, in every active tenant.
+        AutoSubmitAttempts::class,
     ],
 
     /*
