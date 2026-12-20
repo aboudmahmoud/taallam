@@ -75,7 +75,7 @@ final class TokenService
         $jwk = config('taallam.security.jwt.jwk');
         $issuer = config('taallam.security.jwt.issuer');
         $ttl = new DateInterval((string) config('taallam.security.jwt.access_ttl', 'PT10M'));
-        $seconds = new DateTimeImmutable('@0')->add($ttl)->getTimestamp();
+        $seconds = (new DateTimeImmutable('@0'))->add($ttl)->getTimestamp();
 
         if (is_string($jwk) && trim($jwk) !== '') {
             $key = EcJwk::fromJson(trim($jwk));
@@ -127,7 +127,7 @@ final class TokenService
         }
 
         try {
-            $token = new Parser(new JoseEncoder)->parse($jwt);
+            $token = (new Parser(new JoseEncoder))->parse($jwt);
         } catch (Throwable) {
             return null;
         }
@@ -155,7 +155,7 @@ final class TokenService
      */
     private function sign(string $subject, DateTimeImmutable $now, DateTimeImmutable $expires, array $claims): string
     {
-        $builder = new Builder(new JoseEncoder, ChainedFormatter::default())
+        $builder = (new Builder(new JoseEncoder, ChainedFormatter::default()))
             ->withHeader('kid', $this->key->kid)
             ->issuedBy($this->issuer)
             ->relatedTo($subject !== '' ? $subject : throw new RuntimeException('A token needs a subject'))
@@ -202,7 +202,7 @@ final class TokenService
     {
         $timestamp = ($at ?? Date::now()->toDateTimeImmutable())->getTimestamp();
 
-        return new DateTimeImmutable('@'.$timestamp)->setTimezone(new DateTimeZone('UTC'));
+        return (new DateTimeImmutable('@'.$timestamp))->setTimezone(new DateTimeZone('UTC'));
     }
 
     /** @return list<EcJwk> */

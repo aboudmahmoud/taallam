@@ -79,7 +79,7 @@ final class OpenApiContract
     public static function assertResponseMatches(string $method, string $uri, Response $response): void
     {
         $address = self::operationFor($method, $uri);
-        $psr = new PsrHttpFactory(new Psr17Factory, new Psr17Factory, new Psr17Factory, new Psr17Factory)
+        $psr = (new PsrHttpFactory(new Psr17Factory, new Psr17Factory, new Psr17Factory, new Psr17Factory))
             ->createResponse($response);
         if (str_contains($psr->getHeaderLine('Content-Type'), 'json')) {
             $psr = $psr->withBody(Stream::create(self::withoutNullMembers((string) $psr->getBody())));
@@ -141,7 +141,7 @@ final class OpenApiContract
     public static function operationFor(string $method, string $uri): OperationAddress
     {
         $path = parse_url($uri, PHP_URL_PATH);
-        $matches = new PathFinder(self::spec(), is_string($path) ? $path : $uri, strtolower($method))->search();
+        $matches = (new PathFinder(self::spec(), is_string($path) ? $path : $uri, strtolower($method)))->search();
 
         if ($matches === []) {
             throw new AssertionFailedError(sprintf('No OpenAPI operation for %s %s.', strtoupper($method), $uri));

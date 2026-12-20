@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Documents\Templates;
 
-use Dom\Element;
-use Dom\HTMLDocument;
-use Dom\Node;
-use Dom\Text;
+use DOMElement;
+use DOMNode;
+use DOMText;
+use Masterminds\HTML5;
 
 /**
  * Keeps layout markup and drops everything that could run, load or submit: pages are printed on the server (Kotlin
  * `HtmlCleaner`, a jsoup safelist). Elements outside the list are unwrapped (their text stays), except those whose
- * content is code or foreign markup, which go whole. Parsing is the HTML5 algorithm of PHP 8.4's `Dom\HTMLDocument`.
+ * content is code or foreign markup, which go whole. Parsing follows HTML5 (masterminds/html5, as PHP 8.3 has no
+ * `Dom\HTMLDocument`); whatever the parser builds, only the allowed elements and attributes of its tree are written out.
  */
 final class HtmlCleaner
 {
@@ -35,14 +36,10 @@ final class HtmlCleaner
     /** @param array<string, string> $slots marker → the system's own markup, put in after cleaning */
     public static function clean(string $html, array $slots = []): string
     {
-        $doc = HTMLDocument::createFromString('<!DOCTYPE html><html><head></head><body></body></html>', LIBXML_NOERROR);
-        $body = $doc->body;
-        if ($body === null) {
-            return '';
-        }
-        $body->innerHTML = $html;
-        self::children($body, $slots);
-        $out = $body->innerHTML;
+        $html5 = new HTML5(['disable_html_ns' => false]);
+        $fragment = $html5->loadHTMLFragment($html);
+        self::children($fragment, $slots);
+        $out = $html5->saveHTML($fragment);
         if ($slots === []) {
             return $out;
         }
@@ -52,14 +49,14 @@ final class HtmlCleaner
     }
 
     /** @param array<string, string> $slots */
-    private static function children(Node $parent, array $slots): void
+    private static function children(DOMNode $parent, array $slots): void
     {
         $child = $parent->firstChild;
         while ($child !== null) {
             $next = $child->nextSibling;
-            if ($child instanceof Element) {
+            if ($child instanceof DOMElement) {
                 self::element($child, $slots);
-            } elseif (! $child instanceof Text) {
+            } elseif (! $child instanceof DOMText) {
                 $parent->removeChild($child); // comments, processing instructions
             }
             $child = $next;
@@ -67,9 +64,9 @@ final class HtmlCleaner
     }
 
     /** @param array<string, string> $slots */
-    private static function element(Element $e, array $slots): void
+    private static function element(DOMElement $e, array $slots): void
     {
-        $tag = strtolower($e->localName);
+        $tag = strtolower((string) $e->localName);
         if ($e->namespaceURI !== 'http://www.w3.org/1999/xhtml' || in_array($tag, self::DROP, true)) {
             $e->remove();
 
@@ -93,7 +90,7 @@ final class HtmlCleaner
                 $e->removeAttribute($attr->name);
             }
         }
-        if ($tag === 'img' && preg_match(self::DATA_IMAGE, $e->getAttribute('src') ?? '') !== 1) {
+        if ($tag === 'img' && preg_match(self::DATA_IMAGE, $e->getAttribute('src')) !== 1) {
             $e->remove();
 
             return;

@@ -55,7 +55,7 @@ it('gives the published SplitMix64 reference sequence', function (): void {
 
 it('matches every variant key to its permutation for 1000 seeds', function (): void {
     for ($s = 0; $s < 1000; $s++) {
-        $seed = new SplitMix64($s)->next();
+        $seed = (new SplitMix64($s))->next();
         $input = variantExam($seed);
         $byId = [];
         foreach ($input as $q) {

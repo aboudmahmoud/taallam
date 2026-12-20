@@ -644,7 +644,7 @@ final readonly class OnlineExamService
             return self::str($labels[0]);
         }
 
-        return self::str($labels[new SplitMix64(self::variantSeed($s->seed, $student))->nextInt(count($labels))]);
+        return self::str($labels[(new SplitMix64(self::variantSeed($s->seed, $student)))->nextInt(count($labels))]);
     }
 
     /** Kotlin `seed xor uuid.mostSignificantBits xor (uuid.leastSignificantBits * 31)`, with 64-bit wrapping. */

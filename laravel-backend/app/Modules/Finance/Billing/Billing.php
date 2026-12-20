@@ -238,7 +238,7 @@ final readonly class Billing
         }
         $base = array_sum(array_map(static fn (array $t): int => $t[1]->amount_minor, $this->targetLines($rule, $studentId)));
 
-        return new Money($base, $currency)->percent($rule->value);
+        return (new Money($base, $currency))->percent($rule->value);
     }
 
     /** Applies what is left of each approved grant to the student's unpaid invoices (also after new invoices are issued). */
@@ -292,7 +292,7 @@ final readonly class Billing
         }
         $toApply = min($remaining, $capacity);
         $currency = new CurrencyCode($grant->currency);
-        $perInvoice = new Money($toApply, $currency)->allocate(array_column($caps, 2));
+        $perInvoice = (new Money($toApply, $currency))->allocate(array_column($caps, 2));
         $today = $this->calendar->today();
         foreach ($caps as $n => [$invoice, $ls, $cap]) {
             $share = $perInvoice[$n];
@@ -300,7 +300,7 @@ final readonly class Billing
                 continue;
             }
             $open = array_values(array_filter($ls, static fn (InvoiceLine $l): bool => $l->amount_minor > $l->discount_minor));
-            $parts = new Money($share->amountMinor, $currency)->allocate(array_map(static fn (InvoiceLine $l): int => $l->amount_minor - $l->discount_minor, $open));
+            $parts = (new Money($share->amountMinor, $currency))->allocate(array_map(static fn (InvoiceLine $l): int => $l->amount_minor - $l->discount_minor, $open));
             foreach ($open as $k => $l) {
                 $l->discount_minor += $parts[$k]->amountMinor;
                 $l->save();

@@ -25,7 +25,7 @@ final readonly class TenantClock
     {
         $zone = $this->settings()?->timeZone;
         try {
-            return $zone === null ? 'Africa/Cairo' : new DateTimeZone($zone)->getName();
+            return $zone === null ? 'Africa/Cairo' : (new DateTimeZone($zone))->getName();
         } catch (Throwable) {
             return 'Africa/Cairo';
         }

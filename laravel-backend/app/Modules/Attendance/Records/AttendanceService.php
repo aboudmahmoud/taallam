@@ -369,7 +369,7 @@ final readonly class AttendanceService
             return [
                 'studentId' => $id, 'present' => $present, 'absent' => $absent, 'late' => $late, 'excused' => $counts['EXCUSED'] ?? 0,
                 // BigDecimal at 4 places, half-up.
-                'attendanceRate' => $counted === 0 ? null : round(($present + $late) / $counted, 4, \RoundingMode::HalfAwayFromZero),
+                'attendanceRate' => $counted === 0 ? null : round(($present + $late) / $counted, 4, PHP_ROUND_HALF_UP),
             ];
         }, $students);
     }

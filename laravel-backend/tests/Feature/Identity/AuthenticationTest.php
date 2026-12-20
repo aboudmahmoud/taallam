@@ -33,7 +33,7 @@ it('rejects anonymous calls and tokens that do not verify with 401', function ()
     $this->getJson(protectedPath())->assertStatus(401)->assertJsonPath('code', 'unauthenticated');
     $this->getJson(protectedPath(), ['Authorization' => 'Bearer not-a-jwt'])->assertStatus(401);
 
-    $foreign = new TokenService(EcJwk::generate('stranger'), 'https://taallam.app', 600)
+    $foreign = (new TokenService(EcJwk::generate('stranger'), 'https://taallam.app', 600))
         ->issueAccessToken((string) Str::uuid(), (string) Str::uuid(), null, (string) Str::uuid(), ['otp'])->value;
     $this->getJson(protectedPath(), ['Authorization' => "Bearer {$foreign}"])->assertStatus(401);
 

@@ -191,7 +191,8 @@ final class Xlsx
     /** @return list<array<string, string>> attributes of each element named $name */
     private static function elements(string $xml, string $name): array
     {
-        $reader = XMLReader::fromString($xml, null, LIBXML_NONET | LIBXML_COMPACT);
+        $reader = new XMLReader; // XMLReader::fromString() is PHP 8.4
+        $reader->XML($xml, null, LIBXML_NONET | LIBXML_COMPACT);
         $out = [];
         while ($reader->read()) {
             if ($reader->nodeType === XMLReader::ELEMENT && $reader->localName === $name) {
@@ -213,7 +214,8 @@ final class Xlsx
         if ($xml === false) {
             return [];
         }
-        $reader = XMLReader::fromString($xml, null, LIBXML_NONET | LIBXML_COMPACT);
+        $reader = new XMLReader; // XMLReader::fromString() is PHP 8.4
+        $reader->XML($xml, null, LIBXML_NONET | LIBXML_COMPACT);
         $out = [];
         $current = null;
         $inPhonetic = false;
@@ -276,7 +278,8 @@ final class Xlsx
      */
     private static function sheet(string $xml, array $strings, array $dateStyles, bool $date1904, int $maxRows): array
     {
-        $reader = XMLReader::fromString($xml, null, LIBXML_NONET | LIBXML_COMPACT | LIBXML_PARSEHUGE);
+        $reader = new XMLReader; // XMLReader::fromString() is PHP 8.4
+        $reader->XML($xml, null, LIBXML_NONET | LIBXML_COMPACT | LIBXML_PARSEHUGE);
         /** @var array<int, array<int, string>> $rows */
         $rows = [];
         $rowNumber = 0;

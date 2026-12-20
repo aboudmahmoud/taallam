@@ -367,6 +367,6 @@ final readonly class PlanService
 
     private static function halfEven(float $v, int $scale): float
     {
-        return round($v, $scale, \RoundingMode::HalfEven);
+        return round($v, $scale, PHP_ROUND_HALF_EVEN);
     }
 }

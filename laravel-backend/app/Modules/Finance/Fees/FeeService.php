@@ -250,7 +250,7 @@ final readonly class FeeService
         $assignment = FeeAssignment::query()->create(['student_id' => $studentId, 'structure_id' => $s->id, 'plan_id' => $planId, 'optional_items' => $optionalItems, 'status' => 'ACTIVE']);
         $currency = new CurrencyCode($s->currency);
         $shares = array_values(array_map(static fn (Installment $p): string => $p->share_pct, $parts));
-        $perLine = array_map(static fn (FeeStructureLine $l): array => new Money($l->amount_minor, $currency)->allocate($shares), $lines);
+        $perLine = array_map(static fn (FeeStructureLine $l): array => (new Money($l->amount_minor, $currency))->allocate($shares), $lines);
         $created = 0;
         foreach ($parts as $idx => $inst) {
             $newLines = [];

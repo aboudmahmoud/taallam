@@ -36,7 +36,7 @@ final readonly class NurseryAccess
         $tenant = $this->context->tenantIdOrNull();
         $zone = $tenant === null ? null : $this->tenancy->tenantInfo($tenant)?->settings->timeZone;
         try {
-            return $zone === null ? 'Africa/Cairo' : new \DateTimeZone($zone)->getName();
+            return $zone === null ? 'Africa/Cairo' : (new \DateTimeZone($zone))->getName();
         } catch (Throwable) {
             return 'Africa/Cairo';
         }

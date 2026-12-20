@@ -17,17 +17,17 @@ HTTP contract in `../api/openapi/taallam.yaml`. The plan lives in `../laravel-re
 
 ## Requirements
 
-PHP 8.4 with `pdo_mysql`, `mbstring`, `xml`, `zip`, `sodium` (later phases add `intl`, `redis`, `gd`),
+PHP 8.3 or newer (production runs 8.3 on Hostinger) with `pdo_mysql`, `mbstring`, `xml`, `zip`, `sodium` (later phases add `intl`, `redis`, `gd`),
 Composer 2, Docker for the local stack. On a machine with several PHP versions run the tools
-with `php8.4` explicitly (e.g. `php8.4 vendor/bin/pest`).
+with `php8.3` explicitly (e.g. `php8.3 vendor/bin/pest`), the oldest version supported.
 
 ## Commands
 
 ```bash
 composer install
-cp .env.example .env && php8.4 artisan key:generate
-php8.4 vendor/bin/pest            # tests
-php8.4 vendor/bin/pint --test     # code style
+cp .env.example .env && php8.3 artisan key:generate
+php8.3 vendor/bin/pest            # tests
+php8.3 vendor/bin/pint --test     # code style
 ```
 
 ## Configuration

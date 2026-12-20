@@ -64,7 +64,7 @@ trait BelongsToTenant
      */
     public function newEloquentBuilder($query): TenantBuilder
     {
-        return new TenantBuilder($query)->setModel($this);
+        return (new TenantBuilder($query))->setModel($this);
     }
 
     private static function assertSameTenant(Model $model): void

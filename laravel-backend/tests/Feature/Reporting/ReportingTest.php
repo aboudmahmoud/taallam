@@ -183,5 +183,5 @@ it('runs every source with all its columns', function (): void {
 it('refuses a report of more than 50,000 records', function (): void {
     $engine = new ReflectionClass(ReportEngine::class);
     expect($engine->getConstant('MAX_ROWS'))->toBe(50_000)
-        ->and(new ReflectionClass(ReportFiles::class)->getConstant('PDF_ROWS'))->toBe(5_000);
+        ->and((new ReflectionClass(ReportFiles::class))->getConstant('PDF_ROWS'))->toBe(5_000);
 });

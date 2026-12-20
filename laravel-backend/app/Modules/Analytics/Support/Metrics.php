@@ -152,7 +152,7 @@ final class Metrics
             default => 'OK',
         };
 
-        return ['n' => $n, 'p' => round($p, 4, \RoundingMode::HalfEven), 'd' => round($d, 4, \RoundingMode::HalfEven), 'optionCounts' => $options, 'flag' => $flag];
+        return ['n' => $n, 'p' => round($p, 4, PHP_ROUND_HALF_EVEN), 'd' => round($d, 4, PHP_ROUND_HALF_EVEN), 'optionCounts' => $options, 'flag' => $flag];
     }
 
     // ── engagement (R27.1)

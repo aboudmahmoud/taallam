@@ -345,7 +345,7 @@ final readonly class BackOfficeService
     private static function code(string $code): string
     {
         try {
-            return new CurrencyCode($code)->code;
+            return (new CurrencyCode($code))->code;
         } catch (InvalidArgumentException) {
             throw new DomainProblem('invalid-currency', "Unknown currency {$code}");
         }

@@ -201,7 +201,7 @@ final class TenantModels
      */
     public static function tenantTables(bool $withFixtures = true): array
     {
-        $tables = array_map(fn (string $class): string => new $class()->getTable(), self::tenantOwned($withFixtures));
+        $tables = array_map(fn (string $class): string => (new $class)->getTable(), self::tenantOwned($withFixtures));
 
         return array_values(array_unique([...$tables, ...self::TABLES_WITHOUT_MODEL, ...array_keys(PendingTenantTables::TABLES)]));
     }

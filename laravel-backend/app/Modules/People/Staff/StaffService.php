@@ -253,7 +253,7 @@ final readonly class StaffService
                     throw new DomainProblem('invalid-amount', 'Amounts must not be negative');
                 }
             }
-            $currency = new CurrencyCode($currencies[0] ?? '')->code;
+            $currency = (new CurrencyCode($currencies[0] ?? ''))->code;
             $overlapping = StaffContract::query()->where('staff_id', $staffId)->get()->contains(
                 static fn (StaffContract $c): bool => ($endsOn === null || ! $c->starts_on->isAfter($endsOn)) && ($c->ends_on === null || ! $c->ends_on->isBefore($startsOn)),
             );

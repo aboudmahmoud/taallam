@@ -8,7 +8,7 @@ Two checks keep the HTTP surface on the frozen contract, `api/openapi/taallam.ya
   validated against the spec (`Tests\TestCase::call()` → `OpenApiContract`), and each mismatch is written to `<file>`
   as one JSON line `{op, status, why, body}`:
 
-      TAALLAM_CONTRACT_AUDIT=/tmp/contract.jsonl php8.4 vendor/bin/pest --compact
+      TAALLAM_CONTRACT_AUDIT=/tmp/contract.jsonl php8.3 vendor/bin/pest --compact
 
   Signed file downloads (`…/content`) and test-only routes (`/api/v1/_…`) are left out.
 

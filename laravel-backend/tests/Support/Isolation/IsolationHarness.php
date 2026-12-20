@@ -79,7 +79,7 @@ final class IsolationHarness
         $scopedTables = [...TenantModels::TABLES_WITHOUT_MODEL, ...array_keys(PendingTenantTables::TABLES)];
 
         foreach ($models as $class) {
-            $table = new $class()->getTable();
+            $table = (new $class)->getTable();
             $scoped = in_array(BelongsToTenant::class, class_uses_recursive($class), true);
             if (! $scoped && Schema::hasColumn($table, TenantScope::COLUMN)) {
                 $problems[] = "{$class} reads {$table}, which has tenant_id, without BelongsToTenant";

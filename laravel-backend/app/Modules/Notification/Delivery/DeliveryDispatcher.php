@@ -121,7 +121,7 @@ final readonly class DeliveryDispatcher
         } catch (Throwable $e) {
             Log::warning("Sending {$d->channel} delivery {$d->id} failed: ".$e::class);
 
-            return SendResult::failed(new ReflectionClass($e)->getShortName());
+            return SendResult::failed((new ReflectionClass($e))->getShortName());
         }
     }
 

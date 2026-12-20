@@ -223,7 +223,7 @@ it('sniffs content and parses clamd replies like the Kotlin scanner', function (
     $content = fopen('php://memory', 'w+b');
     fwrite($content, 'X5O!EICAR');
     rewind($content);
-    $result = new ClamAvScanner('127.0.0.1', $port, 5)->scan($content);
+    $result = (new ClamAvScanner('127.0.0.1', $port, 5))->scan($content);
     fclose($pipes[1]);
     proc_close($process);
     File::delete($script);

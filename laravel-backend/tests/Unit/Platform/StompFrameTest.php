@@ -25,7 +25,7 @@ it('honours content-length, escapes and the first of repeated headers', function
     $f = Frame::parse($buffer);
     expect($f?->body)->toBe($body)->and($f?->header('foo'))->toBe("a:b\nc\\")->and($buffer)->toBe('');
 
-    $round = new Frame('MESSAGE', ['destination' => '/user/queue/chat', 'x' => "1:2\n"], '{"ü":"عربي"}')->encode();
+    $round = (new Frame('MESSAGE', ['destination' => '/user/queue/chat', 'x' => "1:2\n"], '{"ü":"عربي"}'))->encode();
     $again = Frame::parse($round);
     expect($again?->header('x'))->toBe("1:2\n")->and($again?->body)->toBe('{"ü":"عربي"}')->and($again?->header('content-length'))->toBe((string) strlen('{"ü":"عربي"}'));
 

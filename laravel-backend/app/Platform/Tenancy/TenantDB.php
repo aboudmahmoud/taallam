@@ -28,7 +28,7 @@ final class TenantDB
     {
         $context = resolve(TenantContext::class);
         $connection = DB::connection();
-        $query = new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor())
+        $query = (new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor()))
             ->from($as === null ? $table : $table.' as '.$as);
         // On an explicit platform path (SystemAccess::asPlatform, audited) there is no filter, as in TenantScope.
         if (! $context->hasTenant() && $context->isPlatform()) {

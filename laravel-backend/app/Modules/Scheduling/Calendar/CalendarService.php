@@ -194,7 +194,7 @@ final readonly class CalendarService
     {
         $utc = new DateTimeZone('UTC');
         $zone = new DateTimeZone($this->zone());
-        $stamp = new DateTimeImmutable('now', $utc)->format('Ymd\THis\Z');
+        $stamp = (new DateTimeImmutable('now', $utc))->format('Ymd\THis\Z');
         $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', "PRODID:-//Taallam//Calendar//{$language}", 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:'.self::escape($calendarName)];
         foreach ($occurrences as $o) {
             $title = $language === 'en' ? ($o->title['en'] ?? $o->title['ar'] ?? '') : ($o->title['ar'] ?? '');
@@ -255,7 +255,7 @@ final readonly class CalendarService
 
     private static function at(string $date, string $time, string $zone): DateTimeImmutable
     {
-        return new DateTimeImmutable("{$date} {$time}", new DateTimeZone($zone))->setTimezone(new DateTimeZone('UTC'));
+        return (new DateTimeImmutable("{$date} {$time}", new DateTimeZone($zone)))->setTimezone(new DateTimeZone('UTC'));
     }
 
     private function me(AccessScope $scope, ?string $userId, CarbonImmutable $day): CalendarTarget

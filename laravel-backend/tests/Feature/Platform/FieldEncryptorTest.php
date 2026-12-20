@@ -67,13 +67,13 @@ it('derives purpose keys and keyed hashes as Kotlin does', function (): void {
 it('refuses ciphertexts that do not authenticate or are not version 1', function (string $case): void {
     $v = fieldVectors();
 
-    expect(fn (): ?string => new FieldEncryptor($v['key'])->decrypt($v['invalid'][$case]))->toThrow(InvalidCiphertext::class);
+    expect(fn (): ?string => (new FieldEncryptor($v['key']))->decrypt($v['invalid'][$case]))->toThrow(InvalidCiphertext::class);
 })->with(['tampered', 'wrongVersion', 'truncated', 'notBase64']);
 
 it('refuses a ciphertext under another key', function (): void {
     $v = fieldVectors();
 
-    expect(fn (): ?string => new FieldEncryptor(FieldEncryptor::generateKey())->decrypt($v['encrypt'][1]['ciphertext']))
+    expect(fn (): ?string => (new FieldEncryptor(FieldEncryptor::generateKey()))->decrypt($v['encrypt'][1]['ciphertext']))
         ->toThrow(InvalidCiphertext::class, 'does not authenticate');
 });
 

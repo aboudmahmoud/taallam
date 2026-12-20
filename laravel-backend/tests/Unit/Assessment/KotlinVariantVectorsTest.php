@@ -26,7 +26,7 @@ it('prints the same variants and keys as Kotlin', function (array $case): void {
 })->with(array_map(static fn (array $c): array => [$c], $vectors['cases']));
 
 it('gives each student the same variant as Kotlin', function (array $case): void {
-    $actual = array_map(static fn (string $u): int => new SplitMix64(OnlineExamService::variantSeed($case['seed'], $u))->nextInt($case['count']), $case['students']);
+    $actual = array_map(static fn (string $u): int => (new SplitMix64(OnlineExamService::variantSeed($case['seed'], $u)))->nextInt($case['count']), $case['students']);
 
     expect($actual)->toBe($case['expected']['students']);
 })->with(array_map(static fn (array $c): array => [$c], $vectors['cases']));

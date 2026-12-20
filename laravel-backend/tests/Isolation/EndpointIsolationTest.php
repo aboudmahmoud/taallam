@@ -55,7 +55,7 @@ it('lets no school reach another through any endpoint', function (): void {
     $b = isoSchoolB($otp);
     $a = AddonSchool::make('iso-a', 1302, $otp, ...ISO_FEATURES);
 
-    $crawler = new EndpointCrawler($a->owner, $a->tenantId, $b->tenantId, [ISO_MARKER])->crawl();
+    $crawler = (new EndpointCrawler($a->owner, $a->tenantId, $b->tenantId, [ISO_MARKER]))->crawl();
 
     fwrite(STDERR, "crawled {$crawler->requests} requests: ".json_encode($crawler->statuses)."\n");
     expect($crawler->requests)->toBeGreaterThan(600)
@@ -75,7 +75,7 @@ it('reports an endpoint that reads or writes past the tenant', function (): void
         return response()->noContent();
     });
 
-    $crawler = new EndpointCrawler($a->owner, $a->tenantId, $b->tenantId, [ISO_MARKER])
+    $crawler = (new EndpointCrawler($a->owner, $a->tenantId, $b->tenantId, [ISO_MARKER]))
         ->crawl(static fn (RegisteredRoute $r): bool => str_starts_with($r->uri(), 'api/v1/_iso/'));
 
     expect(implode("\n", $crawler->problems))

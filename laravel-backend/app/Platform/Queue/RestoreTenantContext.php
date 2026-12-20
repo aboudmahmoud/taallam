@@ -58,7 +58,7 @@ final class RestoreTenantContext
             return [];
         }
 
-        $system = new ReflectionClass($class)->getAttributes(SystemJob::class)[0] ?? null;
+        $system = (new ReflectionClass($class))->getAttributes(SystemJob::class)[0] ?? null;
         if ($system !== null) {
             return [self::SYSTEM_KEY => $system->newInstance()->reason];
         }

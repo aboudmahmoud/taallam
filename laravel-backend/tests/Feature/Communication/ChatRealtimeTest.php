@@ -204,7 +204,7 @@ it('speaks STOMP and refuses what it must', function (): void {
 
     // Pings get pongs; a frame split over WebSocket fragments and TCP reads is put back together.
     $teacher->raw(WebSocket::clientFrame('hi', WebSocket::PING));
-    $send = new Frame('SEND', ['destination' => '/app/none', 'receipt' => 'split'])->encode();
+    $send = (new Frame('SEND', ['destination' => '/app/none', 'receipt' => 'split']))->encode();
     $teacher->raw(substr(WebSocket::clientFrame(substr($send, 0, 10), WebSocket::TEXT), 0, 0));
     $first = WebSocket::clientFrame(substr($send, 0, 10), WebSocket::TEXT);
     $first[0] = chr(ord($first[0]) & 0x7F);

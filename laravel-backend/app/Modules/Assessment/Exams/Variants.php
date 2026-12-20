@@ -31,7 +31,7 @@ final class Variants
         $index = array_search($label, self::LABELS, true);
         $n = $index === false ? 0 : $index + 1;
 
-        return new SplitMix64($examSeed ^ SplitMix64::mul($n, self::LABEL_MIX))->next();
+        return (new SplitMix64($examSeed ^ SplitMix64::mul($n, self::LABEL_MIX)))->next();
     }
 
     /**

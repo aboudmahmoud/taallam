@@ -75,8 +75,8 @@ it('verifies a token signed elsewhere with the same key, and only a valid one', 
         ->and($tokens->verify('not-a-jwt'))->toBeNull();
 
     // Another key with the same kid, or a token without a known kid, does not verify.
-    expect(new TokenService(EcJwk::generate('kotlin-fixture'), 'https://taallam.app', 600)->verify($fixture['valid']))->toBeNull()
-        ->and(new TokenService(EcJwk::generate('other'), 'https://taallam.app', 600)->verify($fixture['valid']))->toBeNull();
+    expect((new TokenService(EcJwk::generate('kotlin-fixture'), 'https://taallam.app', 600))->verify($fixture['valid']))->toBeNull()
+        ->and((new TokenService(EcJwk::generate('other'), 'https://taallam.app', 600))->verify($fixture['valid']))->toBeNull();
 });
 
 it('allows a minute of clock skew on the expiry, as Spring', function (): void {
@@ -92,7 +92,7 @@ it('allows a minute of clock skew on the expiry, as Spring', function (): void {
 
 it('keeps accepting the previous key during a rotation and publishes only public keys', function (): void {
     $old = EcJwk::generate('old');
-    $oldToken = new TokenService($old, 'https://taallam.app', 600)
+    $oldToken = (new TokenService($old, 'https://taallam.app', 600))
         ->issueAccessToken('0190a4c2-0000-7000-8000-0000000000a1', '0190a4c2-0000-7000-8000-0000000000b1', null, '0190a4c2-0000-7000-8000-0000000000c1', ['otp'])->value;
     $public = EcJwk::fromArray($old->publicJwk());
     $tokens = new TokenService(EcJwk::generate('new'), 'https://taallam.app', 600, [$public]);

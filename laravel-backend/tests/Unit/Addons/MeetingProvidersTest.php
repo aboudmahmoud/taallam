@@ -42,6 +42,6 @@ it('opens and removes a Zoom meeting with the account credentials', function ():
 it('reports a refusal as a provider failure', function (): void {
     Http::preventStrayRequests();
     Http::fake(['zoom.test/oauth/token*' => Http::response(['reason' => 'bad'], 401)]);
-    expect(fn (): Meeting => new ZoomProvider('acc', 'cid', 'sec', 'https://zoom.test', 'https://api.zoom.test/v2')->create(new MeetingRequest('x', CarbonImmutable::now(), 45, 'UTC')))
+    expect(fn (): Meeting => (new ZoomProvider('acc', 'cid', 'sec', 'https://zoom.test', 'https://api.zoom.test/v2'))->create(new MeetingRequest('x', CarbonImmutable::now(), 45, 'UTC')))
         ->toThrow(MeetingProviderException::class);
 });

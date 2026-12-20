@@ -27,10 +27,10 @@ it('refuses cursors that are not its own', function (string $cursor): void {
 
 it('fingerprints a calendar target as Kotlin did', function (): void {
     // "abc".hashCode() == 96354 == 0x17862; ids are joined with commas after sorting each group.
-    expect(new CalendarTarget(['abc'])->fingerprint())->toBe('17862')
-        ->and(new CalendarTarget(['b', 'a'], ['c'])->fingerprint())->toBe(new CalendarTarget(['a', 'b'], ['c'])->fingerprint())
+    expect((new CalendarTarget(['abc']))->fingerprint())->toBe('17862')
+        ->and((new CalendarTarget(['b', 'a'], ['c']))->fingerprint())->toBe((new CalendarTarget(['a', 'b'], ['c']))->fingerprint())
         // "a,b,c".hashCode() == 0x56c5dce
-        ->and(new CalendarTarget(['a', 'b'], ['c'])->fingerprint())->toBe('56c5dce')
+        ->and((new CalendarTarget(['a', 'b'], ['c']))->fingerprint())->toBe('56c5dce')
         // A negative hash prints with a minus sign: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz".hashCode() == -0x115e6b40
-        ->and(new CalendarTarget([str_repeat('z', 30)])->fingerprint())->toBe('-115e6b40');
+        ->and((new CalendarTarget([str_repeat('z', 30)]))->fingerprint())->toBe('-115e6b40');
 });

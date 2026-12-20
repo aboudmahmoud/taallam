@@ -13,7 +13,7 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withCache(__DIR__.'/storage/framework/cache/rector')
-    ->withPhpSets(php84: true)
+    ->withPhpSets(php83: true)
     ->withComposerBased(laravel: true)
     ->withPreparedSets(deadCode: true, typeDeclarations: true, laravelCodeQuality: true)
     ->withImportNames(importShortClasses: false, removeUnusedImports: true);

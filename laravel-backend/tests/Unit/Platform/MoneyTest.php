@@ -27,7 +27,7 @@ it('adds and subtracts in the same currency', function (): void {
 });
 
 it('rejects mixed currencies', function (): void {
-    expect(fn (): Money => new Money(1, CurrencyCode::egp())->plus(new Money(1, CurrencyCode::usd())))->toThrow(CurrencyMismatch::class);
+    expect(fn (): Money => (new Money(1, CurrencyCode::egp()))->plus(new Money(1, CurrencyCode::usd())))->toThrow(CurrencyMismatch::class);
 });
 
 it('rejects amounts with more decimals than the currency allows', function (): void {
@@ -42,7 +42,7 @@ it('allocates three installments of 1000 EGP exactly', function (): void {
 });
 
 it('allocates by percentage shares', function (): void {
-    $parts = new Money(100_001, CurrencyCode::egp())->allocate(['40', '35', '25']);
+    $parts = (new Money(100_001, CurrencyCode::egp()))->allocate(['40', '35', '25']);
 
     // the remainder goes to the largest fraction (.40)
     expect(minors($parts))->toBe([40_001, 35_000, 25_000]);
@@ -57,16 +57,16 @@ it('always allocates parts that sum to the total', function (): void {
             $ratios[0] = 1;
         }
 
-        $parts = new Money($amount, CurrencyCode::egp())->allocate($ratios);
+        $parts = (new Money($amount, CurrencyCode::egp()))->allocate($ratios);
         expect($parts)->toHaveCount(count($ratios))->and(array_sum(minors($parts)))->toBe($amount);
     }
 });
 
 it('rounds percent half even', function (): void {
-    expect(new Money(1005, CurrencyCode::egp())->percent('10'))->toEqual(new Money(100, CurrencyCode::egp()))
-        ->and(new Money(1015, CurrencyCode::egp())->percent('10'))->toEqual(new Money(102, CurrencyCode::egp()))
-        ->and(new Money(250, CurrencyCode::egp())->percent('1'))->toEqual(new Money(2, CurrencyCode::egp()))
-        ->and(new Money(350, CurrencyCode::egp())->percent('1'))->toEqual(new Money(4, CurrencyCode::egp()));
+    expect((new Money(1005, CurrencyCode::egp()))->percent('10'))->toEqual(new Money(100, CurrencyCode::egp()))
+        ->and((new Money(1015, CurrencyCode::egp()))->percent('10'))->toEqual(new Money(102, CurrencyCode::egp()))
+        ->and((new Money(250, CurrencyCode::egp()))->percent('1'))->toEqual(new Money(2, CurrencyCode::egp()))
+        ->and((new Money(350, CurrencyCode::egp()))->percent('1'))->toEqual(new Money(4, CurrencyCode::egp()));
 });
 
 it('formats with minor digits', function (): void {
@@ -87,8 +87,8 @@ it('converts with an exchange rate', function (): void {
 it('validates currency codes and overflow', function (): void {
     expect(fn (): CurrencyCode => CurrencyCode::of('egp'))->toThrow(InvalidArgumentException::class, 'Invalid ISO 4217 code')
         ->and(fn (): CurrencyCode => CurrencyCode::of('ABC'))->toThrow(InvalidArgumentException::class, 'Unknown ISO 4217 code')
-        ->and(fn (): Money => new Money(PHP_INT_MAX, CurrencyCode::egp())->plus(new Money(1, CurrencyCode::egp())))->toThrow(ArithmeticError::class)
-        ->and(fn (): Money => new Money(PHP_INT_MAX, CurrencyCode::egp())->times(2))->toThrow(ArithmeticError::class);
+        ->and(fn (): Money => (new Money(PHP_INT_MAX, CurrencyCode::egp()))->plus(new Money(1, CurrencyCode::egp())))->toThrow(ArithmeticError::class)
+        ->and(fn (): Money => (new Money(PHP_INT_MAX, CurrencyCode::egp()))->times(2))->toThrow(ArithmeticError::class);
 });
 
 // MoneyPropertyTest (AT-4.1): money arithmetic never creates or loses a piastre.
@@ -134,7 +134,7 @@ it('spreads discounts over capacities without exceeding one', function (): void 
         $caps = array_map(fn (): int => mt_rand(1, 4_999_999), range(1, mt_rand(1, 9)));
         $amount = mt_rand(1, array_sum($caps));
 
-        $parts = new Money($amount, CurrencyCode::egp())->allocate($caps);
+        $parts = (new Money($amount, CurrencyCode::egp()))->allocate($caps);
         expect(array_sum(minors($parts)))->toBe($amount);
         foreach ($parts as $i => $part) {
             expect($part->amountMinor)->toBeGreaterThanOrEqual(0)->toBeLessThanOrEqual($caps[$i]);
