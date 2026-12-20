@@ -10,6 +10,7 @@ use App\Modules\Notification\Api\PushMessage;
 use App\Modules\Notification\Api\SendResult;
 use App\Modules\Notification\Api\SmsGateway;
 use App\Modules\Tenancy\TenancyApi;
+use App\Platform\Database\Dialect;
 use App\Platform\Tenancy\SystemAccess;
 use App\Platform\Tenancy\TenantDB;
 use App\Platform\Time\Instant;
@@ -80,7 +81,7 @@ final readonly class DeliveryDispatcher
                 ->join('notification_notification as n', static fn ($j) => $j->on('n.id', '=', 'd.notification_id')->on('n.tenant_id', '=', 'd.tenant_id'))
                 ->where(static fn ($q) => $q->where(static fn ($q) => $q->where('d.status', 'QUEUED')->where('d.not_before', '<=', Instant::toDb($now)))
                     ->orWhere(static fn ($q) => $q->where('d.status', 'SENDING')->where('d.updated_at', '<', $stale)))
-                ->orderBy('d.not_before')->limit(self::BATCH)->lock('for update of d skip locked')
+                ->orderBy('d.not_before')->limit(self::BATCH)->lock(Dialect::forUpdateOfSkipLocked('d'))
                 ->get(['d.id', 'd.channel', 'd.device_id', 'd.content', 'd.attempts', 'n.user_id', 'n.id as notification_id', 'n.title', 'n.body', 'n.event_key', 'n.deep_link', 'n.priority'])
                 ->all();
             if ($rows !== []) {

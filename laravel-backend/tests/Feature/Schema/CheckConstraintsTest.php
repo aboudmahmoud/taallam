@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Platform\Database\Dialect;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -31,6 +32,12 @@ function sampleInsert(string $table, array $values = []): void
 }
 
 /** @return array<string, array{string}> */
+/** The words of a CHECK violation: MySQL 'Check constraint `x` is violated', MariaDB 'CONSTRAINT `x` failed'. */
+function checkViolated(): string
+{
+    return Dialect::isMariaDb() ? 'CONSTRAINT' : 'Check constraint';
+}
+
 function tablesWithRows(): array
 {
     $tables = [];
@@ -59,6 +66,8 @@ it('has every PostgreSQL CHECK', function (): void {
                       where t.table_schema = database() and t.table_name = ? and t.constraint_type = ?',
                     [$table, 'CHECK'],
                 );
+                // MariaDB stores a JSON column as LONGTEXT with a CHECK (json_valid(col)) of its own
+                $clauses = array_filter($clauses, static fn (object $c): bool => ! str_starts_with((string) $c->clause, 'json_valid('));
                 expect($clauses)->toHaveCount(count($definition['checks']), "{$table} checks");
 
                 continue;
@@ -78,7 +87,7 @@ it('accepts a valid row in every table', function (string $table): void {
 })->with(tablesWithRows());
 
 it('refuses a value outside an enum list', function (string $table, string $column): void {
-    expect(fn () => sampleInsert($table, [$column => 'NOT_A_VALUE']))->toThrow(QueryException::class, 'Check constraint');
+    expect(fn () => sampleInsert($table, [$column => 'NOT_A_VALUE']))->toThrow(QueryException::class, checkViolated());
 })->with(function (): array {
     $cases = [];
     foreach (Schema::flyway() as $table => $definition) {
@@ -93,7 +102,7 @@ it('refuses a value outside an enum list', function (string $table, string $colu
 });
 
 it('refuses rows that break the cross-column rules', function (string $table, array $values): void {
-    expect(fn () => sampleInsert($table, $values))->toThrow(QueryException::class, 'Check constraint');
+    expect(fn () => sampleInsert($table, $values))->toThrow(QueryException::class, checkViolated());
 })->with([
     'year ends before it starts' => ['academic_academic_year', ['starts_on' => '2026-06-01', 'ends_on' => '2026-06-01']],
     'left two days before enrolling' => ['people_enrollment', ['enrolled_on' => '2026-06-03', 'left_on' => '2026-06-01']],

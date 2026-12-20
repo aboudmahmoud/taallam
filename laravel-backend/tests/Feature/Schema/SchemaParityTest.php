@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Platform\Database\Dialect;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\RefreshDatabase;
 use Tests\Support\Schema;
@@ -41,6 +42,9 @@ it('migrates every Flyway table with its columns, keys and types', function (str
         expect(array_key_exists($name, $actual))->toBeTrue("{$table}.{$name} is missing");
         $mysql = $actual[$name];
         $families = PG_TO_MYSQL[$column['type']] ?? (str_starts_with($column['type'], 'numeric') ? ['decimal'] : []);
+        if ($families === ['json'] && Dialect::isMariaDb()) {
+            $families[] = 'longtext'; // MariaDB's JSON is LONGTEXT with a json_valid CHECK
+        }
         expect($mysql->nullable === 'YES')->toBe($column['nullable'], "{$table}.{$name} nullability")
             ->and(in_array($mysql->data_type, $families, true))->toBeTrue("{$table}.{$name}: {$mysql->data_type} for {$column['type']}");
         if ($column['type'] === 'timestamptz') {
