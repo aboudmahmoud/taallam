@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Installs or updates the Ta'allam backend on Hostinger shared hosting. Safe to run again.
 #
-#   PHP=/opt/alt/php84/usr/bin/php bash deploy/hostinger/deploy.sh
+#   bash deploy/hostinger/deploy.sh
 #
 # Environment (all optional):
-#   PHP       PHP 8.4 command line binary (default: php)
+#   PHP       PHP 8.3 or newer, command line (default: php)
 #   COMPOSER  composer.phar path, run with $PHP (default: the composer on PATH)
 #   BRANCH    git branch to deploy (default: the branch checked out now)
 #   NO_PULL=1 deploy the code as it is, without git pull
@@ -24,8 +24,8 @@ on_error() {
 trap 'on_error $LINENO' ERR
 
 say "Checks"
-"$PHP" -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);' || fail "$PHP is $("$PHP" -r 'echo PHP_VERSION;'); PHP 8.4 is needed (set PHP=...)"
-missing=$("$PHP" -r '$m=[]; foreach (["pdo_mysql","mbstring","openssl","sodium","fileinfo","dom","tokenizer","ctype","iconv"] as $e) { if (!extension_loaded($e)) $m[]=$e; } echo implode(" ", $m);')
+"$PHP" -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' || fail "$PHP is $("$PHP" -r 'echo PHP_VERSION;'); PHP 8.3 or newer is needed (set PHP=...)"
+missing=$("$PHP" -r '$m=[]; foreach (["pdo_mysql","mbstring","openssl","sodium","fileinfo","zip","xmlreader","dom","tokenizer","ctype","iconv"] as $e) { if (!extension_loaded($e)) $m[]=$e; } echo implode(" ", $m);')
 [ -z "$missing" ] || fail "PHP extensions missing: $missing (hPanel → Advanced → PHP Configuration → PHP Extensions)"
 [ -n "$COMPOSER" ] && [ -f "$COMPOSER" ] || fail "composer not found; set COMPOSER=/path/to/composer.phar"
 [ -f .env ] || fail ".env is missing: copy deploy/hostinger/.env.production.example to .env and fill it"
@@ -47,8 +47,13 @@ if [ "${NO_PULL:-0}" != 1 ]; then
 fi
 echo "Deploying $(git log -1 --format='%h %s' 2>/dev/null || echo 'the code as it is')"
 
-say "composer install"
-"$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction --no-progress
+say "composer install (no test tools: --no-dev)"
+# composer may be a .phar (run it with $PHP) or a wrapper script of the host (run it as it is).
+if head -n 1 "$COMPOSER" | grep -q 'php'; then
+    "$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction --no-progress
+else
+    "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction --no-progress
+fi
 
 say "Folders"
 mkdir -p storage/framework/cache/data storage/framework/views storage/framework/sessions storage/logs bootstrap/cache data/files

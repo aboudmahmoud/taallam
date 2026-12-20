@@ -49,20 +49,13 @@
 ادخل SSH ونفّذ:
 
 ```bash
-ls /opt/alt/php*/usr/bin/php     # هتلاقي مسار PHP 8.4 هنا غالباً (تأكد منها)
-php -v                          # النسخة الافتراضية في سطر الأوامر
-which composer git
+php -v                          # لازم 8.3 أو أحدث
+which php composer git          # احفظ مسار php، هتحتاجه في الـ Cron
+php -m | grep -Ei '^(sodium|pdo_mysql|mbstring|fileinfo|openssl|zip|xmlreader)$'
 ```
 
-* **PHP 8.4 في سطر الأوامر:** لو `php -v` مش 8.4، استخدم المسار الكامل، مثلاً `/opt/alt/php84/usr/bin/php` **(تأكد منها)**.
-  هنسمّيه من هنا `PHP`، فنفّذ مرة واحدة:
-  ```bash
-  echo 'export PHP=/opt/alt/php84/usr/bin/php' >> ~/.bashrc && source ~/.bashrc
-  $PHP -v
-  $PHP -m | grep -Ei 'sodium|pdo_mysql|mbstring|fileinfo|openssl'
-  ```
-  لازم الخمس إضافات دول يظهروا. لو حاجة ناقصة فعّلها من hPanel ← Advanced ← PHP Configuration ← PHP Extensions.
-* **نسخة PHP للموقع:** من hPanel ← Advanced ← PHP Configuration اختار **PHP 8.4** **(تأكد منها: الإعداد ده غالباً بيكون للحساب كله، يعني هيأثر على مكانزا كمان. اتأكد إن مكانزا شغال على 8.4، أو شوف لو فيه إعداد لكل دومين فرعي لوحده)**.
+* **نسخة PHP:** النظام بيشتغل على **PHP 8.3 أو أحدث**. الـ 8.3 اللي على Hostinger عندك كفاية، ومش محتاج تغيّر حاجة في hPanel، فمكانزا مش هيتأثر.
+* **الإضافات:** لازم السبعة يظهروا: sodium وpdo_mysql وmbstring وfileinfo وopenssl وzip وxmlreader. (zip وxmlreader محتاجينهم لاستيراد وتصدير ملفات Word وExcel.) لو حاجة ناقصة فعّلها من hPanel ← Advanced ← PHP Configuration ← PHP Extensions.
 * **نوع قاعدة البيانات (أهم نقطة):** افتح phpMyAdmin ونفّذ `SELECT VERSION();`.
   * لو ظهر **8.x** (MySQL): تمام.
   * لو ظهر **MariaDB**: **وقّف وقولي**. النظام اتجرّب على MySQL 8 بس، وبيستخدم حاجات ممكن ماتكونش في MariaDB، زي ترتيب الحروف `utf8mb4_0900_ai_ci` ودالة `REGEXP_LIKE`.
@@ -123,8 +116,8 @@ nano .env
 **المفاتيح:** اعملها على الاستضافة نفسها، وماتبعتهاش في شات أو إيميل.
 
 ```bash
-$PHP $(which composer) install --no-dev -o      # مرة واحدة علشان أوامر artisan تشتغل
-$PHP artisan identity:generate-jwk             # سطر JSON: حطه في TAALLAM_JWT_JWK بين علامتين '...'
+composer install --no-dev --optimize-autoloader   # مرة واحدة علشان أوامر artisan تشتغل
+php artisan identity:generate-jwk             # سطر JSON: حطه في TAALLAM_JWT_JWK بين علامتين '...'
 openssl rand -base64 32                        # حطه في TAALLAM_FIELD_KEY
 ```
 
@@ -139,12 +132,15 @@ openssl rand -base64 32                        # حطه في TAALLAM_FIELD_KEY
 
 ```bash
 cd ~/domains/makanza.net/taallam/laravel-backend
-PHP=$PHP NO_PULL=1 bash deploy/hostinger/deploy.sh
+NO_PULL=1 bash deploy/hostinger/deploy.sh
 ```
+
+**ليه `--no-dev`؟** المشروع فيه أدوات للاختبارات والتطوير (Pest وphpstan وغيرهم) مش محتاجينها على السيرفر.
+`--no-dev` بيتخطاها، فالتركيب بيبقى أسرع وأصغر، وكمان بتختفي رسايل `does not comply with psr-4` اللي بتطلع عن ملفات الاختبارات.
 
 السكربت ده بيعمل كل اللي محتاجه بالترتيب، وتقدر تشغّله أكتر من مرة من غير مشاكل:
 
-1. يتأكد من PHP 8.4 والإضافات وملف `.env`.
+1. يتأكد من PHP 8.3 أو أحدث، والإضافات، وملف `.env`.
 2. يقفل الموقع للصيانة، لو كان متنصّب قبل كده.
 3. يسحب الكود (إلا لو كتبت `NO_PULL=1`).
 4. يشغّل `composer install --no-dev`.
@@ -155,6 +151,21 @@ PHP=$PHP NO_PULL=1 bash deploy/hostinger/deploy.sh
 
 **لو الـ migrate فشل عند `create trigger`:** في 6 triggers في قاعدة البيانات، منهم اللي بيمنع تعديل سجل المراجعة (audit) أو مسحه.
 بعض الاستضافات المشتركة بتمنع عمل triggers **(تأكد منها)**. لو ده حصل، ابعتلي رسالة الخطأ.
+
+---
+
+### لو `composer install` وقف في النص
+
+لو اتقفل الاتصال أو ظهر خطأ وهو شغال، امسح مجلد `vendor` واعمله تاني، بعد ما تسحب آخر نسخة من الكود:
+
+```bash
+cd ~/domains/makanza.net/taallam/laravel-backend
+git pull
+rm -rf vendor
+composer install --no-dev --optimize-autoloader
+```
+
+لو ظهرت رسالة `Your Composer dependencies require a PHP version ">= 8.4.0"`، يبقى الكود اللي عندك قديم: اعمل `git pull` وجرّب تاني.
 
 ---
 
@@ -183,13 +194,13 @@ curl -s -o /dev/null -w '%{http_code}\n' https://taallam.makanza.net/.env       
 ## 8) المهام المجدولة والطوابير (Cron Jobs)
 
 من hPanel ← Advanced ← Cron Jobs ← Custom، ضيف مهمتين كل دقيقة (`* * * * *`).
-غيّر `u123456789` ومسار PHP للي عندك **(تأكد منها)**:
+غيّر `u123456789` للي عندك، وحط مسار php اللي طلع من `which php` مكان `/usr/bin/php` **(تأكد منها)**:
 
 ```
-cd /home/u123456789/domains/makanza.net/taallam/laravel-backend && /opt/alt/php84/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+cd /home/u123456789/domains/makanza.net/taallam/laravel-backend && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 ```
-cd /home/u123456789/domains/makanza.net/taallam/laravel-backend && /opt/alt/php84/usr/bin/php artisan queue:work --queue=outbox,default --stop-when-empty --max-time=55 >> /dev/null 2>&1
+cd /home/u123456789/domains/makanza.net/taallam/laravel-backend && /usr/bin/php artisan queue:work --queue=outbox,default --stop-when-empty --max-time=55 >> /dev/null 2>&1
 ```
 
 * **الأولى** بتشغّل كل المهام المجدولة: توصيل الأحداث كل ثانية، والإشعارات، والتسليم التلقائي للامتحانات، وتقارير الحضانة، والمهام اليومية للحسابات.
@@ -227,7 +238,7 @@ grep '\[sms\]' ~/domains/makanza.net/taallam/laravel-backend/storage/logs/larave
 
 ```bash
 cd ~/domains/makanza.net/taallam/laravel-backend
-bash deploy/hostinger/deploy.sh       # PHP متسجّل في ~/.bashrc
+bash deploy/hostinger/deploy.sh
 ```
 
 لو الواجهة اتغيّرت، ابنيها تاني على جهازك وارفع محتوى `dist/` مكان القديم.
@@ -257,7 +268,7 @@ tar czf ~/backups/taallam-files-$(date +%F).tgz data/files .env
 cd ~/domains/makanza.net/taallam/laravel-backend
 git log --oneline -5                       # اختار النسخة اللي كانت شغالة
 git checkout <commit>
-PHP=$PHP NO_PULL=1 bash deploy/hostinger/deploy.sh
+NO_PULL=1 bash deploy/hostinger/deploy.sh
 ```
 
 لو التحديث كان فيه migrations جديدة، ارجع كمان لنسخة قاعدة البيانات اللي خدتها قبل التحديث:
@@ -299,8 +310,8 @@ PHP=$PHP NO_PULL=1 bash deploy/hostinger/deploy.sh
 ## حاجات لازم تتأكد منها بنفسك
 
 - [ ] قاعدة البيانات **MySQL 8** مش MariaDB (`SELECT VERSION();`).
-- [ ] مسار PHP 8.4 في سطر الأوامر، والإضافات: sodium وpdo_mysql وmbstring وfileinfo وopenssl.
-- [ ] تغيير نسخة PHP لـ 8.4 مش هيبوّظ مكانزا.
+- [ ] `php -v` بيقول 8.3 أو أحدث، والإضافات موجودة: sodium وpdo_mysql وmbstring وfileinfo وopenssl وzip وxmlreader.
+- [ ] مسار php في الـ Cron هو نفس اللي طلع من `which php`.
 - [ ] اسم مجلد الدومين الفرعي اللي Hostinger عمله.
 - [ ] الـ migrate عدّى من غير خطأ عند `create trigger`.
 - [ ] الـ Cron بيشتغل، ومفيش أخطاء في `storage/logs` بعد ساعة.
