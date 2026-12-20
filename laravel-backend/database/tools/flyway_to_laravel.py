@@ -217,7 +217,12 @@ def emulated_index(table, idx, generated):
             parts.append(e[6:-1])        # case-insensitive collation (column_types.py)
         elif m:
             name = ident(m.group(1) + '_nn')
-            generated.setdefault(name, generated_column_line(table, name, m.group(1), f"coalesce({m.group(1)}, {px.mysql_predicate(m.group(2))})"))
+            sentinel = px.mysql_predicate(m.group(2))
+            # MariaDB refuses a CHAR column (uuid) in an indexed generated column: its value depends on
+            # sql_mode PAD_CHAR_TO_FULL_LENGTH (error 1901). rtrim() removes that dependency; a uuid has no trailing space.
+            fixed = table.column(m.group(1)).type.lower().startswith(('uuid', 'char', 'character('))
+            column = f"rtrim({m.group(1)})" if fixed else m.group(1)
+            generated.setdefault(name, generated_column_line(table, name, m.group(1), f"coalesce({column}, {sentinel})"))
             parts.append(name)
         else:
             raise ValueError(f'{idx.name}: expression {e} not handled')
@@ -246,8 +251,9 @@ def emulated_index(table, idx, generated):
 # ---------------------------------------------------------------- checks
 
 def mysql_check(expression):
-    """A PostgreSQL CHECK in MySQL 8 syntax (04 §4.6); the forms used in the Flyway files."""
-    e = re.sub(r"([a-z_0-9]+) ~ '([^']*)'", r"regexp_like(\1, '\2')", expression)
+    """A PostgreSQL CHECK in MySQL 8 and MariaDB syntax (04 §4.6); the forms used in the Flyway files."""
+    # REGEXP, not REGEXP_LIKE(): MariaDB has only the operator.
+    e = re.sub(r"([a-z_0-9]+) ~ '([^']*)'", r"\1 regexp '\2'", expression)
     e = re.sub(r"\b([a-z_]+_on) - 1\b", r"\1 - interval 1 day", e)
     e = re.sub(r"::[a-z]+", '', e)
     if '~' in e or '::' in e or 'now()' in e:

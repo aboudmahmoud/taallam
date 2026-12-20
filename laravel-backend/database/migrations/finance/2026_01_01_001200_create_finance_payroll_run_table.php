@@ -34,13 +34,13 @@ return new class extends Migration
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['tenant_id', 'id'], 'payroll_run_tenant_id_uq');
-            $table->uuid('branch_id_nn')->nullable()->virtualAs('coalesce(branch_id, \'00000000-0000-0000-0000-000000000000\')');
+            $table->uuid('branch_id_nn')->nullable()->virtualAs('coalesce(rtrim(branch_id), \'00000000-0000-0000-0000-000000000000\')');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'period', 'branch_id_nn', 'alive'], 'payroll_run_period_uq');
         });
 
         // CHECK constraints of PostgreSQL, in one statement (04 §4.6)
-        DB::statement('alter table `finance_payroll_run` add constraint `finance_payroll_run_chk1` check (status in (\'DRAFT\', \'APPROVED\', \'POSTED\')), add constraint `finance_payroll_run_chk2` check (regexp_like(period, \'^[0-9]{4}-[0-9]{2}$\'))');
+        DB::statement('alter table `finance_payroll_run` add constraint `finance_payroll_run_chk1` check (status in (\'DRAFT\', \'APPROVED\', \'POSTED\')), add constraint `finance_payroll_run_chk2` check (period regexp \'^[0-9]{4}-[0-9]{2}$\')');
     }
 
     public function down(): void

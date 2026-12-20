@@ -41,8 +41,8 @@ return new class extends Migration
             $table->uuid('updated_by')->nullable();
             $table->dateTime('deleted_at', 6)->nullable();
             $table->unique(['tenant_id', 'id'], 'scheme_tenant_id_uq');
-            $table->uuid('grade_node_id_nn')->nullable()->virtualAs('coalesce(grade_node_id, \'00000000-0000-0000-0000-000000000000\')');
-            $table->uuid('subject_id_nn')->nullable()->virtualAs('coalesce(subject_id, \'00000000-0000-0000-0000-000000000000\')');
+            $table->uuid('grade_node_id_nn')->nullable()->virtualAs('coalesce(rtrim(grade_node_id), \'00000000-0000-0000-0000-000000000000\')');
+            $table->uuid('subject_id_nn')->nullable()->virtualAs('coalesce(rtrim(subject_id), \'00000000-0000-0000-0000-000000000000\')');
             $table->string('track_nn', 64)->nullable()->virtualAs('coalesce(track, \'\')');
             $table->boolean('alive')->nullable()->virtualAs('if(deleted_at is null, 1, null)');
             $table->unique(['tenant_id', 'academic_year_id', 'grade_node_id_nn', 'subject_id_nn', 'track_nn', 'alive'], 'scheme_uq');
