@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Models\OtpPurpose;
 use App\Platform\Audit\AuditTrail;
+use App\Platform\Database\Triggers;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\Identity\Accounts;
@@ -36,10 +37,12 @@ it('audits logins and keeps the audit log append only', function (): void {
         ->and(array_keys($res->json('items.0')))->toBe(['id', 'at', 'actorId', 'supportSessionId', 'action', 'entityType', 'entityId', 'before', 'after', 'requestId'])
         ->and($res->json('items.0.after.amr'))->toBe(['otp']);
 
-    expect(fn () => DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->update(['action' => 'tampered']))
-        ->toThrow(QueryException::class, 'append-only')
-        ->and(fn () => DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->delete())
-        ->toThrow(QueryException::class, 'append-only');
+    if (Triggers::enabled()) { // no stand-in without triggers: the application only inserts audit events
+        expect(fn () => DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->update(['action' => 'tampered']))
+            ->toThrow(QueryException::class, 'append-only')
+            ->and(fn () => DB::table('audit_audit_event')->where('tenant_id', $tenant->id)->delete())
+            ->toThrow(QueryException::class, 'append-only');
+    }
 });
 
 it('filters and pages the audit log newest first', function (): void {

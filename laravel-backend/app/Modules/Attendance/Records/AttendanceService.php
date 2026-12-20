@@ -18,6 +18,7 @@ use App\Modules\People\PeopleApi;
 use App\Modules\Scheduling\Api\Lesson;
 use App\Modules\Scheduling\SchedulingApi;
 use App\Modules\Tenancy\TenancyApi;
+use App\Platform\Database\ChangeSeq;
 use App\Platform\Delayed\DelayedEvents;
 use App\Platform\Http\Problems\AccessDeniedProblem;
 use App\Platform\Http\Problems\ConflictProblem;
@@ -595,7 +596,7 @@ final readonly class AttendanceService
     /** Marks the session changed (devices resync it) and publishes it as it now stands (for analytics, ADR-0020). */
     private function touch(string $sessionId): void
     {
-        TenantDB::table('attendance_session')->where('id', $sessionId)->update(['updated_at' => Instant::toDb(Instant::now())]);
+        ChangeSeq::touch(TenantDB::table('attendance_session')->where('id', $sessionId), ['updated_at' => Instant::toDb(Instant::now())]);
         $s = AttendanceSession::query()->find($sessionId);
         if ($s === null) {
             return;

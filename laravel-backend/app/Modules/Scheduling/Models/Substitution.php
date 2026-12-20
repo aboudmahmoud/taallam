@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Scheduling\Models;
 
+use App\Platform\Database\Concerns\BumpsChangeSeq;
 use App\Platform\Persistence\TenantEntity;
 use Carbon\CarbonImmutable;
 use Database\Factories\Scheduling\SubstitutionFactory;
@@ -30,6 +31,8 @@ use Illuminate\Database\Eloquent\Model;
 #[UseFactory(SubstitutionFactory::class)]
 final class Substitution extends Model
 {
+    use BumpsChangeSeq;
+
     /** @use HasFactory<SubstitutionFactory> */
     use HasFactory;
 

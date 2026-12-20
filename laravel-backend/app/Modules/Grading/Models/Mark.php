@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Grading\Models;
 
+use App\Platform\Database\TriggerFallbacks;
 use App\Platform\Persistence\TenantEntity;
 use Carbon\CarbonImmutable;
 use Database\Factories\Grading\MarkFactory;
@@ -38,6 +39,13 @@ final class Mark extends Model
     use HasFactory;
 
     use TenantEntity;
+
+    /** The published-mark guard where the database has no triggers ({@see TriggerFallbacks}). */
+    protected static function booted(): void
+    {
+        self::updating(TriggerFallbacks::guardPublishedMark(...));
+        self::deleting(TriggerFallbacks::guardPublishedMark(...));
+    }
 
     protected function casts(): array
     {

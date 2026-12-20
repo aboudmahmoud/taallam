@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Platform\Database\Triggers;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Append-only audit log (M35, P03-T09). In PostgreSQL the application role simply has no
@@ -16,11 +16,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::unprepared(<<<'SQL'
+        Triggers::create(<<<'SQL'
             create trigger audit_audit_event_no_update before update on audit_audit_event for each row
                 signal sqlstate '45000' set message_text = 'audit_audit_event is append-only'
             SQL);
-        DB::unprepared(<<<'SQL'
+        Triggers::create(<<<'SQL'
             create trigger audit_audit_event_no_delete before delete on audit_audit_event for each row
                 signal sqlstate '45000' set message_text = 'audit_audit_event is append-only'
             SQL);
@@ -28,7 +28,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::unprepared('drop trigger if exists audit_audit_event_no_update');
-        DB::unprepared('drop trigger if exists audit_audit_event_no_delete');
+        Triggers::drop('audit_audit_event_no_update');
+        Triggers::drop('audit_audit_event_no_delete');
     }
 };

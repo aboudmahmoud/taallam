@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
+use App\Platform\Database\Triggers;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -28,6 +29,7 @@ final class SchemaFingerprint
         }
 
         $fresh();
+        Triggers::forget();
         Schema::create(self::TABLE, function (Blueprint $table): void {
             $table->string('fingerprint', 64);
         });
@@ -46,6 +48,8 @@ final class SchemaFingerprint
             }
         }
         ksort($files);
+        // A database built with triggers is not the one TAALLAM_DB_TRIGGERS=false expects, nor the other way round.
+        $files['#triggers'] = (string) json_encode(config('taallam.database.triggers'));
 
         return hash('sha256', (string) json_encode($files));
     }

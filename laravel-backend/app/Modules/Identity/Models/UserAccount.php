@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Models;
 
 use App\Modules\Identity\Api\PersonType;
+use App\Platform\Database\TriggerFallbacks;
 use App\Platform\Persistence\TenantEntity;
 use Carbon\CarbonImmutable;
 use Database\Factories\Identity\UserAccountFactory;
@@ -45,6 +46,14 @@ final class UserAccount extends Model
     use HasFactory;
 
     use TenantEntity;
+
+    /** identity_phone_directory where the database has no triggers to keep it ({@see TriggerFallbacks}). */
+    protected static function booted(): void
+    {
+        foreach (['created', 'updated', 'deleted'] as $event) {
+            self::registerModelEvent($event, static fn (self $account) => TriggerFallbacks::syncPhoneDirectory($account, $event));
+        }
+    }
 
     public const int MAX_FAILED = 5;
 

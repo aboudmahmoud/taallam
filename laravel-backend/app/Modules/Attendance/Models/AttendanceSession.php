@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Attendance\Models;
 
+use App\Platform\Database\Concerns\BumpsChangeSeq;
 use App\Platform\Persistence\TenantEntity;
 use Carbon\CarbonImmutable;
 use Database\Factories\Attendance\AttendanceSessionFactory;
@@ -34,6 +35,8 @@ use Illuminate\Database\Eloquent\Model;
 #[UseFactory(AttendanceSessionFactory::class)]
 final class AttendanceSession extends Model
 {
+    use BumpsChangeSeq;
+
     /** @use HasFactory<AttendanceSessionFactory> */
     use HasFactory;
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Platform\Database\SessionFlags;
+use App\Platform\Database\Triggers;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,8 +19,13 @@ uses(RefreshDatabase::class);
 
 const TR_TENANT = '0190a4c2-0000-7000-8000-0000000006a1';
 
-beforeEach(fn () => DB::statement('SET FOREIGN_KEY_CHECKS = 0'));
-afterEach(fn () => DB::statement('SET FOREIGN_KEY_CHECKS = 1'));
+beforeEach(function (): void {
+    if (! Triggers::enabled()) {
+        $this->markTestSkipped('TAALLAM_DB_TRIGGERS=false: TriggerFallbacksTest covers the stand-ins');
+    }
+    DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+});
+afterEach(fn () => Triggers::enabled() && DB::statement('SET FOREIGN_KEY_CHECKS = 1'));
 
 /** @param array<string, mixed> $values */
 function triggerRow(string $table, array $values = []): string

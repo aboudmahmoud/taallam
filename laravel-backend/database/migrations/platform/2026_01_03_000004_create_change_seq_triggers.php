@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Platform\Database\Triggers;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 /**
  * platform.bump_change_seq (Flyway V0001/V0900/V1000) → BEFORE INSERT / BEFORE UPDATE
@@ -19,7 +19,7 @@ return new class extends Migration
     {
         foreach (self::TABLES as $table) {
             foreach (['insert' => 'ins', 'update' => 'upd'] as $event => $suffix) {
-                DB::unprepared(<<<SQL
+                Triggers::create(<<<SQL
                     create trigger {$table}_change_seq_{$suffix} before {$event} on {$table} for each row
                     begin
                       update platform_change_seq set value = last_insert_id(value + 1) where id = 1;
@@ -33,8 +33,8 @@ return new class extends Migration
     public function down(): void
     {
         foreach (self::TABLES as $table) {
-            DB::unprepared("drop trigger if exists {$table}_change_seq_ins");
-            DB::unprepared("drop trigger if exists {$table}_change_seq_upd");
+            Triggers::drop("{$table}_change_seq_ins");
+            Triggers::drop("{$table}_change_seq_upd");
         }
     }
 };

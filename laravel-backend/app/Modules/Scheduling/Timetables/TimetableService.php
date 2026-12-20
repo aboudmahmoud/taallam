@@ -12,6 +12,7 @@ use App\Modules\Scheduling\Models\PeriodSlot;
 use App\Modules\Scheduling\Models\PeriodTemplate;
 use App\Modules\Scheduling\Models\Timetable;
 use App\Modules\Scheduling\Models\TimetableEntry;
+use App\Platform\Database\ChangeSeq;
 use App\Platform\Http\Problems\AccessDeniedProblem;
 use App\Platform\Http\Problems\ConflictProblem;
 use App\Platform\Http\Problems\DomainProblem;
@@ -286,7 +287,7 @@ final readonly class TimetableService
 
     private static function touchEntries(string $timetableId): void
     {
-        TenantDB::table('scheduling_timetable_entry')->where('timetable_id', $timetableId)->update(['updated_at' => CarbonImmutable::now()->format('Y-m-d H:i:s.u')]);
+        ChangeSeq::touch(TenantDB::table('scheduling_timetable_entry')->where('timetable_id', $timetableId), ['updated_at' => CarbonImmutable::now()->format('Y-m-d H:i:s.u')]);
     }
 
     /** @param list<Conflict> $conflicts */

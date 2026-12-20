@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Modules\Grading\Consumers\OnlineMarks;
 use App\Modules\Grading\Marks\MarksImportHandler;
+use App\Modules\Grading\Models\Mark;
 use App\Platform\Database\SessionFlags;
+use App\Platform\Database\Triggers;
 use App\Platform\Outbox\OutboxMessage;
 use App\Platform\Tenancy\TenantDB;
 use Brick\Math\BigDecimal;
@@ -45,13 +47,22 @@ it('rejects a direct update or delete of a published mark; only the amendment pa
     GradingClass::publish($c, $a);
 
     $direct = static fn (Closure $q): mixed => GradingClass::asSystem($c['tenantId'], $q);
-    expect(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['value' => 10])))->toThrow(QueryException::class, 'published')
-        ->and(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['special' => 'ABS', 'value' => null])))->toThrow(QueryException::class)
-        ->and(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->delete()))->toThrow(QueryException::class);
-    // The amendment flag does not outlive its block: setting it once does not open the next statement.
-    resolve(SessionFlags::class)->with(SessionFlags::MARK_AMENDMENT, static fn (): null => null);
-    expect(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['value' => 10])))->toThrow(QueryException::class)
-        ->and(BigDecimal::of(markValue($c['tenantId'], $markId))->isEqualTo(7))->toBeTrue();
+    if (Triggers::enabled()) {
+        expect(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['value' => 10])))->toThrow(QueryException::class, 'published')
+            ->and(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['special' => 'ABS', 'value' => null])))->toThrow(QueryException::class)
+            ->and(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->delete()))->toThrow(QueryException::class);
+        // The amendment flag does not outlive its block: setting it once does not open the next statement.
+        resolve(SessionFlags::class)->with(SessionFlags::MARK_AMENDMENT, static fn (): null => null);
+        expect(fn (): mixed => $direct(static fn (): int => DB::table('grading_mark')->where('id', $markId)->update(['value' => 10])))->toThrow(QueryException::class);
+    } else {
+        // Without triggers (shared hosting, TAALLAM_DB_TRIGGERS=false) the model refuses; SQL past it is not caught.
+        $update = static fn (array $values): Closure => static fn (): mixed => $direct(static fn (): bool => Mark::query()->whereKey($markId)->firstOrFail()->update($values));
+        expect($update(['value' => 10]))->toThrow(LogicException::class, 'published')
+            ->and(fn (): mixed => $direct(static fn (): ?bool => Mark::query()->whereKey($markId)->firstOrFail()->delete()))->toThrow(LogicException::class, 'published');
+        resolve(SessionFlags::class)->with(SessionFlags::MARK_AMENDMENT, static fn (): null => null);
+        expect($update(['value' => 10]))->toThrow(LogicException::class);
+    }
+    expect(BigDecimal::of(markValue($c['tenantId'], $markId))->isEqualTo(7))->toBeTrue();
 
     // The grid refuses too, and the amendment path works and is recorded.
     $this->putJson("/api/v1/assessments/{$a}/marks", [['studentId' => $s1, 'value' => 8]], $c['teacherAuth'])->assertStatus(409)->assertJsonPath('code', 'batch-locked');

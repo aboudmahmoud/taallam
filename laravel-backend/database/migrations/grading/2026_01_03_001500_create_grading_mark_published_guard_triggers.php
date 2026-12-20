@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Platform\Database\SessionFlags;
+use App\Platform\Database\Triggers;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 /**
  * grading.protect_published_mark (Flyway V1500) → BEFORE UPDATE / BEFORE DELETE triggers on
@@ -19,7 +19,7 @@ return new class extends Migration
     public function up(): void
     {
         foreach (['update' => 'upd', 'delete' => 'del'] as $event => $suffix) {
-            DB::unprepared(<<<SQL
+            Triggers::create(<<<SQL
                 create trigger grading_mark_published_guard_{$suffix} before {$event} on grading_mark for each row
                 begin
                   declare message varchar(128);
@@ -34,7 +34,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::unprepared('drop trigger if exists grading_mark_published_guard_upd');
-        DB::unprepared('drop trigger if exists grading_mark_published_guard_del');
+        Triggers::drop('grading_mark_published_guard_upd');
+        Triggers::drop('grading_mark_published_guard_del');
     }
 };

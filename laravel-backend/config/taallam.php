@@ -67,6 +67,13 @@ return [
         'fulltext' => (bool) env('TAALLAM_SEARCH_FULLTEXT', true),
     ],
 
+    'database' => [
+        // Laravel only. auto (default): the migrations create the triggers when the database user may, and skip them
+        // where it may not (MariaDB or MySQL with binary logging and no SUPER, as on shared hosting: error 1419); the
+        // application then does their work ({@see \App\Platform\Database\Triggers}). true requires them, false skips them.
+        'triggers' => env('TAALLAM_DB_TRIGGERS', 'auto'),
+    ],
+
     'cors' => [
         'allowed_origins' => $list(env('TAALLAM_CORS_ORIGINS', 'http://localhost:5173')),
     ],

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Scheduling\Models;
 
+use App\Platform\Database\Concerns\BumpsChangeSeq;
 use App\Platform\Persistence\TenantEntity;
 use Database\Factories\Scheduling\TimetableEntryFactory;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -31,6 +32,8 @@ use Illuminate\Database\Eloquent\Model;
 #[UseFactory(TimetableEntryFactory::class)]
 final class TimetableEntry extends Model
 {
+    use BumpsChangeSeq;
+
     /** @use HasFactory<TimetableEntryFactory> */
     use HasFactory;
 

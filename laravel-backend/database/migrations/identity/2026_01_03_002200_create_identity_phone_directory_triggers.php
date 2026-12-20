@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Platform\Database\Triggers;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 /**
  * identity.keep_phone_directory (Flyway V2200) → AFTER INSERT / AFTER UPDATE triggers on
@@ -15,7 +15,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::unprepared(<<<'SQL'
+        Triggers::create(<<<'SQL'
             create trigger identity_user_account_phone_directory_ins after insert on identity_user_account for each row
             begin
               if new.deleted_at is null and new.phone_e164 is not null then
@@ -23,7 +23,7 @@ return new class extends Migration
               end if;
             end
             SQL);
-        DB::unprepared(<<<'SQL'
+        Triggers::create(<<<'SQL'
             create trigger identity_user_account_phone_directory_upd after update on identity_user_account for each row
             begin
               if not (new.phone_e164 <=> old.phone_e164 and new.deleted_at <=> old.deleted_at) then
@@ -38,7 +38,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::unprepared('drop trigger if exists identity_user_account_phone_directory_ins');
-        DB::unprepared('drop trigger if exists identity_user_account_phone_directory_upd');
+        Triggers::drop('identity_user_account_phone_directory_ins');
+        Triggers::drop('identity_user_account_phone_directory_upd');
     }
 };
