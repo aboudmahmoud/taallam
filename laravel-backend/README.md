@@ -1,6 +1,6 @@
 # Ta'allam backend — Laravel 13 rebuild
 
-Laravel 13 / PHP 8.4 / MySQL 8.4 rebuild of the Kotlin backend in `../backend`, keeping the
+Laravel 13 / PHP 8.3+ / MySQL 8.4 (or MariaDB 11.4.5+) rebuild of the Kotlin backend in `../backend`, keeping the
 HTTP contract in `../api/openapi/taallam.yaml`. The plan lives in `../laravel-rebuild-plan/`.
 
 ## Layout
@@ -49,6 +49,20 @@ sudo mysql -e "CREATE DATABASE taallam_laravel CHARACTER SET utf8mb4 COLLATE utf
 
 then put the password in `.env` (`DB_PASSWORD`). Without Redis, cache and queue use the
 database drivers (`CACHE_STORE=database`, `QUEUE_CONNECTION=database`).
+
+### MariaDB
+
+The schema and the application also run on MariaDB 11.4.5 or newer (checked with 11.4.14; shared hosting has
+12.3), through the same `mysql` driver. Two things differ:
+
+- MariaDB refuses a CHAR (uuid) column inside an indexed generated column (error 1901), so the generated
+  `*_nn` columns use `coalesce(rtrim(col), …)`, and CHECK constraints use `REGEXP`, not `REGEXP_LIKE()`
+  (`database/tools/flyway_to_laravel.py` writes both).
+- With binary logging on, a user without SUPER may not create triggers (error 1419), as on shared hosting.
+  `TAALLAM_DB_TRIGGERS=auto` (the default) makes the trigger migrations skip them there, and the application then does
+  their work (`App\Platform\Database\Triggers`; whether the database has the triggers is the record of the mode).
+  `true` requires them, `false` never creates them. Tests that need the triggers skip themselves without them, and
+  `tests/Feature/Schema/TriggerFallbacksTest.php` runs instead.
 
 Server-wide settings (`innodb_ft_min_token_size=1` for FULLTEXT search, server collation) are in
 `docker/mysql/conf.d/taallam.cnf`; they matter from the search work on and are checked in CI.
