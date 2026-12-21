@@ -262,6 +262,16 @@ php artisan config:cache
 grep -h '\[sms\]' storage/logs/*.log | tail -3
 ```
 
+**لو حساب المشغّل مش موجود** (أمر الباسورد بيقول `No account in this institution`):
+الحساب بيتعمل عن طريق الطابور. لو الـ Cron لسه مش متظبط، أو الشغلانة فشلت، اعمله على طول بالأمر ده:
+
+```bash
+php artisan platform:ensure-operator --phone=01012345678 --name="اسمك"
+```
+
+- لو الحساب موجود، مش هيغيّر فيه حاجة. فتقدر تشغّله أكتر من مرة من غير مشكلة.
+- لو مكتبتش `--phone`، هياخد الرقم من `TAALLAM_PLATFORM_OPERATORPHONE`.
+
 **الدخول بباسورد بدل الكود:**
 اعمل باسورد لأي حساب بالتليفون بتاعه من SSH:
 

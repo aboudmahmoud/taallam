@@ -24,6 +24,7 @@ use App\Modules\Identity\Auth\AuthService;
 use App\Modules\Identity\Auth\ConsolePasswords;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\PhoneSignIn;
+use App\Modules\Identity\Users\PlatformOperator;
 use App\Modules\Notification\Delivery\DeliveryDispatcher;
 use App\Modules\Nursery\Reports\DailyReportSender;
 use App\Modules\Support\Tickets\SupportSweeps;
@@ -53,6 +54,8 @@ return [
         AuthService::class,
         // identity:set-password: the server owner sets a password where no SMS provider sends sign-in codes (audited).
         ConsolePasswords::class,
+        // platform:ensure-operator: the server owner makes the platform operator without the queue (audited).
+        PlatformOperator::class,
         // Phone sign-in sends the code in the context of the institution that knows the phone.
         PhoneSignIn::class,
         // Provisioning finishes a new tenant as the system (branch, flags, provisioned event).

@@ -9,6 +9,7 @@ use App\Modules\Identity\Api\ScopeDataProvider;
 use App\Modules\Identity\Api\SupportAccessResolver;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\NoSupportAccess;
+use App\Modules\Identity\Console\EnsurePlatformOperator;
 use App\Modules\Identity\Console\GenerateJwk;
 use App\Modules\Identity\Console\SetPassword;
 use App\Modules\Identity\Consumers\TenantProvisioning;
@@ -52,7 +53,7 @@ final class IdentityServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([GenerateJwk::class, SetPassword::class]);
+            $this->commands([GenerateJwk::class, SetPassword::class, EnsurePlatformOperator::class]);
         }
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Users;
 
 use App\Modules\Identity\Api\EnsureUser;
+use App\Modules\Identity\Api\PersonType;
 use App\Modules\Identity\Api\ScopeType;
 use App\Modules\Identity\Auth\PasswordHasher;
 use App\Modules\Identity\Auth\PasswordPolicy;
@@ -140,6 +141,21 @@ final class IdentityService
             str_contains($login, '@') => UserAccount::query()->whereRaw('lower(email) = ?', [mb_strtolower($login)])->first(),
             default => UserAccount::query()->where('login_code', $login)->first(),
         };
+    }
+
+    /**
+     * The owner of a new tenant (on `tenancy.tenant-provisioned`, and platform:ensure-operator): seeds the system
+     * roles, creates the staff account (invited; signs in by phone code) and grants it the owner role. Idempotent.
+     */
+    public function provisionOwner(string $displayName, string $phone, ?string $email): string
+    {
+        return TenantDB::transaction(function () use ($displayName, $phone, $email): string {
+            $this->seedSystemRoles();
+            $ownerId = $this->ensureUser(new EnsureUser(displayName: $displayName, phone: $phone, email: $email, personType: PersonType::Staff));
+            $this->grantSystemRole($ownerId, 'owner', ScopeType::Tenant, null);
+
+            return $ownerId;
+        });
     }
 
     /** Creates the account, or returns the existing one with the same phone, e-mail or login code. Returns the user id. */
