@@ -249,6 +249,31 @@ grep '\[sms\]' ~/domains/makanza.net/taallam/laravel-backend/storage/logs/larave
 > ⚠️ أي حد يقدر يقرا ملفات اللوج يقدر يدخل بالكود ده. على الاستضافة دي أنت بس اللي تقدر تقراها، بس أول ما تختار مزوّد SMS لازم نشيل السطر ده.
 > وكمان، من غير SMS أولياء الأمور والطلاب مش هيستلموا أكواد الدخول. الدخول بالباسورد شغال.
 
+**لو الكود مش ظاهر في اللوج:**
+- غالباً الحساب لسه ما اتعملش. النظام مابيبعتش كود لرقم مش متسجّل، ومابيقولش كده.
+- اتأكد إن `TAALLAM_PLATFORM_OPERATORPHONE` في `.env`، وشغّل الطابور مرة بإيدك:
+
+```bash
+php artisan config:clear
+php artisan platform:bootstrap
+php artisan outbox:relay
+php artisan queue:work --queue=outbox,default --stop-when-empty
+php artisan config:cache
+grep -h '\[sms\]' storage/logs/*.log | tail -3
+```
+
+**الدخول بباسورد بدل الكود:**
+اعمل باسورد لأي حساب بالتليفون بتاعه من SSH:
+
+```bash
+php artisan identity:set-password taallam-platform 01012345678
+```
+
+- الأمر بيسألك عن الباسورد مرتين، ومش بيظهر وإنت بتكتبه. لازم يكون 10 حروف على الأقل.
+- بعدها في صفحة الدخول اختار «باسورد»، واكتب كود المؤسسة والتليفون والباسورد.
+- ينفع لأي مؤسسة: اكتب كود المدرسة بدل `taallam-platform`.
+- كل استخدام للأمر بيتسجّل في سجل المراجعة (audit).
+
 ---
 
 ## 11) التحديث بعد كده

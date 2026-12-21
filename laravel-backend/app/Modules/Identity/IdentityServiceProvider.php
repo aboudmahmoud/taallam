@@ -10,6 +10,7 @@ use App\Modules\Identity\Api\SupportAccessResolver;
 use App\Modules\Identity\Auth\IdentityAuthenticator;
 use App\Modules\Identity\Auth\NoSupportAccess;
 use App\Modules\Identity\Console\GenerateJwk;
+use App\Modules\Identity\Console\SetPassword;
 use App\Modules\Identity\Consumers\TenantProvisioning;
 use App\Modules\Identity\Tokens\TokenService;
 use App\Modules\Identity\Usage\IdentityUsage;
@@ -51,7 +52,7 @@ final class IdentityServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([GenerateJwk::class]);
+            $this->commands([GenerateJwk::class, SetPassword::class]);
         }
     }
 }
