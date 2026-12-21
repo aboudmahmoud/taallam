@@ -270,6 +270,14 @@ php artisan identity:set-password taallam-platform 01012345678
 ```
 
 - الأمر بيسألك عن الباسورد مرتين، ومش بيظهر وإنت بتكتبه. لازم يكون 10 حروف على الأقل.
+- لو الشاشة مش بتقدر تخبّي الكتابة (ده بيحصل على Hostinger)، الأمر مش هيسأل، وهيطبعلك سطر تنسخه.
+  السطر ده بيسأل بـ `read -s` بتاع bash، اللي بيخبّي الكتابة، وبعدين يبعت الباسورد للأمر بـ `--stdin`:
+
+```bash
+read -rsp 'Password: ' P; echo; read -rsp 'Again: ' Q; echo; [ "$P" = "$Q" ] && printf '%s\n' "$P" | php artisan identity:set-password taallam-platform 01012345678 --stdin; unset P Q
+```
+
+- لو ظهرلك `asSystem is not allowed`، شغّل `php artisan config:cache` الأول. الإعدادات القديمة لسه متخزّنة من قبل الـ pull.
 - بعدها في صفحة الدخول اختار «باسورد»، واكتب كود المؤسسة والتليفون والباسورد.
 - ينفع لأي مؤسسة: اكتب كود المدرسة بدل `taallam-platform`.
 - كل استخدام للأمر بيتسجّل في سجل المراجعة (audit).
@@ -282,6 +290,8 @@ php artisan identity:set-password taallam-platform 01012345678
 cd ~/domains/makanza.net/taallam/laravel-backend
 bash deploy/hostinger/deploy.sh
 ```
+
+استخدم `deploy.sh` بدل `git pull` لوحده. هو اللي بيحدّث الكاش (`config:cache`)، ومن غيره الإعدادات الجديدة مش هتشتغل.
 
 لو الواجهة اتغيّرت، ابنيها تاني على جهازك وارفع محتوى `dist/` مكان القديم.
 ماتمسحش `.htaccess` و`laravel.php`.
