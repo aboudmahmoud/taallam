@@ -42,7 +42,7 @@ function MyExams() {
     <section className="card">
       <QueryState query={list}>
         {(list.data ?? []).length === 0 ? <p className="muted">{t("online.none")}</p> : (
-          <table aria-label={t("online.title")}>
+          <table className="table" aria-label={t("online.title")}>
             <thead><tr><th>{t("online.exam")}</th><th>{t("online.window")}</th><th>{t("online.duration")}</th><th>{t("online.status")}</th><th /></tr></thead>
             <tbody>
               {(list.data ?? []).map((s) => {
@@ -142,7 +142,7 @@ function Sittings({ exam, onOpen }: { exam: Exam; onOpen: (id: string) => void }
     <>
       <QueryState query={list}>
         {(list.data ?? []).length === 0 ? <p className="muted">{t("online.noSittings")}</p> : (
-          <table aria-label={t("online.sittings")}>
+          <table className="table" aria-label={t("online.sittings")}>
             <thead><tr><th>{t("online.window")}</th><th>{t("online.classes")}</th><th>{t("online.duration")}</th><th /></tr></thead>
             <tbody>
               {(list.data ?? []).map((s) => (
@@ -218,7 +218,7 @@ function Monitor({ sittingId }: { sittingId: string }) {
       <h2>{t("online.monitor")}</h2>
       <p className="muted" role="status">{Object.entries(counts).map(([s, n]) => `${t(`online.attemptStatus.${s}`)}: ${n}`).join(" · ")}</p>
       <QueryState query={rows}>
-        <table aria-label={t("online.monitor")}>
+        <table className="table" aria-label={t("online.monitor")}>
           <thead><tr><th>{t("homework.student")}</th><th>{t("online.status")}</th><th>{t("online.progress")}</th><th>{t("online.flags")}</th><th>{t("online.lastSeen")}</th><th>{t("online.score")}</th>{can("exams:sitting:update") && <th>{t("online.extraMinutes")}</th>}</tr></thead>
           <tbody>
             {list.map((r) => (

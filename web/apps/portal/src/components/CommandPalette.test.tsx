@@ -8,10 +8,13 @@ describe("menu and quick search", () => {
   beforeEach(async () => void (await i18n.changeLanguage("ar")));
   afterEach(cleanupApp);
 
-  it("folds a full role's pages into areas and opens one at a time", async () => {
+  it("shows a full role its daily pages, and the rest under more, one area at a time", async () => {
     renderApp("/", meWith(["*"]), () => undefined);
     const user = userEvent.setup();
     const menu = await screen.findByRole("navigation", { name: "القائمة الرئيسية" });
+    expect(menu.textContent).toContain("المستويات");
+    expect(menu.textContent).not.toContain("الامتحانات والدرجات");
+    await user.click(screen.getByRole("button", { name: "المزيد" }));
     expect(menu.textContent).not.toContain("بنك الأسئلة");
     await user.click(screen.getByRole("button", { name: "الامتحانات والدرجات" }));
     expect(menu.textContent).toContain("بنك الأسئلة");

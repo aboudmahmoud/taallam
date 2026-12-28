@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\University\Catalog;
 
 use App\Modules\Academic\AcademicApi;
+use App\Modules\Academic\Api\TermInfo;
 use App\Modules\People\PeopleApi;
 use App\Modules\University\Rules\Prerequisite;
 use App\Modules\University\Rules\UniversityRules;
@@ -291,6 +292,14 @@ final readonly class CatalogService
             'termId' => $termId, 'opensAt' => CarbonImmutable::parse((string) $r->opens_at, 'UTC'), 'closesAt' => CarbonImmutable::parse((string) $r->closes_at, 'UTC'),
             'withdrawUntil' => CarbonImmutable::parse((string) $r->withdraw_until, 'UTC'),
         ];
+    }
+
+    /** @return list<array{id: string, name: array<string, string>, startsOn: string, endsOn: string}> the terms a student can choose from */
+    public function terms(): array
+    {
+        return array_map(static fn (TermInfo $t): array => [
+            'id' => $t->id, 'name' => $t->name, 'startsOn' => $t->startsOn->toDateString(), 'endsOn' => $t->endsOn->toDateString(),
+        ], $this->academic->currentTerms());
     }
 
     /** @return Window */

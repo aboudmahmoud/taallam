@@ -160,7 +160,7 @@ class ModesStoresTest {
         val requests = mutableListOf<HttpRequestData>()
         val client = api(requests) { r, _ -> if (r == "GET /api/v1/public/tenants/nile/branding") ok("""{"tenantCode":"nile","name":{"ar":"مدرسة النيل"},"primaryColor":"#1F4E9C"}""") else null }
         val store = LoginStore(client, TokenStore(), this, { "ar" }, "test", "nile")
-        val s = store.state.first { it.step == LoginStep.PHONE }
+        val s = store.state.first { it.institutionName.isNotEmpty() }
         assertEquals("مدرسة النيل", s.institutionName)
         assertEquals("#1F4E9C", s.primaryColor)
         store.dispatch(LoginIntent.ChangeTenant)

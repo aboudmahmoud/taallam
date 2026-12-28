@@ -52,7 +52,8 @@ final readonly class AuthController
     {
         $body = $request->validate([
             'grantType' => ['required', 'string', 'regex:/^(password|otp|refresh_token|phone|quick)$/'],
-            'tenantCode' => ['required', 'string'],
+            // Only a password may leave the institution out: its phone tells it.
+            'tenantCode' => ['required_unless:grantType,password', 'nullable', 'string'],
             'login' => ['nullable', 'string'],
             'password' => ['nullable', 'string'],
             'totpCode' => ['nullable', 'string'],
@@ -70,11 +71,11 @@ final readonly class AuthController
             Input::string($body, 'deviceName') ?? ($userAgent === null ? null : mb_substr($userAgent, 0, 120)),
             $request->ip(),
         );
-        $tenant = (string) $body['tenantCode'];
+        $tenant = Input::string($body, 'tenantCode') ?? '';
         $required = static fn (string $key): string => Input::string($body, $key) ?? throw new InvalidArgumentException("{$key} is required");
 
         return match ($body['grantType']) {
-            'password' => $this->auth->loginWithPassword($tenant, $required('login'), $required('password'), Input::string($body, 'totpCode'), $device),
+            'password' => $tenant === '' ? $this->phones->withPassword($required('login'), $required('password'), Input::string($body, 'totpCode'), $device) : $this->auth->loginWithPassword($tenant, $required('login'), $required('password'), Input::string($body, 'totpCode'), $device),
             'otp' => $this->auth->loginWithOtp($tenant, strtolower($required('challengeId')), $required('code'), $device),
             'quick' => $this->auth->loginQuick($tenant, strtolower($required('userId')), $device),
             'phone' => $this->phoneGrant($body, $tenant, $device),

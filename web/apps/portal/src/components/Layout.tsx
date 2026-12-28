@@ -1,21 +1,17 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeftRight, Bell as BellIcon, ChevronDown, Languages, LogOut, Menu, MonitorSmartphone, Search, X } from "lucide-react";
+import { ArrowLeftRight, Bell as BellIcon, ChevronDown, LayoutGrid, Languages, LogOut, Menu, MonitorSmartphone, Search, X } from "lucide-react";
 import { ChatSocketProvider } from "../lib/chatSocket";
 import { useUnreadNotifications } from "../lib/notifications";
 import { applyTheme } from "../lib/theme";
-import { areaOf, canAny, HOME, visibleAreas, type NavArea, type NavPage } from "../lib/nav";
+import { areaOf, canAny, dailyPages, HOME, visibleAreas, type NavArea, type NavPage } from "../lib/nav";
 import { useAuth, type Me } from "../auth/AuthProvider";
 import { localized } from "../i18n";
 import { CommandPalette } from "./CommandPalette";
 
 /** With this many pages or fewer (parents, students), the menu lists them all instead of folding them into areas. */
 const FLAT_MENU = 9;
-
-export interface ShellContext {
-  openSearch: () => void;
-}
 
 export function Layout() {
   const { t, i18n } = useTranslation();
@@ -50,7 +46,7 @@ export function Layout() {
             <small>{t(`institutionType.${me.tenant.institutionType}`)}</small>
           </span>
         </Link>
-        <SideMenu areas={areas} pathname={pathname} />
+        <SideMenu areas={areas} daily={dailyPages(areas, me.activeContext?.roleKey, me.tenant.institutionType)} pathname={pathname} />
       </aside>
       {menuOpen && <div className="side-back" onClick={() => setMenuOpen(false)} />}
       <header className="topbar">
@@ -68,7 +64,7 @@ export function Layout() {
         </div>
       </header>
       <main className="content">
-        <Outlet context={{ openSearch: () => setSearching(true) } satisfies ShellContext} />
+        <Outlet />
       </main>
       {searching && <CommandPalette areas={areas} onClose={() => setSearching(false)} />}
     </div>
@@ -88,17 +84,38 @@ export function roleName(c: Me["activeContext"], t: (key: string, o: { defaultVa
   return c ? t(`roles.${c.roleKey}`, { defaultValue: localized(c.roleName, lng) }) : "";
 }
 
-function SideMenu({ areas, pathname }: { areas: NavArea[]; pathname: string }) {
+/** The few pages a role lives in; everything else waits, by area, under one button. */
+function SideMenu({ areas, daily, pathname }: { areas: NavArea[]; daily: (NavPage & { hue: number })[]; pathname: string }) {
   const { t } = useTranslation();
-  const here = areaOf(areas, pathname)?.key;
+  const everyday = new Set(daily.map((p) => p.to));
+  const rest = areas.map((a) => ({ ...a, pages: a.pages.filter((p) => !everyday.has(p.to)) })).filter((a) => a.pages.length > 0);
+  const here = areaOf(rest, pathname)?.key;
+  const [more, setMore] = useState(!!here);
   const [open, setOpen] = useState<string | undefined>(here);
-  useEffect(() => setOpen(here), [here]);
-  const flat = areas.reduce((n, a) => n + a.pages.length, 0) <= FLAT_MENU;
+  useEffect(() => {
+    setOpen(here);
+    if (here) setMore(true);
+  }, [here]);
+  if (areas.reduce((n, a) => n + a.pages.length, 0) <= FLAT_MENU) {
+    return (
+      <nav className="sidenav" aria-label={t("nav.label")}>
+        <PageLink page={HOME} hue={160} />
+        {[...daily, ...rest.flatMap((a) => a.pages.map((p) => ({ ...p, hue: a.hue })))].map((p) => <PageLink key={p.to} page={p} hue={p.hue} />)}
+      </nav>
+    );
+  }
   return (
     <nav className="sidenav" aria-label={t("nav.label")}>
       <PageLink page={HOME} hue={160} />
-      {areas.map((a) => {
-        if (flat || a.pages.length === 1) return a.pages.map((p) => <PageLink key={p.to} page={p} hue={a.hue} />);
+      {daily.map((p) => <PageLink key={p.to} page={p} hue={p.hue} />)}
+      <div className={more ? "area more open" : "area more"} style={{ "--hue": 160 } as CSSProperties}>
+        <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
+          <LayoutGrid aria-hidden />
+          <span>{t("nav.more")}</span>
+          <ChevronDown aria-hidden className="chevron" />
+        </button>
+      </div>
+      {more && rest.map((a) => {
         const isOpen = open === a.key;
         return (
           <div key={a.key} className={isOpen ? "area open" : "area"} style={{ "--hue": a.hue } as CSSProperties}>

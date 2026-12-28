@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Support\Grading;
 
+use App\Modules\Tenancy\Api\InstitutionType;
 use App\Platform\Tenancy\SystemAccess;
 use Carbon\CarbonImmutable;
 use Closure;
@@ -21,10 +22,10 @@ use Tests\Support\Identity\Provisioning;
 final class GradingClass
 {
     /** @return GradingSetup */
-    public static function setup(string $code, int $base, CapturingOtpSender $otp): array
+    public static function setup(string $code, int $base, CapturingOtpSender $otp, InstitutionType $type = InstitutionType::School): array
     {
         $t = test();
-        $c = AttendanceClass::setup($code, $base, $otp);
+        $c = AttendanceClass::setup($code, $base, $otp, $type);
         $owner = $c['s']->auth;
         $assignment = (string) $t->getJson("/api/v1/teaching-assignments?teacherId={$c['teacher']}", $owner)->assertOk()->json('0.id');
         $today = AttendanceClass::today()->toDateString();

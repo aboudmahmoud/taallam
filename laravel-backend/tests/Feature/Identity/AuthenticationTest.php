@@ -116,6 +116,21 @@ it('tells the sign-in screen the mode, with no accounts outside stage (RunModeIT
         ->assertOk()->assertExactJson(['mode' => $name, 'accounts' => []]);
 })->with([[RunMode::Production, 'PRODUCTION'], [RunMode::Beta, 'BETA']]);
 
+it('offers only the first few accounts of each role in stage mode', function (): void {
+    app()->instance(RunMode::class, RunMode::Stage);
+    config(['taallam.stage.tenants' => ['mode-crowd']]);
+    $tenant = Accounts::tenant('mode-crowd');
+    $student = Accounts::role($tenant->id, 'student', ['grading:results:view'], true);
+    $owner = Accounts::role($tenant->id, 'owner', ['*'], true);
+    foreach (range(1, 9) as $n) {
+        Accounts::assign($tenant->id, Accounts::user($tenant->id, ['display_name' => "Student {$n}"])->id, $student->id);
+    }
+    Accounts::assign($tenant->id, Accounts::user($tenant->id, ['display_name' => 'Owner'])->id, $owner->id);
+
+    expect(array_column($this->getJson('/api/v1/public/sign-in-mode')->assertOk()->json('accounts'), 'displayName'))
+        ->toBe(['Owner', 'Student 1', 'Student 2', 'Student 3', 'Student 4', 'Student 5']);
+});
+
 it('offers the demonstration accounts with a role in stage mode, owners first (StageModeIT)', function (): void {
     app()->instance(RunMode::class, RunMode::Stage);
     config(['taallam.stage.tenants' => ['mode-stage']]);

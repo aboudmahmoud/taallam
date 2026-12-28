@@ -43,7 +43,7 @@ export function TicketsPage() {
         </label>
         <QueryState query={list}>
           {(list.data ?? []).length === 0 ? <p className="muted">{t("tickets.none")}</p> : (
-            <table aria-label={t("tickets.title")}>
+            <table className="table" aria-label={t("tickets.title")}>
               <thead><tr><th>{t("tickets.number")}</th><th>{t("tickets.subject")}</th><th>{t("tickets.kind")}</th><th>{t("tickets.priority")}</th><th>{t("tickets.status")}</th><th>{t("tickets.due")}</th></tr></thead>
               <tbody>
                 {(list.data ?? []).map((x) => (

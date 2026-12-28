@@ -9,11 +9,11 @@ use Tests\Support\OpenApiContract;
 
 const SAMPLE_JOB_ID = '0190a4c2-6f1e-7cc0-8a7e-2f6b9c1d3e4f';
 
-it('loads the contract with its 475 operations', function (): void {
+it('loads the contract with its 479 operations', function (): void {
     $operations = OpenApiContract::operations();
 
     expect(OpenApiContract::spec()->openapi)->toStartWith('3.')
-        ->and($operations)->toHaveCount(475)
+        ->and($operations)->toHaveCount(479)
         ->and(array_column($operations, 'operationId'))->toContain('getJob', 'getJwks');
 });
 

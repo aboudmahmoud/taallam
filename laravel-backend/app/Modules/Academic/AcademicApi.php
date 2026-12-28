@@ -161,6 +161,14 @@ final readonly class AcademicApi
         return array_values(Term::query()->where('academic_year_id', $yearId)->orderBy('ordinal')->get()->map(self::termInfo(...))->all());
     }
 
+    /** @return list<TermInfo> terms of the years in progress, by start */
+    public function currentTerms(): array
+    {
+        $years = AcademicYear::query()->where('status', AcademicYears::ACTIVE)->pluck('id');
+
+        return array_values(Term::query()->whereIn('academic_year_id', $years)->oldest('starts_on')->orderBy('id')->get()->map(self::termInfo(...))->all());
+    }
+
     public function gradingPeriod(string $id): ?GradingPeriodInfo
     {
         $p = GradingPeriod::query()->find($id);

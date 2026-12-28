@@ -23,15 +23,12 @@ data class Branding(
 )
 
 @Serializable
-data class OtpRequest(val tenantCode: String, val destination: String, val channel: String = "SMS", val purpose: String = "LOGIN", val locale: String)
-
-@Serializable
 data class OtpChallenge(val challengeId: String, val expiresAt: String? = null, val resendAfterSeconds: Int = 60, /** Given back only outside production (ADR-0024). */ val code: String? = null)
 
 @Serializable
 data class TokenRequest(
     val grantType: String,
-    val tenantCode: String,
+    val tenantCode: String?,
     val login: String? = null,
     val password: String? = null,
     val totpCode: String? = null,
@@ -71,7 +68,7 @@ data class Occurrence(val kind: String, val title: LocalizedText, val startsAt: 
 data class AttendanceSummary(val studentId: String, val present: Int = 0, val absent: Int = 0, val late: Int = 0, val excused: Int = 0, val attendanceRate: Double? = null)
 
 @Serializable
-data class TokenResponse(val accessToken: String, val refreshToken: String, val expiresIn: Int, val tokenType: String = "Bearer")
+data class TokenResponse(val accessToken: String, val refreshToken: String, val expiresIn: Int, val tokenType: String = "Bearer", /** Named when the request left it out. */ val tenantCode: String? = null)
 
 @Serializable
 data class UserInfo(val id: String, val displayName: String, val locale: String = "ar")

@@ -16,7 +16,7 @@ const year = [{ id: "y1", branchId: "b1", name: { ar: "2026/2027" }, startsOn: "
 const common = (url: URL) => {
   if (url.pathname === "/api/v1/branches") return json(branch);
   if (url.pathname === "/api/v1/academic-years") return json(year);
-  if (url.pathname === "/api/v1/academic-years/y1/terms") return json([{ id: "t1", name: { ar: "الخريف" }, ordinal: 1, startsOn: "2026-09-01", endsOn: "2027-08-31" }]);
+  if (url.pathname === "/api/v1/university/terms") return json([{ id: "t1", name: { ar: "الخريف" }, ordinal: 1, startsOn: "2026-09-01", endsOn: "2027-08-31" }]);
   if (url.pathname === "/api/v1/classes") return json([{ id: "c1", code: "T1", name: { ar: "الصغار" } }]);
   if (url.pathname === "/api/v1/students") return json({ items: [{ id: "s1", fullName: { ar: "ليلى" } }] });
   return undefined;

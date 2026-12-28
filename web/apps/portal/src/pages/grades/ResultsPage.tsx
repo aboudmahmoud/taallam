@@ -12,6 +12,7 @@ import {
   type ComputedResult, type GradingScheme, type GradingSettings, type ReportCard, type SchemeCategory,
 } from "../../lib/grading";
 import { ErrorText, QueryState, useDateFormat } from "../../components/ui";
+import { ChildTabs, useFamily } from "../../components/family";
 
 /** Results (M16), report cards (M17) and, for families, the way into an appeal (M18). */
 export function ResultsPage() {
@@ -23,9 +24,9 @@ export function ResultsPage() {
     <>
       <div className="page-head"><h1>{t("results.title")}</h1></div>
       <div className="tabs" role="tablist">
-        <button role="tab" aria-selected={tab === "results"} className={tab === "results" ? "" : "secondary"} onClick={() => setTab("results")}>{t("results.results")}</button>
-        <button role="tab" aria-selected={tab === "cards"} className={tab === "cards" ? "" : "secondary"} onClick={() => setTab("cards")}>{t("results.reportCards")}</button>
-        {staff && <button role="tab" aria-selected={tab === "schemes"} className={tab === "schemes" ? "" : "secondary"} onClick={() => setTab("schemes")}>{t("results.schemes")}</button>}
+        <button role="tab" aria-selected={tab === "results"} className={tab === "results" ? "tab active" : "tab"} onClick={() => setTab("results")}>{t("results.results")}</button>
+        <button role="tab" aria-selected={tab === "cards"} className={tab === "cards" ? "tab active" : "tab"} onClick={() => setTab("cards")}>{t("results.reportCards")}</button>
+        {staff && <button role="tab" aria-selected={tab === "schemes"} className={tab === "schemes" ? "tab active" : "tab"} onClick={() => setTab("schemes")}>{t("results.schemes")}</button>}
       </div>
       {tab === "results" && (staff ? <ClassResults /> : <MyResults />)}
       {tab === "cards" && <ReportCards staff={staff} />}
@@ -42,8 +43,20 @@ function MyResults() {
   const subjects = useSubjects();
   const names = new Map((subjects.data ?? []).map((s) => [s.id, s.name]));
   const [appealing, setAppealing] = useState<ComputedResult | null>(null);
-  const list = useQuery({ queryKey: ["results", "mine"], queryFn: async () => unwrap(await api.GET("/api/v1/results", { params: { query: {} } })) as ComputedResult[] });
-  const rows = (list.data ?? []).slice().sort((a, b) => (a.periodKind === b.periodKind ? 0 : a.periodKind === "EXAM" ? -1 : 1));
+  const fmt = useDateFormat();
+  const home = useFamily();
+  const [view, setView] = useState<"periods" | "exams">("periods");
+  const [shown, setShown] = useState(20);
+  const studentId = home.child?.id;
+  const list = useQuery({
+    queryKey: ["results", "mine", studentId],
+    enabled: !home.parent || !!studentId,
+    queryFn: async () => unwrap(await api.GET("/api/v1/results", { params: { query: { studentId } } })) as ComputedResult[],
+  });
+  // The year, terms and months say how the student does; the single exams are a list of their own, the newest first.
+  const order = ["YEAR", "TERM", "MONTH", "RANGE"];
+  const rows = (list.data ?? []).filter((r) => (r.periodKind === "EXAM") === (view === "exams"))
+    .sort((a, b) => order.indexOf(a.periodKind!) - order.indexOf(b.periodKind!) || (b.heldOn ?? b.from ?? "").localeCompare(a.heldOn ?? a.from ?? ""));
   const paper = useMutation({
     mutationFn: async (r: ComputedResult) => {
       const { blob, fileName } = await fetchBlob(`/api/v1/results/exams/${r.periodRef}/students/${r.studentId}/paper?lang=${i18n.language}`);
@@ -52,15 +65,19 @@ function MyResults() {
   });
   return (
     <section className="card">
+      <ChildTabs family={home} />
+      <div className="tabs" role="group" aria-label={t("results.period")}>
+        {(["periods", "exams"] as const).map((v) => <button type="button" key={v} aria-pressed={view === v} className={view === v ? "tab active" : "tab"} onClick={() => setView(v)}>{t(`results.view.${v}`)}</button>)}
+      </div>
       <QueryState query={list}>
         {rows.length === 0 ? <p className="muted">{t("results.none")}</p> : (
-          <table aria-label={t("results.results")}>
+          <table className="table" aria-label={t("results.results")}>
             <thead><tr><th>{t("results.subject")}</th><th>{t("results.period")}</th><th>{t("results.percent")}</th><th>{t("results.grade")}</th><th>{t("results.rank")}</th><th>{t("results.classAverage")}</th><th /></tr></thead>
             <tbody>
-              {rows.map((r) => (
+              {rows.slice(0, shown).map((r) => (
                 <tr key={`${r.studentId}-${r.subjectId}-${r.periodKind}-${r.periodRef}`}>
                   <td>{localized(names.get(r.subjectId), i18n.language)}</td>
-                  <td>{t(`results.kinds.${r.periodKind}`)}</td>
+                  <td>{r.title ? localized(r.title, i18n.language) : t(`results.kinds.${r.periodKind}`)}{r.heldOn && <small className="muted"> {fmt(r.heldOn)}</small>}</td>
                   <td>{pct(r.percent)}{r.status === "INCOMPLETE" && <span className="badge warn">{t("results.incomplete")}</span>}</td>
                   <td>{r.letter ?? (r.passed == null ? "—" : t(r.passed ? "results.passed" : "results.failed"))}</td>
                   <td>{r.classRank != null ? `${r.classRank} / ${r.classSize}` : "—"}</td>
@@ -74,6 +91,7 @@ function MyResults() {
             </tbody>
           </table>
         )}
+        {rows.length > shown && <div className="actions"><button className="secondary" onClick={() => setShown(shown + 20)}>{t("common.more")}</button></div>}
       </QueryState>
       <ErrorText error={paper.error} />
       {appealing && <FileAppeal result={appealing} onDone={() => setAppealing(null)} />}
@@ -152,7 +170,7 @@ function ClassResults() {
       {classId && (
         <QueryState query={list}>
           {rows.length === 0 ? <p className="muted">{t("results.none")}</p> : (
-            <table aria-label={t("results.results")}>
+            <table className="table" aria-label={t("results.results")}>
               <thead><tr><th>{t("results.rank")}</th><th>{t("homework.student")}</th><th>{t("results.subject")}</th><th>{t("results.period")}</th><th>{t("results.percent")}</th><th>{t("results.grade")}</th><th>{t("results.published")}</th></tr></thead>
               <tbody>
                 {rows.map((r) => (
@@ -218,7 +236,7 @@ function ReportCards({ staff }: { staff: boolean }) {
       {!staff && (
         <QueryState query={cards}>
           {(cards.data ?? []).length === 0 ? <p className="muted">{t("results.noCards")}</p> : (
-            <table aria-label={t("results.reportCards")}>
+            <table className="table" aria-label={t("results.reportCards")}>
               <thead><tr><th>{t("results.period")}</th><th>{t("results.revision")}</th><th>{t("results.issued")}</th><th /></tr></thead>
               <tbody>
                 {(cards.data ?? []).map((c) => (
@@ -280,7 +298,7 @@ function Schemes() {
       <section className="card">
         <QueryState query={list}>
           {(list.data ?? []).length === 0 ? <p className="muted">{t("results.noSchemes")}</p> : (
-            <table aria-label={t("results.schemes")}>
+            <table className="table" aria-label={t("results.schemes")}>
               <thead><tr><th>{t("results.subject")}</th><th>{t("results.scale")}</th><th>{t("results.categories")}</th><th>{t("results.version")}</th><th /></tr></thead>
               <tbody>
                 {(list.data ?? []).map((s) => (
@@ -325,7 +343,7 @@ function Schemes() {
               </select>
             </label>
           </div>
-          <table aria-label={t("results.categories")}>
+          <table className="table" aria-label={t("results.categories")}>
             <thead><tr><th>{t("grades.category")}</th><th>{t("results.weight")}</th><th>{t("results.aggregation")}</th><th /></tr></thead>
             <tbody>
               {draft.categories.map((c, i) => (

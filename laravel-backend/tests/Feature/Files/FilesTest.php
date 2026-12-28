@@ -81,7 +81,7 @@ it('encrypts uploads at rest and serves them only through a signed link', functi
     expect($blobs)->toHaveCount(1);
     $raw = File::get($blobs[0]->getPathname());
     expect($raw)->not->toContain('%PDF')->and($raw[0])->toBe("\x02");
-    expect($blobs[0]->getPathname())->toMatch('#/tenants/[0-9a-f-]{36}/document/\d{4}/\d{2}/'.$id.'$#');
+    expect(str_replace('\\', '/', $blobs[0]->getPathname()))->toMatch('#/tenants/[0-9a-f-]{36}/document/\d{4}/\d{2}/'.$id.'$#');
 });
 
 it('hides files from other tenants and other users, and closes a ticket after its upload', function (): void {

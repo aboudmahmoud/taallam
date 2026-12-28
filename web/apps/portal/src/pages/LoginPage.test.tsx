@@ -19,6 +19,9 @@ const me = {
   features: {},
 };
 
+const account = (tenantCode: string, name: string, userId: string, roleKey: string, displayName: string) =>
+  ({ tenantCode, tenantName: { ar: name }, userId, displayName, roleKey, roleName: { ar: roleKey } });
+
 describe("login flow", () => {
   beforeEach(async () => {
     await i18n.changeLanguage("ar");
@@ -28,21 +31,24 @@ describe("login flow", () => {
     vi.stubGlobal("fetch", vi.fn(async () => json({ mode: "PRODUCTION", accounts: [] })));
     render(<App queryClient={new QueryClient()} />);
     expect(document.documentElement.dir).toBe("rtl");
-    expect(await screen.findByLabelText("رمز المؤسسة")).toBeTruthy();
+    expect(await screen.findByLabelText("رقم الهاتف المحمول")).toBeTruthy();
+    expect(screen.queryByText(/رمز المؤسسة/)).toBeNull();
     vi.unstubAllGlobals();
   });
 
   it("signs in with a phone OTP and shows the home page", async () => {
     const calls: string[] = [];
+    const bodies: unknown[] = [];
     vi.stubGlobal("fetch", vi.fn(async (input: Request) => {
       const url = new URL(input.url);
       calls.push(`${input.method} ${url.pathname}`);
-      if (url.pathname === "/api/v1/public/tenants/demo/branding") return json(branding);
       if (url.pathname === "/api/v1/public/sign-in-mode") return json({ mode: "PRODUCTION", accounts: [] });
-      if (url.pathname === "/api/v1/auth/otp/request") {
-        expect(await input.json()).toMatchObject({ tenantCode: "demo", destination: "+201012345678" });
+      if (url.pathname === "/api/v1/auth/phone/request") {
+        expect(await input.json()).toMatchObject({ phone: "+201012345678" });
         return json({ challengeId: "c1", resendAfterSeconds: 60 }, 202);
       }
+      if (url.pathname === "/api/v1/auth/phone/accounts") return json({ accounts: [account("demo", "مدرسة النور", "u1", "owner", "سارة"), account("demo-center", "مركز التفوق", "u2", "teacher", "سارة")] });
+      if (url.pathname === "/api/v1/auth/token") bodies.push(await input.json());
       if (url.pathname === "/api/v1/auth/token") return json({ accessToken: "at", refreshToken: "rt", expiresIn: 600, tokenType: "Bearer" });
       if (url.pathname === "/api/v1/auth/me") {
         expect(input.headers.get("Authorization")).toBe("Bearer at");
@@ -54,35 +60,29 @@ describe("login flow", () => {
     const user = userEvent.setup();
     render(<App queryClient={new QueryClient()} />);
 
-    await user.type(await screen.findByLabelText("رمز المؤسسة"), "demo");
+    await user.type(await screen.findByLabelText("رقم الهاتف المحمول"), "٠١٠١٢٣٤٥٦٧٨");
     await user.click(screen.getByRole("button", { name: "متابعة" }));
-    expect(await screen.findByRole("heading", { name: "مدرسة النور" })).toBeTruthy();
-
-    await user.type(screen.getByLabelText("رقم الهاتف المحمول"), "٠١٠١٢٣٤٥٦٧٨");
-    await user.click(screen.getByRole("button", { name: "إرسال الرمز" }));
     await user.type(await screen.findByLabelText("رمز التحقق"), "123456");
     await user.click(screen.getByRole("button", { name: "تأكيد" }));
+    // The number is registered in two places: the person chooses.
+    await user.click(await screen.findByRole("button", { name: /مدرسة النور/ }));
 
     expect(await screen.findByRole("heading", { name: "مرحبًا، سارة" })).toBeTruthy();
     expect(screen.getByText("مالك المؤسسة")).toBeTruthy();
     expect(calls).toContain("POST /api/v1/auth/token");
+    expect(bodies).toEqual([expect.objectContaining({ grantType: "phone", tenantCode: "demo", userId: "u1", challengeId: "c1", code: "123456" })]);
     vi.unstubAllGlobals();
   });
 
   it("shows a localized error for an invalid phone", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => json(branding)));
+    vi.stubGlobal("fetch", vi.fn(async () => json({ mode: "PRODUCTION", accounts: [] })));
     const user = userEvent.setup();
     render(<App queryClient={new QueryClient()} />);
-    await user.type(await screen.findByLabelText("رمز المؤسسة"), "demo");
-    await user.click(screen.getByRole("button", { name: "متابعة" }));
     await user.type(await screen.findByLabelText("رقم الهاتف المحمول"), "123");
-    await user.click(screen.getByRole("button", { name: "إرسال الرمز" }));
+    await user.click(screen.getByRole("button", { name: "متابعة" }));
     expect((await screen.findByRole("alert")).textContent).toBe("رقم الهاتف غير صحيح");
     vi.unstubAllGlobals();
   });
-
-  const account = (tenantCode: string, name: string, userId: string, roleKey: string, displayName: string) =>
-    ({ tenantCode, tenantName: { ar: name }, userId, displayName, roleKey, roleName: { ar: roleKey } });
 
   it("signs in with one tap and nothing to type in the stage mode", async () => {
     const bodies: unknown[] = [];
@@ -113,19 +113,52 @@ describe("login flow", () => {
     vi.unstubAllGlobals();
   });
 
+  it("signs in with a phone and a password, and learns the institution from the answer", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: Request) => {
+      const { pathname } = new URL(input.url);
+      if (pathname === "/api/v1/public/sign-in-mode") return json({ mode: "PRODUCTION", accounts: [] });
+      if (pathname === "/api/v1/auth/token") {
+        bodies.push(await input.json());
+        return json({ accessToken: "at", refreshToken: "rt", expiresIn: 600, tokenType: "Bearer", tenantCode: "demo" });
+      }
+      return pathname === "/api/v1/auth/me" ? json(me) : json({ status: 404 }, 404);
+    }));
+    const user = userEvent.setup();
+    render(<App queryClient={new QueryClient()} />);
+    await user.click(await screen.findByRole("button", { name: "الدخول بكلمة المرور" }));
+    await user.type(screen.getByLabelText("رقم الهاتف المحمول"), "01012345678");
+    await user.type(screen.getByLabelText("كلمة المرور"), "secret-123");
+    await user.click(screen.getByRole("button", { name: "دخول" }));
+    expect(await screen.findByRole("heading", { name: "مرحبًا، سارة" })).toBeTruthy();
+    expect(bodies[0]).toMatchObject({ grantType: "password", login: "+201012345678" });
+    expect(bodies[0]).not.toHaveProperty("tenantCode");
+    vi.unstubAllGlobals();
+  });
+
+  it("says that the server is off, and tries again", async () => {
+    let on = false;
+    vi.stubGlobal("fetch", vi.fn(async () => (on ? json({ mode: "PRODUCTION", accounts: [] }) : new Response("", { status: 502 }))));
+    const user = userEvent.setup();
+    render(<App queryClient={new QueryClient()} />);
+    expect(await screen.findByRole("heading", { name: "الخادم غير متاح الآن" })).toBeTruthy();
+    on = true;
+    await user.click(screen.getByRole("button", { name: "حاول مرة أخرى" }));
+    expect(await screen.findByLabelText("رقم الهاتف المحمول")).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
   it("fills in the code that a beta server gives back", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: Request) => {
       const { pathname } = new URL(input.url);
       if (pathname === "/api/v1/public/sign-in-mode") return json({ mode: "BETA", accounts: [] });
-      if (pathname === "/api/v1/auth/otp/request") return json({ challengeId: "c1", resendAfterSeconds: 0, code: "482913" }, 202);
+      if (pathname === "/api/v1/auth/phone/request") return json({ challengeId: "c1", resendAfterSeconds: 0, code: "482913" }, 202);
       return json(branding);
     }));
     const user = userEvent.setup();
     render(<App queryClient={new QueryClient()} />);
-    await user.type(await screen.findByLabelText("رمز المؤسسة"), "demo");
-    await user.click(screen.getByRole("button", { name: "متابعة" }));
     await user.type(await screen.findByLabelText("رقم الهاتف المحمول"), "01012345678");
-    await user.click(screen.getByRole("button", { name: "إرسال الرمز" }));
+    await user.click(screen.getByRole("button", { name: "متابعة" }));
     expect(((await screen.findByLabelText("رمز التحقق")) as HTMLInputElement).value).toBe("482913");
     expect(screen.getByText("نسخة تجريبية: الدخول بلا حماية")).toBeTruthy();
     vi.unstubAllGlobals();

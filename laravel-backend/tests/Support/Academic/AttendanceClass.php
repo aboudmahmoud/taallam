@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Support\Academic;
 
+use App\Modules\Tenancy\Api\InstitutionType;
 use Carbon\CarbonImmutable;
 use Tests\Support\Identity\CapturingOtpSender;
 use Tests\Support\Identity\Provisioning;
@@ -22,10 +23,10 @@ final class AttendanceClass
      *
      * @return array{s: School, tenantId: string, teacher: string, teacherAuth: array<string, string>, students: list<string>, parents: list<string>}
      */
-    public static function setup(string $code, int $base, CapturingOtpSender $otp): array
+    public static function setup(string $code, int $base, CapturingOtpSender $otp, InstitutionType $type = InstitutionType::School): array
     {
         $t = test();
-        $tenant = Provisioning::provision($code, "+20100000{$base}");
+        $tenant = Provisioning::provision($code, "+20100000{$base}", $type);
         $auth = ['Authorization' => 'Bearer '.Provisioning::otpToken($tenant->id, $code, "+20100000{$base}", $otp)];
         $today = self::today();
         $s = School::setup($auth, $today->subDays(30)->toDateString(), $today->addDays(300)->toDateString(), ['G1'], ['MATH']);

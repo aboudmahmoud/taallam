@@ -37,6 +37,11 @@ final readonly class UniversityController
         return self::json(CatalogService::courseJson($this->catalog->saveCourse(Binding::uuid($id), self::course($request))));
     }
 
+    public function terms(): JsonResponse
+    {
+        return self::json($this->catalog->terms());
+    }
+
     public function sections(Request $request): JsonResponse
     {
         $term = self::uuidQuery($request, 'termId') ?? throw new MalformedBodyProblem;

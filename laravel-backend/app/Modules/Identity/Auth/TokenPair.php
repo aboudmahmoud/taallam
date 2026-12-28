@@ -16,11 +16,18 @@ final readonly class TokenPair implements JsonSerializable
         public ?string $activeAssignmentId,
         public bool $mfaEnrollmentRequired = false,
         public string $tokenType = 'Bearer',
+        public ?string $tenantCode = null,
     ) {}
+
+    /** Says which institution was opened, when the caller did not name it. */
+    public function of(string $tenantCode): self
+    {
+        return new self($this->accessToken, $this->refreshToken, $this->expiresIn, $this->activeAssignmentId, $this->mfaEnrollmentRequired, $this->tokenType, $tenantCode);
+    }
 
     public function withMfaEnrollmentRequired(bool $required): self
     {
-        return new self($this->accessToken, $this->refreshToken, $this->expiresIn, $this->activeAssignmentId, $required, $this->tokenType);
+        return new self($this->accessToken, $this->refreshToken, $this->expiresIn, $this->activeAssignmentId, $required, $this->tokenType, $this->tenantCode);
     }
 
     /** @return array<string, mixed> in the order Jackson writes the Kotlin data class */
@@ -33,6 +40,7 @@ final readonly class TokenPair implements JsonSerializable
             'tokenType' => $this->tokenType,
             'activeAssignmentId' => $this->activeAssignmentId,
             'mfaEnrollmentRequired' => $this->mfaEnrollmentRequired,
+            ...($this->tenantCode === null ? [] : ['tenantCode' => $this->tenantCode]),
         ];
     }
 }

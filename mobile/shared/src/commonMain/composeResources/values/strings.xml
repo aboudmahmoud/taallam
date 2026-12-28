@@ -468,6 +468,7 @@
     <string name="stage_ordinary">الدخول بالطريقة العادية</string>
     <string name="stage_back">الرجوع إلى حسابات العرض</string>
     <string name="error_no_student_account">لا يوجد حساب طالب بهذا الرقم. اطلب من مدرستك أو جامعتك تسجيل رقمك.</string>
+    <string name="error_no_account">لا يوجد حساب بهذا الرقم. اطلب من إدارة مؤسستك إضافته.</string>
     <string name="error_no_parent_account">لا يوجد حساب وليّ أمر بهذا الرقم. اطلب من المدرسة تسجيل رقمك.</string>
     <string name="home_title">الرئيسية</string>
     <string name="group_learning">الدراسة</string>

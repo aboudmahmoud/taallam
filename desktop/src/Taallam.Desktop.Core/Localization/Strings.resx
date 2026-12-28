@@ -7,10 +7,7 @@
   <data name="AppName" xml:space="preserve"><value>Ta'allam</value></data>
   <data name="Tagline" xml:space="preserve"><value>Education management platform</value></data>
   <data name="SwitchLanguage" xml:space="preserve"><value>العربية</value></data>
-  <data name="TenantCode" xml:space="preserve"><value>Institution code</value></data>
-  <data name="TenantHint" xml:space="preserve"><value>Ask your school administration for the code</value></data>
   <data name="Continue" xml:space="preserve"><value>Continue</value></data>
-  <data name="ChangeTenant" xml:space="preserve"><value>Change institution</value></data>
   <data name="MethodOtp" xml:space="preserve"><value>Phone</value></data>
   <data name="MethodPassword" xml:space="preserve"><value>Password</value></data>
   <data name="Phone" xml:space="preserve"><value>Mobile number</value></data>
@@ -46,6 +43,8 @@
   <data name="Error.rate-limited" xml:space="preserve"><value>Too many requests; try again shortly</value></data>
   <data name="Error.not-found" xml:space="preserve"><value>No institution has this code</value></data>
   <data name="Error.network" xml:space="preserve"><value>Could not reach the server</value></data>
+  <data name="Error.no-account" xml:space="preserve"><value>No account has this number. Ask your institution to add it.</value></data>
+  <data name="ChooseAccount" xml:space="preserve"><value>Your number is registered in several places. Choose where to go.</value></data>
   <data name="Error.unknown" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="Role.owner" xml:space="preserve"><value>Owner</value></data>
   <data name="Role.branch-manager" xml:space="preserve"><value>Branch manager</value></data>

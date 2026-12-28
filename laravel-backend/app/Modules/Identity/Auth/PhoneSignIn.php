@@ -17,6 +17,7 @@ use App\Platform\Tenancy\TenantContext;
 use App\Platform\Tenancy\TenantDB;
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
+use SensitiveParameter;
 
 /**
  * Sign-in for the student and parent apps (ADR-0025, Kotlin `PhoneSignIn`): the person proves
@@ -101,6 +102,32 @@ final readonly class PhoneSignIn
         }
 
         return $this->auth->loginProven($tenantCode, $userId, $audience, $device);
+    }
+
+    /**
+     * A password for an account found by its phone alone, so nobody has to know a code of the institution. The first
+     * institution whose account takes the password is opened; who has several chooses among them with a code instead.
+     */
+    public function withPassword(string $phone, #[SensitiveParameter] string $password, ?string $totpCode, DeviceInfo $device): TokenPair
+    {
+        $refused = null;
+        foreach ($this->directory($phone) as [$tenantId]) {
+            $code = $this->open($tenantId) ? $this->tenancy->tenantInfo($tenantId)?->code : null;
+            if ($code === null) {
+                continue;
+            }
+            try {
+                return $this->auth->loginWithPassword($code, $phone, $password, $totpCode, $device)->of($code);
+            } catch (AuthenticationFailed $e) {
+                // "The second factor is missing" says more than "wrong password" of another institution.
+                $refused = $refused === null || $refused->problemCode() === 'invalid-credentials' ? $e : $refused;
+            }
+        }
+        if ($refused === null) {
+            $this->auth->pretendPassword($password);
+        }
+
+        throw $refused ?? new AuthenticationFailed;
     }
 
     /** Counts the attempt first and in its own transaction, so wrong guesses stay counted. */

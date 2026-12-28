@@ -4,13 +4,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { localized } from "../../i18n";
-import { useTeachingContext } from "../../lib/teaching";
+import { useTeachingContext, type Assignment } from "../../lib/teaching";
 import {
   CATEGORY_KEYS, parseMark, SPECIALS, useGradingPeriods,
   type BatchEvent, type GradedAssessment, type MarkAmendment, type MarkRow, type MarkSheet, type MarkWrite,
 } from "../../lib/grading";
 import { ErrorText, QueryState, today, useDateFormat } from "../../components/ui";
 import { formatInstant } from "../../lib/time";
+
+const PAGE = 30;
 
 type Cell = { value: string; special: string; comment: string };
 
@@ -39,28 +41,44 @@ export function GradebookPage() {
 function AssessmentList({ onOpen }: { onOpen: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const fmt = useDateFormat();
+  const ctx = useTeachingContext();
   const [status, setStatus] = useState("");
+  const [assignmentId, setAssignmentId] = useState("");
+  const [shown, setShown] = useState(PAGE);
   const list = useQuery({
-    queryKey: ["assessments", status],
-    queryFn: async () => unwrap(await api.GET("/api/v1/assessments", { params: { query: { status: (status || undefined) as GradedAssessment["batchStatus"] } } })) as GradedAssessment[],
+    queryKey: ["assessments", status, assignmentId],
+    queryFn: async () => unwrap(await api.GET("/api/v1/assessments", { params: { query: { status: (status || undefined) as GradedAssessment["batchStatus"], teachingAssignmentId: assignmentId || undefined } } })) as GradedAssessment[],
   });
+  const taught = new Map((ctx.assignments.data ?? []).map((a) => [a.id, a]));
+  const label = (a: Assignment | undefined) => (a ? `${localized(a.className, i18n.language) || "—"} · ${localized(a.subjectName, i18n.language)}` : "—");
+  const rows = [...(list.data ?? [])].sort((a, b) => (b.heldOn ?? "").localeCompare(a.heldOn ?? ""));
   return (
     <section className="card">
-      <label className="field inline">
+      <div className="filters">
+      <label className="field">
+        <span>{t("teaching.classSubject")}</span>
+        <select value={assignmentId} onChange={(e) => { setAssignmentId(e.target.value); setShown(PAGE); }}>
+          <option value="">{t("common.all")}</option>
+          {(ctx.assignments.data ?? []).map((a) => <option key={a.id} value={a.id}>{label(a)}</option>)}
+        </select>
+      </label>
+      <label className="field">
         <span>{t("grades.status")}</span>
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{t("common.all")}</option>
           {(["DRAFT", "SUBMITTED", "APPROVED", "RETURNED", "PUBLISHED"] as const).map((s) => <option key={s} value={s}>{t(`grades.batch.${s}`)}</option>)}
         </select>
       </label>
+      </div>
       <QueryState query={list}>
-        {(list.data ?? []).length === 0 ? <p className="muted">{t("grades.none")}</p> : (
-          <table aria-label={t("grades.title")}>
-            <thead><tr><th>{t("grades.assessment")}</th><th>{t("grades.category")}</th><th>{t("grades.heldOn")}</th><th>{t("grades.max")}</th><th>{t("grades.status")}</th></tr></thead>
+        {rows.length === 0 ? <p className="muted">{t("grades.none")}</p> : (
+          <table className="table" aria-label={t("grades.title")}>
+            <thead><tr><th>{t("grades.assessment")}</th><th>{t("teaching.classSubject")}</th><th>{t("grades.category")}</th><th>{t("grades.heldOn")}</th><th>{t("grades.max")}</th><th>{t("grades.status")}</th></tr></thead>
             <tbody>
-              {(list.data ?? []).map((a) => (
+              {rows.slice(0, shown).map((a) => (
                 <tr key={a.id}>
                   <td><button className="link" onClick={() => onOpen(a.id!)}>{localized(a.title, i18n.language)}</button>{a.source === "ONLINE" && <span className="badge">{t("grades.online")}</span>}</td>
+                  <td>{label(taught.get(a.teachingAssignmentId))}</td>
                   <td>{t(`grades.categories.${a.categoryKey}`)}</td>
                   <td>{fmt(a.heldOn)}</td>
                   <td>{a.maxMarks}</td>
@@ -70,6 +88,7 @@ function AssessmentList({ onOpen }: { onOpen: (id: string) => void }) {
             </tbody>
           </table>
         )}
+        {rows.length > shown && <div className="actions"><button className="secondary" onClick={() => setShown(shown + PAGE)}>{t("common.more")}</button></div>}
       </QueryState>
     </section>
   );
@@ -199,7 +218,7 @@ function MarkGrid({ id }: { id: string }) {
           {t(`grades.categories.${s.assessment!.categoryKey}`)} · {t("grades.outOf", { max })} · <span className={`badge batch-${s.status}`}>{t(`grades.batch.${s.status}`)}</span>
         </p>
         {s.stats && <p className="muted">{t("grades.stats", { avg: s.stats.average ?? "—", min: s.stats.min ?? "—", max: s.stats.max ?? "—", pass: s.stats.passRate ?? "—" })}</p>}
-        <table aria-label={t("grades.marks")} className="grid">
+        <table aria-label={t("grades.marks")} className="table grid">
           <thead><tr><th>#</th><th>{t("homework.student")}</th><th>{t("grades.mark")}</th><th>{t("grades.special")}</th><th>{t("grades.comment")}</th>{s.status === "PUBLISHED" && <th />}</tr></thead>
           <tbody>
             {rows.map((r, i) => {
@@ -301,7 +320,7 @@ function PendingAmendments() {
   return (
     <section className="card">
       <h2>{t("grades.pendingAmendments")}</h2>
-      <table aria-label={t("grades.pendingAmendments")}>
+      <table className="table" aria-label={t("grades.pendingAmendments")}>
         <thead><tr><th>{t("grades.oldMark")}</th><th>{t("grades.newMarkCol")}</th><th>{t("grades.reason")}</th><th /></tr></thead>
         <tbody>
           {(list.data ?? []).map((a) => (

@@ -113,6 +113,9 @@ it('registers with a waitlist, enters letters and computes the standing', functi
         $students[] = [$id, ['Authorization' => 'Bearer '.Provisioning::otpToken($tenantId, 'ob-uni', $phone, $this->otp)]];
     }
     $register = fn (array $auth): TestResponse => $this->postJson('/api/v1/university/registrations', ['sectionId' => $sec], $auth + ['Idempotency-Key' => (string) Str::uuid()]);
+    // A student may not read the academic years, only choose among their terms.
+    $this->getJson('/api/v1/academic-years', $students[0][1])->assertForbidden();
+    expect(array_column($this->getJson('/api/v1/university/terms', $students[0][1])->assertOk()->json(), 'id'))->toContain($term);
     $register($students[0][1])->assertStatus(422)->assertJsonPath('code', 'registration-closed');
     $now = CarbonImmutable::now('UTC');
     $this->putJson("/api/v1/university/registration-windows/{$term}", [

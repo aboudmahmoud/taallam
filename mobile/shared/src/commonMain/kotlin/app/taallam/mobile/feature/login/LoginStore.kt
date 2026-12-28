@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 enum class LoginStep { STAGE, TENANT, PHONE, CODE, ACCOUNT, PASSWORD }
 
-/** Whose app this is. The student and parent apps start from the phone: the server finds the institution (ADR-0025). */
+/** Whose app this is. Every one starts from the phone: the server finds the institution (ADR-0025). */
 enum class AppKind(val roleKeys: Set<String>) {
     ALL(emptySet()), STUDENT(setOf("student", "external-learner")), PARENT(setOf("parent"));
 
@@ -23,7 +23,7 @@ enum class AppKind(val roleKeys: Set<String>) {
 }
 
 data class LoginState(
-    val step: LoginStep = LoginStep.TENANT,
+    val step: LoginStep = LoginStep.PHONE,
     val tenantCode: String = "",
     /** A branded build signs in to one institution only. */
     val tenantFixed: Boolean = false,
@@ -85,7 +85,7 @@ class LoginStore(
     private val kind: AppKind = AppKind.ALL,
 ) {
     private fun first() = LoginState(
-        step = if (kind == AppKind.ALL) LoginStep.TENANT else LoginStep.PHONE, tenantCode = fixedTenant.orEmpty(), tenantFixed = fixedTenant != null,
+        step = LoginStep.PHONE, tenantCode = fixedTenant.orEmpty(), tenantFixed = fixedTenant != null,
     )
 
     private val _state = MutableStateFlow(first())
@@ -143,30 +143,37 @@ class LoginStore(
                     _state.update { it.copy(error = "invalid-phone") }
                     return@run
                 }
-                val challenge = if (kind == AppKind.ALL) api.requestOtp(_state.value.tenantCode, phone) else api.requestPhoneCode(phone)
+                val challenge = api.requestPhoneCode(phone)
                 _state.update { it.copy(step = LoginStep.CODE, destination = phone, challengeId = challenge.challengeId, code = challenge.code.orEmpty()) }
             }
             LoginIntent.Verify -> run {
                 val s = _state.value
-                if (kind != AppKind.ALL) {
-                    val found = api.phoneAccounts(s.challengeId ?: return@run, s.code, kind.name).filter { fixedTenant == null || it.tenantCode == fixedTenant }
-                    when (found.size) {
-                        0 -> _state.update { it.copy(error = if (kind == AppKind.STUDENT) "no-student-account" else "no-parent-account") }
-                        1 -> open(found.single())
-                        else -> _state.update { it.copy(step = LoginStep.ACCOUNT, accounts = found) }
+                val found = api.phoneAccounts(s.challengeId ?: return@run, s.code, audience).filter { fixedTenant == null || it.tenantCode == fixedTenant }
+                when (found.size) {
+                    0 -> _state.update {
+                        it.copy(error = when (kind) {
+                            AppKind.ALL -> "no-account"
+                            AppKind.STUDENT -> "no-student-account"
+                            AppKind.PARENT -> "no-parent-account"
+                        })
                     }
-                    return@run
+                    1 -> open(found.single())
+                    else -> _state.update { it.copy(step = LoginStep.ACCOUNT, accounts = found) }
                 }
-                val pair = api.token(TokenRequest("otp", s.tenantCode, challengeId = s.challengeId, code = s.code, deviceName = deviceName))
-                tokens.save(s.tenantCode, pair)
             }
             LoginIntent.SignIn -> run {
                 val s = _state.value
-                val login = Phone.normalize(s.login) ?: s.login.trim()
+                // Without an institution the phone tells it; a child's own login code needs one.
+                val tenant = s.tenantCode.ifBlank { null }
+                val login = Phone.normalize(s.login) ?: s.login.trim().takeIf { tenant != null }
+                if (login == null) {
+                    _state.update { it.copy(error = "invalid-phone") }
+                    return@run
+                }
                 try {
-                    val pair = api.token(TokenRequest("password", s.tenantCode, login, s.password, s.totpCode.ifBlank { null }, deviceName = deviceName))
+                    val pair = api.token(TokenRequest("password", tenant, login, s.password, s.totpCode.ifBlank { null }, deviceName = deviceName))
                     _state.update { it.copy(password = "") }
-                    tokens.save(s.tenantCode, pair)
+                    tokens.save(pair.tenantCode ?: s.tenantCode, pair)
                 } catch (e: ApiException) {
                     if (e.code == "mfa-required" || e.code == "mfa-invalid") _state.update { it.copy(totpRequired = true) }
                     throw e
@@ -175,9 +182,11 @@ class LoginStore(
         }
     }
 
+    private val audience get() = kind.name.takeIf { kind != AppKind.ALL }
+
     private suspend fun open(account: QuickAccount) {
         val s = _state.value
-        val request = TokenRequest("phone", account.tenantCode, challengeId = s.challengeId, code = s.code, deviceName = deviceName, userId = account.userId, audience = kind.name)
+        val request = TokenRequest("phone", account.tenantCode, challengeId = s.challengeId, code = s.code, deviceName = deviceName, userId = account.userId, audience = audience)
         tokens.save(account.tenantCode, api.token(request))
     }
 

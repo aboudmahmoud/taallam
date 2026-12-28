@@ -1,6 +1,6 @@
 {
  "source": "laravel-rebuild-plan/05-api-compatibility-plan.md, Appendix A (HTTP rows; the 3 STOMP mappings belong to the realtime gateway)",
- "count": 477,
+ "count": 480,
  "operations": [
   {
    "owner": "academic",
@@ -829,6 +829,33 @@
    "permission": "analytics:subject:view",
    "feature": null,
    "operationId": "getItemAnalysis"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/levels/student-attendance",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "getStudentAttendanceLevels"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/levels/student-subjects",
+   "permission": "analytics:student:view",
+   "feature": null,
+   "operationId": "getStudentSubjectLevels"
+  },
+  {
+   "owner": "analytics",
+   "module": "analytics",
+   "method": "GET",
+   "path": "/api/v1/analytics/levels/teachers",
+   "permission": "analytics:teacher:view",
+   "feature": null,
+   "operationId": "getTeacherLevels"
   },
   {
    "owner": "analytics",
@@ -4240,6 +4267,15 @@
    "permission": "university:course:view",
    "feature": "university",
    "operationId": "listCourseSections"
+  },
+  {
+   "owner": "university",
+   "module": "university",
+   "method": "GET",
+   "path": "/api/v1/university/terms",
+   "permission": "university:course:view",
+   "feature": "university",
+   "operationId": "listUniversityTerms"
   },
   {
    "owner": "university",

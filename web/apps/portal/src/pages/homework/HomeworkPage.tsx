@@ -57,14 +57,14 @@ function HomeworkList({ onOpen }: { onOpen: (id: string) => void }) {
       </label>
       <QueryState query={list}>
         {(list.data ?? []).length === 0 ? <p className="muted">{t("homework.empty")}</p> : (
-          <table aria-label={t("homework.title")}>
+          <table className="table" aria-label={t("homework.title")}>
             <thead><tr><th>{t("homework.titleCol")}</th><th>{t("homework.due")}</th><th>{t("homework.statusCol")}</th><th /></tr></thead>
             <tbody>
               {(list.data ?? []).map((h) => (
                 <tr key={h.id}>
                   <td><button className="link" onClick={() => onOpen(h.id!)}>{localized(h.title, i18n.language)}</button></td>
                   <td>{fmt(h.dueAt)}</td>
-                  <td><span className={`badge hw-${h.status}`}>{t(`homework.status.${h.status}`)}</span></td>
+                  <td>{/* Handed in is handed in: "late" beside it would only worry. */}{!["SUBMITTED", "GRADED"].includes(h.mySubmissionStatus ?? "") && <span className={`badge hw-${h.status}`}>{t(`homework.status.${h.status}`)}</span>}</td>
                   <td>
                     {h.mySubmissionStatus && <span className="badge">{t(`homework.mine.${h.mySubmissionStatus}`)}</span>}
                     {h.submittedCount != null && t("homework.submittedCount", { count: h.submittedCount })}
@@ -213,7 +213,7 @@ function Grading({ id }: { id: string }) {
         <h2>{t("homework.submissions")}</h2>
         <QueryState query={subs}>
           {(subs.data ?? []).length === 0 ? <p className="muted">{t("homework.noSubmissions")}</p> : (
-            <table aria-label={t("homework.submissions")}>
+            <table className="table" aria-label={t("homework.submissions")}>
               <thead><tr><th>{t("homework.student")}</th><th>{t("homework.answer")}</th><th>{t("homework.submittedAt")}</th><th>{t("homework.marks")}</th><th /></tr></thead>
               <tbody>
                 {(subs.data ?? []).map((s) => (

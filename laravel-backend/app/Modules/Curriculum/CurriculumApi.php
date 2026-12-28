@@ -44,6 +44,16 @@ final readonly class CurriculumApi
     }
 
     /**
+     * Every assignment a teacher has or had, past ones included.
+     *
+     * @return list<string>
+     */
+    public function assignmentIdsOf(string $teacherId): array
+    {
+        return array_values(array_map(strval(...), TeachingAssignment::query()->where('teacher_id', $teacherId)->pluck('id')->all()));
+    }
+
+    /**
      * Student ids taught by an assignment on `$day` (class roster or elective members).
      *
      * @return list<string>

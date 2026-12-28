@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Demo\Console\SeedDemo;
 use App\Platform\Http\Middleware\AuditSupportRequests;
 use App\Platform\Http\Middleware\Idempotency;
 use App\Platform\Http\Middleware\ParseIfMatch;
@@ -50,6 +51,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'feature' => RequireFeature::class,
         ]);
     })
+    ->withCommands([SeedDemo::class])
     ->withExceptions(function (Exceptions $exceptions): void {
         // API-only application: every error is an application/problem+json body (05 §5).
         $exceptions->shouldRenderJsonWhen(fn (): bool => true);

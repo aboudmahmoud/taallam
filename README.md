@@ -6,7 +6,9 @@
 
 > **الحالة:** الخطوات 1–12 من الخطة مبنية ومختبرة آليًا، والخادم الآن Laravel فقط، لكن المشروع **غير جاهز للتشغيل الفعلي بعد**. راجع [ما ينقص المشروع](#ما-ينقص-المشروع).
 
-**English summary:** Ta'allam is a multi-tenant education ERP (Laravel/PHP API, React portal, Kotlin Multiplatform mobile app, Avalonia desktop app). To run it: install PHP 8.3+, Composer, MySQL 8.4 (or MariaDB 11.4.5+) and Node.js 22+, set up `laravel-backend` as described below, then `npm ci && npm run dev` in `web` and open <http://localhost:5173>. The Laravel server has no demo data yet. The earlier Kotlin server is kept under the Git tag `kotlin-backend-final`. Detailed status, in English: [docs/PROGRESS.md](docs/PROGRESS.md).
+**📘 شرح المشروع كاملًا، بالصور: [docs/taallam-guide.pdf](docs/taallam-guide.pdf)**
+
+**English summary:** Ta'allam is a multi-tenant education ERP (Laravel/PHP API, React portal, Kotlin Multiplatform mobile app, Avalonia desktop app). To run it: install PHP 8.3+, Composer, MySQL 8.4 (or MariaDB 11.4.5+) and Node.js 22+, set up `laravel-backend` as described below with `TAALLAM_MODE=stage`, fill it with `php artisan demo:seed --small`, then `npm ci && npm run dev` in `web`, open <http://localhost:5173> and press the sign-in button; no phone or code is asked. The earlier Kotlin server is kept under the Git tag `kotlin-backend-final`. Detailed status, in English: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ![الصفحة الرئيسية على الويب](docs/images/web.jpg)
 
@@ -19,6 +21,7 @@
 - [التشغيل السريع](#التشغيل-السريع)
 - [أوضاع التشغيل](#أوضاع-التشغيل)
 - [بيانات التجربة](#بيانات-التجربة)
+- [جداول المستويات](#جداول-المستويات)
 - [تطبيقا الطالب وولي الأمر](#تطبيقا-الطالب-وولي-الأمر)
 - [تطبيق سطح المكتب](#تطبيق-سطح-المكتب)
 - [الاختبارات](#الاختبارات)
@@ -75,9 +78,8 @@ php artisan key:generate
 في `.env` اضبط:
 
 - `DB_PASSWORD`: كلمة مرور قاعدة البيانات.
-- `TAALLAM_MODE=beta`.
+- `TAALLAM_MODE=stage`، للتجربة بضغطة واحدة.
 - `TAALLAM_FIELD_KEY`: ناتج `openssl rand -base64 32`.
-- `TAALLAM_PLATFORM_OPERATORPHONE`: هاتفك، ليُنشأ به أول حساب.
 
 ثم:
 
@@ -86,11 +88,13 @@ php artisan key:generate
 ```bash
 php artisan migrate
 php artisan platform:bootstrap
-php artisan platform:ensure-operator
+php artisan demo:seed --small
 php artisan serve --port=8080
 ```
 
 <div dir="rtl">
+
+`--small` ينشئ المؤسسات الخمس بفصول قليلة وثلاثة أسابيع. بدونه تحصل على فصل دراسي كامل ومئات الطلاب، ويستغرق ذلك نحو نصف ساعة. ولإنشاء مؤسسة واحدة اكتب رمزها، مثل `demo:seed demo-tutor`.
 
 وفي نوافذ أخرى من المجلد نفسه:
 
@@ -102,7 +106,7 @@ php artisan serve --port=8080
 
 ### 3. تشغيل الويب
 
-في نافذة ثانية:
+في نافذة أخرى:
 
 </div>
 
@@ -116,7 +120,9 @@ npm run dev
 
 ### 4. الدخول
 
-افتح <http://localhost:5173>، واكتب رمز المؤسسة `taallam-platform` وهاتفك. يظهر رمز الدخول على الشاشة في وضع `beta`. من إدارة المنصة أنشئ مؤسسة، ثم ادخل بحساب مالكها.
+افتح <http://localhost:5173>، واختر المؤسسة، واضغط «دخول». للدخول بدور آخر، مثل معلم أو ولي أمر، اختره من الشاشة نفسها.
+
+للبدء بقاعدة فارغة اضبط `TAALLAM_MODE=beta` و`TAALLAM_PLATFORM_OPERATORPHONE` بهاتفك، وشغّل `php artisan platform:ensure-operator` بدل `demo:seed`. ادخل بهاتفك والرمز الظاهر على الشاشة، ثم أنشئ مؤسسة من إدارة المنصة.
 
 ## أوضاع التشغيل
 
@@ -126,7 +132,7 @@ npm run dev
 | `beta` | الهاتف ورمز يظهر على الشاشة | مثل الإنتاج، بدون حدود المحاولات أو القفل أو التحقق بخطوتين | اختبار تجربة المستخدم |
 | `production` (الافتراضي) | الهاتف ورمز SMS، أو كلمة المرور | كل الحماية مفعّلة، ولا يبدأ الخادم بدون مفاتيحه | المؤسسات الحقيقية |
 
-يُختار الوضع بـ`TAALLAM_MODE` في `.env`. وضع `stage` يفتح مؤسسات التجربة فقط، وهي غير موجودة في خادم Laravel بعد.
+يُختار الوضع بـ`TAALLAM_MODE` في `.env`. وضع `stage` يفتح مؤسسات التجربة فقط. لا يُطلب رمز للمؤسسة في أي وضع؛ يعرفها النظام من رقم الهاتف.
 
 - عزل بيانات المؤسسات والصلاحيات والتشفير وسجل التدقيق **تعمل في الأوضاع الثلاثة**. الفرق في طريقة الدخول فقط.
 - **لا تضع بيانات حقيقية على خادم `stage` أو `beta`**؛ أي شخص يصل إليه يستطيع الدخول.
@@ -135,9 +141,28 @@ npm run dev
 
 ## بيانات التجربة
 
-خادم Laravel **بلا بيانات تجريبية حتى الآن**، فيبدأ بقاعدة فارغة وتُدخل البيانات بنفسك أو تستوردها من Excel.
+ينشئها `php artisan demo:seed` عبر الـAPI نفسه، كما يدخلها مستخدم حقيقي: طلاب وأولياء أمور، حضور يومي، درجات أسبوعية وشهرية، مصروفات ومدفوعات، واجبات وامتحانات ومحادثات وغيرها. لا يعمل الأمر على خادم إنتاج. كل الأسماء والأرقام غير حقيقية.
 
-الحسابات والسيناريوهات السابقة كانت في خادم Kotlin. للرجوع إليها: `git checkout kotlin-backend-final`.
+| المؤسسة | هاتف المالك | أشخاص للتجربة |
+|---|---|---|
+| مدرسة النور الخاصة | `+201000000000` | المعلم أحمد فؤاد `…001`، المحاسبة هدى كمال `…003`، مديرة الفرع نادية حسن `…005`، ولي الأمر طارق محمود `…007`، الطالبة ليلى طارق `…021` |
+| المدرس الخصوصي أ. محمود حلمي | `+201000000400` | المالك هو المدرس |
+| مركز التفوق | `+201000000200` | المعلم حسن عبد الله `…201` |
+| جامعة المستقبل | `+201000000300` | |
+| حضانة البراعم | `+201000000100` | المعلمة منى رأفت `…101`، الأم دينا سامي `…107` |
+| إدارة المنصة | `+201000000900` | |
+
+## جداول المستويات
+
+من «المستويات» في القائمة، أسبوعيًا أو شهريًا، مع تنزيل Excel وPDF:
+
+| الجدول | من أين يُحسب |
+|---|---|
+| الطالب في كل مادة | درجاته المنشورة |
+| الطالب في الحضور | سجل حضوره |
+| المدرس | درجات طلابه (70٪) وحضورهم (30٪) |
+
+الطالب يرى نفسه فقط، وولي الأمر أبناءه، والمعلم فصوله. التفاصيل في [ADR-0029](docs/adr/0029-level-tables-and-simple-start.md).
 
 ## تطبيقا الطالب وولي الأمر
 
@@ -183,12 +208,12 @@ dotnet run --project src/Taallam.Desktop
 
 | الجزء | الأمر | آخر نتيجة محلية (ديسمبر 2026) |
 |---|---|---|
-| الخادم | `cd laravel-backend` ثم `php vendor/bin/pest` | @@PEST@@ |
-| الويب | `cd web` ثم `npm test` | 127 ناجحة |
+| الخادم | `cd laravel-backend` ثم `php vendor/bin/pest` | 2,043 ناجحة، و18 متخطاة |
+| الويب | `cd web` ثم `npm test` | 131 ناجحة |
 | سطح المكتب | `cd desktop` ثم `dotnet test --solution Taallam.Desktop.sln` | 75 ناجحة |
 | الهاتف | `cd mobile` ثم `./gradlew :shared:jvmTest` | 61 ناجحة |
 
-اختبارات الخادم تعمل على MySQL 8.4 حقيقية، وتشمل عزل بيانات المؤسسات عن بعضها، وتعمل تلقائيًا على GitHub.
+تعمل اختبارات الخادم على قاعدة بيانات حقيقية (MariaDB محليًا، وMySQL 8.4 على GitHub)، وتشمل عزل بيانات المؤسسات عن بعضها.
 
 ## ما تم إنجازه
 
@@ -218,12 +243,11 @@ dotnet run --project src/Taallam.Desktop
 - [ ] **رسائل SMS:** لا يوجد مزود، فلا تصل رموز الدخول في وضع الإنتاج. لا يمكن تشغيل مؤسسة حقيقية قبل اختيار مزود.
 - [ ] **الدفع الإلكتروني:** الربط مع Paymob وFawry مكتوب ومختبر على بديل وهمي، ويحتاج حسابات تاجر وتجربة حقيقية.
 - [ ] **الاستضافة:** لم يُحسم مكان حفظ البيانات بما يوافق قانون حماية البيانات 151 لسنة 2020.
-
 - [ ] **عزل المؤسسات في قاعدة البيانات:** MySQL لا يدعم عزل الصفوف (RLS)، فالعزل الآن في كود الخادم، مع قيود مفاتيح أجنبية تشمل رقم المؤسسة. راجع [ADR-0028](docs/adr/0028-laravel-only-backend.md).
 
 ### لم يُجرّب
 
-- [ ] الويب والهاتف وسطح المكتب مع خادم Laravel. جُرّبت مع خادم Kotlin السابق، والعقد (API) واحد.
+- [ ] تطبيقات الهاتف وسطح المكتب مع خادم Laravel. جُرّبت مع خادم Kotlin السابق، والعقد (API) واحد. الويب جُرّب معه.
 - [ ] تطبيقا الطالب وولي الأمر على هاتف حقيقي. جُرّبا على محاكي أندرويد فقط: الدخول، والتنقل بين الشاشات الرئيسية، وبدء امتحان دون تسليمه.
 - [ ] تطبيق المعلم وتطبيقات الهوية الخاصة على محاكي أو هاتف.
 - [ ] شاشات سطح المكتب للدروس والاستلام بالعين؛ اختُبر منطقها فقط.
@@ -233,7 +257,6 @@ dotnet run --project src/Taallam.Desktop
 
 ### لم يُبنَ بعد
 
-- [ ] البيانات التجريبية في خادم Laravel، ومعها الدخول بضغطة واحدة في وضع `stage`.
 - [ ] مشروع Xcode لتطبيق iOS، ورفع الصور وتسجيل الصوت فيه.
 - [ ] النشر على متجر Google Play أو App Store: يحتاج حسابات المطوّر ومفاتيح التوقيع الخاصة بصاحب المشروع.
 - [ ] الإشعارات الفورية على الهاتف (تحتاج مشروع Firebase)، ومسح QR بكاميرا الهاتف.
@@ -278,6 +301,7 @@ dotnet run --project src/Taallam.Desktop
 | المنفذ 8080 مستخدم | أوقف البرنامج الذي يستخدمه، أو نسخة سابقة من الخادم |
 | الويب يعرض خطأ 502 | الخادم متوقف؛ شغّل `php artisan serve --port=8080` |
 | لا يصل رمز الدخول | تأكد من `TAALLAM_MODE=beta`، وأن الهاتف مسجّل (`php artisan platform:ensure-operator`) |
+| «غير متصل» في المحادثات والموقع ليس على المنفذ 5173 | اكتب عنوانه في `TAALLAM_CORS_ORIGINS` في `.env`، مثل `http://localhost:5173,http://localhost:5174`، وأعد تشغيل الخادم و`realtime:serve` |
 | المحادثات لا تتحدث فورًا | شغّل `php artisan realtime:serve`. الويب متصل بها محليًا؛ الهاتف وسطح المكتب يحتاجان وسيطًا يوجّه `/ws` إلى المنفذ 8090 |
 
 ## الترخيص

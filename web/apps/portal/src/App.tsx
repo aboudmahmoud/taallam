@@ -20,6 +20,7 @@ import { Fragment, lazy, Suspense, type ReactNode } from "react";
 
 // The editor (TipTap + KaTeX) is heavy; these pages load on first visit.
 const AnalyticsPage = lazy(() => import("./pages/analytics/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
+const LevelsPage = lazy(() => import("./pages/analytics/LevelsPage").then((m) => ({ default: m.LevelsPage })));
 const TeachingPage = lazy(() => import("./pages/teaching/TeachingPage").then((m) => ({ default: m.TeachingPage })));
 const LibraryPage = lazy(() => import("./pages/library/LibraryPage").then((m) => ({ default: m.LibraryPage })));
 const QuestionBankPage = lazy(() => import("./pages/questions/QuestionBankPage").then((m) => ({ default: m.QuestionBankPage })));
@@ -103,6 +104,7 @@ export function AppRoutes() {
         <Route path="support/tickets/:id" element={<Guard permission="support:ticket:view"><Lazy><TicketsPage /></Lazy></Guard>} />
         <Route path="support/plans" element={<Guard permission="support:improvement-plan:view"><Lazy><PlansPage /></Lazy></Guard>} />
         <Route path="analytics" element={<Guard permission={["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"]}><Lazy><AnalyticsPage /></Lazy></Guard>} />
+        <Route path="levels" element={<Guard permission={["analytics:student:view", "analytics:teacher:view"]}><Lazy><LevelsPage /></Lazy></Guard>} />
         <Route path="reports" element={<Guard permission={["common:report:view", "common:export:run"]}><Lazy><ReportsPage /></Lazy></Guard>} />
         <Route path="document-templates" element={<Guard permission="common:template:view"><Lazy><TemplatesPage /></Lazy></Guard>} />
         <Route path="tutoring" element={<Guard permission="tutoring:offering:view"><Lazy><TutoringPage /></Lazy></Guard>} />

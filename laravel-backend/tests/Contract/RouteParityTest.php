@@ -41,12 +41,12 @@ function normalizedPath(string $path): string
     return '/'.ltrim((string) preg_replace('/\{[^}]+\}/', '{}', $path), '/');
 }
 
-it('lists the 477 expected operations', function (): void {
+it('lists the 481 expected operations', function (): void {
     $operations = expectedOperations();
     $keys = array_map(fn (array $op): string => $op['method'].' '.$op['path'], $operations);
 
-    expect($operations)->toHaveCount(477)
-        ->and(array_unique($keys))->toHaveCount(477);
+    expect($operations)->toHaveCount(481)
+        ->and(array_unique($keys))->toHaveCount(481);
 });
 
 it('assigns every expected operation to a known module', function (): void {

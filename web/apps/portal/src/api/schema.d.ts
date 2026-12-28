@@ -3627,6 +3627,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analytics/levels/student-subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Level by week or month from the counted marks: the students of a class (in one subject or all together), or the subjects of one student. A student sees their own without naming it */
+        get: operations["getStudentSubjectLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/levels/student-attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Attendance by week or month from the registers: the students of a class, or one student. Excused days are not counted. A student sees their own without naming it */
+        get: operations["getStudentAttendanceLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/levels/teachers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Teachers by week or month: 70 % the marks of their students in what they teach, 30 % the attendance of their classes. A teacher sees only their own row */
+        get: operations["getTeacherLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/analytics/early-warnings": {
         parameters: {
             query?: never;
@@ -3976,6 +4027,23 @@ export interface paths {
         };
         get?: never;
         put: operations["updateCourse"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/university/terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Terms of the academic years in progress, for students who may not read the years themselves */
+        get: operations["listUniversityTerms"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -5548,7 +5616,8 @@ export interface components {
         TokenRequest: {
             /** @enum {string} */
             grantType: "password" | "otp" | "refresh_token" | "phone" | "quick";
-            tenantCode: string;
+            /** @description Required but for the password grant with a phone, which finds the institution itself */
+            tenantCode?: string;
             /** @description password grant: E.164 phone, email or login code */
             login?: string;
             /** Format: password */
@@ -5573,6 +5642,8 @@ export interface components {
             tokenType: "Bearer";
             activeAssignmentId?: components["schemas"]["Id"];
             mfaEnrollmentRequired?: boolean;
+            /** @description The institution that was opened, when the request did not name it */
+            tenantCode?: string;
         };
         RoleContext: {
             assignmentId?: components["schemas"]["Id"];
@@ -5798,6 +5869,14 @@ export interface components {
         };
         AcademicYearWrite: {
             branchId: components["schemas"]["Id"];
+            name: components["schemas"]["LocalizedText"];
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            endsOn: string;
+        };
+        UniversityTerm: {
+            id: components["schemas"]["Id"];
             name: components["schemas"]["LocalizedText"];
             /** Format: date */
             startsOn: string;
@@ -7104,6 +7183,10 @@ export interface components {
             status?: "COMPLETE" | "INCOMPLETE" | "NO_MARKS";
             periodKind?: components["schemas"]["PeriodKind"];
             periodRef?: components["schemas"]["Id"];
+            /** @description Name of the exam or of the period */
+            title?: components["schemas"]["LocalizedText"];
+            /** Format: date */
+            heldOn?: string;
             /** Format: date */
             from?: string;
             /** Format: date */
@@ -7770,6 +7853,49 @@ export interface components {
                 appActiveDays?: number;
                 score?: number;
             }[];
+        };
+        /** @enum {string} */
+        Level: "EXCELLENT" | "VERY_GOOD" | "GOOD" | "ACCEPTABLE" | "WEAK";
+        LevelCell: {
+            /** @description What the level is judged by; null when nothing was counted */
+            percent?: number | null;
+            level?: components["schemas"]["Level"] | null;
+            marks?: number | null;
+            attendance?: number | null;
+            /** @description Register entries counted */
+            count: number;
+        };
+        LevelRow: {
+            id?: components["schemas"]["Id"] | null;
+            name?: components["schemas"]["LocalizedText"] | null;
+            /** @description Student code or the subjects a teacher teaches */
+            detail?: string | null;
+            cells: components["schemas"]["LevelCell"][];
+            overall: components["schemas"]["LevelCell"];
+            /** @enum {string} */
+            direction: "UP" | "FLAT" | "DOWN";
+        };
+        LevelTable: {
+            /** @enum {string} */
+            bucket: "WEEK" | "MONTH";
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            scale: {
+                level: components["schemas"]["Level"];
+                /** @description From this percentage up */
+                from: number;
+            }[];
+            periods: {
+                key: string;
+                /** Format: date */
+                startsOn: string;
+                /** Format: date */
+                endsOn: string;
+            }[];
+            rows: components["schemas"]["LevelRow"][];
+            average: components["schemas"]["LevelRow"];
         };
         EarlyWarning: {
             id?: components["schemas"]["Id"];
@@ -12447,7 +12573,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Counts per status */
+            /** @description Counts per status. Without studentId and classId a student gets their own row and a parent one per child */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -13952,7 +14078,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Assessments */
+            /** @description Assessments the caller may see, newest first (at most 500) */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -16952,6 +17078,90 @@ export interface operations {
             default: components["responses"]["Problem"];
         };
     };
+    getStudentSubjectLevels: {
+        parameters: {
+            query?: {
+                classId?: components["schemas"]["Id"];
+                studentId?: components["schemas"]["Id"];
+                subjectId?: components["parameters"]["SubjectId"];
+                bucket?: "WEEK" | "MONTH";
+                from?: components["parameters"]["From"];
+                to?: components["parameters"]["To"];
+                format?: components["parameters"]["Format"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One row a person or subject, one cell a period */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelTable"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getStudentAttendanceLevels: {
+        parameters: {
+            query?: {
+                classId?: components["schemas"]["Id"];
+                studentId?: components["schemas"]["Id"];
+                bucket?: "WEEK" | "MONTH";
+                from?: components["parameters"]["From"];
+                to?: components["parameters"]["To"];
+                format?: components["parameters"]["Format"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One row a person or subject, one cell a period */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelTable"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getTeacherLevels: {
+        parameters: {
+            query?: {
+                branchId?: components["parameters"]["BranchId"];
+                bucket?: "WEEK" | "MONTH";
+                from?: components["parameters"]["From"];
+                to?: components["parameters"]["To"];
+                format?: components["parameters"]["Format"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One row a person or subject, one cell a period */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelTable"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
     listEarlyWarnings: {
         parameters: {
             query?: {
@@ -17750,6 +17960,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Course"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    listUniversityTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Terms by start */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UniversityTerm"][];
                 };
             };
             default: components["responses"]["Problem"];

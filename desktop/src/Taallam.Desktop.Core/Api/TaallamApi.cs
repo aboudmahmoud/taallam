@@ -15,14 +15,15 @@ public sealed class TaallamApi(HttpClient http, TokenStore tokens, Localizer loc
     /// <summary>Dates in query strings are ISO and culture-independent (an Arabic UI culture may use another calendar).</summary>
     private static string Iso(DateOnly day) => day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 
-    public Task<Branding> GetBrandingAsync(string tenantCode, CancellationToken ct = default) =>
-        SendAsync<Branding>(HttpMethod.Get, $"api/v1/public/tenants/{Uri.EscapeDataString(tenantCode)}/branding", null, authenticated: false, ct);
-
     public Task<SignInMode> GetSignInModeAsync(CancellationToken ct = default) =>
         SendAsync<SignInMode>(HttpMethod.Get, "api/v1/public/sign-in-mode", null, authenticated: false, ct);
 
-    public Task<OtpChallenge> RequestOtpAsync(string tenantCode, string phone, CancellationToken ct = default) =>
-        SendAsync<OtpChallenge>(HttpMethod.Post, "api/v1/auth/otp/request", new OtpRequest(tenantCode, phone, "SMS", "LOGIN", localizer.Language), authenticated: false, ct);
+    /// <summary>A code to a phone, before the institution is known (ADR-0025).</summary>
+    public Task<OtpChallenge> RequestPhoneCodeAsync(string phone, CancellationToken ct = default) =>
+        SendAsync<OtpChallenge>(HttpMethod.Post, "api/v1/auth/phone/request", new { phone, locale = localizer.Language }, authenticated: false, ct);
+
+    public Task<PhoneAccounts> ListPhoneAccountsAsync(Guid challengeId, string code, CancellationToken ct = default) =>
+        SendAsync<PhoneAccounts>(HttpMethod.Post, "api/v1/auth/phone/accounts", new { challengeId, code }, authenticated: false, ct);
 
     public Task<TokenResponse> TokenAsync(TokenRequest request, CancellationToken ct = default) =>
         SendAsync<TokenResponse>(HttpMethod.Post, "api/v1/auth/token", request, authenticated: false, ct);

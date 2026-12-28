@@ -63,6 +63,9 @@ it('reports to the family, follows milestones and verifies the pickup', function
     expect($seen)->toHaveCount(1)->and($seen[0]['mood'])->toBe('HAPPY')->and(array_column($seen[0]['entries'], 'kind'))->toBe(['MEAL', 'NAP'])
         ->and($seen[0]['entries'][0]['data'])->toBe(['meal' => 'فطور', 'amount' => 'ALL'])->and($seen[0]['studentName']['ar'])->toBe('ليلى أحمد');
     $this->getJson("/api/v1/nursery/daily-reports?studentId={$child}", $stranger)->assertNotFound();
+    // The teacher of the class finds its children in the student list, and nobody else's.
+    $mine = array_column($this->getJson('/api/v1/students', $mona)->assertOk()->json('items'), 'id');
+    expect($mine)->toContain($child)->not->toContain($other);
     $this->getJson('/api/v1/nursery/daily-reports', $mona)->assertStatus(422)->assertJsonPath('code', 'filter-required');
     expect($this->getJson("/api/v1/nursery/daily-reports?classId={$s->classes['TODDLER-1']}", $mona)->assertOk()->json('*.studentId'))->toBe([$child]);
 

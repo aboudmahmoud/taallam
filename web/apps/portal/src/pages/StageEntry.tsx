@@ -12,7 +12,7 @@ export function onePerRole(accounts: Account[]): Account[] {
   return accounts.filter((a, i) => accounts.findIndex((b) => b.tenantCode === a.tenantCode && b.roleKey === a.roleKey) === i);
 }
 
-/** The stage mode's sign-in (ADR-0024): one button, with nothing to type; the demonstration institutions and their roles below it. */
+/** The stage mode's sign-in (ADR-0024): choose the institution, press one button; nothing to type. Its other roles are below. */
 export function StageEntry({ accounts, busy, run, onDone }: {
   accounts: Account[];
   busy: boolean;
@@ -33,10 +33,6 @@ export function StageEntry({ accounts, busy, run, onDone }: {
 
   return (
     <div className="stage-entry">
-      <button type="button" className="primary enter" autoFocus disabled={busy} onClick={() => enter(first)}>
-        {t("login.submit")} <ArrowLeft aria-hidden className="forward" />
-      </button>
-      <p className="hint">{t("login.stageHint")}</p>
       <fieldset>
         <legend>{t("login.institutions")}</legend>
         <div className="choice-grid">
@@ -47,6 +43,9 @@ export function StageEntry({ accounts, busy, run, onDone }: {
           ))}
         </div>
       </fieldset>
+      <button type="button" className="primary enter" autoFocus disabled={busy} onClick={() => enter(first)}>
+        {t("login.submit")} <ArrowLeft aria-hidden className="forward" />
+      </button>
       {others.length > 0 && (
         <fieldset>
           <legend>{t("login.enterAs")}</legend>

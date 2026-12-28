@@ -8,10 +8,12 @@ use App\Modules\Academic\AcademicApi;
 use App\Modules\Curriculum\CurriculumApi;
 use App\Modules\Grading\Models\GradedAssessment;
 use App\Modules\People\PeopleApi;
+use App\Modules\Tenancy\Api\InstitutionType;
 use App\Modules\Tenancy\TenancyApi;
 use App\Platform\Tenancy\AccessScope;
 use App\Platform\Tenancy\TenantContext;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 
 /** Who the caller is for grading rules (Kotlin `GradingAccess`): data scope, the teacher behind an assignment, the students a learner acts for. */
 final readonly class GradingAccess
@@ -59,6 +61,16 @@ final readonly class GradingAccess
     }
 
     /**
+     * A private tutor or a small centre has nobody to check the owner's marks, so there the owner may approve and publish
+     * their own. Everywhere else a second person does.
+     */
+    public function reviewsOwnMarks(): bool
+    {
+        return $this->scope()->kind === AccessScope::TENANT
+            && $this->tenancy->tenantInfo($this->context->require()->requireTenant())?->institutionType === InstitutionType::Tutoring;
+    }
+
+    /**
      * Students the caller acts for (a student themself, a parent's children); null for staff.
      *
      * @return list<string>|null
@@ -95,6 +107,25 @@ final readonly class GradingAccess
         }
 
         return $this->officeSees($a->branch_id, $a->subject_id);
+    }
+
+    /**
+     * The same rule as seesAssessment(), in the query, so a limit counts only what the caller may see.
+     *
+     * @param  Builder<GradedAssessment>  $q
+     * @return Builder<GradedAssessment>
+     */
+    public function onlyVisible(Builder $q): Builder
+    {
+        $s = $this->scope();
+
+        return match ($s->kind) {
+            AccessScope::TENANT, AccessScope::PLATFORM => $q,
+            AccessScope::BRANCHES => $q->whereIn('branch_id', $s->branchIds),
+            AccessScope::DEPARTMENT => $q->whereIn('branch_id', $s->branchIds)->whereIn('subject_id', $s->subjectIds),
+            AccessScope::ASSIGNMENTS => $q->whereIn('teaching_assignment_id', $s->teacherId === null ? [] : $this->curriculum->assignmentIdsOf($s->teacherId)),
+            default => $q->whereRaw('1 = 0'),
+        };
     }
 
     /**

@@ -237,7 +237,7 @@ export function DeskTab() {
       </label>
       {sessionId && (
         <QueryState query={roster}>
-          <table aria-label={t("tutoring.roster")}>
+          <table className="table" aria-label={t("tutoring.roster")}>
             <thead><tr><th>{t("common.name")}</th><th>{t("tutoring.status")}</th><th>{t("tutoring.payment")}</th><th /></tr></thead>
             <tbody>
               {(roster.data ?? []).filter((b) => b.status !== "CANCELLED").map((b) => (
@@ -296,7 +296,7 @@ export function SettlementsTab() {
         {(list.data ?? []).map((s) => (
           <section key={s.id} className="card inset" aria-label={s.teacherName}>
             <div className="page-head"><h3>{s.teacherName}</h3><span className="badge">{t(`tutoring.settlementStatus.${s.status}`)}</span></div>
-            <table>
+            <table className="table">
               <thead><tr><th>{t("tutoring.session")}</th><th>{t("tutoring.attendees")}</th><th>{t("tutoring.revenue")}</th><th>{t("tutoring.share")}</th></tr></thead>
               <tbody>
                 {(s.lines ?? []).map((l) => (

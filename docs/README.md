@@ -9,3 +9,4 @@
 7. [OpenAPI contract](../api/openapi/taallam.yaml)
 8. [ADRs](adr/)
 9. [Progress](PROGRESS.md)
+10. [Guide to the whole project, in Arabic (PDF)](taallam-guide.pdf)

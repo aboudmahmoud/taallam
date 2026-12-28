@@ -1,5 +1,5 @@
 import {
-  Award, Baby, BadgeCheck, BookMarked, BookOpen, BriefcaseBusiness, Building2, Bus, CalendarDays, CalendarRange, ChartColumn, CircleHelp, ClipboardCheck,
+  Award, Baby, BadgeCheck, BookMarked, BookOpen, BriefcaseBusiness, Building2, Bus, CalendarDays, CalendarRange, ChartColumn, ChartNoAxesCombined, CircleHelp, ClipboardCheck,
   DoorOpen, FileChartColumn, FileText, LayoutTemplate, GraduationCap, House, Landmark, Library, LifeBuoy, Link2, Megaphone, ListChecks, MessageSquareWarning, MessagesSquare, MonitorCheck, NotebookPen, Package, PencilLine,
   PlaneTakeoff, Scale, School, ShieldCheck, UserLock, Ticket, TrendingUp, Upload, Users, UtensilsCrossed, Video, Wallet, type LucideIcon,
 } from "lucide-react";
@@ -58,6 +58,7 @@ export const AREAS: NavArea[] = [
   },
   {
     key: "insight", icon: ChartColumn, hue: 265, pages: [
+      { to: "/levels", label: "nav.levels", icon: ChartNoAxesCombined, permission: ["analytics:student:view", "analytics:teacher:view"] },
       { to: "/analytics", label: "nav.analytics", icon: ChartColumn, permission: ["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"] },
       { to: "/reports", label: "nav.reports", icon: FileChartColumn, permission: ["common:report:view", "common:export:run"] },
       { to: "/support/plans", label: "nav.plans", icon: TrendingUp, permission: "support:improvement-plan:view" },
@@ -100,16 +101,37 @@ export const AREAS: NavArea[] = [
   },
 ];
 
-/** What each role opens most, first on its home page. Roles not listed get the first pages they may see. */
+/** What each role opens most: all it sees at first in the menu and on its home page. Other roles get the first pages they may see. */
 const DAILY: Record<string, string[]> = {
-  owner: ["/platform", "/students", "/attendance", "/nursery", "/finance", "/analytics", "/calendar", "/chat", "/staff"],
-  "branch-manager": ["/attendance", "/students", "/calendar", "/analytics", "/announcements", "/support/tickets"],
-  supervisor: ["/attendance", "/calendar", "/teaching", "/analytics", "/grades", "/support/plans"],
-  teacher: ["/attendance", "/nursery", "/calendar", "/homework", "/grades", "/exams", "/chat"],
-  student: ["/calendar", "/homework", "/online-exams", "/results", "/library", "/chat"],
-  parent: ["/attendance", "/nursery", "/results", "/homework", "/finance", "/chat"],
-  accountant: ["/finance", "/canteen", "/store", "/students", "/support/tickets", "/chat"],
-  registrar: ["/students", "/imports", "/setup", "/staff", "/assignments", "/support/tickets"],
+  owner: ["/platform", "/students", "/attendance", "/levels", "/grades", "/finance", "/calendar"],
+  "branch-manager": ["/students", "/attendance", "/levels", "/calendar", "/announcements", "/support/tickets"],
+  supervisor: ["/levels", "/attendance", "/teaching", "/grades", "/calendar", "/support/plans"],
+  teacher: ["/attendance", "/grades", "/levels", "/homework", "/calendar", "/chat"],
+  student: ["/calendar", "/homework", "/levels", "/online-exams", "/results", "/chat"],
+  parent: ["/levels", "/attendance", "/results", "/homework", "/finance", "/chat"],
+  accountant: ["/finance", "/students", "/canteen", "/store", "/reports", "/chat"],
+  registrar: ["/students", "/attendance", "/setup", "/imports", "/staff", "/support/tickets"],
+};
+
+/** Where the kind of institution changes what comes first: a tutor's groups, a university's courses, a nursery's day. */
+const DAILY_AT: Record<string, Record<string, string[]>> = {
+  TUTORING: {
+    owner: ["/tutoring", "/students", "/attendance", "/grades", "/levels", "/finance", "/calendar"],
+    teacher: ["/tutoring", "/attendance", "/grades", "/levels", "/homework", "/calendar"],
+    registrar: ["/tutoring", "/students", "/attendance", "/chat"],
+    student: ["/calendar", "/tutoring", "/homework", "/levels", "/online-exams", "/chat"],
+  },
+  UNIVERSITY: {
+    owner: ["/university", "/students", "/attendance", "/levels", "/grades", "/finance", "/calendar"],
+    teacher: ["/university", "/attendance", "/grades", "/levels", "/exams", "/calendar"],
+    registrar: ["/university", "/students", "/imports", "/setup", "/support/tickets"],
+    student: ["/university", "/calendar", "/levels", "/results", "/online-exams", "/chat"],
+  },
+  NURSERY: {
+    owner: ["/nursery", "/students", "/attendance", "/pickup", "/finance", "/chat", "/calendar"],
+    teacher: ["/nursery", "/attendance", "/pickup", "/calendar", "/chat"],
+    parent: ["/nursery", "/attendance", "/levels", "/finance", "/calendar", "/chat"],
+  },
 };
 
 /** Whether any of the permissions is granted. */
@@ -124,9 +146,9 @@ export function visibleAreas(can: (p: string) => boolean, features: Record<strin
   })).filter((a) => a.pages.length > 0);
 }
 
-export function dailyPages(areas: NavArea[], roleKey: string | undefined, count = 6): (NavPage & { hue: number })[] {
+export function dailyPages(areas: NavArea[], roleKey: string | undefined, institutionType?: string, count = 6): (NavPage & { hue: number })[] {
   const all = areas.flatMap((a) => a.pages.map((p) => ({ ...p, hue: a.hue })));
-  const first = (DAILY[roleKey ?? ""] ?? []).flatMap((to) => all.filter((p) => p.to === to));
+  const first = (DAILY_AT[institutionType ?? ""]?.[roleKey ?? ""] ?? DAILY[roleKey ?? ""] ?? []).flatMap((to) => all.filter((p) => p.to === to));
   return [...first, ...all.filter((p) => !first.includes(p))].slice(0, count);
 }
 
