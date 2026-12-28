@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support;
+
+/**
+ * Tenant tables created by the P02 schema whose module is not ported yet, so they have no
+ * BelongsToTenant model. The isolation harness treats them as accounted for until then.
+ * Porting a module (P03 onwards) removes its lines here and adds the models with factories;
+ * the harness then covers them. Nothing may be added here except by the schema.
+ */
+final class PendingTenantTables
+{
+    /** @var array<string, string> table => module */
+    public const array TABLES = [
+    ];
+}

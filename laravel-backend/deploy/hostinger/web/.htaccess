@@ -1,0 +1,27 @@
+# Ta'allam: the web app (static files) and its API on one subdomain.
+# Put this file, laravel.php and the web build (index.html, assets/) in public_html/<subdomain folder>.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pass the bearer token on to PHP.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # The API and its public signing keys. Other /.well-known paths (SSL certificates) stay with the host.
+    RewriteRule ^api(/.*)?$ laravel.php [L]
+    RewriteRule ^\.well-known/jwks\.json$ laravel.php [L]
+
+    # The web app: any other path that is not a file is a page of the app.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+# Never serve dot-files (.env, .git) even if one is copied here by mistake.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,59 @@
+{
+  "source": "built from the documented Kotlin format with Python cryptography (no JVM available)",
+  "key": "dGFhbGxhbS10ZXN0LWZpZWxkLWtleS0zMi1ieXRlcyE=",
+  "encrypt": [
+    {
+      "plain": "",
+      "iv": "359fe46bd36f9420f42e6e31",
+      "ciphertext": "ATWf5GvTb5Qg9C5uMc2PNdj1HsdDvVT4sDtCNaE="
+    },
+    {
+      "plain": "29001011234567",
+      "iv": "b0f7ef81b08a4a8af928d28b",
+      "ciphertext": "AbD374GwikqK+SjSi5bP2s1BSd2Pu4j5D3Mo07YAnuqcTYGGhxZ6g73pIA=="
+    },
+    {
+      "plain": "ملاحظة طبية: حساسية من البنسلين",
+      "iv": "0c8b2d1d7a298259c308a9b3",
+      "ciphertext": "AQyLLR16KYJZwwips+ugRoV4KaY/dY/JrU77Dmdn6weZdKLxbFakfUj/Hm7bPmHI/PlHxGKiiqJqp5689ZWGqUY+L0D3gv7gpqThPFHmcKpzATqoZ+U="
+    },
+    {
+      "plain": "JBSWY3DPEHPK3PXP",
+      "iv": "01958ad347ffc7090d060dc8",
+      "ciphertext": "AQGVitNH/8cJDQYNyNSjWIWCgpdMEf2cN7OJXr5Bx0s9u3oONVWP9cuMkGa1"
+    },
+    {
+      "plain": "👩‍🏫 teacher",
+      "iv": "92a91d3fe23b7eb96427aa99",
+      "ciphertext": "AZKpHT/iO365ZCeqmUuM3Op4lOn9gJ1jsb3hA9XMrEylxc81iBasQtzmo1R++ktM"
+    },
+    {
+      "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "iv": "be659aa46bbaae124d7b19d1",
+      "ciphertext": "Ab5lmqRruq4STXsZ0VkBsGKb/2CghP6Zwxz53ZeNdNCUuSZKFeSgrMA1r4H+99f5ANJluzmweesgVq30zB5qNH3+xxALmUXJPI+ckh677zTEbLenZNJjSXexlHm5F6LcsKceC1fsHg7EqqLhEmmJoTE5kZTjXy9ULNc/UFVkF5d/GKYiFPs7mJ4E+zldBhgvPw6xm1ZKP7Narhg/nN2d316FuK67zIldaQwuaap+vzLjfXr7SRKnZ533hIxadjrl0HL2GJl2uEyv1a5eDZ4Lm/vUfU/jppOKOHFJ4Fyy9VQv0vnEPND9neIikBAVgvw18qYla7wXLthIqrWfEGAzg0fHj2SYRUnSYC8UrjNrfllJct3+a2iVK4DUcS0h00O2RtxvZG0ybkpV+O5Da0bVMHkv13L85hQ81JH2ieDxQGCbqKW4idFGJyMp+knsZ8kIiVoOtAJxGjkTHfetk1yOIPHvqCZZBjmrWVFSqdJMJBy9rz6xdUJwSkK23fHU4VxSNu1NmaDA9URf5nOJlKF33pC+bYe59INTmj6k53wZVLND5JoDK9D2C2l6XvDj4RrfviUSCQ5HCFP3MJAeO7ZZMbHhIfK6IOiAc4iJEbo3ZOJ3M0yhH/DTYAU9r51EhlbMOqcnnTNscpO8/Xpt8W6Fnd/9R1F/Pyo8LjkwXehbKN9gQpV1EbQY0rVnUWATrZD860tMGo7oyqJJaKCrIV0UUjGKHGsYlb4DYNCzuu1wQlDUHPM6Bqx5vdVnFHgSSejfcPMB7tQ5nJh7l166tyjYgNcC577Q/zzlR3JWJdLTYxZEY60G4c0E1PYtErR5HEU9UgC+MzUR9G6lIMZ6tkPinfiR0y+OsQug9hfADnaJGe7HjFYe9D8bQg1KZaeC9bPa0QEqWzsxsvRV1tTmbK8m9Ka9P9V/Pwv+Qzr2W47MIns4vYYgX20wS8vsBtumQiwOUV5MtV7UFVCUsnd6US8fvahBu5+WBwacrlvmTuBw5pZtKNs+rXK2SHk9La1PtT1w3yJ5hhQc3YWgbK3o7IG83L8eiNRevQm10wJ5FDE2xgRSUU7Oo7csnrLvdGo7Q8bWXE9/fQwvMRTX7scWdrNOtZYALHLSC2ZgHSjtcesVee1TLCWtgfT/Cuo4qquHHZGb/rzeO7wuiU4agX0NdbHJiRdUbHK6537ikYkQRGNA4qmoui9qf+A/8icLIzfqZm6shSqeGe8r9Cfizpl+N88FUeyJ/PdalXj8SBrdA5SQtlM3jfSxEiDKUGZ5BcrXioK8bRcikDv5rPeo9+moVFhuqQNXErFEpiJkjGicn1Uy1/mh9rPf0nz5iX5dEiKvhBbWrd+cwelxNP+DPDSfJsYgfv5ZBcNN"
+    }
+  ],
+  "derivedKeys": {
+    "files": "43acdf03bf1a794cb6be37b1a54ea9df49ba5135324578e9d38543833752c8a5",
+    "file-links": "0ba642e46ec9923d807f56d909d6bde5d440d87a2904d496ac728c577ae85892",
+    "national-id": "76beed71d030a90f7af93927ff0c7b5a7eb05ae593ab6427ec0c202157dedba5",
+    "id-card": "210fe98708e47e1260029d20646d1c6f97c534602c52a49702a31a205162da0a",
+    "nursery-pickup": "03375f356ca9796296166dbfb9cad97f19908c999a43974a208f66a6e14b525c",
+    "bubble-sheet": "1b0b36da07622ee22ac6b389cc8ee17adc1c39dc45eca14ed52086baa9819f8c",
+    "form-participation": "6913a42ad10f84240a67dc85f8f71a743c7832efffaf76f6ff652a96987f5fb2",
+    "tutoring-check-in": "da7cd16dea68da23cf72ccfd4c2a2969eb48e21590ce912804a2a0ed923a5121"
+  },
+  "keyedHashes": [
+    {
+      "label": "national-id",
+      "value": "29001011234567",
+      "hex": "e6e9b9108645bfb8c5b534d939ebb4464cdd0bcbe6d3115472c297338ac7de60"
+    }
+  ],
+  "invalid": {
+    "tampered": "AbD374GwikqK+SjSi5bP2s1BSd2Pu4j5D3Mo07YAnuqcTYGGhxZ6g73pIQ==",
+    "wrongVersion": "ArD374GwikqK+SjSi5bP2s1BSd2Pu4j5D3Mo07YAnuqcTYGGhxZ6g73pIA==",
+    "truncated": "AbD374GwikqK+SjSi5bP2s1BSd0=",
+    "notBase64": "***"
+  }
+}
