@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<style>body{font:14px system-ui;margin:20px;color:#171c33}progress{width:100%;height:14px;accent-color:#243b8c}#s{min-height:44px}.bad{color:#c0283c}</style>
+<p><b>تعلّم: بناء ملف التصميم</b></p><progress id="p" value="0"></progress><p id="s">يبدأ…</p>
+<script>
+const SCREENS = /*SCREENS*/[];
+let i = -1, bad = [];
+const say = (t) => (document.getElementById("s").textContent = t);
+const send = (m) => parent.postMessage({ pluginMessage: m }, "*");
+const next = () => {
+  i++;
+  document.getElementById("p").max = SCREENS.length; document.getElementById("p").value = i;
+  if (i >= SCREENS.length) return send({ type: "end" });
+  const d = SCREENS[i];
+  say(`${i + 1} من ${SCREENS.length}: ${d.label}`);
+  const screen = d.image ? { ...d, image: Uint8Array.from(atob(d.image), (c) => c.charCodeAt(0)) } : d;
+  setTimeout(() => send({ type: "screen", screen }), 0);
+};
+onmessage = (e) => {
+  const m = e.data.pluginMessage;
+  if (!m) return;
+  if (m.type === "error") { bad.push(m.text); if (m.text.startsWith("start")) return say(m.text); }
+  if (m.type === "done") { say(bad.length ? `انتهى، و${bad.length} شاشة لم تُبنَ: ${bad[0]}` : `اكتمل: ${SCREENS.length} شاشة. خط النصوص: ${m.family.B}`); if (bad.length) document.getElementById("s").className = "bad"; return; }
+  next();
+};
+send({ type: "start" });
+</script>
+</html>

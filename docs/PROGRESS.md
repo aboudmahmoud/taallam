@@ -1,12 +1,12 @@
 # Progress
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 > **Laravel is the only backend since 2026-12-28** (ADR-0028). The Kotlin server, `infra/` and the demo data were removed; they are under the Git tag `kotlin-backend-final`. The backend entries below record how the Kotlin server was built, and their test names and paths refer to it. The Laravel server follows the same contract.
 >
 > Since then (ADR-0029): demonstration data for five institutions (`demo:seed`), level tables by week and month, sign-in without an institution code, a short menu per role, and a guide of the whole project, `docs/taallam-guide.pdf` (built by `docs/guide/build.mjs`). The portal was gone through in a browser per role, and at phone size, against the Laravel server. That found and fixed: file uploads on Windows, the grade list stopping at the oldest 500, results, attendance and fees that parents could not open, course registration that was empty for university students (`GET /university/terms`), and nursery teachers who did not find the children of their own class.
 >
-> The student and parent apps were opened on an emulator against Laravel (sign-in, home, results, homework, levels). Still open: the desktop app against Laravel, a full pass through the phone apps, a production stack with tested backups, and a second layer of tenant isolation.
+> The student and parent apps were opened on an emulator against Laravel (sign-in, home, results, homework, levels). The desktop app was opened against Laravel too: sign-in and every section load for a school, a tutor and a nursery (nothing was saved from it yet); its default address is now `127.0.0.1`, because `localhost` cost two seconds per request on Windows. The whole interface is on Figma, built by the local plugin in `design/figma`. Still open: saving from each desktop section, a full pass through the phone apps, a production stack with tested backups, and a second layer of tenant isolation.
 
 ## Done
 - **Design package**

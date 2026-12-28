@@ -8,6 +8,8 @@
 
 **📘 شرح المشروع كاملًا، بالصور: [docs/taallam-guide.pdf](docs/taallam-guide.pdf)**
 
+**🎨 تصميم كل الشاشات على Figma: [تعلّم — UI/UX](https://www.figma.com/design/UVp6FSxsWOTTrJMcnQNPlw)** (طريقة تحديثه في [design/figma](design/figma/README.md))
+
 **English summary:** Ta'allam is a multi-tenant education ERP (Laravel/PHP API, React portal, Kotlin Multiplatform mobile app, Avalonia desktop app). To run it: install PHP 8.3+, Composer, MySQL 8.4 (or MariaDB 11.4.5+) and Node.js 22+, set up `laravel-backend` as described below with `TAALLAM_MODE=stage`, fill it with `php artisan demo:seed --small`, then `npm ci && npm run dev` in `web`, open <http://localhost:5173> and press the sign-in button; no phone or code is asked. The earlier Kotlin server is kept under the Git tag `kotlin-backend-final`. Detailed status, in English: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ![الصفحة الرئيسية على الويب](docs/images/web.jpg)
@@ -247,7 +249,7 @@ dotnet run --project src/Taallam.Desktop
 
 ### لم يُجرّب
 
-- [ ] تطبيقات الهاتف وسطح المكتب مع خادم Laravel. جُرّبت مع خادم Kotlin السابق، والعقد (API) واحد. الويب جُرّب معه.
+- **تطبيق سطح المكتب:** فُتح على خادم Laravel وتُحمَّل كل أقسامه لمدرسة ومدرس خصوصي وحضانة، ولم يُجرَّب الحفظ من كل قسم (تحصيل، رصد، طباعة).
 - [ ] تطبيقا الطالب وولي الأمر على هاتف حقيقي. جُرّبا على محاكي أندرويد فقط: الدخول، والتنقل بين الشاشات الرئيسية، وبدء امتحان دون تسليمه.
 - [ ] تطبيق المعلم وتطبيقات الهوية الخاصة على محاكي أو هاتف.
 - [ ] شاشات سطح المكتب للدروس والاستلام بالعين؛ اختُبر منطقها فقط.

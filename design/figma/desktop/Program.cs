@@ -1,0 +1,39 @@
+// Opens every screen of the desktop program against a running server and saves it as layers for build.mjs.
+// TAALLAM_API_URL=http://127.0.0.1:8080/ dotnet run -- <out>/desktop ../../../desktop/src/Taallam.Desktop/Icons.axaml "<institution>|<role or empty>|<tab names or empty>" …
+using System.Text.Json; using System.Text.Json.Nodes; using System.Xml.Linq; using Avalonia; using Avalonia.Controls; using Avalonia.Controls.ApplicationLifetimes; using Avalonia.Controls.Presenters; using Avalonia.Controls.Shapes; using Avalonia.Media; using Avalonia.Media.Imaging; using Avalonia.Threading; using Avalonia.VisualTree; using Taallam.Desktop.Core.ViewModels; using APath = Avalonia.Controls.Shapes.Path;
+class P {
+ static string Out = ""; static readonly Dictionary<string,string> Icons = new();
+ [STAThread] static void Main(string[] a) { Out = a[0]; Directory.CreateDirectory(Out);
+  XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+  foreach (var e in XDocument.Load(a[1]).Descendants()) if (e.Attribute(x+"Key") is {} k && e.Name.LocalName.Contains("Geometry")) Icons[k.Value] = e.Value.Trim();
+  AppBuilder.Configure<Taallam.Desktop.App>().UsePlatformDetect().AfterSetup(_ => Dispatcher.UIThread.Post(async () => { try { await Drive(a.Skip(2).ToArray()); } catch (Exception e) { Console.WriteLine(e); } Environment.Exit(0); }, DispatcherPriority.Background)).StartWithClassicDesktopLifetime([]); }
+ static P() { Console.OutputEncoding = System.Text.Encoding.UTF8; }
+ static async Task Drive(string[] who) {
+  var life = (IClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!; var w = life.MainWindow!; w.Position = new PixelPoint(-4000, 50); w.Width = 1280; w.Height = 800;
+  Application.Current.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
+  var shell = (ShellViewModel)w.DataContext!; await Task.Delay(3000); Save(w, "0-login", "تسجيل الدخول"); int g = 0;
+  foreach (var s in who) { g++; var p = s.Split('|'); var login = (LoginViewModel)shell.Current; for (var i=0;i<20 && login.StageTenants.Count==0;i++) await Task.Delay(300);
+   login.SelectedStageTenant = login.StageTenants.First(t => t.Name.Contains(p[0])); await Task.Delay(300);
+    if (p[1]=="") await login.EnterCommand.ExecuteAsync(null); else await login.EnterAsCommand.ExecuteAsync(login.StageRoles.First(r => r.Role.Contains(p[1])));
+   if (shell.Current is not HomeViewModel home) { Console.WriteLine("!! no home " + s + " " + login.Error); continue; }
+   await Task.Delay(1200); var tabs = w.GetVisualDescendants().OfType<TabControl>().First(); var n = 0;
+   foreach (var t in tabs.Items.OfType<TabItem>().Where(t => t.IsVisible)) { if (p[2] != "" && !p[2].Split(',').Contains(t.Name)) continue; tabs.SelectedItem = t; await Task.Delay(1500); Save(w, $"{g}-{n++}-{t.Name}", p[2]=="" ? $"{t.Header}" : $"{p[0]} · {t.Header}"); }
+   await home.LogoutCommand.ExecuteAsync(null); await Task.Delay(1500); } }
+ static JsonArray? Col(IBrush? b, double op=1) => b is ISolidColorBrush s && s.Color.A > 0 && s.Opacity > 0 ? new JsonArray($"#{s.Color.R:x2}{s.Color.G:x2}{s.Color.B:x2}", Math.Round(s.Color.A/255.0*s.Opacity*op,3)) : null;
+ static void Save(Window w, string file, string label) { var root = new JsonArray(); Walk(w, w, root); var bg = Col(w.Background)?[0]?.GetValue<string>() ?? "#f4f6fb";
+  using var bmp = new RenderTargetBitmap(new PixelSize(1280,800)); bmp.Render(w); bmp.Save($"{Out}/{file}.png");
+  File.WriteAllText($"{Out}/{file}.json", new JsonObject { ["group"]="سطح المكتب", ["label"]=label, ["title"]=label, ["W"]=1280, ["H"]=800, ["bg"]=bg, ["c"]=root }.ToJsonString()); Console.WriteLine(file+" "+label); }
+ static double R(double v) => Math.Round(v,1);
+ static void Walk(Visual v, Visual root, JsonArray o) { foreach (var c in v.GetVisualChildren()) { if (!c.IsVisible || c.Opacity == 0) continue; if (c.TransformToVisual(root) is not {} m) continue; var r = new Rect(c.Bounds.Size).TransformToAABB(m); if (r.Right<0||r.X>1280||r.Y>=800||r.Bottom<=0) continue; var dest = o;
+   JsonObject Base(string k) => new() { ["k"]=k, ["x"]=R(r.X), ["y"]=R(r.Y), ["w"]=R(r.Width), ["h"]=R(r.Height), ["o"]=c.Opacity };
+   (IBrush? bg, IBrush? bb, Thickness bt, CornerRadius cr) = c switch { Border b => (b.Background,b.BorderBrush,b.BorderThickness,b.CornerRadius), ContentPresenter p => (p.Background,p.BorderBrush,p.BorderThickness,p.CornerRadius), Panel p => (p.Background,null,default,default), Rectangle q => (q.Fill,null,default,new CornerRadius(q.RadiusX)), _ => ((IBrush?)null,(IBrush?)null,default(Thickness),default(CornerRadius)) };
+   var rtl = c.GetValue(Visual.FlowDirectionProperty) == FlowDirection.RightToLeft; var grad = bg as ILinearGradientBrush;
+   if ((Col(bg) is not null || grad is not null || (Col(bb) is not null && bt != default)) && r.Width > 1 && r.Height > .5) { var f = Base("f"); var par = c.GetVisualAncestors().OfType<Control>().FirstOrDefault(q => q is Button or TextBox or ComboBox or ListBoxItem or TabItem or CheckBox); f["name"] = par switch { TextBox => "حقل", ComboBox => "قائمة اختيار", TabItem t => "تبويب · "+t.Header, ListBoxItem => "صف", CheckBox => "خانة اختيار", Button => "زر", _ => c is Border { Classes: var q } && q.Count>0 ? q[0] : c.GetType().Name };
+    f["bg"]=Col(bg); f["bc"]=Col(bb); f["b"]= Col(bb) is null || bt==default ? null : new JsonArray(bt.Top, rtl?bt.Left:bt.Right, bt.Bottom, rtl?bt.Right:bt.Left); f["dash"]=0; var h=r.Height/2; double Q(double z)=>R(Math.Min(z,h)); f["r"]= rtl ? new JsonArray(Q(cr.TopRight),Q(cr.TopLeft),Q(cr.BottomLeft),Q(cr.BottomRight)) : new JsonArray(Q(cr.TopLeft),Q(cr.TopRight),Q(cr.BottomRight),Q(cr.BottomLeft)); f["sh"]=0; f["rules"]=0; f["clip"]=0;
+    f["grad"]= grad is null ? 0 : $"linear-gradient({(rtl ? 315 : 45)}deg, "+string.Join(", ", grad.GradientStops.Select(s=>$"#{s.Color.R:x2}{s.Color.G:x2}{s.Color.B:x2}@1 {s.Offset*100}%"))+")"; var kids = new JsonArray(); f["c"]=kids; o.Add(f); dest = kids; }
+   string? text = null; if (c is TextBlock tb) text = tb.Inlines?.Text ?? tb.Text; else if (c is TextPresenter tp) text = tp.PasswordChar != 0 ? new string('•', tp.Text?.Length ?? 0) : tp.Text;
+   if (!string.IsNullOrWhiteSpace(text)) { var fs=(double)c.GetValue(TextBlock.FontSizeProperty); var fw=(int)c.GetValue(TextBlock.FontWeightProperty); var fg=c.GetValue(TextBlock.ForegroundProperty); var tl = c is TextBlock z ? z.TextLayout : ((TextPresenter)c).TextLayout; var lines = tl.TextLines.Count; var tw = lines>1 ? r.Width : Math.Min(r.Width, tl.WidthIncludingTrailingWhitespace); var al = c is TextBlock z2 ? z2.TextAlignment : ((TextPresenter)c).TextAlignment; var center = al==TextAlignment.Center; var t = Base("t"); var right = rtl; if (al==TextAlignment.Right) right = !right;
+    t["s"]=text.Trim(); t["y"]=R(r.Center.Y); t["x"]= R(center ? r.Center.X-tw/2 : right ? r.Right-tw : r.X); t["w"]=R(tw); t["n"]=lines; t["a"]= center?"C":right?"R":"L"; t["f"]="B"; t["w8"]=null; t["wt"]=fw; t["s2"]=fs; t["l"]=0; t["u"]=0; t["fc"]=Col(fg) ?? new JsonArray("#171c33",1); dest.Add(t); }
+   if (c is APath pa && pa.Data is not null && r.Width>.5) { var key = Icons.FirstOrDefault(i => Application.Current!.TryGetResource(i.Key, null, out var g) && ReferenceEquals(g, pa.Data)).Key; var gb = pa.Data.Bounds; if (key is not null) { var i = Base("v"); var st = Col(pa.Stroke)?[0]?.GetValue<string>() ?? "none"; var fi = Col(pa.Fill)?[0]?.GetValue<string>() ?? "none"; i["svg"]=$"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{r.Width.ToString("0.#")}\" height=\"{r.Height.ToString("0.#")}\" viewBox=\"{(gb.X-1).ToString("0.##")} {(gb.Y-1).ToString("0.##")} {(gb.Width+2).ToString("0.##")} {(gb.Height+2).ToString("0.##")}\" fill=\"{fi}\" stroke=\"{st}\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"{Icons[key]}\"/></svg>"; dest.Add(i); } }
+   Walk(c, root, dest); } }
+}

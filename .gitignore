@@ -44,3 +44,8 @@ TestResults/
 mobile/iosApp/Pods/
 *.xcuserstate
 DerivedData/
+
+# Figma plugin: its generated screens and the desktop capture build
+/design/figma/ui.html
+/design/figma/desktop/bin/
+/design/figma/desktop/obj/
