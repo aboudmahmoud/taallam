@@ -1,7 +1,9 @@
 # Ta'allam backend — Laravel 13 rebuild
 
-Laravel 13 / PHP 8.3+ / MySQL 8.4 (or MariaDB 11.4.5+) rebuild of the Kotlin backend in `../backend`, keeping the
-HTTP contract in `../api/openapi/taallam.yaml`. The plan lives in `../laravel-rebuild-plan/`.
+Laravel 13 / PHP 8.3+ / MySQL 8.4 (or MariaDB 11.4.5+) rebuild of the earlier Kotlin backend, keeping the
+HTTP contract in `../api/openapi/taallam.yaml`. It is the only backend since ADR-0028; the Kotlin source is under the
+Git tag `kotlin-backend-final`. References to `laravel-rebuild-plan` in comments mean the plan of the rebuild, which
+is not in this repository.
 
 ## Layout
 

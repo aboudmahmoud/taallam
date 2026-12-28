@@ -1,9 +1,7 @@
-# Laravel backend pipeline (P00-T03).
-# Inactive here: move this file to .github/workflows/backend-laravel.yml to turn it on.
-name: backend-laravel
+name: backend
 on:
-  push: { paths: ["laravel-backend/**", "api/openapi/**", "laravel-rebuild-plan/05-api-compatibility-plan.md", ".github/workflows/backend-laravel.yml"] }
-  pull_request: { paths: ["laravel-backend/**", "api/openapi/**", "laravel-rebuild-plan/05-api-compatibility-plan.md", ".github/workflows/backend-laravel.yml"] }
+  push: { paths: ["laravel-backend/**", "api/openapi/**", ".github/workflows/backend.yml"] }
+  pull_request: { paths: ["laravel-backend/**", "api/openapi/**", ".github/workflows/backend.yml"] }
 jobs:
   quality:
     runs-on: ubuntu-latest

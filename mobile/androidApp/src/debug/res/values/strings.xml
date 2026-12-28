@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Emulator address of the developer machine running ./gradlew :app:devRun -->
+    <!-- Emulator address of the developer machine running php artisan serve --port=8080 -->
     <string name="api_base_url" translatable="false">http://10.0.2.2:8080/</string>
 </resources>
