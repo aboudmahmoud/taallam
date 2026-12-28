@@ -6,7 +6,7 @@ Last updated: 2026-12-28
 >
 > Since then (ADR-0029): demonstration data for five institutions (`demo:seed`), level tables by week and month, sign-in without an institution code, a short menu per role, and a guide of the whole project, `docs/taallam-guide.pdf` (built by `docs/guide/build.mjs`). The portal was gone through in a browser per role, and at phone size, against the Laravel server. That found and fixed: file uploads on Windows, the grade list stopping at the oldest 500, results, attendance and fees that parents could not open, course registration that was empty for university students (`GET /university/terms`), and nursery teachers who did not find the children of their own class.
 >
-> Still open: a run of the mobile and desktop apps against Laravel, a production stack with tested backups, and a second layer of tenant isolation.
+> The student and parent apps were opened on an emulator against Laravel (sign-in, home, results, homework, levels). Still open: the desktop app against Laravel, a full pass through the phone apps, a production stack with tested backups, and a second layer of tenant isolation.
 
 ## Done
 - **Design package**

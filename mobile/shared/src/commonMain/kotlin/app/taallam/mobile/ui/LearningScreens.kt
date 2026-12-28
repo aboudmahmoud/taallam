@@ -91,7 +91,7 @@ import kotlin.time.Clock
 fun schoolToday(timeZone: String, clock: Clock = Clock.System): String =
     clock.now().toLocalDateTime(runCatching { TimeZone.of(timeZone) }.getOrDefault(TimeZone.of("Africa/Cairo"))).date.toString()
 
-private val Behind = Color(0xFFB3261E)
+private val Behind = Color(0xFFC0283C)
 private val Ahead = Color(0xFF1B6EC2)
 
 private fun coverageText(status: String): StringResource = when (status) {

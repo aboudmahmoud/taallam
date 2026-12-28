@@ -13,11 +13,12 @@ const chrome = process.env.CHROME_PATH ?? (process.platform === "win32" ? "C:/Pr
 const portal = process.env.PORTAL_URL ?? "http://localhost:5173";
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 
-/** file: institution on the sign-in screen, role ("" = its owner), path, and buttons to press there by their text. */
+/** file: institution on the sign-in screen, role ("" = its owner), path, buttons to press there by their text, and what to scroll to. */
 const SHOTS = {
   login: { path: "/" },
   home: { at: "مدرسة النور", path: "/" },
   "levels-subjects": { at: "مدرسة النور", path: "/levels", select: "G7-A|السابع|الأول الإعدادي" },
+  "levels-table": { at: "مدرسة النور", path: "/levels", select: "G7-A|السابع|الأول الإعدادي", scroll: ".level-legend" },
   "levels-attendance": { at: "مدرسة النور", path: "/levels", press: ["الطالب في الحضور", "شهري"], select: "G7-A|السابع|الأول الإعدادي" },
   "levels-teachers": { at: "مدرسة النور", path: "/levels", press: ["المدرسون", "شهري"] },
   attendance: { at: "مدرسة النور", role: "معلّم", path: "/attendance" },
@@ -94,6 +95,7 @@ async function pictures({ send, run }) {
       await run(`(() => { const e = document.querySelector("select"); const o = [...(e?.options ?? [])].find((x) => new RegExp(${JSON.stringify(s.select)}).test(x.text)); if (!o) return; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(e, o.value); e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
       await settle(run);
     }
+    if (s.scroll) { await run(`document.querySelector(${JSON.stringify(s.scroll)})?.scrollIntoView(); scrollBy(0, -90)`); await wait(300); }
     const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 82 });
     writeFileSync(join(here, "images", `${name}.jpg`), Buffer.from(shot.data, "base64"));
     console.log(name);

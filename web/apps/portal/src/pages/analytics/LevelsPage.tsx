@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, Download, Minus, Printer } from "lucide-react";
+import { Download, Printer } from "lucide-react";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { localized } from "../../i18n";
@@ -9,6 +9,7 @@ import { BranchPicker, ErrorText, QueryState, useBranch } from "../../components
 import { ChildTabs, useFamily } from "../../components/family";
 import { pickYear, useMyClasses, useSubjects, useYears } from "../../lib/academic";
 import { downloadReport } from "../../lib/analytics";
+import { Direction, firstPeriod, floorOf, LevelChart, percent, Spark } from "./LevelChart";
 
 type Table = Schemas["LevelTable"];
 type Row = Schemas["LevelRow"];
@@ -120,7 +121,7 @@ export function LevelsPage() {
         <ErrorText error={failed} />
         {query ? (
           <QueryState query={table}>
-            {table.data && <LevelGrid table={table.data} tab={tab} caption={t(`levels.tabs.${tab}`)} onPick={!family && tab !== "teachers" && !student ? setPicked : undefined} first={t(tab === "teachers" ? "levels.teacher" : tab === "subjects" && (self || student) ? "levels.subject" : "levels.student")} />}
+            {table.data && <LevelView key={`${tab}-${student?.id ?? chosenClass}`} table={table.data} tab={tab} caption={t(`levels.tabs.${tab}`)} onPick={!family && tab !== "teachers" && !student ? setPicked : undefined} ofOne={self || !!student} first={t(tab === "teachers" ? "levels.teacher" : tab === "subjects" && (self || student) ? "levels.subject" : "levels.student")} />}
           </QueryState>
         ) : (
           <p className="muted">{loading ? t("common.loading") : t("levels.none")}</p>
@@ -130,10 +131,25 @@ export function LevelsPage() {
   );
 }
 
-/** Never rounded up: 84.7% is still "very good", so it must not read 85%. */
-const percent = (v: number | null | undefined) => (v == null ? "—" : `${Math.floor(v)}%`);
+/** The chart and, under it, the same numbers as a table; a row's trend puts that row on the chart. */
+export function LevelView({ table, tab, caption, first, ofOne, onPick }: { table: Table; tab: Tab; caption: string; first: string; ofOne: boolean; onPick?: (p: Picked) => void }) {
+  const { t } = useTranslation();
+  // One student's subjects open on all of them together; a class opens on its first student.
+  const [chosen, setChosen] = useState<number | null>(ofOne ? null : 0);
+  const top = useRef<HTMLDivElement>(null);
+  if (table.rows.length === 0) return <p className="muted">{t("levels.none")}</p>;
+  const shown = chosen != null && chosen < table.rows.length ? chosen : null;
+  return (
+    <>
+      <div ref={top} className="level-top">
+        <LevelChart table={table} chosen={shown} onChoose={setChosen} fallbackName={caption} pickLabel={t("levels.chart.show")} averageName={t(ofOne ? "levels.allSubjects" : tab === "teachers" ? "levels.chart.teachersAverage" : "levels.chart.classAverage")} />
+      </div>
+      <LevelGrid table={table} tab={tab} caption={caption} first={first} onPick={onPick} chosen={shown} onChoose={(i) => { setChosen(i); top.current?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }} />
+    </>
+  );
+}
 
-function LevelGrid({ table, tab, caption, first, onPick }: { table: Table; tab: Tab; caption: string; first: string; onPick?: (p: Picked) => void }) {
+function LevelGrid({ table, tab, caption, first, onPick, chosen, onChoose }: { table: Table; tab: Tab; caption: string; first: string; onPick?: (p: Picked) => void; chosen: number | null; onChoose: (i: number | null) => void }) {
   const { t, i18n } = useTranslation();
   const ar = i18n.language === "ar";
   const head = new Intl.DateTimeFormat(ar ? "ar-EG" : "en-GB", table.bucket === "WEEK" ? { day: "numeric", month: "short", timeZone: "UTC" } : { month: "long", timeZone: "UTC" });
@@ -142,17 +158,16 @@ function LevelGrid({ table, tab, caption, first, onPick }: { table: Table; tab: 
     tab !== "attendance" && c.marks != null ? t("levels.marks", { value: percent(c.marks) }) : null,
     c.attendance != null ? t("levels.attendance", { value: percent(c.attendance) }) : null,
   ].filter(Boolean).join(" · ");
-  // The months before the first mark or lesson of the year say nothing: the table starts where the data does.
-  const start = Math.max(0, table.periods.findIndex((_, i) => table.rows.some((r) => r.cells[i].percent != null)));
+  const start = firstPeriod(table);
+  const floor = floorOf(table);
   const cell = (c: Cell, key: string) => <td key={key} title={what(c)}><span className={`level ${c.level ?? "NONE"}`}>{percent(c.percent)}</span></td>;
-  const cells = (r: Row) => (
+  const cells = (r: Row, i: number | null) => (
     <>
       <td><span className={`level whole ${r.overall.level ?? "NONE"}`} title={what(r.overall)}>{percent(r.overall.percent)}{r.overall.level && <small>{t(`levels.level.${r.overall.level}`)}</small>}</span></td>
-      <td>{r.overall.percent == null ? "—" : <span className={`direction ${r.direction}`}>{r.direction === "UP" ? <ArrowUp aria-hidden /> : r.direction === "DOWN" ? <ArrowDown aria-hidden /> : <Minus aria-hidden />}{t(`levels.direction.${r.direction}`)}</span>}</td>
+      <td>{r.overall.percent == null ? "—" : <button type="button" className="trend" title={t("levels.chart.showRow")} aria-pressed={table.rows.length > 1 ? chosen === i : undefined} onClick={() => onChoose(i)}><Direction way={r.direction} /><Spark row={r} floor={floor} /></button>}</td>
       {r.cells.slice(start).map((c, i) => cell(c, table.periods[start + i].key))}
     </>
   );
-  if (table.rows.length === 0) return <p className="muted">{t("levels.none")}</p>;
   return (
     <>
       <ul className="level-legend">
@@ -167,14 +182,14 @@ function LevelGrid({ table, tab, caption, first, onPick }: { table: Table; tab: 
             {table.rows.map((r, i) => {
               const label = r.name ? localized(r.name as { ar: string; en?: string }, i18n.language) : "—";
               return (
-                <tr key={r.id ?? i}>
+                <tr key={r.id ?? i} className={table.rows.length > 1 && chosen === i ? "chosen" : undefined}>
                   <th scope="row">{onPick && r.id ? <button type="button" className="link" onClick={() => onPick({ id: r.id!, name: label })}>{label}</button> : label}{r.detail && <small>{r.detail}</small>}</th>
-                  {cells(r)}
+                  {cells(r, i)}
                 </tr>
               );
             })}
           </tbody>
-          {table.rows.length > 1 && <tfoot><tr><th scope="row">{t("levels.average")}</th>{cells(table.average)}</tr></tfoot>}
+          {table.rows.length > 1 && <tfoot><tr><th scope="row">{t("levels.average")}</th>{cells(table.average as Row, null)}</tr></tfoot>}
         </table>
       </div>
     </>

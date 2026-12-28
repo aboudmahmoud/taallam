@@ -12,7 +12,7 @@ export function json(body: unknown, status = 200, headers: Record<string, string
 
 export function meWith(permissions: string[], roleKey = "owner") {
   const tenant = {
-    tenantCode: "demo", name: { ar: "مدرسة النور", en: "Al Nour School" }, primaryColor: "#0F6E56", secondaryColor: "#F2A541", defaultLocale: "ar",
+    tenantCode: "demo", name: { ar: "مدرسة النور", en: "Al Nour School" }, primaryColor: "#243B8C", secondaryColor: "#F5B82E", defaultLocale: "ar",
     loginMethods: ["PHONE_OTP"], institutionType: "SCHOOL", currency: "EGP", timeZone: "Africa/Cairo",
   };
   const ctx = { assignmentId: "a1", roleKey, roleName: { ar: roleKey }, scopeType: "TENANT" };

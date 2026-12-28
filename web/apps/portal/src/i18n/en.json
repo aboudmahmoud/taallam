@@ -1791,7 +1791,7 @@
     },
     "choose": "Choose…",
     "chooseFilter": "Choose what to show.",
-    "chooseStudent": "Search for a student to see their level.",
+    "chooseStudent": "Search for a student, or choose one here:",
     "chooseSubject": "Choose the subject.",
     "chooseTeacher": "Choose the teacher.",
     "period": {
@@ -1949,7 +1949,8 @@
       "send": "Send",
       "private": "Your answer is never shown on its own; results are shown in aggregate only."
     },
-    "asOf": "Figures as of {{time}}"
+    "asOf": "Figures as of {{time}}",
+    "details": "Details for the period"
   },
   "charts": {
     "showTable": "Show as table",
@@ -3061,6 +3062,18 @@
       "UP": "Improving",
       "FLAT": "Steady",
       "DOWN": "Falling"
+    },
+    "chart": {
+      "show": "Show on the chart",
+      "showRow": "Show this row on the chart",
+      "classAverage": "Class average",
+      "teachersAverage": "Teachers' average",
+      "oneOnly": "A comparison needs at least two periods.",
+      "why": {
+        "UP": "The latest result is {{last}}, above the average before it ({{before}}).",
+        "FLAT": "The latest result is {{last}}, close to the average before it ({{before}}).",
+        "DOWN": "The latest result is {{last}}, below the average before it ({{before}})."
+      }
     }
   }
 }

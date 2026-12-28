@@ -16,3 +16,8 @@
 - Consequences:
   - The full demonstration takes about half an hour to make (42,541 calls), since it repeats a term of work call by call.
   - Tables over a whole branch and year read many rows; a table has at most 60 periods for that reason.
+
+## Amendment (2026-12-28): the chart and the colours
+
+- Above every level table a chart shows one row in full, the average beside it and the other rows faint behind them, over the bands of the scale. It draws the table's own answer, so there is no new endpoint. The trend's words come from the server's rule (the latest result against the mean of the earlier ones, two points either way) and the sentence under the name says which two numbers were compared.
+- The platform's green is replaced by the colours of an exercise book: ink blue `#243B8C`, pencil yellow `#F5B82E`, margin red `#C0283C` on cool paper. The levels run from blue through grey to yellow and red, which stays readable without telling red from green. A migration moves institutions that still had the old default pair; an institution's own colours stay.

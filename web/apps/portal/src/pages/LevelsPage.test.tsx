@@ -33,6 +33,12 @@ describe("level tables", () => {
     const grid = await screen.findByRole("table", { name: "الطالب في المواد" });
     expect(within(grid).getByRole("row", { name: /عمر سامي.*88%.*ممتاز.*يتحسن.*—.*88%/ })).toBeTruthy();
     expect(within(grid).getByRole("row", { name: /المتوسط.*75%/ })).toBeTruthy();
+    // The chart opens on the first student; a row's trend moves it to that row.
+    expect(screen.getByRole("img", { name: "ليلى طارق: آخر نتيجة 90%، أعلى من متوسط ما قبلها (66%)." })).toBeTruthy();
+    await user.click(within(grid).getAllByRole("button", { name: /يتحسن/ })[1]);
+    expect(screen.getByRole("img", { name: /^عمر سامي: تحتاج المقارنة/ })).toBeTruthy();
+    await user.selectOptions(screen.getByLabelText("اعرض على الرسم"), "متوسط الفصل");
+    expect(screen.getByRole("img", { name: /^متوسط الفصل: آخر نتيجة 80%/ })).toBeTruthy();
     await user.click(within(grid).getByRole("button", { name: "ليلى طارق" }));
     expect(await screen.findByRole("rowheader", { name: /الرياضيات/ })).toBeTruthy();
     expect(calls).toContain("GET /api/v1/analytics/levels/student-subjects?bucket=WEEK&studentId=s1");

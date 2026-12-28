@@ -99,16 +99,16 @@ function SideMenu({ areas, daily, pathname }: { areas: NavArea[]; daily: (NavPag
   if (areas.reduce((n, a) => n + a.pages.length, 0) <= FLAT_MENU) {
     return (
       <nav className="sidenav" aria-label={t("nav.label")}>
-        <PageLink page={HOME} hue={160} />
+        <PageLink page={HOME} hue={268} />
         {[...daily, ...rest.flatMap((a) => a.pages.map((p) => ({ ...p, hue: a.hue })))].map((p) => <PageLink key={p.to} page={p} hue={p.hue} />)}
       </nav>
     );
   }
   return (
     <nav className="sidenav" aria-label={t("nav.label")}>
-      <PageLink page={HOME} hue={160} />
+      <PageLink page={HOME} hue={268} />
       {daily.map((p) => <PageLink key={p.to} page={p} hue={p.hue} />)}
-      <div className={more ? "area more open" : "area more"} style={{ "--hue": 160 } as CSSProperties}>
+      <div className={more ? "area more open" : "area more"} style={{ "--hue": 268 } as CSSProperties}>
         <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
           <LayoutGrid aria-hidden />
           <span>{t("nav.more")}</span>

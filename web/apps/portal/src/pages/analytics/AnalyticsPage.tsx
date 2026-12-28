@@ -5,6 +5,7 @@ import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { localized } from "../../i18n";
 import { BranchPicker, ErrorText, QueryState, today, useBranch, useDateFormat } from "../../components/ui";
+import { LevelView } from "./LevelsPage";
 import { BarChart, Kpi, LineChart, type Bar } from "../../components/charts";
 import { pickYear, useClasses, useSubjects, useYears } from "../../lib/academic";
 import { useGradingPeriods } from "../../lib/grading";
@@ -237,7 +238,7 @@ function StudentSearch({ value, onChange }: { value: { id: string; name: string 
   });
   const items = (results.data as { items?: Schemas["Student"][] } | undefined)?.items ?? [];
   return (
-    <div className="field">
+    <div>
       <label className="field"><span>{t("analytics.student")}</span><input value={q} placeholder={value?.name ?? t("analytics.searchStudent")} onChange={(e) => setQ(e.target.value)} /></label>
       {q.trim().length >= 2 && (
         <ul className="plain picker">
@@ -247,6 +248,34 @@ function StudentSearch({ value, onChange }: { value: { id: string; name: string 
         </ul>
       )}
     </div>
+  );
+}
+
+/** Students to start from, for whoever has no name in mind. */
+function FirstStudents({ onChange }: { onChange: (s: { id: string; name: string }) => void }) {
+  const l = useL();
+  const list = useQuery({
+    queryKey: ["analytics-first-students"],
+    queryFn: async () => unwrap(await api.GET("/api/v1/students", { params: { query: { limit: 12 } } })) as { items?: Schemas["Student"][] },
+  });
+  return <div className="suggestions">{list.data?.items?.map((s) => <button type="button" className="secondary small" key={s.id} onClick={() => onChange({ id: s.id!, name: l(s.fullName) })}>{l(s.fullName)}</button>)}</div>;
+}
+
+/** The student's level in every subject over time: the same chart and table as the level tables. */
+function StudentLevels({ studentId }: { studentId: string }) {
+  const { t } = useTranslation();
+  const [bucket, setBucket] = useState<"WEEK" | "MONTH">("WEEK");
+  const table = useQuery({
+    queryKey: ["levels", "subjects", { bucket, studentId }],
+    queryFn: async () => unwrap(await api.GET("/api/v1/analytics/levels/student-subjects", { params: { query: { bucket, studentId } } })) as Schemas["LevelTable"],
+  });
+  return (
+    <>
+      <div className="tabs" role="group" aria-label={t("levels.by")}>
+        {(["WEEK", "MONTH"] as const).map((b) => <button type="button" key={b} aria-pressed={bucket === b} className={bucket === b ? "tab active" : "tab"} onClick={() => setBucket(b)}>{t(`levels.${b}`)}</button>)}
+      </div>
+      <QueryState query={table}>{table.data && <LevelView table={table.data} tab="subjects" caption={t("levels.tabs.subjects")} first={t("levels.subject")} ofOne />}</QueryState>
+    </>
   );
 }
 
@@ -280,11 +309,13 @@ function StudentTab() {
     <section className="card">
       <div className="row end">
         <StudentSearch value={student} onChange={setStudent} />
-        <PeriodPicker value={period} onChange={setPeriod} yearId={yearId} />
+        {student && <PeriodPicker value={period} onChange={setPeriod} yearId={yearId} />}
       </div>
-      {!student ? <p className="muted">{t("analytics.chooseStudent")}</p> : (
+      {!student ? <><p className="muted">{t("analytics.chooseStudent")}</p><FirstStudents onChange={setStudent} /></> : (
         <>
           <h2>{student.name}</h2>
+          <StudentLevels key={student.id} studentId={student.id} />
+          <h3>{t("analytics.details")}</h3>
           <Exports path={`/api/v1/analytics/students/${student.id}/subjects`} query={q} name="student-subjects" />
           <QueryState query={perf}>
             <BarChart

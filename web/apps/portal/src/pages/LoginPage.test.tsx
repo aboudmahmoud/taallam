@@ -9,7 +9,7 @@ function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
 
-const branding = { tenantCode: "demo", name: { ar: "مدرسة النور", en: "Al Nour School" }, primaryColor: "#0F6E56", secondaryColor: "#F2A541", defaultLocale: "ar", loginMethods: ["PHONE_OTP", "PASSWORD"] };
+const branding = { tenantCode: "demo", name: { ar: "مدرسة النور", en: "Al Nour School" }, primaryColor: "#243B8C", secondaryColor: "#F5B82E", defaultLocale: "ar", loginMethods: ["PHONE_OTP", "PASSWORD"] };
 const me = {
   user: { id: "u1", displayName: "سارة", status: "ACTIVE", locale: "ar", mfaEnabled: false },
   tenant: { ...branding, institutionType: "SCHOOL", currency: "EGP", timeZone: "Africa/Cairo" },

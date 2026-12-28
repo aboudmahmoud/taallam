@@ -302,7 +302,7 @@ final readonly class CertificateService
         $filled = str_replace("\n", '<br>', (string) preg_replace_callback('/\{\{\s*([\w.-]+)\s*}}/u', static fn (array $m): string => '<b>'.Html::esc($values[$m[1]] ?? '').'</b>', Html::esc($t['body'])));
         $ar = $t['locale'] === 'ar';
         $qr = QrImage::dataUri(rtrim((string) config('taallam.web.base_url'), '/')."/verify/{$code}", 240, 2);
-        $tint = preg_match('/^#[0-9A-Fa-f]{6}$/', $color) === 1 ? $color : '#0F6E56';
+        $tint = preg_match('/^#[0-9A-Fa-f]{6}$/', $color) === 1 ? $color : '#243B8C';
         $sign = $t['signatory'] === null ? '' : '<div class="line"></div>'.Html::esc($t['signatory']);
         $hint = $ar ? 'امسح الرمز للتحقق من الشهادة' : 'Scan to verify this certificate';
         $body = '<div class="frame"><div class="school">'.Html::esc($institution).'</div><h1>'.Html::esc($title).'</h1><p class="text">'.$filled.'</p>'

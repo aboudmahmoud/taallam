@@ -135,7 +135,7 @@ final readonly class IdCardService
             'tenantName' => $resolve($d['tenantName']), 'branchName' => $resolve($d['branchName']), 'studentName' => $d['fullName']['ar'], 'studentNameEn' => $d['fullName']['en'],
             'studentCode' => $d['studentCode'], 'className' => $d['className'] === null ? null : $resolve($d['className']),
             'validUntil' => $d['validUntil'] === null ? null : ($en ? 'Valid until '.$d['validUntil'] : 'صالحة حتى '.$d['validUntil']), 'validUntilDate' => $d['validUntil'],
-            'qrPayload' => $d['qrPayload'], 'primaryColor' => $tenant->settings->primaryColor ?? '#0F6E56', 'photo' => $s->photo_file_id === null ? null : $this->photo($s->photo_file_id),
+            'qrPayload' => $d['qrPayload'], 'primaryColor' => $tenant->settings->primaryColor ?? '#243B8C', 'photo' => $s->photo_file_id === null ? null : $this->photo($s->photo_file_id),
         ];
     }
 
@@ -165,7 +165,7 @@ final readonly class IdCardService
      */
     private function builtIn(array $c, string $lang, bool $image): string
     {
-        $brand = preg_match('/^#[0-9A-Fa-f]{6}$/', $c['primaryColor']) === 1 ? $c['primaryColor'] : '#0F6E56';
+        $brand = preg_match('/^#[0-9A-Fa-f]{6}$/', $c['primaryColor']) === 1 ? $c['primaryColor'] : '#243B8C';
         $line = static fn (?string $text, string $class): string => $text === null ? '' : '<div class="'.$class.'">'.Html::esc($text).'</div>';
         $photo = $c['photo'] === null ? '' : '<img src="'.Html::esc($c['photo']).'" alt="">';
         $body = '<div class="card" dir="rtl">'

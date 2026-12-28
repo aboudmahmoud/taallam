@@ -9,8 +9,8 @@ import { foldForSearch, HOME, type NavArea } from "../lib/nav";
 
 /** What each kind of record looks like in the list; hues follow the areas of the menu. */
 const KINDS: Record<string, { icon: LucideIcon; hue: number }> = {
-  STUDENT: { icon: UserRound, hue: 220 }, GUARDIAN: { icon: UsersRound, hue: 220 }, STAFF: { icon: UserRound, hue: 220 }, CLASS: { icon: School, hue: 160 }, SUBJECT: { icon: BookMarked, hue: 160 },
-  CONTENT: { icon: FileText, hue: 160 }, QUESTION: { icon: CircleHelp, hue: 295 }, INVOICE: { icon: Receipt, hue: 75 }, RECEIPT: { icon: Receipt, hue: 75 },
+  STUDENT: { icon: UserRound, hue: 235 }, GUARDIAN: { icon: UsersRound, hue: 235 }, STAFF: { icon: UserRound, hue: 235 }, CLASS: { icon: School, hue: 268 }, SUBJECT: { icon: BookMarked, hue: 268 },
+  CONTENT: { icon: FileText, hue: 268 }, QUESTION: { icon: CircleHelp, hue: 20 }, INVOICE: { icon: Receipt, hue: 85 }, RECEIPT: { icon: Receipt, hue: 85 },
 };
 
 interface Hit {
@@ -47,7 +47,7 @@ export function CommandPalette({ areas, onClose }: { areas: NavArea[]; onClose: 
   const pages = useMemo<Hit[]>(() => {
     const q = foldForSearch(text);
     const every = [
-      { to: HOME.to, label: t(HOME.label), hint: "", icon: HOME.icon, hue: 160 },
+      { to: HOME.to, label: t(HOME.label), hint: "", icon: HOME.icon, hue: 268 },
       ...areas.flatMap((a) => a.pages.map((p) => ({ to: p.to, label: t(p.label), hint: t(`nav.areas.${a.key}`), icon: p.icon, hue: a.hue }))),
     ];
     return q ? every.filter((p) => foldForSearch(`${p.label} ${p.hint}`).includes(q)) : every.slice(0, 8);

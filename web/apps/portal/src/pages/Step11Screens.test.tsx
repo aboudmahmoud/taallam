@@ -32,8 +32,8 @@ describe("step 11 helpers", () => {
     expect(permissionMatches("*", "people:student:view")).toBe(true);
   });
   it("text on a brand colour stays readable", () => {
-    expect(contrastText("#0F6E56")).toBe("#ffffff");
-    expect(contrastText("#F2A541")).toBe("#1c2321");
+    expect(contrastText("#243B8C")).toBe("#ffffff");
+    expect(contrastText("#F5B82E")).toBe("#171c33");
   });
   it("prerequisites read and write the same rule", () => {
     const rule = { all: [{ course: "MATH101", minGrade: "C" }, { any: [{ course: "CS101" }, { course: "CS102" }] }] };

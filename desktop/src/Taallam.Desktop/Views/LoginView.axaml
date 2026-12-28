@@ -7,15 +7,15 @@
     <Border Grid.Column="0" Padding="40">
       <Border.Background>
         <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
-          <GradientStop Offset="0" Color="#0A4B3B" />
-          <GradientStop Offset="1" Color="#14805F" />
+          <GradientStop Offset="0" Color="#17275F" />
+          <GradientStop Offset="1" Color="#2C49AB" />
         </LinearGradientBrush>
       </Border.Background>
       <Grid RowDefinitions="Auto,*,Auto">
         <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="White" Text="{Binding L[AppName]}" />
         <StackPanel Grid.Row="2" Spacing="12">
           <TextBlock FontSize="28" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" Text="{Binding L[Pitch]}" />
-          <TextBlock Foreground="#D6EFE6" TextWrapping="Wrap" Text="{Binding L[PitchMore]}" />
+          <TextBlock Foreground="#DCE4FB" TextWrapping="Wrap" Text="{Binding L[PitchMore]}" />
         </StackPanel>
       </Grid>
     </Border>

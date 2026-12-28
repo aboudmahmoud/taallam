@@ -23,11 +23,11 @@
       <StackPanel MaxWidth="1100" Margin="24" Spacing="16">
         <Border CornerRadius="20" Padding="26" MinHeight="130">
           <Border.Background>
-            <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%"><GradientStop Offset="0" Color="#0A4B3B" /><GradientStop Offset="1" Color="#14805F" /></LinearGradientBrush>
+            <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%"><GradientStop Offset="0" Color="#17275F" /><GradientStop Offset="1" Color="#2C49AB" /></LinearGradientBrush>
           </Border.Background>
           <StackPanel Spacing="6" VerticalAlignment="Center">
             <TextBlock FontSize="28" FontWeight="SemiBold" Foreground="White" Text="{Binding Welcome}" />
-            <TextBlock Foreground="#D6EFE6" IsVisible="{Binding HasRole}" Text="{Binding RoleSummary}" />
+            <TextBlock Foreground="#DCE4FB" IsVisible="{Binding HasRole}" Text="{Binding RoleSummary}" />
           </StackPanel>
         </Border>
         <TextBlock Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />

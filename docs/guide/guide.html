@@ -9,16 +9,16 @@
 @font-face { font-family: Plex; src: url(../../web/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2); font-weight: 600; unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 @page { size: A4; margin: 18mm 17mm 17mm; @bottom-center { content: counter(page); font: 9pt Tahoma; color: #667; } }
 @page cover { margin: 0; @bottom-center { content: none; } }
-:root { --green: #0f6e56; --ink: #16211f; --muted: #53625f; --line: #d5dfdc; --soft: #eef4f2; }
+:root { --ink-blue: #243b8c; --ink: #171c33; --muted: #566080; --line: #d6def0; --soft: #eff2fb; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 10.8pt/1.85 Plex, "Segoe UI", Tahoma, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 h1, h2, h3 { font-family: Alex, Plex, Tahoma, sans-serif; line-height: 1.45; break-after: avoid; margin: 0; }
-h1 { font-size: 20pt; font-weight: 600; color: var(--green); margin-bottom: 4mm; }
+h1 { font-size: 20pt; font-weight: 600; color: var(--ink-blue); margin-bottom: 4mm; }
 h2 { font-size: 13pt; font-weight: 600; margin: 7mm 0 2mm; }
 p { margin: 0 0 3mm; }
 section { break-before: page; }
 section.flow { break-before: auto; margin-top: 11mm; }
-.cover { page: cover; break-before: auto; height: 297mm; padding: 32mm 22mm 24mm; color: #fff; background: #0c5946; display: grid; grid-template-rows: auto 1fr auto; }
+.cover { page: cover; break-before: auto; height: 297mm; padding: 32mm 22mm 24mm; color: #fff; background: #1d3076; display: grid; grid-template-rows: auto 1fr auto; }
 .cover .mark { font: 600 17pt Alex; }
 .cover h1 { color: #fff; font-size: 38pt; line-height: 1.4; align-self: center; margin: 0; }
 .cover h1 small { display: block; font: 400 14pt/1.9 Plex; opacity: .92; margin-top: 7mm; max-width: 135mm; }
@@ -40,7 +40,7 @@ figcaption { color: var(--muted); font-size: 9.3pt; margin-top: 1.5mm; }
 .note { background: var(--soft); border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; break-inside: avoid; }
 .note p:last-child { margin: 0; }
 code { font: 9.2pt Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
-pre { direction: ltr; text-align: left; background: #13201d; color: #e8f2ef; border-radius: 2.5mm; padding: 3.5mm 4.5mm; font: 9pt/1.65 Consolas, monospace; white-space: pre-wrap; break-inside: avoid; margin: 2mm 0 4mm; }
+pre { direction: ltr; text-align: left; background: #171c31; color: #e7eaf5; border-radius: 2.5mm; padding: 3.5mm 4.5mm; font: 9pt/1.65 Consolas, monospace; white-space: pre-wrap; break-inside: avoid; margin: 2mm 0 4mm; }
 .toc { list-style: none; padding: 0; columns: 2; column-gap: 10mm; }
 .toc li { padding: 1.4mm 0; border-bottom: .3mm solid var(--line); break-inside: avoid; }
 .toc a { color: inherit; text-decoration: none; }
@@ -168,8 +168,10 @@ pre { direction: ltr; text-align: left; background: #13201d; color: #e8f2ef; bor
   <h1>جداول المستويات</h1>
   <p class="lead">لكل مستوى جدول مستقل، ويُعرض بالأسبوع أو بالشهر. لا يُدخل أحد المستوى بيده: يحسبه النظام من الدرجات المنشورة وكشوف الحضور.</p>
   <h2>1. الطالب في المواد</h2>
-  <p>صف لكل طالب وعمود لكل أسبوع أو شهر. تختار مادة واحدة أو كل المواد. اضغط اسم الطالب ليظهر جدوله هو: صف لكل مادة.</p>
-  <figure><img src="images/levels-subjects.jpg" alt="جدول مستوى الطلاب في المواد"><figcaption>مستوى طلاب فصل واحد في كل المواد، بالأسبوع.</figcaption></figure>
+  <p>الرسم البياني يبيّن الطالب المختار: يطلع أو ينزل، ومقارنته بمتوسط الفصل. الخطوط الباهتة بقية الطلاب، والخلفية الملونة هي المستويات. اضغط أي خط، أو خانة «الاتجاه» في الجدول، لينتقل الرسم إلى ذلك الطالب.</p>
+  <figure><img src="images/levels-subjects.jpg" alt="رسم مستوى طالب في المواد"><figcaption>مستوى طالب بالأسبوع، مقارنًا بمتوسط فصله.</figcaption></figure>
+  <p>وتحت الرسم الأرقام نفسها في جدول: صف لكل طالب وعمود لكل أسبوع أو شهر. تختار مادة واحدة أو كل المواد. اضغط اسم الطالب ليظهر جدوله هو: صف لكل مادة.</p>
+  <figure><img src="images/levels-table.jpg" alt="جدول مستوى الطلاب في المواد"><figcaption>جدول الفصل نفسه.</figcaption></figure>
   <h2>2. الطالب في الحضور</h2>
   <p>نسبة الأيام التي حضرها من الأيام المسجلة. التأخير يُحسب حضورًا، والغياب بعذر لا يُحسب عليه.</p>
   <figure><img src="images/levels-attendance.jpg" alt="جدول مستوى الحضور"><figcaption>مستوى الحضور للفصل نفسه، بالشهر.</figcaption></figure>
@@ -180,18 +182,18 @@ pre { direction: ltr; text-align: left; background: #13201d; color: #e8f2ef; bor
   <table>
     <thead><tr><th>المستوى</th><th>من الدرجات (الطالب والمدرس)</th><th>من الحضور</th></tr></thead>
     <tbody>
-      <tr><td><span class="lv" style="background:#9ac7b2">ممتاز</span></td><td>85٪ فأكثر</td><td>95٪ فأكثر</td></tr>
-      <tr><td><span class="lv" style="background:#cde8d8">جيد جدًا</span></td><td>من 75٪ إلى أقل من 85٪</td><td>من 90٪ إلى أقل من 95٪</td></tr>
-      <tr><td><span class="lv" style="background:#d5e5f6">جيد</span></td><td>من 65٪ إلى أقل من 75٪</td><td>من 85٪ إلى أقل من 90٪</td></tr>
-      <tr><td><span class="lv" style="background:#f7e7bd">مقبول</span></td><td>من 50٪ إلى أقل من 65٪</td><td>من 75٪ إلى أقل من 85٪</td></tr>
-      <tr><td><span class="lv" style="background:#f3cbc8">ضعيف</span></td><td>أقل من 50٪</td><td>أقل من 75٪</td></tr>
+      <tr><td><span class="lv" style="background:#a3b2e5">ممتاز</span></td><td>85٪ فأكثر</td><td>95٪ فأكثر</td></tr>
+      <tr><td><span class="lv" style="background:#d0dcf9">جيد جدًا</span></td><td>من 75٪ إلى أقل من 85٪</td><td>من 90٪ إلى أقل من 95٪</td></tr>
+      <tr><td><span class="lv" style="background:#dee0e7">جيد</span></td><td>من 65٪ إلى أقل من 75٪</td><td>من 85٪ إلى أقل من 90٪</td></tr>
+      <tr><td><span class="lv" style="background:#fbe4af">مقبول</span></td><td>من 50٪ إلى أقل من 65٪</td><td>من 75٪ إلى أقل من 85٪</td></tr>
+      <tr><td><span class="lv" style="background:#f2c1c8">ضعيف</span></td><td>أقل من 50٪</td><td>أقل من 75٪</td></tr>
     </tbody>
   </table>
   <ul>
-    <li>درجة الأسبوع هي مجموع ما حصل عليه الطالب مقسومًا على مجموع الدرجات الممكنة، فالامتحان الكبير أثقل من الاختبار القصير.</li>
+    <li>الاتجاه يقارن آخر نتيجة بمتوسط ما قبلها: فرق أكثر من نقطتين يعني «يتحسن» أو «يتراجع»، وأقل من ذلك «ثابت».</li>
+    <li>درجة الأسبوع هي مجموع ما حصل عليه الطالب مقسومًا على مجموع الدرجات الممكنة.</li>
     <li>الأسبوع يبدأ السبت. والخانة «—» تعني أنه لا توجد درجة أو حضور في هذه الفترة.</li>
-    <li>كل جدول يُنزَّل ملف Excel أو PDF للطباعة.</li>
-    <li>الطالب يرى جدوله، وولي الأمر جدول أبنائه، دون غيرهم.</li>
+    <li>كل جدول يُنزَّل ملف Excel أو PDF للطباعة. الطالب يرى جدوله، وولي الأمر جدول أبنائه، دون غيرهم.</li>
   </ul>
 </section>
 

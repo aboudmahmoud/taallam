@@ -9,24 +9,24 @@
       </ResourceDictionary.MergedDictionaries>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="PageBrush" Color="#F3F6F6" />
+          <SolidColorBrush x:Key="PageBrush" Color="#F4F6FB" />
           <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="SunkenBrush" Color="#EAEFEE" />
-          <SolidColorBrush x:Key="LineBrush" Color="#DBE3E1" />
-          <SolidColorBrush x:Key="MutedBrush" Color="#586764" />
-          <SolidColorBrush x:Key="DangerBrush" Color="#B3261E" />
-          <SolidColorBrush x:Key="TintBrush" Color="#DDF0EA" />
-          <SolidColorBrush x:Key="InkBrush" Color="#0F6E56" />
+          <SolidColorBrush x:Key="SunkenBrush" Color="#E9EDF7" />
+          <SolidColorBrush x:Key="LineBrush" Color="#D6DEF0" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#566080" />
+          <SolidColorBrush x:Key="DangerBrush" Color="#C0283C" />
+          <SolidColorBrush x:Key="TintBrush" Color="#E1E7F8" />
+          <SolidColorBrush x:Key="InkBrush" Color="#243B8C" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="PageBrush" Color="#0F1716" />
-          <SolidColorBrush x:Key="SurfaceBrush" Color="#182220" />
-          <SolidColorBrush x:Key="SunkenBrush" Color="#101A18" />
-          <SolidColorBrush x:Key="LineBrush" Color="#2B3936" />
-          <SolidColorBrush x:Key="MutedBrush" Color="#9DB0AC" />
-          <SolidColorBrush x:Key="DangerBrush" Color="#FF8A80" />
-          <SolidColorBrush x:Key="TintBrush" Color="#1D3A32" />
-          <SolidColorBrush x:Key="InkBrush" Color="#8FD9C2" />
+          <SolidColorBrush x:Key="PageBrush" Color="#0E1222" />
+          <SolidColorBrush x:Key="SurfaceBrush" Color="#171c31" />
+          <SolidColorBrush x:Key="SunkenBrush" Color="#0B0F1D" />
+          <SolidColorBrush x:Key="LineBrush" Color="#2A3252" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#A0A9C6" />
+          <SolidColorBrush x:Key="DangerBrush" Color="#FF8D97" />
+          <SolidColorBrush x:Key="TintBrush" Color="#232E57" />
+          <SolidColorBrush x:Key="InkBrush" Color="#A9BBFF" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -34,8 +34,8 @@
   <Application.Styles>
     <FluentTheme>
       <FluentTheme.Palettes>
-        <ColorPaletteResources x:Key="Light" Accent="#0F6E56" RegionColor="#F3F6F6" ErrorText="#B3261E" />
-        <ColorPaletteResources x:Key="Dark" Accent="#3FA98B" RegionColor="#0F1716" ErrorText="#FF8A80" />
+        <ColorPaletteResources x:Key="Light" Accent="#243B8C" RegionColor="#F4F6FB" ErrorText="#C0283C" />
+        <ColorPaletteResources x:Key="Dark" Accent="#6E8BF0" RegionColor="#0E1222" ErrorText="#FF8D97" />
       </FluentTheme.Palettes>
     </FluentTheme>
 
@@ -67,15 +67,15 @@
     <Style Selector="TextBox"><Setter Property="MinHeight" Value="40" /><Setter Property="CornerRadius" Value="10" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
     <Style Selector="Button"><Setter Property="Background" Value="{DynamicResource SurfaceBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="16,8" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
     <Style Selector="Button.primary">
-      <Setter Property="Background" Value="#0F6E56" />
+      <Setter Property="Background" Value="#243B8C" />
       <Setter Property="Foreground" Value="White" />
       <Setter Property="MinHeight" Value="46" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#0C5A47" /><Setter Property="Foreground" Value="White" /></Style>
-    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#0A4B3B" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#1D3076" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#17275F" /><Setter Property="Foreground" Value="White" /></Style>
     <Style Selector="Button.enter"><Setter Property="MinHeight" Value="60" /><Setter Property="FontSize" Value="19" /><Setter Property="CornerRadius" Value="14" /></Style>
 
     <!-- A choice: a place to open, a role to sign in as -->

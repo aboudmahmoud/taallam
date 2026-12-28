@@ -55,7 +55,7 @@ import kotlin.math.roundToInt
 
 /** Categorical slots 1 (the child, the class) and 2 (its comparison), stepped for light and dark surfaces. */
 @Composable
-private fun seriesColor(): Color = if (isSystemInDarkTheme()) Color(0xFF338CED) else Color(0xFF257DE0)
+private fun seriesColor(): Color = if (isSystemInDarkTheme()) Color(0xFF7F9BFF) else Color(0xFF3556C8)
 
 private fun format(v: Double?, unit: String?): String = when {
     v == null -> "—"

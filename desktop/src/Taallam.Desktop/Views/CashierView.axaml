@@ -65,7 +65,7 @@
             <TextBlock VerticalAlignment="Center" Text="{Binding L[Cashier.Balance]}" />
             <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Balance}" />
             <TextBlock VerticalAlignment="Center" Text="{Binding L[Cashier.Overdue]}" />
-            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#B3261E" Text="{Binding Overdue}" />
+            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#C0283C" Text="{Binding Overdue}" />
           </StackPanel>
           <ItemsControl ItemsSource="{Binding Invoices}">
             <ItemsControl.ItemTemplate>
@@ -102,7 +102,7 @@
       </Border>
 
       <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
-      <TextBlock TextWrapping="Wrap" Foreground="#B3261E" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock TextWrapping="Wrap" Foreground="#C0283C" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
     </StackPanel>
   </ScrollViewer>
 </UserControl>

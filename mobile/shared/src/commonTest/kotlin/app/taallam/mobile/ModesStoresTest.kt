@@ -172,8 +172,8 @@ class ModesStoresTest {
     fun brandColoursKeepTextReadable() {
         assertEquals(Color(0xFF1F4E9C), parseColor("#1F4E9C"))
         assertNull(parseColor("red"))
-        assertEquals(Color.White, textOn(Color(0xFF0F6E56)))
-        assertEquals(Color(0xFF1C2321), textOn(Color(0xFFF2A541)))
+        assertEquals(Color.White, textOn(Color(0xFF243B8C)))
+        assertEquals(Color(0xFF171C33), textOn(Color(0xFFF5B82E)))
     }
 
     @Test

@@ -25,7 +25,7 @@ export const HOME: NavPage = { to: "/", label: "nav.home", icon: House, permissi
 /** Every page, grouped by what people come to do; each shows only when the active role holds its permission. */
 export const AREAS: NavArea[] = [
   {
-    key: "people", icon: Users, hue: 220, pages: [
+    key: "people", icon: Users, hue: 235, pages: [
       { to: "/students", label: "nav.students", icon: Users, permission: "people:student:view" },
       { to: "/attendance", label: "nav.attendance", icon: ClipboardCheck, permission: "attendance:record:view" },
       { to: "/nursery", label: "nav.nursery", icon: Baby, permission: "nursery:daily-report:view", feature: "nursery" },
@@ -35,7 +35,7 @@ export const AREAS: NavArea[] = [
     ],
   },
   {
-    key: "learning", icon: BookOpen, hue: 160, pages: [
+    key: "learning", icon: BookOpen, hue: 268, pages: [
       { to: "/calendar", label: "nav.calendar", icon: CalendarDays, permission: "scheduling:timetable:view" },
       { to: "/timetable", label: "nav.timetable", icon: CalendarRange, permission: "scheduling:timetable:update" },
       { to: "/homework", label: "nav.homework", icon: NotebookPen, permission: "homework:item:view" },
@@ -47,7 +47,7 @@ export const AREAS: NavArea[] = [
     ],
   },
   {
-    key: "exams", icon: PencilLine, hue: 295, pages: [
+    key: "exams", icon: PencilLine, hue: 20, pages: [
       { to: "/exams", label: "nav.exams", icon: FileText, permission: "exams:exam:view" },
       { to: "/online-exams", label: "nav.onlineExams", icon: MonitorCheck, permission: ["exams:attempt:take", "exams:sitting:view"] },
       { to: "/questions", label: "nav.questions", icon: CircleHelp, permission: "questions:question:view" },
@@ -57,7 +57,7 @@ export const AREAS: NavArea[] = [
     ],
   },
   {
-    key: "insight", icon: ChartColumn, hue: 265, pages: [
+    key: "insight", icon: ChartColumn, hue: 300, pages: [
       { to: "/levels", label: "nav.levels", icon: ChartNoAxesCombined, permission: ["analytics:student:view", "analytics:teacher:view"] },
       { to: "/analytics", label: "nav.analytics", icon: ChartColumn, permission: ["analytics:dashboard:view", "analytics:student:view", "analytics:subject:view", "analytics:teacher:view", "analytics:survey:respond"] },
       { to: "/reports", label: "nav.reports", icon: FileChartColumn, permission: ["common:report:view", "common:export:run"] },
@@ -65,7 +65,7 @@ export const AREAS: NavArea[] = [
     ],
   },
   {
-    key: "contact", icon: MessagesSquare, hue: 25, pages: [
+    key: "contact", icon: MessagesSquare, hue: 345, pages: [
       { to: "/chat", label: "nav.chat", icon: MessagesSquare, permission: "chat:conversation:view" },
       { to: "/chat-moderation", label: "nav.moderation", icon: MessageSquareWarning, permission: ["chat:moderation:view", "chat:policy:view"] },
       { to: "/announcements", label: "nav.announcements", icon: Megaphone, permission: "notifications:announcement:send" },
@@ -76,21 +76,21 @@ export const AREAS: NavArea[] = [
     ],
   },
   {
-    key: "money", icon: Wallet, hue: 75, pages: [
+    key: "money", icon: Wallet, hue: 85, pages: [
       { to: "/finance", label: "nav.finance", icon: Wallet, permission: "finance:*:view" },
       { to: "/canteen", label: "nav.canteen", icon: UtensilsCrossed, permission: "addons:canteen:view", feature: "canteen" },
       { to: "/store", label: "nav.store", icon: Package, permission: "addons:inventory:view", feature: "inventory" },
     ],
   },
   {
-    key: "services", icon: Bus, hue: 350, pages: [
+    key: "services", icon: Bus, hue: 55, pages: [
       { to: "/transport", label: "nav.transport", icon: Bus, permission: "addons:transport:view", feature: "transport" },
       { to: "/school-library", label: "nav.school-library", icon: BookMarked, permission: "addons:library:view", feature: "library" },
       { to: "/certificates", label: "nav.certificates", icon: BadgeCheck, permission: "addons:certificates:view", feature: "certificates" },
     ],
   },
   {
-    key: "admin", icon: School, hue: 195, pages: [
+    key: "admin", icon: School, hue: 212, pages: [
       { to: "/setup", label: "nav.setup", icon: School, permission: "academic:structure:view" },
       { to: "/assignments", label: "nav.assignments", icon: Link2, permission: "curriculum:assignment:view" },
       { to: "/imports", label: "nav.imports", icon: Upload, permission: "common:import:run" },

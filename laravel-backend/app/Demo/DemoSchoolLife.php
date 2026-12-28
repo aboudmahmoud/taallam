@@ -658,7 +658,7 @@ trait DemoSchoolLife
             if ($kind->text('kind') === 'REPORT_CARD') {
                 $this->send('/document-templates', [
                     'kind' => 'REPORT_CARD', 'locale' => 'ar', 'name' => 'شهادة المدرسة', 'isDefault' => true,
-                    'html' => $kind->text('starters.ar.html')."\n<p class=\"motto\">العلم نور</p>", 'css' => $kind->text('starters.ar.css')."\n.motto { margin-top: 10mm; text-align: center; color: #0F6E56; font-weight: 700; }",
+                    'html' => $kind->text('starters.ar.html')."\n<p class=\"motto\">العلم نور</p>", 'css' => $kind->text('starters.ar.css')."\n.motto { margin-top: 10mm; text-align: center; color: #243B8C; font-weight: 700; }",
                 ]);
             }
         }

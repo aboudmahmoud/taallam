@@ -12,13 +12,13 @@ final class TemplateKinds
 {
     private const string LETTERHEAD = '<div class="letterhead">{{#logo}}<img class="logo" src="{{logo}}" alt="">{{/logo}}<div class="school-name">{{school}}</div></div>';
 
-    private const string LETTERHEAD_CSS = ".letterhead { display: flex; align-items: center; gap: 4mm; border-bottom: 2px solid #0F6E56; padding-bottom: 3mm; margin-bottom: 5mm; }\n"
+    private const string LETTERHEAD_CSS = ".letterhead { display: flex; align-items: center; gap: 4mm; border-bottom: 2px solid #243B8C; padding-bottom: 3mm; margin-bottom: 5mm; }\n"
         .".logo { height: 16mm; }\n"
-        .".school-name { font-size: 16pt; font-weight: 700; color: #0F6E56; }\n";
+        .".school-name { font-size: 16pt; font-weight: 700; color: #243B8C; }\n";
 
     private const string TABLE_CSS = "table.grid { width: 100%; border-collapse: collapse; margin: 3mm 0; }\n"
         ."table.grid th, table.grid td { border: 1px solid #777; padding: 2mm 3mm; text-align: start; }\n"
-        ."table.grid th { background: #E7F2EE; }\n";
+        ."table.grid th { background: #E8ECF8; }\n";
 
     /** A 2 × 2 checkered GIF in place of a QR code in previews. */
     private const string PIXEL = 'data:image/gif;base64,R0lGODdhAgACAIAAAAAAAP///ywAAAAAAgACAAACAkQKADs=';
@@ -266,10 +266,10 @@ final class TemplateKinds
                     .'    <div class="verify"><img class="qr" src="{{qr}}" alt=""><br><bdi>{{code}}</bdi><br>'.self::t($ar, 'امسح الرمز للتحقق', 'Scan to verify')."</div>\n"
                     ."  </div>\n"
                     .'</div>',
-                ".frame { border: 6px double #0F6E56; padding: 12mm 18mm; height: 150mm; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; }\n"
+                ".frame { border: 6px double #243B8C; padding: 12mm 18mm; height: 150mm; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; }\n"
                 .".logo { height: 18mm; }\n"
                 .".school-name { font-size: 18pt; font-weight: 700; }\n"
-                ."h1 { font-size: 30pt; margin: 6mm 0; color: #0F6E56; }\n"
+                ."h1 { font-size: 30pt; margin: 6mm 0; color: #243B8C; }\n"
                 .".text { font-size: 16pt; line-height: 2; flex: 1; }\n"
                 .".foot { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; }\n"
                 .".verify { font-size: 8pt; }\n"
@@ -307,9 +307,9 @@ final class TemplateKinds
                     ."  </div>\n"
                     .'</div>',
                 ".card { width: 85.6mm; height: 53.9mm; overflow: hidden; }\n"
-                .".band { background: #0F6E56; color: #fff; padding: 2mm 4mm; font-size: 8.5pt; }\n"
+                .".band { background: #243B8C; color: #fff; padding: 2mm 4mm; font-size: 8.5pt; }\n"
                 .".row { display: flex; gap: 3mm; padding: 3mm 4mm; align-items: flex-start; }\n"
-                .".photo { width: 18mm; height: 23mm; object-fit: cover; background: #eee; border: 1px solid #0F6E56; }\n"
+                .".photo { width: 18mm; height: 23mm; object-fit: cover; background: #eee; border: 1px solid #243B8C; }\n"
                 .".who { flex: 1; font-size: 9pt; }\n"
                 .'.qr { width: 22mm; height: 22mm; }',
                 paperCss: '@page { size: 85.6mm 54mm; margin: 0; } html { font-size: 9pt; line-height: 1.4; }', pageNumbers: false,
