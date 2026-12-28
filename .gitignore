@@ -34,8 +34,8 @@ playwright-report/
 test-results/
 
 # Desktop (.NET)
-bin/
-obj/
+/desktop/**/bin/
+/desktop/**/obj/
 *.user
 .vs/
 TestResults/
