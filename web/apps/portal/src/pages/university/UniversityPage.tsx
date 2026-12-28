@@ -5,7 +5,7 @@ import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { BranchPicker, ErrorText, NameFields, QueryState, today, useBranch } from "../../components/ui";
 import { localized } from "../../i18n";
-import { leaves, pickYear, useTree, useYears } from "../../lib/academic";
+import { leaves, useTree } from "../../lib/academic";
 import { active, credits, parseRule, ruleText, type Course, type Registration, type Section, type Standing } from "../../lib/university";
 import { formatInstant, instantOf, localOf } from "../../lib/time";
 
@@ -17,11 +17,7 @@ export function UniversityPage() {
   const { me, can } = useAuth();
   const student = me?.activeContext?.scopeType === "SELF";
   const { branches, branchId, setBranchId } = useBranch();
-  const year = pickYear(useYears(branchId).data);
-  const terms = useQuery({
-    queryKey: ["terms", year?.id], enabled: !!year?.id,
-    queryFn: async () => unwrap(await api.GET("/api/v1/academic-years/{id}/terms", { params: { path: { id: year!.id! } } })) as Schemas["Term"][],
-  });
+  const terms = useQuery({ queryKey: ["university", "terms"], queryFn: async () => unwrap(await api.GET("/api/v1/university/terms")) as Schemas["UniversityTerm"][] });
   const [picked, setPicked] = useState("");
   const term = picked || terms.data?.find((x) => x.startsOn <= today() && x.endsOn >= today())?.id || terms.data?.[0]?.id || "";
   const tabs: Tab[] = student ? ["register", "courses"] : ["sections", "courses", ...(can("university:settings:update") ? (["window"] as Tab[]) : [])];

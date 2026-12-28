@@ -46,7 +46,8 @@ final readonly class AcademicSeeder implements InstitutionSeeder
                 'creditHours' => isset($s['creditHours']) ? (string) $s['creditHours'] : null, 'color' => null, 'language' => null,
             ])->id;
         }
-        $today = CarbonImmutable::now('Africa/Cairo')->startOfDay()->setTimezone('UTC');
+        // The day in Egypt: midnight there is still the month before in UTC.
+        $today = CarbonImmutable::parse(CarbonImmutable::now('Africa/Cairo')->toDateString(), 'UTC');
         $firstMonth = (int) $part['yearStartMonth'];
         $start = CarbonImmutable::parse(sprintf('%04d-%02d-01', $today->month >= $firstMonth ? $today->year : $today->year - 1, $firstMonth), 'UTC');
         $end = $start->addYear()->subDay();

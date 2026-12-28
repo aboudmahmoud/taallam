@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 private suspend fun LoginStore.settle() = state.first { !it.busy }
 
 class LoginStoreTest {
-    private val branding = """{"tenantCode":"demo","name":{"ar":"مدرسة النور","en":"Al Nour School"}}"""
+    private val account = """{"accounts":[{"tenantCode":"demo","tenantName":{"ar":"مدرسة النور"},"userId":"u1","displayName":"سارة","roleKey":"owner","roleName":{"ar":"المالك"}}]}"""
     private val tokens = """{"accessToken":"at1","refreshToken":"rt1","expiresIn":600,"tokenType":"Bearer"}"""
     private val me = """{"user":{"id":"u1","displayName":"سارة"},"tenant":{"tenantCode":"demo","name":{"ar":"مدرسة النور"},"institutionType":"SCHOOL"},
         "activeContext":{"assignmentId":"a1","roleKey":"owner","roleName":{"ar":"المالك"},"scopeType":"TENANT"},"contexts":[],"permissions":["*"]}"""
@@ -58,17 +58,13 @@ class LoginStoreTest {
     fun otpLoginSignsIn() = runTest(StandardTestDispatcher()) {
         val (store, tokenStore, recorder) = setup { route, _ ->
             when (route) {
-                "GET /api/v1/public/tenants/demo/branding" -> json(this, branding)
-                "POST /api/v1/auth/otp/request" -> json(this, """{"challengeId":"c1","resendAfterSeconds":60}""", HttpStatusCode.Accepted)
+                "POST /api/v1/auth/phone/accounts" -> json(this, account)
+                "POST /api/v1/auth/phone/request" -> json(this, """{"challengeId":"c1","resendAfterSeconds":60}""", HttpStatusCode.Accepted)
                 "POST /api/v1/auth/token" -> json(this, tokens)
                 else -> json(this, """{"status":404}""", HttpStatusCode.NotFound)
             }
         }
-        store.dispatch(LoginIntent.TenantChanged(" DEMO "))
-        store.dispatch(LoginIntent.Continue)
-        store.settle()
         assertEquals(LoginStep.PHONE, store.state.value.step)
-        assertEquals("مدرسة النور", store.state.value.institutionName)
 
         store.dispatch(LoginIntent.PhoneChanged("٠١٠١٢٣٤٥٦٧٨"))
         store.dispatch(LoginIntent.SendCode)
@@ -81,20 +77,17 @@ class LoginStoreTest {
         store.dispatch(LoginIntent.Verify)
         store.settle()
         assertTrue(tokenStore.signedIn.value)
-        assertTrue(recorder.requests.last().second.contains("\"grantType\":\"otp\""))
+        assertTrue(recorder.requests.last().second.contains("\"grantType\":\"phone\""))
     }
 
     @Test
     fun invalidPhoneNeverCallsTheServer() = runTest(StandardTestDispatcher()) {
-        val (store, _, recorder) = setup { _, _ -> json(this, branding) }
-        store.dispatch(LoginIntent.TenantChanged("demo"))
-        store.dispatch(LoginIntent.Continue)
-        store.settle()
+        val (store, _, recorder) = setup { _, _ -> json(this, account) }
         store.dispatch(LoginIntent.PhoneChanged("123"))
         store.dispatch(LoginIntent.SendCode)
         store.settle()
         assertEquals("invalid-phone", store.state.value.error)
-        assertEquals(1, recorder.requests.size)
+        assertEquals(0, recorder.requests.size)
     }
 
     @Test
@@ -105,12 +98,8 @@ class LoginStoreTest {
                 else -> json(this, """{"status":404}""", HttpStatusCode.NotFound)
             }
         }
-        store.dispatch(LoginIntent.TenantChanged("nope"))
-        store.dispatch(LoginIntent.Continue)
-        store.settle()
-        assertEquals("not-found", store.state.value.error)
-
         store.dispatch(LoginIntent.UsePassword)
+        store.dispatch(LoginIntent.LoginChanged("01012345678"))
         store.dispatch(LoginIntent.SignIn)
         store.settle()
         assertEquals("mfa-required", store.state.value.error)

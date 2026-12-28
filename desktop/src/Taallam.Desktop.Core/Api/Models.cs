@@ -1,15 +1,11 @@
 namespace Taallam.Desktop.Core.Api;
 
-// Shapes follow api/openapi/taallam.yaml (schemas Branding, OtpChallenge, TokenRequest, TokenResponse, Me, UserSession).
+// Shapes follow api/openapi/taallam.yaml (schemas OtpChallenge, TokenRequest, TokenResponse, Me, UserSession).
 
 public sealed record LocalizedText(string Ar, string? En = null)
 {
     public string Resolve(string language) => language == "en" && !string.IsNullOrEmpty(En) ? En : Ar;
 }
-
-public sealed record Branding(string TenantCode, LocalizedText Name, string? PrimaryColor, string? SecondaryColor, string? DefaultLocale, List<string>? LoginMethods);
-
-public sealed record OtpRequest(string TenantCode, string Destination, string Channel, string Purpose, string Locale);
 
 /// <summary>Code is given back only by a server outside production (ADR-0024), so the screen fills it in.</summary>
 public sealed record OtpChallenge(Guid ChallengeId, DateTimeOffset ExpiresAt, int ResendAfterSeconds, string? Code = null);
@@ -19,9 +15,11 @@ public sealed record SignInMode(string Mode, List<QuickAccount> Accounts);
 
 public sealed record QuickAccount(string TenantCode, LocalizedText TenantName, Guid UserId, string DisplayName, string RoleKey, LocalizedText RoleName);
 
+public sealed record PhoneAccounts(List<QuickAccount> Accounts);
+
 public sealed record TokenRequest(
     string GrantType,
-    string TenantCode,
+    string? TenantCode,
     string? Login = null,
     string? Password = null,
     string? TotpCode = null,
@@ -32,7 +30,7 @@ public sealed record TokenRequest(
     string? DeviceName = null,
     Guid? UserId = null);
 
-public sealed record TokenResponse(string AccessToken, string RefreshToken, int ExpiresIn, string TokenType, Guid? ActiveAssignmentId, bool MfaEnrollmentRequired);
+public sealed record TokenResponse(string AccessToken, string RefreshToken, int ExpiresIn, string TokenType, Guid? ActiveAssignmentId, bool MfaEnrollmentRequired, string? TenantCode = null);
 
 public sealed record UserInfo(Guid Id, string DisplayName, string? Phone, string? Email, string Locale, string Status, bool MfaEnabled);
 

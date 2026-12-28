@@ -468,6 +468,7 @@
     <string name="stage_ordinary">Sign in the ordinary way</string>
     <string name="stage_back">Back to the demonstration accounts</string>
     <string name="error_no_student_account">No student account has this number. Ask your school or university to register it.</string>
+    <string name="error_no_account">No account has this number. Ask your institution to add it.</string>
     <string name="error_no_parent_account">No parent account has this number. Ask the school to register it.</string>
     <string name="home_title">Home</string>
     <string name="group_learning">Learning</string>

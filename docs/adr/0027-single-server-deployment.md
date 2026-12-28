@@ -1,6 +1,6 @@
 # ADR-0027: Production on one server with Docker Compose
 
-- Status: accepted
+- Status: superseded by ADR-0028 (the files are under the Git tag `kotlin-backend-final`)
 - Context: The architecture plans a Helm chart and Terraform, but the hosting place is not decided (Law 151/2020) and the first institutions fit on one server. There was no way to run the system in production at all.
 - Decision:
   - `infra/deploy` runs everything on one Linux server with Docker Compose: Caddy (automatic HTTPS, the built web app, proxy to the API), the API, PostgreSQL 19, Gotenberg, ClamAV and a backup service. The images are built from this repository.

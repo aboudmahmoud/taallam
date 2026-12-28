@@ -43,6 +43,8 @@ final readonly class AuthService
     /** Order in which a user's roles are preferred for the first context of a session. */
     public const array ROLE_PRIORITY = ['owner', 'branch-manager', 'supervisor', 'accountant', 'registrar', 'teacher', 'parent', 'student', 'external-learner'];
 
+    private const int QUICK_PER_ROLE = 5;
+
     private const int OTP_PER_HOUR = 5;
 
     private const int RESEND_SECONDS = 60;
@@ -108,6 +110,12 @@ final readonly class AuthService
         });
     }
 
+    /** Takes as long as a wrong password, for a login nobody has. */
+    public function pretendPassword(#[SensitiveParameter] string $password): void
+    {
+        $this->passwords->verify($password, self::DUMMY_HASH);
+    }
+
     public function requestOtp(string $tenantCode, string $destination, OtpPurpose $purpose, string $locale): OtpIssued
     {
         return $this->inTenant($tenantCode, fn (): OtpIssued => $this->issueOtp($destination, $purpose, $locale));
@@ -143,8 +151,8 @@ final readonly class AuthService
     }
 
     /**
-     * The accounts the stage mode offers: everyone with a role in the demonstration institutions,
-     * owners first. Empty in the other modes.
+     * The accounts the stage mode offers: the first few of every role in the demonstration institutions, owners first (a
+     * school has hundreds; the others sign in with their phone). Empty in the other modes.
      *
      * @return list<QuickAccount>
      */
@@ -164,16 +172,23 @@ final readonly class AuthService
             $inTenant = $this->inTenantId($tenantId, function () use ($code, $name): array {
                 $now = CarbonImmutable::now();
                 $found = [];
-                foreach (UserAccount::query()->orderBy('id')->get() as $user) {
-                    if ($this->isBlocked($user, $now)) {
-                        continue;
-                    }
-                    $role = $this->roleOf($this->defaultAssignment($user->id));
-                    if ($role !== null) {
+                $rank = array_flip(self::ROLE_PRIORITY);
+                foreach (Role::query()->orderBy('id')->get()->sortBy(static fn (Role $r): int => $rank[$r->role_key] ?? count($rank)) as $role) {
+                    $shown = 0;
+                    // By phone: the people the demonstration is told about have the lowest numbers.
+                    $users = UserAccount::query()->whereIn('id', RoleAssignment::query()->where('role_id', $role->id)->select('user_id'))
+                        ->orderByRaw('phone_e164 is null, phone_e164')->orderBy('id')->limit(4 * self::QUICK_PER_ROLE)->get();
+                    foreach ($users as $user) {
+                        // A person with two roles is offered once, in the one a session starts in.
+                        if ($this->isBlocked($user, $now) || $this->defaultAssignment($user->id)?->role_id !== $role->id) {
+                            continue;
+                        }
                         $found[] = new QuickAccount($code, $name, $user->id, $user->display_name, $role->role_key, $role->name);
+                        if (++$shown === self::QUICK_PER_ROLE) {
+                            break;
+                        }
                     }
                 }
-                usort($found, static fn (QuickAccount $a, QuickAccount $b): int => ($b->roleKey === 'owner') <=> ($a->roleKey === 'owner'));
 
                 return $found;
             });

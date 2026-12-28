@@ -29,7 +29,8 @@ final class FilesServiceProvider extends ServiceProvider
         $this->app->tag([FilesUsage::class], UsageMeter::TAG);
         $this->app->singleton(function (): FileStorage {
             $root = (string) config('taallam.files.root', 'data/files');
-            if (! str_starts_with($root, '/')) {
+            // An absolute path on Windows starts with a drive or a backslash.
+            if (preg_match('#^([/\\\\]|[A-Za-z]:)#', $root) !== 1) {
                 $root = base_path($root);
             }
 

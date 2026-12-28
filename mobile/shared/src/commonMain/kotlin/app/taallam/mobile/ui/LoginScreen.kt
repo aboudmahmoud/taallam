@@ -110,10 +110,10 @@ fun LoginScreen(state: LoginState, kind: AppKind = AppKind.ALL, dispatch: (Login
                 Button(onClick = { dispatch(LoginIntent.Continue) }, enabled = !state.busy && state.tenantCode.isNotBlank(), modifier = tall) {
                     Text(stringResource(Res.string.continue_))
                 }
-                if (kind != AppKind.ALL) TextButton(onClick = { dispatch(LoginIntent.UsePhone) }, modifier = wide) { Text(stringResource(Res.string.method_otp)) }
+                TextButton(onClick = { dispatch(LoginIntent.UsePhone) }, modifier = wide) { Text(stringResource(Res.string.method_otp)) }
             }
             LoginStep.PHONE -> {
-                if (kind != AppKind.ALL) Text(stringResource(Res.string.phone_only_hint), wide, textAlign = TextAlign.Center)
+                Text(stringResource(Res.string.phone_only_hint), wide, textAlign = TextAlign.Center)
                 OutlinedTextField(
                     value = state.phone, onValueChange = { dispatch(LoginIntent.PhoneChanged(it)) }, singleLine = true,
                     label = { Text(stringResource(Res.string.phone)) }, placeholder = { Text("01xxxxxxxxx") }, textStyle = LtrField,
@@ -133,7 +133,7 @@ fun LoginScreen(state: LoginState, kind: AppKind = AppKind.ALL, dispatch: (Login
                 )
                 Button(onClick = { dispatch(LoginIntent.Verify) }, enabled = !state.busy && state.code.length == 6, modifier = tall) { Text(stringResource(Res.string.verify)) }
                 TextButton(onClick = { dispatch(LoginIntent.SendCode) }, enabled = !state.busy, modifier = wide) { Text(stringResource(Res.string.resend)) }
-                if (kind != AppKind.ALL) TextButton(onClick = { dispatch(LoginIntent.UsePhone) }, modifier = wide) { Text(stringResource(Res.string.change_phone)) }
+                TextButton(onClick = { dispatch(LoginIntent.UsePhone) }, modifier = wide) { Text(stringResource(Res.string.change_phone)) }
             }
             LoginStep.ACCOUNT -> {
                 Text(stringResource(if (kind == AppKind.PARENT) Res.string.choose_place_parent else Res.string.choose_place), style = MaterialTheme.typography.titleMedium)
@@ -142,7 +142,7 @@ fun LoginScreen(state: LoginState, kind: AppKind = AppKind.ALL, dispatch: (Login
             LoginStep.PASSWORD -> {
                 OutlinedTextField(
                     value = state.login, onValueChange = { dispatch(LoginIntent.LoginChanged(it)) }, singleLine = true,
-                    label = { Text(stringResource(Res.string.login)) }, textStyle = LtrField, modifier = wide,
+                    label = { Text(stringResource(if (state.byInstitution) Res.string.login else Res.string.phone)) }, textStyle = LtrField, modifier = wide,
                 )
                 OutlinedTextField(
                     value = state.password, onValueChange = { dispatch(LoginIntent.PasswordChanged(it)) }, singleLine = true,

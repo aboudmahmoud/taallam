@@ -24,19 +24,19 @@ afterEach(function (): void {
 it('finds only route files of the platform and registered modules', function (): void {
     $loader = new ModuleLoader($this->root.'/routes', $this->root.'/migrations');
 
-    expect($loader->routeFiles())->toBe([
-        'platform' => $this->root.'/routes/platform.php',
-        'finance' => $this->root.'/routes/finance.php',
-        'addons-hr' => $this->root.'/routes/addons-hr.php',
+    expect(str_replace('\\', '/', $loader->routeFiles()))->toBe([
+        'platform' => str_replace('\\', '/', $this->root).'/routes/platform.php',
+        'finance' => str_replace('\\', '/', $this->root).'/routes/finance.php',
+        'addons-hr' => str_replace('\\', '/', $this->root).'/routes/addons-hr.php',
     ]);
 });
 
 it('lists platform migrations first, then registered modules', function (): void {
     $loader = new ModuleLoader($this->root.'/routes', $this->root.'/migrations');
 
-    expect($loader->migrationPaths())->toBe([
-        $this->root.'/migrations/platform',
-        $this->root.'/migrations/finance',
+    expect(str_replace('\\', '/', $loader->migrationPaths()))->toBe([
+        str_replace('\\', '/', $this->root).'/migrations/platform',
+        str_replace('\\', '/', $this->root).'/migrations/finance',
     ]);
 });
 

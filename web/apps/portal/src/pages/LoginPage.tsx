@@ -2,20 +2,20 @@ import { useEffect, useState, type FormEvent } from "react";
 import { applyTheme } from "../lib/theme";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { api, ApiError, tokens, unwrap } from "../api/client";
+import { api, ApiError, unwrap, type Problem, type Schemas } from "../api/client";
 import { useAuth } from "../auth/AuthProvider";
 import type { TokenResponse } from "../auth/tokenStore";
 import { localized } from "../i18n";
-import { normalizePhone } from "../lib/phone";
+import { normalizePhone, toLatinDigits } from "../lib/phone";
 import { LanguageToggle } from "./LanguageToggle";
 import { StageEntry } from "./StageEntry";
 
 type Method = "otp" | "password";
 
 function errorKey(e: unknown): string {
-  if (e instanceof ApiError) return e.status === 404 ? "tenant-not-found" : e.code;
-  if (e instanceof TypeError) return "network";
-  return "unknown";
+  // A proxy in front of a server that is off answers 5xx without a problem document.
+  if (e instanceof ApiError) return e.problem?.code ?? (e.status >= 500 ? "network" : "unknown");
+  return e instanceof TypeError ? "network" : "unknown";
 }
 
 function useCountdown(seconds: number): [number, (s: number) => void] {
@@ -28,17 +28,22 @@ function useCountdown(seconds: number): [number, (s: number) => void] {
   return [left, setLeft];
 }
 
+/** The institution of a link such as /?tenant=al-nour. Only children without a phone need it, for their own login code. */
+function linkedTenant(): string {
+  return new URLSearchParams(window.location.search).get("tenant")?.trim().toLowerCase() ?? "";
+}
+
+/** Sign-in by phone: the server finds the institution, so nobody is asked for a code of it (ADR-0025). */
 export function LoginPage() {
   const { t, i18n } = useTranslation();
   const { signedIn } = useAuth();
-  const initialTenant = new URLSearchParams(window.location.search).get("tenant") ?? tokens.tenantCode ?? "";
-  const [tenantInput, setTenantInput] = useState(initialTenant);
-  const [tenantCode, setTenantCode] = useState(initialTenant);
+  const tenant = linkedTenant();
   const [method, setMethod] = useState<Method>("otp");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [ordinary, setOrdinary] = useState(false);
 
-  // Which sign-in this server offers (ADR-0024); one that does not answer is treated as the ordinary kind.
+  // Which sign-in this server offers (ADR-0024).
   const mode = useQuery({
     queryKey: ["sign-in-mode"],
     retry: false,
@@ -46,19 +51,14 @@ export function LoginPage() {
     queryFn: async () => unwrap(await api.GET("/api/v1/public/sign-in-mode")),
   });
   const accounts = mode.data?.mode === "STAGE" ? (mode.data.accounts ?? []) : [];
-  const [ordinary, setOrdinary] = useState(false);
-  const beta = mode.data?.mode === "BETA";
 
   const branding = useQuery({
-    queryKey: ["branding", tenantCode],
-    enabled: tenantCode.length >= 3,
+    queryKey: ["branding", tenant],
+    enabled: tenant.length >= 3,
     retry: false,
-    queryFn: async () => unwrap(await api.GET("/api/v1/public/tenants/{code}/branding", { params: { path: { code: tenantCode } } })),
+    queryFn: async () => unwrap(await api.GET("/api/v1/public/tenants/{code}/branding", { params: { path: { code: tenant } } })),
   });
-
-  useEffect(() => {
-    applyTheme(branding.data?.primaryColor);
-  }, [branding.data]);
+  useEffect(() => applyTheme(branding.data?.primaryColor), [branding.data]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -71,132 +71,132 @@ export function LoginPage() {
       setBusy(false);
     }
   };
-
-  const finish = (pair: TokenResponse) => signedIn(tenantCode, pair);
+  const problem = error && <p role="alert" className="error">{t(`errors.${error}`, { defaultValue: t("errors.unknown") })}</p>;
 
   if (mode.isPending) return <AuthCard title={t("app.name")} subtitle={t("common.loading")}>{null}</AuthCard>;
+  if (mode.isError) {
+    return (
+      <AuthCard title={t("login.offline")} subtitle={t("login.offlineHint")}>
+        <button type="button" className="primary" disabled={mode.isFetching} onClick={() => void mode.refetch()}>{mode.isFetching ? t("common.loading") : t("login.tryAgain")}</button>
+      </AuthCard>
+    );
+  }
   if (accounts.length > 0 && !ordinary) {
     return (
-      <AuthCard title={t("login.stageTitle")} subtitle={t("app.tagline")}>
+      <AuthCard title={t("login.stageTitle")} subtitle={t("login.stageHint")}>
         <StageEntry accounts={accounts} busy={busy} run={run} onDone={signedIn} />
-        {error && <p role="alert" className="error">{t(`errors.${error}`, { defaultValue: t("errors.unknown") })}</p>}
+        {problem}
         <button type="button" className="link" onClick={() => setOrdinary(true)}>{t("login.ordinary")}</button>
       </AuthCard>
     );
   }
-  const back = accounts.length > 0 && <button type="button" className="link" onClick={() => { setOrdinary(false); setError(null); }}>{t("login.back")}</button>;
 
-  if (!branding.data) {
-    return (
-      <AuthCard title={t("app.name")} subtitle={t("login.title")} beta={beta}>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setTenantCode(tenantInput.trim().toLowerCase());
-          }}
-        >
-          <div className="field">
-            <label htmlFor="tenant-code">{t("login.tenantCode")}</label>
-            <input id="tenant-code" aria-describedby="tenant-hint" value={tenantInput} onChange={(e) => setTenantInput(e.target.value)} autoComplete="organization" dir="ltr" required minLength={3} />
-            <small id="tenant-hint">{t("login.tenantHint")}</small>
-          </div>
-          {branding.isError && <p role="alert" className="error">{t(`errors.${errorKey(branding.error)}`)}</p>}
-          <button type="submit" className="primary" disabled={branding.isFetching}>
-            {branding.isFetching ? t("common.loading") : t("login.continue")}
-          </button>
-        </form>
-        {back}
-      </AuthCard>
-    );
-  }
-
+  const change = (m: Method) => { setMethod(m); setError(null); };
   return (
-    <AuthCard title={localized(branding.data.name, i18n.language)} subtitle={t("login.title")} beta={beta}>
-      <div className="tabs" role="tablist">
-        {(["otp", "password"] as const).map((m) => (
-          <button key={m} role="tab" aria-selected={method === m} className={method === m ? "tab active" : "tab"} onClick={() => { setMethod(m); setError(null); }}>
-            {t(m === "otp" ? "login.methodOtp" : "login.methodPassword")}
-          </button>
-        ))}
-      </div>
+    <AuthCard title={branding.data ? localized(branding.data.name, i18n.language) : t("login.title")} subtitle={t(method === "otp" ? "login.phoneHint" : "login.passwordHint")} beta={mode.data.mode === "BETA"}>
       {method === "otp" ? (
-        <OtpForm tenantCode={tenantCode} busy={busy} run={run} onDone={finish} onInvalidPhone={() => setError("invalid-phone")} />
+        <PhoneForm busy={busy} run={run} onDone={signedIn} onProblem={setError} />
       ) : (
-        <PasswordForm tenantCode={tenantCode} busy={busy} run={run} onDone={finish} needsTotp={error === "mfa-required" || error === "mfa-invalid"} />
+        <PasswordForm tenant={branding.data ? tenant : ""} busy={busy} run={run} onDone={signedIn} onProblem={setError} needsTotp={error === "mfa-required" || error === "mfa-invalid"} />
       )}
-      {error && <p role="alert" className="error">{t(`errors.${error}`, { defaultValue: t("errors.unknown") })}</p>}
-      <button className="link" onClick={() => { setTenantCode(""); setTenantInput(""); }}>
-        {t("login.changeTenant")}
-      </button>
-      {back}
+      {problem}
+      <button type="button" className="link" onClick={() => change(method === "otp" ? "password" : "otp")}>{t(method === "otp" ? "login.usePassword" : "login.usePhone")}</button>
+      {accounts.length > 0 && <button type="button" className="link" onClick={() => { setOrdinary(false); setError(null); }}>{t("login.back")}</button>}
     </AuthCard>
   );
 }
 
 interface FormProps {
-  tenantCode: string;
   busy: boolean;
   run: (fn: () => Promise<void>) => Promise<void>;
-  onDone: (pair: TokenResponse) => void;
+  onDone: (tenantCode: string, pair: TokenResponse) => void;
+  onProblem: (error: string) => void;
 }
 
-function OtpForm({ tenantCode, busy, run, onDone, onInvalidPhone }: FormProps & { onInvalidPhone: () => void }) {
+const deviceName = () => navigator.userAgent.slice(0, 120);
+
+/** Phone, then the code, then (only for who has several) which account. */
+function PhoneForm({ busy, run, onDone, onProblem }: FormProps) {
   const { t, i18n } = useTranslation();
   const [phone, setPhone] = useState("");
-  const [challenge, setChallenge] = useState<{ id: string; destination: string; shown: boolean } | null>(null);
+  const [challenge, setChallenge] = useState<{ id: string; phone: string; shown: boolean } | null>(null);
   const [code, setCode] = useState("");
+  const [choices, setChoices] = useState<Schemas["QuickAccount"][]>([]);
   const [resendIn, setResendIn] = useCountdown(0);
 
-  const send = (destination: string) =>
+  const send = (to: string) =>
     run(async () => {
-      const res = unwrap(await api.POST("/api/v1/auth/otp/request", { body: { tenantCode, destination, channel: "SMS", purpose: "LOGIN", locale: i18n.language as "ar" | "en" } }));
+      const res = unwrap(await api.POST("/api/v1/auth/phone/request", { body: { phone: to, locale: i18n.language as "ar" | "en" } }));
       // Outside production the server gives the code back, so nobody waits for a message (ADR-0024).
-      setChallenge({ id: res.challengeId!, destination, shown: !!res.code });
+      setChallenge({ id: res.challengeId!, phone: to, shown: !!res.code });
       setCode(res.code ?? "");
       setResendIn(res.resendAfterSeconds ?? 60);
     });
 
-  const onSend = (e: FormEvent) => {
-    e.preventDefault();
-    const normalized = normalizePhone(phone);
-    if (!normalized) return onInvalidPhone();
-    void send(normalized);
-  };
+  const open = async (a: Schemas["QuickAccount"]) =>
+    onDone(a.tenantCode, unwrap(await api.POST("/api/v1/auth/token", { body: { grantType: "phone", tenantCode: a.tenantCode, challengeId: challenge!.id, code, userId: a.userId, deviceName: deviceName() } })));
 
-  const onVerify = (e: FormEvent) => {
-    e.preventDefault();
-    void run(async () => {
-      onDone(unwrap(await api.POST("/api/v1/auth/token", { body: { grantType: "otp", tenantCode, challengeId: challenge!.id, code, deviceName: navigator.userAgent.slice(0, 120) } })));
-    });
-  };
-
+  if (choices.length > 0) {
+    return (
+      <div className="stage-entry">
+        <p className="hint">{t("login.chooseAccount")}</p>
+        <div className="choice-grid people">
+          {choices.map((a) => (
+            <button type="button" key={a.userId} disabled={busy} onClick={() => void run(() => open(a))}>
+              <strong>{localized(a.tenantName, i18n.language)}</strong>
+              <small>{t(`roles.${a.roleKey}`, { defaultValue: localized(a.roleName, i18n.language) })}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (!challenge) {
     return (
-      <form onSubmit={onSend}>
+      <form
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault();
+          const to = normalizePhone(phone);
+          if (to) void send(to);
+          else onProblem("invalid-phone");
+        }}
+      >
         <label className="field">
           <span>{t("login.phone")}</span>
-          <input type="tel" inputMode="tel" dir="ltr" autoComplete="tel" placeholder={t("login.phonePlaceholder")} value={phone} onChange={(e) => setPhone(e.target.value)} required />
+          <input type="tel" inputMode="tel" dir="ltr" autoComplete="tel" placeholder={t("login.phonePlaceholder")} value={phone} onChange={(e) => setPhone(e.target.value)} required autoFocus />
         </label>
-        <button type="submit" className="primary" disabled={busy}>{t("login.sendCode")}</button>
+        <button type="submit" className="primary" disabled={busy}>{t("login.next")}</button>
       </form>
     );
   }
   return (
-    <form onSubmit={onVerify}>
-      <p className="hint">{challenge.shown ? t("login.betaCode") : t("login.codeSentTo", { destination: challenge.destination })}</p>
+    <form
+      onSubmit={(e: FormEvent) => {
+        e.preventDefault();
+        void run(async () => {
+          const { accounts } = unwrap(await api.POST("/api/v1/auth/phone/accounts", { body: { challengeId: challenge.id, code } }));
+          if (accounts.length === 0) throw new ApiError(401, { code: "no-account" } as Problem);
+          if (accounts.length === 1) await open(accounts[0]);
+          else setChoices(accounts);
+        });
+      }}
+    >
+      <p className="hint">{challenge.shown ? t("login.betaCode") : t("login.codeSentTo", { destination: challenge.phone })}</p>
       <label className="field">
         <span>{t("login.code")}</span>
-        <input inputMode="numeric" dir="ltr" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required autoFocus />
+        <input inputMode="numeric" dir="ltr" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(toLatinDigits(e.target.value).replace(/\D/g, ""))} required autoFocus />
       </label>
       <button type="submit" className="primary" disabled={busy || code.length !== 6}>{t("login.verify")}</button>
-      <button type="button" className="link" disabled={busy || resendIn > 0} onClick={() => void send(challenge.destination)}>
+      <button type="button" className="link" disabled={busy || resendIn > 0} onClick={() => void send(challenge.phone)}>
         {resendIn > 0 ? t("login.resendIn", { seconds: resendIn }) : t("login.resend")}
       </button>
+      <button type="button" className="link" onClick={() => setChallenge(null)}>{t("login.otherPhone")}</button>
     </form>
   );
 }
 
-function PasswordForm({ tenantCode, busy, run, onDone, needsTotp }: FormProps & { needsTotp: boolean }) {
+/** With a link of the institution any login works; without one it is the phone, which tells the institution. */
+function PasswordForm({ tenant, busy, run, onDone, onProblem, needsTotp }: FormProps & { tenant: string; needsTotp: boolean }) {
   const { t } = useTranslation();
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
@@ -204,23 +204,21 @@ function PasswordForm({ tenantCode, busy, run, onDone, needsTotp }: FormProps & 
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const normalized = normalizePhone(login);
+    const phone = normalizePhone(login);
+    if (!phone && !tenant) return onProblem("invalid-phone");
     void run(async () => {
-      onDone(
-        unwrap(
-          await api.POST("/api/v1/auth/token", {
-            body: { grantType: "password", tenantCode, login: normalized ?? login.trim(), password, totpCode: totpCode || undefined, deviceName: navigator.userAgent.slice(0, 120) },
-          }),
-        ),
-      );
+      const pair = unwrap(await api.POST("/api/v1/auth/token", {
+        body: { grantType: "password", tenantCode: tenant || undefined, login: phone ?? login.trim(), password, totpCode: totpCode || undefined, deviceName: deviceName() },
+      }));
+      onDone(pair.tenantCode ?? tenant, pair);
     });
   };
 
   return (
     <form onSubmit={onSubmit}>
       <label className="field">
-        <span>{t("login.login")}</span>
-        <input dir="ltr" autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} required />
+        <span>{t(tenant ? "login.login" : "login.phone")}</span>
+        <input dir="ltr" autoComplete="username" placeholder={tenant ? undefined : t("login.phonePlaceholder")} value={login} onChange={(e) => setLogin(e.target.value)} required autoFocus />
       </label>
       <label className="field">
         <span>{t("login.password")}</span>
@@ -229,7 +227,7 @@ function PasswordForm({ tenantCode, busy, run, onDone, needsTotp }: FormProps & 
       {needsTotp && (
         <label className="field">
           <span>{t("login.totp")}</span>
-          <input inputMode="numeric" dir="ltr" autoComplete="one-time-code" maxLength={6} value={totpCode} onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ""))} autoFocus />
+          <input inputMode="numeric" dir="ltr" autoComplete="one-time-code" maxLength={6} value={totpCode} onChange={(e) => setTotpCode(toLatinDigits(e.target.value).replace(/\D/g, ""))} autoFocus />
         </label>
       )}
       <button type="submit" className="primary" disabled={busy}>{t("login.submit")}</button>

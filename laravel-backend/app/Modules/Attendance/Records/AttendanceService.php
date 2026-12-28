@@ -339,9 +339,14 @@ final readonly class AttendanceService
         if ($end->lt($start) || $start->addDays(400)->lt($end)) {
             throw new DomainProblem('invalid-range', 'Give a range of at most 400 days');
         }
+        $caller = $this->context->require()->scope;
         if ($studentId !== null) {
             $this->requireStudentAccess($studentId);
             $students = [$studentId];
+        } elseif ($classId === null && $caller->kind === AccessScope::CHILDREN) {
+            $students = $caller->studentIds;
+        } elseif ($classId === null && $caller->kind === AccessScope::SELF && $caller->personId !== null) {
+            $students = [$caller->personId];
         } elseif ($classId !== null) {
             $c = $this->classFor($classId);
             $scope = $this->context->require()->scope;

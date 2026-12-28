@@ -25,7 +25,7 @@ beforeEach(function (): void {
     }
     DB::statement('SET FOREIGN_KEY_CHECKS = 0');
 });
-afterEach(fn () => Triggers::enabled() && DB::statement('SET FOREIGN_KEY_CHECKS = 1'));
+afterEach(fn (): bool => Triggers::enabled() && DB::statement('SET FOREIGN_KEY_CHECKS = 1'));
 
 /** @param array<string, mixed> $values */
 function triggerRow(string $table, array $values = []): string

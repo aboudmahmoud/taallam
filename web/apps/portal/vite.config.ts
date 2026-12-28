@@ -9,7 +9,8 @@ export default defineConfig({
     proxy: {
       "/api": "http://localhost:8080",
       "/.well-known": "http://localhost:8080",
-      "/ws": { target: "ws://localhost:8080", ws: true },
+      // Chat in real time: php artisan realtime:serve
+      "/ws": { target: "ws://localhost:8090", ws: true },
     },
   },
   test: {

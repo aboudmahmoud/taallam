@@ -8,8 +8,7 @@ namespace Taallam.Desktop.Core.Tests;
 
 public sealed class LoginFlowTests
 {
-    private const string Branding = """{"tenantCode":"demo","name":{"ar":"مدرسة النور","en":"Al Nour School"},"primaryColor":"#0F6E56","defaultLocale":"ar","loginMethods":["PHONE_OTP"]}""";
-    private const string Tokens = """{"accessToken":"at1","refreshToken":"rt1","expiresIn":600,"tokenType":"Bearer"}""";
+    private const string Tokens = """{"accessToken":"at1","refreshToken":"rt1","expiresIn":600,"tokenType":"Bearer","tenantCode":"demo"}""";
     private const string Me = """
         {"user":{"id":"8d0c1a51-1111-4a6b-9c1d-0d5f0f3c7a01","displayName":"سارة","locale":"ar","status":"ACTIVE","mfaEnabled":false},
          "tenant":{"tenantCode":"demo","name":{"ar":"مدرسة النور"},"institutionType":"SCHOOL","currency":"EGP","timeZone":"Africa/Cairo"},
@@ -17,6 +16,8 @@ public sealed class LoginFlowTests
          "contexts":[{"assignmentId":"8d0c1a51-2222-4a6b-9c1d-0d5f0f3c7a01","roleKey":"owner","roleName":{"ar":"المالك"},"scopeType":"TENANT"}],
          "permissions":["*"],"features":{}}
         """;
+
+    private const string Accounts = """{"accounts":[{"tenantCode":"demo","tenantName":{"ar":"مدرسة النور"},"userId":"8d0c1a51-0001-4a6b-9c1d-0d5f0f3c7a01","displayName":"سارة","roleKey":"owner","roleName":{"ar":"المالك"}},{"tenantCode":"demo-center","tenantName":{"ar":"مركز التفوق"},"userId":"8d0c1a51-0002-4a6b-9c1d-0d5f0f3c7a01","displayName":"سارة","roleKey":"teacher","roleName":{"ar":"معلم"}}]}""";
 
     private static (ShellViewModel Shell, FakeHttp Http, TokenStore Tokens) Create(FakeHttp http)
     {
@@ -30,26 +31,26 @@ public sealed class LoginFlowTests
     public async Task Otp_login_reaches_home_in_arabic()
     {
         var http = new FakeHttp()
-            .On("GET /api/v1/public/tenants/demo/branding", (_, _) => FakeHttp.Json(Branding))
-            .On("POST /api/v1/auth/otp/request", (_, _) => FakeHttp.Json("""{"challengeId":"8d0c1a51-3333-4a6b-9c1d-0d5f0f3c7a01","expiresAt":"2030-01-01T00:00:00Z","resendAfterSeconds":60}""", HttpStatusCode.Accepted))
+            .On("POST /api/v1/auth/phone/accounts", (_, _) => FakeHttp.Json(Accounts))
+            .On("POST /api/v1/auth/phone/request", (_, _) => FakeHttp.Json("""{"challengeId":"8d0c1a51-3333-4a6b-9c1d-0d5f0f3c7a01","expiresAt":"2030-01-01T00:00:00Z","resendAfterSeconds":60}""", HttpStatusCode.Accepted))
             .On("POST /api/v1/auth/token", (_, _) => FakeHttp.Json(Tokens))
             .On("GET /api/v1/auth/me", (_, _) => FakeHttp.Json(Me))
             .On("GET /api/v1/auth/sessions", (_, _) => FakeHttp.Json("""[{"id":"8d0c1a51-4444-4a6b-9c1d-0d5f0f3c7a01","deviceName":"PC","lastSeenAt":"2030-01-01T10:00:00Z","current":true}]"""));
         var (shell, _, _) = Create(http);
         var login = Assert.IsType<LoginViewModel>(shell.Current);
 
-        login.TenantCode = " DEMO ";
-        await login.ContinueCommand.ExecuteAsync(null);
-        Assert.Equal("مدرسة النور", login.InstitutionName);
         Assert.True(login.IsPhoneStep);
 
         login.Phone = "٠١٠١٢٣٤٥٦٧٨";
         await login.SendCodeCommand.ExecuteAsync(null);
         Assert.True(login.IsCodeStep);
-        Assert.Contains("\"destination\":\"\\u002B201012345678\"", http.Requests.Single(r => r.Request.RequestUri!.AbsolutePath.EndsWith("otp/request")).Body!.Replace("+", "\\u002B"));
+        Assert.Contains("\"phone\":\"\\u002B201012345678\"", http.Requests.Single(r => r.Request.RequestUri!.AbsolutePath.EndsWith("phone/request")).Body!.Replace("+", "\\u002B"));
 
         login.Code = "123456";
         await login.VerifyCommand.ExecuteAsync(null);
+        // Two institutions know the number: the person chooses.
+        Assert.True(login.IsChooseStep);
+        await login.OpenCommand.ExecuteAsync(login.Choices[0]);
 
         var home = Assert.IsType<HomeViewModel>(shell.Current);
         Assert.Equal("مرحبًا، سارة", home.Welcome);
@@ -63,32 +64,30 @@ public sealed class LoginFlowTests
     [Fact]
     public async Task Invalid_phone_shows_localized_error_without_calling_the_server()
     {
-        var http = new FakeHttp().On("GET /api/v1/public/tenants/demo/branding", (_, _) => FakeHttp.Json(Branding));
+        var http = new FakeHttp();
         var (shell, _, _) = Create(http);
         var login = (LoginViewModel)shell.Current;
-        login.TenantCode = "demo";
-        await login.ContinueCommand.ExecuteAsync(null);
         login.Phone = "123";
         await login.SendCodeCommand.ExecuteAsync(null);
         Assert.Equal("رقم الهاتف غير صحيح", login.Error);
-        Assert.DoesNotContain(http.Requests, r => r.Request.RequestUri!.AbsolutePath.EndsWith("otp/request"));
+        Assert.DoesNotContain(http.Requests, r => r.Request.RequestUri!.AbsolutePath.EndsWith("phone/request"));
     }
 
     [Fact]
-    public async Task Unknown_tenant_and_server_errors_map_to_messages()
+    public async Task Password_needs_only_a_phone_and_server_errors_map_to_messages()
     {
         var http = new FakeHttp()
             .On("POST /api/v1/auth/token", (_, _) => FakeHttp.Json("""{"status":401,"code":"account-locked","detail":"locked"}""", HttpStatusCode.Unauthorized));
         var (shell, _, _) = Create(http);
         var login = (LoginViewModel)shell.Current;
-        login.TenantCode = "nope";
-        await login.ContinueCommand.ExecuteAsync(null);
-        Assert.Equal("لا توجد مؤسسة بهذا الرمز", login.Error);
-
         login.UsePasswordCommand.Execute(null);
         login.Login = "acc01";
         login.Password = "x";
         await login.SignInCommand.ExecuteAsync(null);
+        Assert.Equal("رقم الهاتف غير صحيح", login.Error);
+        login.Login = "01012345678";
+        await login.SignInCommand.ExecuteAsync(null);
+        Assert.Contains("\"tenantCode\":null", http.Requests.Single(r => r.Request.RequestUri!.AbsolutePath.EndsWith("auth/token")).Body!);
         Assert.Equal("الحساب مقفل مؤقتًا، حاول لاحقًا", login.Error);
     }
 
@@ -100,6 +99,7 @@ public sealed class LoginFlowTests
         var (shell, _, _) = Create(http);
         var login = (LoginViewModel)shell.Current;
         login.UsePasswordCommand.Execute(null);
+        login.Login = "01012345678";
         await login.SignInCommand.ExecuteAsync(null);
         Assert.True(login.TotpRequired);
         Assert.Equal("أدخل رمز المصادقة الثنائية", login.Error);
@@ -112,7 +112,7 @@ public sealed class LoginFlowTests
         Assert.True(shell.L.IsRightToLeft);
         shell.ToggleLanguageCommand.Execute(null);
         Assert.False(shell.L.IsRightToLeft);
-        Assert.Equal("Institution code", shell.L["TenantCode"]);
+        Assert.Equal("Continue", shell.L["Continue"]);
     }
 
     private const string Stage = """
@@ -153,15 +153,12 @@ public sealed class LoginFlowTests
     {
         var http = new FakeHttp()
             .On("GET /api/v1/public/sign-in-mode", (_, _) => FakeHttp.Json("""{"mode":"BETA","accounts":[]}"""))
-            .On("GET /api/v1/public/tenants/demo/branding", (_, _) => FakeHttp.Json(Branding))
-            .On("POST /api/v1/auth/otp/request", (_, _) => FakeHttp.Json("""{"challengeId":"8d0c1a51-3333-4a6b-9c1d-0d5f0f3c7a01","expiresAt":"2030-01-01T00:00:00Z","resendAfterSeconds":0,"code":"482913"}""", HttpStatusCode.Accepted));
+            .On("POST /api/v1/auth/phone/request", (_, _) => FakeHttp.Json("""{"challengeId":"8d0c1a51-3333-4a6b-9c1d-0d5f0f3c7a01","expiresAt":"2030-01-01T00:00:00Z","resendAfterSeconds":0,"code":"482913"}""", HttpStatusCode.Accepted));
         var (shell, _, _) = Create(http);
         var login = (LoginViewModel)shell.Current;
         await login.LoadModeAsync();
         Assert.True(login.IsBeta);
-        Assert.True(login.IsTenantStep);
-        login.TenantCode = "demo";
-        await login.ContinueCommand.ExecuteAsync(null);
+        Assert.True(login.IsPhoneStep);
         login.Phone = "01012345678";
         await login.SendCodeCommand.ExecuteAsync(null);
         Assert.Equal("482913", login.Code);

@@ -43,7 +43,7 @@ return [
 
     'stage' => [
         // The only tenants that open without credentials in stage mode.
-        'tenants' => $list(env('TAALLAM_STAGE_TENANTS', 'demo,demo-nursery,demo-center,demo-university,taallam-platform')),
+        'tenants' => $list(env('TAALLAM_STAGE_TENANTS', 'demo,demo-tutor,demo-center,demo-university,demo-nursery,taallam-platform')),
     ],
 
     'security' => [

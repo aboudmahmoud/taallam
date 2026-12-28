@@ -72,9 +72,13 @@ it('computes results per exam and period, hides unreleased ones from families an
     // The excused student has no percent and no rank and is left out of the class size; the period result holds the same mark.
     $this->getJson("/api/v1/results?studentId={$s3}&periodKind=EXAM&periodRef={$a}", $c['owner'])->assertOk()->assertJsonPath('0.percent', null)->assertJsonPath('0.classRank', null);
     $this->getJson("/api/v1/results?studentId={$s1}&periodKind={$c['periodKind']}&periodRef={$c['period']}", $parent)->assertOk()->assertJsonPath('0.percent', 95.0);
-    // A parent cannot read another family's results; a learner must name the student.
+    // A parent cannot read another family's results; a learner names a student of theirs or nobody.
     $this->getJson("/api/v1/results?studentId={$s2}", $parent)->assertNotFound();
     $this->getJson("/api/v1/results?classId={$c['s']->classes['G1-A']}", $parent)->assertNotFound();
+    // Naming nobody gives a parent their own children, with the name of each exam and period.
+    $mine = collect($this->getJson('/api/v1/results', $parent)->assertOk()->json());
+    expect($mine->pluck('studentId')->unique()->all())->toBe([$s1])->and($mine->firstWhere('periodKind', 'EXAM')['title']['ar'])->not->toBeEmpty()
+        ->and($mine->firstWhere('periodRef', $c['period'])['title']['ar'])->not->toBeEmpty();
     $this->getJson('/api/v1/results', $c['owner'])->assertStatus(422)->assertJsonPath('code', 'student-or-class-required');
     // A date range is computed on request.
     $today = AttendanceClass::today()->toDateString();

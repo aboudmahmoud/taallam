@@ -4,8 +4,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../../api/client";
 import { useAuth } from "../../auth/AuthProvider";
 import { localized } from "../../i18n";
-import { pickYear, useClasses, useYears } from "../../lib/academic";
+import { pickYear, useMyClasses, useYears } from "../../lib/academic";
 import { ErrorText, QueryState, today, useBranch } from "../../components/ui";
+import { ChildTabs, useFamily } from "../../components/family";
 import { formatTime } from "../../lib/time";
 
 type Session = Schemas["AttendanceSession"];
@@ -32,13 +33,13 @@ export function AttendancePage() {
       <div className="page-head">
         <h1>{t("attendance.title")}</h1>
       </div>
-      <div className="tabs" role="tablist">
+      {tabs.length > 1 && <div className="tabs" role="tablist">
         {tabs.map((x) => (
           <button key={x} role="tab" aria-selected={tab === x} className={tab === x ? "tab active" : "tab"} onClick={() => setTab(x)}>
             {t(`attendance.tab.${x}`)}
           </button>
         ))}
-      </div>
+      </div>}
       {tab === "take" && <TakeAttendance />}
       {tab === "summary" && <Summary />}
       {tab === "staff" && <StaffAttendance />}
@@ -49,7 +50,7 @@ export function AttendancePage() {
 function useClassPicker() {
   const { branchId } = useBranch();
   const year = pickYear(useYears(branchId).data);
-  const classes = useClasses(year?.id);
+  const classes = useMyClasses(year?.id);
   const [classId, setClassId] = useState("");
   return { classes, classId: classId || classes.data?.[0]?.id || "", setClassId };
 }
@@ -160,7 +161,7 @@ function TakeAttendance() {
         </table>
         {roster.data?.length === 0 && <p className="muted">{t("attendance.noStudents")}</p>}
       </QueryState>
-      <div className="row end">
+      <div className="save-bar">
         <span className="muted">{t("attendance.absentCount", { count: absent })}</span>
         <button onClick={() => submit.mutate()} disabled={submit.isPending || !roster.data?.length}>{t("attendance.save")}</button>
       </div>
@@ -173,25 +174,29 @@ function TakeAttendance() {
 
 function Summary() {
   const { t, i18n } = useTranslation();
+  const home = useFamily();
   const picker = useClassPicker();
+  const query = home.family ? (home.child ? { studentId: home.child.id } : {}) : { classId: picker.classId };
+  const ready = home.self || (home.parent ? !!home.child : !!picker.classId);
   const [range, setRange] = useState(() => ({ from: today().slice(0, 8) + "01", to: today() }));
   const roster = useQuery({
     queryKey: ["class-students", picker.classId, range.to],
-    enabled: !!picker.classId,
+    enabled: !!picker.classId && !home.family,
     queryFn: async () => unwrap(await api.GET("/api/v1/classes/{id}/students", { params: { path: { id: picker.classId } } })) as Student[],
   });
   const summary = useQuery({
-    queryKey: ["attendance-summary", picker.classId, range],
-    enabled: !!picker.classId,
+    queryKey: ["attendance-summary", query, range],
+    enabled: ready,
     queryFn: async () =>
-      unwrap(await api.GET("/api/v1/attendance/summary", { params: { query: { classId: picker.classId, from: range.from, to: range.to } } })) as SummaryRow[],
+      unwrap(await api.GET("/api/v1/attendance/summary", { params: { query: { ...query, from: range.from, to: range.to } } })) as SummaryRow[],
   });
   const names = new Map(roster.data?.map((s) => [s.id, localized(s.fullName!, i18n.language)]) ?? []);
   const pct = new Intl.NumberFormat(i18n.language === "ar" ? "ar-EG" : "en-GB", { style: "percent", maximumFractionDigits: 0 });
   return (
     <section className="card">
+      <ChildTabs family={home} />
       <div className="row end">
-        <ClassSelect picker={picker} />
+        {!home.family && <ClassSelect picker={picker} />}
         <label className="field">
           <span>{t("attendance.from")}</span>
           <input type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} />
@@ -205,7 +210,7 @@ function Summary() {
         <table className="table">
           <thead>
             <tr>
-              <th>{t("students.name")}</th>
+              {!home.family && <th>{t("students.name")}</th>}
               {STATUSES.map((s) => <th key={s}>{t(`attendance.statusName.${s}`)}</th>)}
               <th>{t("attendance.rate")}</th>
             </tr>
@@ -213,7 +218,7 @@ function Summary() {
           <tbody>
             {summary.data?.map((r) => (
               <tr key={r.studentId}>
-                <td>{names.get(r.studentId) ?? "—"}</td>
+                {!home.family && <td>{names.get(r.studentId) ?? "—"}</td>}
                 <td>{r.present}</td>
                 <td>{r.absent}</td>
                 <td>{r.late}</td>

@@ -76,7 +76,7 @@ it('delivers a realtime event only inside the tenant it names', function (): voi
 it('runs every scheduled command over two tenants and leaves no context behind', function (): void {
     $commands = [];
     foreach (resolve(Schedule::class)->events() as $event) {
-        if (preg_match("/artisan'?\\s+'?([a-z0-9:-]+)/", (string) $event->command, $m) === 1) {
+        if (preg_match("/artisan['\"]?\\s+['\"]?([a-z0-9:-]+)/", (string) $event->command, $m) === 1) {
             $commands[] = $m[1];
         }
     }

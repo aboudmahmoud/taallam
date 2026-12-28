@@ -155,11 +155,16 @@ final readonly class ResultService
     public function results(?string $studentId, ?string $classId, ?string $subjectId, ?string $kind, ?string $ref, ?CarbonImmutable $from, ?CarbonImmutable $to): array
     {
         return TenantDB::transaction(function () use ($studentId, $classId, $subjectId, $kind, $ref, $from, $to): array {
-            if ($studentId === null && $classId === null) {
-                throw new DomainProblem('student-or-class-required', 'Give a student or a class');
-            }
             $learners = $this->access->learnerStudents();
-            if ($learners !== null && ($studentId === null || ! in_array($studentId, $learners, true))) {
+            if ($studentId === null && $classId === null) {
+                if ($learners === null || ($kind === 'RANGE' && count($learners) > 1)) {
+                    throw new DomainProblem('student-or-class-required', 'Give a student or a class');
+                }
+                // A learner who names nobody means themself, a parent their children.
+                if (count($learners) === 1) {
+                    $studentId = $learners[0];
+                }
+            } elseif ($learners !== null && ($studentId === null || ! in_array($studentId, $learners, true))) {
                 throw new NotFoundProblem('Student', $studentId ?? (string) $classId);
             }
             if ($kind === 'RANGE') {
@@ -168,15 +173,23 @@ final readonly class ResultService
             }
             $q = TenantDB::table('grading_result')
                 ->when($studentId !== null, static fn ($q) => $q->where('student_id', $studentId))
+                ->when($studentId === null && $learners !== null, static fn ($q) => $q->whereIn('student_id', $learners ?? []))
                 ->when($classId !== null, static fn ($q) => $q->where('class_section_id', $classId))
                 ->when($subjectId !== null, static fn ($q) => $q->where('subject_id', $subjectId))
                 ->when($kind !== null, static fn ($q) => $q->where('period_kind', $kind))
                 ->when($ref !== null, static fn ($q) => $q->where('period_ref', $ref))
                 ->when($learners !== null, fn ($q) => $q->where('visible_from', '<=', $this->access->today()->toDateString()))
                 ->orderBy('period_kind')->orderBy('subject_id')->orderByRaw('class_rank is null, class_rank')->limit(2000);
+            $rows = $q->get();
+            $exams = GradedAssessment::query()->findMany($rows->where('period_kind', 'EXAM')->pluck('period_ref')->unique())->keyBy('id');
+            /** @var array<string, GradingPeriodInfo|null> $periods */
+            $periods = [];
+            foreach ($rows->where('period_kind', '<>', 'EXAM')->pluck('period_ref')->unique() as $id) {
+                $periods[(string) $id] = $this->academic->gradingPeriod((string) $id);
+            }
             $out = [];
             $sees = [];
-            foreach ($q->get() as $r) {
+            foreach ($rows as $r) {
                 $key = $r->class_section_id.'|'.$r->subject_id;
                 $sees[$key] ??= $learners !== null || $this->staffSees((string) $r->class_section_id, (string) $r->subject_id);
                 if (! $sees[$key]) {
@@ -185,7 +198,9 @@ final readonly class ResultService
                 $breakdown = json_decode((string) $r->breakdown, true);
                 $out[] = [
                     'studentId' => $r->student_id, 'subjectId' => $r->subject_id, 'classId' => $r->class_section_id, 'periodKind' => $r->period_kind, 'periodRef' => $r->period_ref,
-                    'from' => null, 'to' => null, 'status' => $r->status, 'percent' => Num::json($r->percent === null ? null : (string) $r->percent),
+                    'title' => $exams->get($r->period_ref)->title ?? ($periods[(string) $r->period_ref] ?? null)?->name, 'heldOn' => $exams->get($r->period_ref)?->held_on?->toDateString(),
+                    'from' => ($periods[(string) $r->period_ref] ?? null)?->startsOn->toDateString(), 'to' => ($periods[(string) $r->period_ref] ?? null)?->endsOn->toDateString(),
+                    'status' => $r->status, 'percent' => Num::json($r->percent === null ? null : (string) $r->percent),
                     'earned' => Num::json((string) $r->earned), 'possible' => Num::json((string) $r->possible), 'letter' => $r->letter,
                     'gpa' => Num::json($r->gpa === null ? null : (string) $r->gpa), 'passed' => $r->passed === null ? null : (bool) $r->passed,
                     'classRank' => $r->class_rank === null ? null : (int) $r->class_rank, 'classSize' => (int) $r->class_size,

@@ -7,10 +7,7 @@
   <data name="AppName" xml:space="preserve"><value>تعلّم</value></data>
   <data name="Tagline" xml:space="preserve"><value>منصة إدارة التعليم</value></data>
   <data name="SwitchLanguage" xml:space="preserve"><value>English</value></data>
-  <data name="TenantCode" xml:space="preserve"><value>رمز المؤسسة</value></data>
-  <data name="TenantHint" xml:space="preserve"><value>اطلب الرمز من إدارة المدرسة</value></data>
   <data name="Continue" xml:space="preserve"><value>متابعة</value></data>
-  <data name="ChangeTenant" xml:space="preserve"><value>تغيير المؤسسة</value></data>
   <data name="MethodOtp" xml:space="preserve"><value>رقم الهاتف</value></data>
   <data name="MethodPassword" xml:space="preserve"><value>كلمة المرور</value></data>
   <data name="Phone" xml:space="preserve"><value>رقم الهاتف المحمول</value></data>
@@ -46,6 +43,8 @@
   <data name="Error.rate-limited" xml:space="preserve"><value>طلبات كثيرة، حاول بعد قليل</value></data>
   <data name="Error.not-found" xml:space="preserve"><value>لا توجد مؤسسة بهذا الرمز</value></data>
   <data name="Error.network" xml:space="preserve"><value>تعذّر الاتصال بالخادم</value></data>
+  <data name="Error.no-account" xml:space="preserve"><value>لا يوجد حساب بهذا الرقم. اطلب من إدارة مؤسستك إضافته.</value></data>
+  <data name="ChooseAccount" xml:space="preserve"><value>رقمك مسجّل في أكثر من مكان. اختر أين تدخل.</value></data>
   <data name="Error.unknown" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
   <data name="Role.owner" xml:space="preserve"><value>مالك المؤسسة</value></data>
   <data name="Role.branch-manager" xml:space="preserve"><value>مدير فرع</value></data>

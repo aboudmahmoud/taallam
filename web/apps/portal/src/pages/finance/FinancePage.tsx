@@ -26,13 +26,13 @@ export function FinancePage() {
       <div className="page-head">
         <h1>{t("finance.title")}</h1>
       </div>
-      <div className="tabs" role="tablist">
+      {tabs.length > 1 && <div className="tabs" role="tablist">
         {tabs.map((x) => (
           <button key={x} role="tab" aria-selected={tab === x} className={tab === x ? "tab active" : "tab"} onClick={() => setTab(x)}>
             {t(`finance.tab.${x}`)}
           </button>
         ))}
-      </div>
+      </div>}
       {tab === "collect" && <CollectTab />}
       {tab === "fees" && <FeesTab />}
       {tab === "discounts" && <DiscountsTab />}

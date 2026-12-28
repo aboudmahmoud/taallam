@@ -6,6 +6,7 @@ import { api, fetchBlob, saveBlob, unwrap, type Schemas } from "../../api/client
 import { useAuth } from "../../auth/AuthProvider";
 import { localized } from "../../i18n";
 import { ErrorText, QueryState, today, useBranch, useDateFormat } from "../../components/ui";
+import { ChildTabs, useFamily } from "../../components/family";
 import { EGP_DENOMINATIONS, formatMoney, parseMoney, toDecimal } from "../../lib/money";
 
 type Student = Schemas["StudentSummary"];
@@ -28,11 +29,12 @@ export function CollectTab() {
     enabled: !!asked && can("people:student:view"),
     queryFn: async () => unwrap(await api.GET("/api/v1/students/{id}", { params: { path: { id: asked! } } })) as Student,
   });
-  const student = picked ?? linked.data ?? null;
+  const home = useFamily();
+  const student = picked ?? linked.data ?? home.child ?? null;
   return (
     <>
       {can("finance:shift:operate") && <ShiftBar />}
-      <StudentLookup onPick={setStudent} />
+      {home.family ? <ChildTabs family={home} /> : <StudentLookup onPick={setStudent} />}
       {student && <StudentAccount key={student.id} student={student} />}
     </>
   );
@@ -196,6 +198,8 @@ function StudentAccount({ student }: { student: Student }) {
   );
   const [selected, setSelected] = useState<Record<string, boolean>>({});
   const [cursor, setCursor] = useState(0);
+  // Choosing invoices is for who takes the money; a parent only reads them.
+  const collects = can("finance:payment:collect");
   const rows = useRef<(HTMLTableRowElement | null)[]>([]);
 
   // Keyboard ledger: ↑/↓ move, Space selects an invoice, Enter selects it and jumps to the amount.
@@ -230,15 +234,15 @@ function StudentAccount({ student }: { student: Student }) {
       </QueryState>
       <QueryState query={invoices}>
         <table className="table" aria-label={t("finance.openInvoices")}>
-          <caption className="muted">{t("finance.keyboardHint")}</caption>
+          {collects && <caption className="muted">{t("finance.keyboardHint")}</caption>}
           <thead>
-            <tr><th />{["number", "dueOn", "total", "paid", "balance", "status"].map((c) => <th key={c}>{t(`finance.invoice.${c}`)}</th>)}</tr>
+            <tr>{collects && <th />}{["number", "dueOn", "total", "paid", "balance", "status"].map((c) => <th key={c}>{t(`finance.invoice.${c}`)}</th>)}</tr>
           </thead>
           <tbody onKeyDown={onKey}>
             {open.map((inv, i) => (
-              <tr key={inv.id} ref={(el) => { rows.current[i] = el; }} tabIndex={i === cursor ? 0 : -1} aria-selected={!!selected[inv.id!]}
-                className={i === cursor ? "current" : undefined} onFocus={() => setCursor(i)}>
-                <td><input type="checkbox" tabIndex={-1} aria-label={inv.number} checked={!!selected[inv.id!]} onChange={(e) => setSelected({ ...selected, [inv.id!]: e.target.checked })} /></td>
+              <tr key={inv.id} ref={(el) => { rows.current[i] = el; }} tabIndex={collects ? (i === cursor ? 0 : -1) : undefined} aria-selected={collects ? !!selected[inv.id!] : undefined}
+                className={collects && i === cursor ? "current" : undefined} onFocus={() => setCursor(i)}>
+                {collects && <td><input type="checkbox" tabIndex={-1} aria-label={inv.number} checked={!!selected[inv.id!]} onChange={(e) => setSelected({ ...selected, [inv.id!]: e.target.checked })} /></td>}
                 <td>{inv.number}</td>
                 <td>{date(inv.dueOn)}</td>
                 <td>{formatMoney(inv.total, i18n.language)}</td>
@@ -251,7 +255,7 @@ function StudentAccount({ student }: { student: Student }) {
           </tbody>
         </table>
       </QueryState>
-      {can("finance:payment:collect") && open.length > 0 && <PaymentForm student={student} invoices={chosen} suggested={suggested} onDone={() => setSelected({})} />}
+      {collects && open.length > 0 && <PaymentForm student={student} invoices={chosen} suggested={suggested} onDone={() => setSelected({})} />}
       <LedgerEntries ledger={ledger.data} />
       {can("finance:payment:view") && <StudentPayments studentId={student.id!} />}
     </section>

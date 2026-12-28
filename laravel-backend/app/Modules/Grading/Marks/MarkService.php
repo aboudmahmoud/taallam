@@ -108,12 +108,11 @@ final readonly class MarkService
     /** @return list<array<string, mixed>> */
     public function list(?string $teachingAssignmentId, ?string $gradingPeriodId, ?string $status): array
     {
-        return TenantDB::transaction(fn (): array => array_values(GradedAssessment::query()
+        return TenantDB::transaction(fn (): array => array_values($this->access->onlyVisible(GradedAssessment::query())
             ->when($teachingAssignmentId !== null, static fn ($q) => $q->where('teaching_assignment_id', $teachingAssignmentId))
             ->when($gradingPeriodId !== null, static fn ($q) => $q->where('grading_period_id', $gradingPeriodId))
             ->when($status !== null, static fn ($q) => $q->where('batch_status', $status))
-            ->orderByRaw('held_on is null, held_on')->oldest('created_at')->limit(500)->get()
-            ->filter(fn (GradedAssessment $a): bool => $this->access->seesAssessment($a))->map(self::dto(...))->all()));
+            ->orderByRaw('held_on is null, held_on desc')->latest('created_at')->limit(500)->get()->map(self::dto(...))->all()));
     }
 
     /**
@@ -239,7 +238,7 @@ final readonly class MarkService
                     if (! in_array($from, $allowed, true)) {
                         throw new ConflictProblem('invalid-transition', 'The marks are '.strtolower($from));
                     }
-                    if ($a->submitted_by === $me) {
+                    if ($a->submitted_by === $me && ! $this->access->reviewsOwnMarks()) {
                         throw new DomainProblem('four-eyes', 'Marks are reviewed by someone other than who submitted them');
                     }
                     if ($action === 'RETURN') {
@@ -262,7 +261,7 @@ final readonly class MarkService
                     if ($from !== 'APPROVED') {
                         throw new ConflictProblem('invalid-transition', 'Only approved marks can be published');
                     }
-                    if ($a->submitted_by === $me) {
+                    if ($a->submitted_by === $me && ! $this->access->reviewsOwnMarks()) {
                         throw new DomainProblem('four-eyes', 'Marks are published by someone other than who submitted them');
                     }
                     $a->batch_status = 'PUBLISHED';

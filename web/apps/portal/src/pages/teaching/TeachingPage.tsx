@@ -148,7 +148,7 @@ function PlanTab({ ctx }: { ctx: Ctx }) {
         ) : (
           <>
             {plan.data && <CoverageBadge classId={a!.classSectionId!} subjectId={a!.subjectId} />}
-            <table aria-label={t("teaching.planTable")}>
+            <table className="table" aria-label={t("teaching.planTable")}>
               <thead>
                 <tr><th>{t("teaching.unit")}</th><th>{t("teaching.lesson")}</th><th>{t("teaching.week")}</th><th>{t("teaching.taught")}</th></tr>
               </thead>
@@ -233,7 +233,7 @@ function CoverageTab({ ctx }: { ctx: Ctx }) {
       <label className="field inline"><span>{t("teaching.asOf")}</span><input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></label>
       <QueryState query={q}>
         {(q.data ?? []).length === 0 ? <p className="muted">{t("teaching.noPlans")}</p> : (
-          <table aria-label={t("teaching.coverageTable")}>
+          <table className="table" aria-label={t("teaching.coverageTable")}>
             <thead><tr><th>{t("timetable.class")}</th><th>{t("teaching.subject")}</th><th>{t("teaching.teacher")}</th><th>{t("teaching.progress")}</th><th>{t("teaching.statusCol")}</th></tr></thead>
             <tbody>
               {(q.data ?? []).map((r) => (

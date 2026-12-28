@@ -62,6 +62,7 @@ it('turns absences into excuses and late arrivals and keeps each viewer to their
         ->and($summary[$c['students'][1]]['late'])->toBe(1)
         ->and($summary[$c['students'][1]]['attendanceRate'])->toBe(1.0);
     $this->getJson("/api/v1/attendance/summary?classId={$classId}", $parent1)->assertNotFound();
+    $this->getJson('/api/v1/attendance/summary', $parent1)->assertOk()->assertJsonCount(1);
     $this->getJson('/api/v1/attendance/summary', $auth)->assertStatus(422)->assertJsonPath('code', 'owner-required');
 
     // A teacher who does not teach the class cannot take its attendance; nobody records tomorrow.

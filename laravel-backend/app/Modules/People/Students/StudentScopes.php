@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\People\Students;
 
+use App\Modules\Academic\AcademicApi;
 use App\Modules\People\Api\TeachingScopeProvider;
 use App\Platform\Tenancy\AccessScope;
 use App\Platform\Tenancy\TenantContext;
@@ -12,7 +13,7 @@ use Carbon\CarbonImmutable;
 /** Kotlin `StudentScopes`: the caller's {@see StudentScope} from the request's access scope. */
 final readonly class StudentScopes
 {
-    public function __construct(private TenantContext $context) {}
+    public function __construct(private TenantContext $context, private AcademicApi $academic) {}
 
     public function current(): StudentScope
     {
@@ -42,12 +43,17 @@ final readonly class StudentScopes
 
     private function teaching(?string $teacherId): StudentScope
     {
-        if ($teacherId === null || ! app()->bound(TeachingScopeProvider::class)) {
+        if ($teacherId === null) {
             return new StudentScope(StudentScope::NOTHING);
+        }
+        // The class a teacher looks after is theirs too: a nursery has no teaching assignments at all.
+        $homeroom = $this->academic->homeroomClasses($teacherId);
+        if (! app()->bound(TeachingScopeProvider::class)) {
+            return new StudentScope(StudentScope::TEACHING, classIds: $homeroom);
         }
         $provider = resolve(TeachingScopeProvider::class);
         $today = CarbonImmutable::now('UTC')->startOfDay();
 
-        return new StudentScope(StudentScope::TEACHING, studentIds: $provider->electiveStudentsOf($teacherId, $today), classIds: $provider->classesOf($teacherId, $today));
+        return new StudentScope(StudentScope::TEACHING, studentIds: $provider->electiveStudentsOf($teacherId, $today), classIds: array_values(array_unique([...$provider->classesOf($teacherId, $today), ...$homeroom])));
     }
 }

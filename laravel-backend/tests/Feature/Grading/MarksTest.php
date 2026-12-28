@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Modules\Grading\Consumers\OnlineMarks;
 use App\Modules\Grading\Marks\MarksImportHandler;
+use App\Modules\Grading\Models\GradedAssessment;
 use App\Modules\Grading\Models\Mark;
+use App\Modules\Tenancy\Api\InstitutionType;
 use App\Platform\Database\SessionFlags;
 use App\Platform\Database\Triggers;
 use App\Platform\Outbox\OutboxMessage;
@@ -122,6 +124,32 @@ it('runs the batch workflow with validation, locking, four-eyes and its history'
     $by = array_column($r, null, 'studentId');
     expect($by[$s1]['percent'])->toBe(92.5)->and($by[$s1]['classRank'])->toBe(1)->and($by[$s3]['classRank'])->toBe(2)
         ->and($by[$s2]['percent'])->toEqual(0)->and($by[$s1]['classSize'])->toBe(3)->and($by[$s1]['classAverage'])->toBe(40.83);
+});
+
+it('lists the newest assessments first, and a teacher their own however many others the school has', function (): void {
+    $c = GradingClass::setup('many-assessments', 7321, $this->otp);
+    $a = GradingClass::assessment($c);
+    GradingClass::asSystem($c['tenantId'], static fn (): mixed => TenantDB::transaction(static function () use ($a): void {
+        $row = GradedAssessment::query()->findOrFail($a)->getAttributes();
+        $others = array_map(static fn (int $i): array => [...$row, 'id' => (string) Str::uuid7(), 'teaching_assignment_id' => (string) Str::uuid7(), 'held_on' => $i === 0 ? '2099-01-01' : '2098-01-01'], range(0, 500));
+        foreach (array_chunk($others, 100) as $chunk) {
+            TenantDB::table('grading_assessment')->insert($chunk);
+        }
+    }));
+
+    $this->getJson('/api/v1/assessments', $c['teacherAuth'])->assertOk()->assertJsonCount(1)->assertJsonPath('0.id', $a);
+    $this->getJson('/api/v1/assessments', $c['owner'])->assertOk()->assertJsonCount(500)->assertJsonPath('0.heldOn', '2099-01-01');
+});
+
+it('lets the owner of a tutoring business publish their own marks, and nobody of a school', function (): void {
+    foreach (['tutor-alone' => [7311, InstitutionType::Tutoring, 200], 'school-owner' => [7312, InstitutionType::School, 422]] as $code => [$base, $type, $status]) {
+        $c = GradingClass::setup($code, $base, $this->otp, $type);
+        $a = GradingClass::assessment([...$c, 'teacherAuth' => $c['owner']]);
+        $this->putJson("/api/v1/assessments/{$a}/marks", array_map(static fn (string $s): array => ['studentId' => $s, 'value' => 7], $c['students']), $c['owner'])->assertOk();
+        $this->postJson("/api/v1/assessments/{$a}/workflow", ['action' => 'SUBMIT'], $c['owner'])->assertOk();
+        $this->postJson("/api/v1/assessments/{$a}/workflow", ['action' => 'APPROVE'], $c['owner'])->assertStatus($status);
+        $this->postJson("/api/v1/assessments/{$a}/workflow", ['action' => 'PUBLISH'], $c['owner'])->assertStatus($status === 200 ? 200 : 409);
+    }
 });
 
 it('turns graded online attempts into marks scaled to the assessment, unless a teacher entered one', function (): void {

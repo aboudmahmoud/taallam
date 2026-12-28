@@ -27,7 +27,7 @@ it('keeps the Kotlin defaults', function (): void {
     expect(config('taallam.mode'))->toBe('production')
         ->and(config('taallam.demo_data'))->toBeFalse()
         ->and(config('taallam.time_zone'))->toBe('Africa/Cairo')
-        ->and(config('taallam.stage.tenants'))->toBe(['demo', 'demo-nursery', 'demo-center', 'demo-university', 'taallam-platform'])
+        ->and(config('taallam.stage.tenants'))->toBe(['demo', 'demo-tutor', 'demo-center', 'demo-university', 'demo-nursery', 'taallam-platform'])
         ->and(config('taallam.security.jwt.issuer'))->toBe('https://taallam.app')
         ->and(config('taallam.security.jwt.access_ttl'))->toBe('PT10M')
         ->and(config('taallam.cors.allowed_origins'))->toBe(['http://localhost:5173'])

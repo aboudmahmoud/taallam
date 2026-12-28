@@ -5,7 +5,7 @@ taallam/
 ├─ README.md
 ├─ .editorconfig  .gitignore  .gitattributes
 ├─ .github/workflows/
-│   ├─ backend.yml        build, test (Testcontainers), arch tests, OpenAPI diff, image
+│   ├─ backend.yml        Pint, Larastan, Rector, Pest on MySQL (unit, feature, arch, isolation, contract)
 │   ├─ web.yml            lint, typecheck, unit, Playwright e2e against docker-compose stack
 │   ├─ mobile.yml         shared tests, Android build, iOS build (macOS runner)
 │   ├─ desktop.yml        build, test, MSIX/Velopack package, signing
@@ -15,13 +15,11 @@ taallam/
 │   └─ openapi/
 │       ├─ taallam.yaml           single contract (bundled), source of truth
 │       └─ spectral.yaml          lint rules (problem+json, ids, pagination, tags)
-├─ backend/
-│   ├─ settings.gradle.kts  build.gradle.kts  gradle/libs.versions.toml  gradlew
-│   ├─ build-logic/                convention plugins (kotlin-module, spring-module, test conventions)
-│   ├─ platform-libs/{shared-kernel,web-support,persistence-support,messaging-support,test-support}
-│   ├─ modules/<context>/          one Gradle subproject per bounded context (see 04-architecture §3)
-│   ├─ app/                        Spring Boot application, ArchitectureTest, profiles api|worker
-│   └─ load-tests/                 k6 scripts (exam concurrency, read p95)
+├─ laravel-backend/               the API (Laravel 13, PHP 8.3+, MySQL 8.4 or MariaDB; ADR-0028)
+│   ├─ app/Platform/               shared kernel: tenancy, HTTP, outbox, jobs, crypto, money, search
+│   ├─ app/Modules/<Module>/       one folder per bounded context
+│   ├─ routes/  database/  config/  resources/  tests/
+│   └─ deploy/hostinger/           deployment on shared hosting
 ├─ web/
 │   ├─ package.json  pnpm-workspace.yaml  tsconfig.base.json
 │   ├─ packages/
@@ -50,16 +48,6 @@ taallam/
 │   │   ├─ Taallam.Desktop.Devices/       ESC/POS printing, barcode/QR HID scanners, Windows print spooler
 │   │   └─ Taallam.Desktop.Localization/  ar/en .resx
 │   └─ tests/{Taallam.Desktop.Core.Tests,Taallam.Desktop.Devices.Tests}
-├─ infra/
-│   ├─ docker/                    Dockerfiles (api, worker, renderer, omr)
-│   ├─ compose/                   docker-compose.dev.yml (postgres, redis, rabbitmq, minio, gotenberg, mailpit, otel)
-│   ├─ deploy/                    production on one server: compose file, secrets, backup and restore (ADR-0027)
-│   ├─ docker/                    production images (api, web, backup)
-│   ├─ helm/taallam/              Helm chart (values-dev, values-staging, values-prod, values-onprem)
-│   ├─ terraform/                 cloud baseline (cluster, managed PG, Redis, buckets, DNS)
-│   └─ observability/             Grafana dashboards, Prometheus rules
-├─ seed/
-│   └─ demo/                      demo tenants (school, nursery, tutoring, university) with realistic Arabic data
 └─ docs/
     ├─ 01-requirements.md  02-permission-matrix.md  03-domain-model.md  04-architecture.md
     ├─ 05-monorepo-layout.md  06-task-breakdown.md
@@ -68,12 +56,12 @@ taallam/
 ```
 
 ## Versioning and pinning
-- One version catalog per project: `backend/gradle/libs.versions.toml`, `mobile/gradle/libs.versions.toml`, `web/package.json` + `pnpm-lock.yaml`, `desktop/Directory.Packages.props`.
+- One version catalog per project: `laravel-backend/composer.lock`, `mobile/gradle/libs.versions.toml`, `web/package.json` + `pnpm-lock.yaml`, `desktop/Directory.Packages.props`.
 - Exact versions are pinned when each project is scaffolded, after checking the official release pages; Renovate keeps them current.
 
 ## Contract flow
 `api/openapi/taallam.yaml` → CI generates:
-- Kotlin server interfaces (`openapi-generator` `kotlin-spring`, `interfaceOnly=true`) into `backend/app/build/generated` — controllers implement them.
+- The Laravel routes and answers are checked against it by the contract tests.
 - TypeScript types → `web/packages/api-client`.
 - Kotlin Multiplatform client → `mobile/api-client`.
 - C# client → `desktop/src/Taallam.Desktop.ApiClient`.

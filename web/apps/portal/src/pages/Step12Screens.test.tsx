@@ -41,7 +41,11 @@ describe("add-on helpers", () => {
 describe("add-on screens", () => {
   it("shows an add-on only when the institution has it", async () => {
     renderApp("/", meAs("TENANT", ["*"], ["canteen"]), (_r, url) => common(url));
-    expect(await screen.findByRole("link", { name: "المقصف" })).toBeTruthy();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "المزيد" }));
+    await user.click(screen.getByRole("button", { name: i18n.t("nav.areas.money") }));
+    expect(screen.getByRole("link", { name: "المقصف" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: i18n.t("nav.areas.services") })).toBeNull();
     expect(screen.queryByRole("link", { name: "الباصات" })).toBeNull();
   });
 

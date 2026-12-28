@@ -74,7 +74,7 @@ export function AnnouncementsPage() {
         <h2>{t("announcements.history")}</h2>
         <QueryState query={list}>
           {(list.data ?? []).length === 0 ? <p className="muted">{t("announcements.none")}</p> : (
-            <table aria-label={t("announcements.history")}>
+            <table className="table" aria-label={t("announcements.history")}>
               <thead><tr><th>{t("announcements.subject")}</th><th>{t("announcements.when")}</th><th>{t("announcements.count")}</th><th>{t("announcements.by")}</th></tr></thead>
               <tbody>
                 {list.data!.map((a) => (

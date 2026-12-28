@@ -50,23 +50,12 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <Button Content="{Binding L[OrdinarySignIn]}" Command="{Binding ChangeTenantCommand}" />
+          <Button Content="{Binding L[OrdinarySignIn]}" Command="{Binding UsePhoneCommand}" />
         </StackPanel>
 
         <TextBlock Classes="error" IsVisible="{Binding IsBeta}" Text="{Binding L[BetaBadge]}" />
 
-        <StackPanel IsVisible="{Binding IsTenantStep}" Spacing="12">
-          <TextBlock Classes="h1" Text="{Binding L[SignInTitle]}" />
-          <TextBlock Text="{Binding L[TenantCode]}" />
-          <TextBox Text="{Binding TenantCode}" FlowDirection="LeftToRight" />
-          <TextBlock Classes="muted" FontSize="12" Text="{Binding L[TenantHint]}" />
-          <Button Classes="primary" IsDefault="{Binding IsTenantStep}" Content="{Binding L[Continue]}" Command="{Binding ContinueCommand}" />
-        </StackPanel>
-
-        <StackPanel IsVisible="{Binding HasTenant}" Spacing="4">
-          <TextBlock Classes="h1" TextWrapping="Wrap" Text="{Binding InstitutionName}" />
-          <TextBlock Classes="muted" Text="{Binding L[SignInTitle]}" />
-        </StackPanel>
+        <TextBlock Classes="h1" IsVisible="{Binding IsOrdinary}" Text="{Binding L[SignInTitle]}" />
 
         <StackPanel IsVisible="{Binding IsPhoneStep}" Spacing="12">
           <TextBlock Text="{Binding L[Phone]}" />
@@ -83,9 +72,25 @@
           <Button Content="{Binding L[Resend]}" Command="{Binding SendCodeCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
         </StackPanel>
 
+        <StackPanel IsVisible="{Binding IsChooseStep}" Spacing="12">
+          <TextBlock TextWrapping="Wrap" Text="{Binding L[ChooseAccount]}" />
+          <ItemsControl ItemsSource="{Binding Choices}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:StageRole">
+                <Button Classes="tile" Padding="14,10" HorizontalAlignment="Stretch" Command="{Binding $parent[UserControl].((vm:LoginViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}">
+                  <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="{Binding Role}" />
+                    <TextBlock Classes="muted" FontSize="12" Text="{Binding Person}" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
         <StackPanel IsVisible="{Binding IsPasswordStep}" Spacing="12">
-          <TextBlock Text="{Binding L[Login]}" />
-          <TextBox Text="{Binding Login}" FlowDirection="LeftToRight" />
+          <TextBlock Text="{Binding L[Phone]}" />
+          <TextBox Text="{Binding Login}" PlaceholderText="01xxxxxxxxx" FlowDirection="LeftToRight" />
           <TextBlock Text="{Binding L[Password]}" />
           <TextBox Text="{Binding Password}" PasswordChar="●" FlowDirection="LeftToRight" />
           <TextBlock IsVisible="{Binding TotpRequired}" Text="{Binding L[Totp]}" />
@@ -96,7 +101,6 @@
 
         <TextBlock Classes="error" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Error}" />
         <ProgressBar IsIndeterminate="True" IsVisible="{Binding Busy}" />
-        <Button IsVisible="{Binding HasTenant}" Content="{Binding L[ChangeTenant]}" Command="{Binding ChangeTenantCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
         <Button IsVisible="{Binding CanGoBackToStage}" Content="{Binding L[BackToStage]}" Command="{Binding BackToStageCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
       </StackPanel>
       </Grid>

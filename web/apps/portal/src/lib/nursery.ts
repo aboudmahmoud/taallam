@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, unwrap, type Schemas } from "../api/client";
-import { pickYear, useClasses, useYears } from "./academic";
+import { pickYear, useMyClasses, useYears } from "./academic";
 
 export type DailyReport = Schemas["DailyReport"];
 export type ReportEntry = NonNullable<DailyReport["entries"]>[number];
@@ -20,7 +20,7 @@ export function useChildren(classId: string | null, own = false) {
 }
 
 export function useNurseryClasses(branchId: string | null) {
-  return useClasses(pickYear(useYears(branchId).data)?.id);
+  return useMyClasses(pickYear(useYears(branchId).data)?.id);
 }
 
 /** What an entry says, from its free data: the meal, the sleep times or the note. */

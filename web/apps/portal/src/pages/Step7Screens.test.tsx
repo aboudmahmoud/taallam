@@ -137,8 +137,10 @@ describe("step 7 screens", () => {
     let filed: unknown = null;
     const handler = async (req: Request, url: URL) => {
       if (url.pathname === "/api/v1/subjects") return json([{ id: "math", code: "MATH", name: { ar: "الرياضيات" }, category: "CORE" }]);
+      if (url.pathname === "/api/v1/students") return json({ items: [{ id: "st1", code: "S1", fullName: { ar: "ياسين" } }] });
       if (url.pathname === "/api/v1/results") {
-        return json([{ studentId: "st1", subjectId: "math", classId: "c", periodKind: "EXAM", periodRef: "as1", status: "COMPLETE", percent: 70, earned: 14, possible: 20, classRank: 2, classSize: 30, classAverage: 65, categoryBreakdown: [], published: true }]);
+        expect(url.searchParams.get("studentId")).toBe("st1");
+        return json([{ studentId: "st1", subjectId: "math", classId: "c", periodKind: "EXAM", periodRef: "as1", title: { ar: "اختبار الكسور" }, status: "COMPLETE", percent: 70, earned: 14, possible: 20, classRank: 2, classSize: 30, classAverage: 65, categoryBreakdown: [], published: true }]);
       }
       if (url.pathname === "/api/v1/appeals" && req.method === "POST") {
         filed = await req.json();
@@ -148,7 +150,9 @@ describe("step 7 screens", () => {
     };
     renderApp("/results", meWith(["grading:result:view", "grading:appeal:create", "grading:appeal:view"], "parent"), handler);
     const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "الاختبارات" }));
     const table = await screen.findByRole("table", { name: "النتائج" });
+    expect(within(table).getByText("اختبار الكسور")).toBeTruthy();
     expect(within(table).getByText("2 / 30")).toBeTruthy();
     await user.click(within(table).getByRole("button", { name: "تظلّم" }));
     await user.type(screen.getByLabelText("سبب التظلم"), "أرجو مراجعة إجابة السؤال الثالث");

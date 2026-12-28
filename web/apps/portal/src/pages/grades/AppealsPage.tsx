@@ -38,7 +38,7 @@ export function AppealsPage() {
           </label>
           <QueryState query={list}>
             {(list.data ?? []).length === 0 ? <p className="muted">{t("appeals.none")}</p> : (
-              <table aria-label={t("appeals.title")}>
+              <table className="table" aria-label={t("appeals.title")}>
                 <thead><tr><th>{t("grades.assessment")}</th><th>{t("appeals.mark")}</th><th>{t("appeals.filedOn")}</th><th>{t("grades.status")}</th></tr></thead>
                 <tbody>
                   {(list.data ?? []).map((a) => (

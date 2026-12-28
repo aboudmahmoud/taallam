@@ -1,6 +1,12 @@
 # Progress
 
-Last updated: 2026-12-11
+Last updated: 2026-12-28
+
+> **Laravel is the only backend since 2026-12-28** (ADR-0028). The Kotlin server, `infra/` and the demo data were removed; they are under the Git tag `kotlin-backend-final`. The backend entries below record how the Kotlin server was built, and their test names and paths refer to it. The Laravel server follows the same contract.
+>
+> Since then (ADR-0029): demonstration data for five institutions (`demo:seed`), level tables by week and month, sign-in without an institution code, a short menu per role, and a guide of the whole project, `docs/taallam-guide.pdf` (built by `docs/guide/build.mjs`). The portal was gone through in a browser per role, and at phone size, against the Laravel server. That found and fixed: file uploads on Windows, the grade list stopping at the oldest 500, results, attendance and fees that parents could not open, course registration that was empty for university students (`GET /university/terms`), and nursery teachers who did not find the children of their own class.
+>
+> Still open: a run of the mobile and desktop apps against Laravel, a production stack with tested backups, and a second layer of tenant isolation.
 
 ## Done
 - **Design package**
@@ -280,29 +286,7 @@ Last updated: 2026-12-11
 - Mobile uses `kotlinx-datetime` to compute the school's date in the tenant time zone, and a common-code SHA-256 (tested against the FIPS vectors) for download checks.
 
 ## How to run
-- Backend tests:
-
-  ```
-  cd backend
-  ./gradlew test
-  ```
-
-- Development API on an embedded database with the demo institutions below. It starts in the stage mode (one tap signs in); `-Pmode=beta` or `-Pmode=production` ask for phone and code (in production the code is in the log after `[sms]`):
-
-  ```
-  cd backend
-  ./gradlew :app:devRun
-  ```
-
-  | Code | Institution | Phones (sign in by SMS code) |
-  |---|---|---|
-  | `demo` | School | owner +201000000000, teachers …001 and …002, accountant …003, registrar …004, branch manager …005, bus driver …006, father …007, science teacher and parent …008, parents …009 to …011, students …021 to …023 |
-  | `demo-nursery` | Nursery | owner +201000000100, teacher …101, mother …107 |
-  | `demo-center` | Tutoring center | owner +201000000200, teachers …201 and …202, student …203, parent …207; public catalog at `/catalog?tenant=demo-center` |
-  | `demo-university` | University | owner +201000000300, lecturer …301, students …307 and …308 |
-  | `taallam-platform` | Platform console | operator +201000000900 |
-
-  The data lives in `backend/app/build/dev-pg`; delete `dev-pg`, `dev-files`, `dev-pg.app-password`, `dev-pg.field-key` and `dev-pg.jwk` together to start again.
+- Backend: see [the README](../README.md#2-تشغيل-الخادم) and [laravel-backend/README.md](../laravel-backend/README.md).
 
 - AI question drafts: on a server set `TAALLAM_AI_API_KEY`. On a developer's machine run `ant auth login` and start with `taallam.ai.use-environment=true`. The owner then accepts the terms in the question bank.
 

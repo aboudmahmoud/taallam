@@ -15,6 +15,8 @@ describe("navigation", () => {
 
   it("puts a role's daily pages first and fills the rest", () => {
     expect(dailyPages(all, "accountant")[0].to).toBe("/finance");
+    expect(dailyPages(all, "owner", "TUTORING")[0].to).toBe("/tutoring");
+    expect(dailyPages(all, "owner", "UNIVERSITY")[0].to).toBe("/university");
     expect(dailyPages(all, "unknown-role")).toHaveLength(6);
   });
 

@@ -57,6 +57,12 @@ final readonly class AnalyticsAccess
         return array_values(array_unique([...$ids, ...$this->academic->homeroomClasses($teacherId)]));
     }
 
+    /** The caller's own student file, when the caller is a student. */
+    public function ownStudent(): ?string
+    {
+        return $this->scope()->kind === AccessScope::SELF ? $this->scope()->personId : null;
+    }
+
     public function canSeeStudent(string $studentId): bool
     {
         return $this->visibleStudents([$studentId]) !== [];

@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 use App\Modules\Academic\Api\RolloverCommand;
 use App\Modules\Academic\Api\RolloverRunner;
+use App\Modules\Academic\Seeding\AcademicSeeder;
 use App\Platform\Jobs\JobService;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Tests\Fixtures\Jobs\ExampleWork;
+use Tests\Support\Grading\GradingClass;
 use Tests\Support\Identity\CapturingOtpSender;
 use Tests\Support\Identity\Provisioning;
 use Tests\Support\RefreshDatabase;
@@ -124,4 +127,16 @@ it('starts a rollover through the people module and refuses unknown rules', func
         ->and(resolve(RolloverRunner::class)->command->promotionRule)->toBe('ALL')
         ->and(resolve(RolloverRunner::class)->command->exceptions[0]->action)->toBe('REPEAT');
     $this->postJson("/api/v1/academic-years/{$year}/rollover", ['dryRun' => true], $owner)->assertStatus(400);
+});
+
+it('starts the academic year of a new institution in the current year on the very first day of it', function (): void {
+    // Half past midnight in Cairo on 1 August is still July in UTC.
+    $this->travelTo(CarbonImmutable::parse('2026-08-01 00:30', 'Africa/Cairo'));
+    [$owner, $branch] = yearsOwner('years-first-day', '+201000003009');
+    /** @var array{academic: array<string, mixed>} $template */
+    $template = json_decode((string) file_get_contents(resource_path('backoffice/templates/tutoring-center.json')), true, flags: JSON_THROW_ON_ERROR);
+    $tenant = (string) DB::table('tenancy_tenant')->where('code', 'years-first-day')->value('id');
+    GradingClass::asSystem($tenant, static fn () => resolve(AcademicSeeder::class)->seed($template['academic'], $branch));
+
+    $this->getJson('/api/v1/academic-years', $owner)->assertOk()->assertJsonPath('0.startsOn', '2026-08-01');
 });

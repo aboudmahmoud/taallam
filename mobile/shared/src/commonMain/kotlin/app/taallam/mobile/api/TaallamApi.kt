@@ -42,16 +42,13 @@ class TaallamApi(
     suspend fun branding(tenantCode: String): Branding =
         read(http.get("api/v1/public/tenants/${tenantCode.encodeURLPathPart()}/branding") { lang() })
 
-    suspend fun requestOtp(tenantCode: String, phone: String): OtpChallenge =
-        read(http.post("api/v1/auth/otp/request") { lang(); json(OtpRequest(tenantCode, phone, locale = language())) })
-
     suspend fun signInMode(): SignInMode = read(http.get("api/v1/public/sign-in-mode") { lang() })
 
     /** Sends a code to a phone before the institution is known. */
     suspend fun requestPhoneCode(phone: String): OtpChallenge = read(http.post("api/v1/auth/phone/request") { lang(); json(PhoneCodeRequest(phone, language())) })
 
-    /** The accounts of the phone just proven, in every institution, that [audience]'s app may open. */
-    suspend fun phoneAccounts(challengeId: String, code: String, audience: String): List<QuickAccount> =
+    /** The accounts of the phone just proven, in every institution, that [audience]'s app may open (every one without an audience). */
+    suspend fun phoneAccounts(challengeId: String, code: String, audience: String?): List<QuickAccount> =
         read<PhoneAccounts>(http.post("api/v1/auth/phone/accounts") { lang(); json(PhoneAccountsRequest(challengeId, code, audience)) }).accounts
 
     suspend fun token(request: TokenRequest): TokenResponse = read(http.post("api/v1/auth/token") { lang(); json(request) })

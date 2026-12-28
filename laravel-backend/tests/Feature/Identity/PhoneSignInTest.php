@@ -80,6 +80,23 @@ it('lists the accounts of a proven phone over every institution and opens one in
     openAccount($challenge, $code, 'phone-b', $parent, 'PARENT')->assertStatus(401);
 });
 
+it('opens the account of a phone with its password, without naming the institution', function (): void {
+    $phone = '+201000000851';
+    Provisioning::provision('phone-pw-a', '+201000000852');
+    $b = Provisioning::provision('phone-pw-b', '+201000000853');
+    Accounts::in($b->id, static fn (): string => resolve(IdentityService::class)->ensureUser(new EnsureUser(displayName: 'Hala', phone: $phone, initialPassword: 'Right-pass-123')));
+    $try = static fn (string $login, string $password): TestResponse => Provisioning::token(['grantType' => 'password', 'login' => $login, 'password' => $password]);
+
+    $session = $this->assertMatchesOpenApi($try($phone, 'Right-pass-123'))->assertOk()->assertJsonPath('tenantCode', 'phone-pw-b');
+    $this->getJson('/api/v1/auth/me', ['Authorization' => 'Bearer '.$session->json('accessToken')])->assertOk()->assertJsonPath('tenant.tenantCode', 'phone-pw-b');
+    // A wrong password and a number nobody has get the same answer.
+    $wrong = $try($phone, 'Wrong-pass-123')->assertStatus(401);
+    $nobody = $try('+201000000859', 'Right-pass-123')->assertStatus(401);
+    expect([$wrong->json('code'), $wrong->json('detail')])->toBe([$nobody->json('code'), $nobody->json('detail')]);
+    // The other grants still need the institution.
+    Provisioning::token(['grantType' => 'refresh_token', 'refreshToken' => 'x'])->assertStatus(422);
+});
+
 it('answers an unknown number like a known one, and wrong guesses run out', function (): void {
     $phone = '+201000000821';
     Provisioning::provision('phone-c', $phone);

@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 use App\Modules\Analytics\Http\Controllers\AnalyticsController;
 use App\Modules\Analytics\Http\Controllers\DashboardsController;
+use App\Modules\Analytics\Http\Controllers\LevelsController;
 use Illuminate\Support\Facades\Route;
 
 // Analytics (M27–M30): not behind a feature; each operation's permission.
 Route::get('analytics/students/{id}/subjects', [AnalyticsController::class, 'studentSubjects'])->middleware('perm:analytics:student:view');
 Route::get('analytics/students/{id}/mastery', [AnalyticsController::class, 'mastery'])->middleware('perm:analytics:student:view');
 Route::get('analytics/students/{id}/engagement', [AnalyticsController::class, 'engagement'])->middleware('perm:analytics:student:view');
+Route::get('analytics/levels/student-subjects', [LevelsController::class, 'studentSubjects'])->middleware('perm:analytics:student:view');
+Route::get('analytics/levels/student-attendance', [LevelsController::class, 'studentAttendance'])->middleware('perm:analytics:student:view');
+Route::get('analytics/levels/teachers', [LevelsController::class, 'teachers'])->middleware('perm:analytics:teacher:view');
 Route::get('analytics/early-warnings', [AnalyticsController::class, 'warnings'])->middleware('perm:analytics:student:view');
 Route::get('analytics/teachers/{id}/evaluation', [AnalyticsController::class, 'evaluation'])->middleware('perm:analytics:teacher:view');
 Route::get('analytics/teacher-evaluation/weights', [AnalyticsController::class, 'weights'])->middleware('perm:analytics:teacher:configure');

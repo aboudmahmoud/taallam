@@ -9,12 +9,6 @@
   },
   "login": {
     "title": "Sign in",
-    "tenantCode": "Institution code",
-    "tenantHint": "Ask your school administration for the code",
-    "continue": "Continue",
-    "changeTenant": "Change institution",
-    "methodOtp": "Phone",
-    "methodPassword": "Password",
     "phone": "Mobile number",
     "phonePlaceholder": "01xxxxxxxxx",
     "sendCode": "Send code",
@@ -29,15 +23,25 @@
     "submit": "Sign in",
     "pitch": "Everything your institution needs, in one place",
     "pitchMore": "Attendance, grades, fees and contact with parents, from one simple screen.",
-    "stageTitle": "Ready to try",
-    "stageHint": "Demonstration data. No phone number or password needed.",
+    "stageTitle": "Try Ta'allam now",
+    "stageHint": "Choose an institution and press Sign in. Demonstration data, no phone or password.",
     "enterAs": "Or enter as someone else",
     "institutions": "Institution",
-    "ordinary": "Sign in with a phone or password",
+    "ordinary": "I have an account: sign in by phone",
     "back": "Back to one-tap sign-in",
     "betaCode": "The code is filled in for you, press Verify.",
     "betaBadge": "Beta: the sign-in is not protected",
-    "operator": "Platform administration"
+    "operator": "Platform administration",
+    "phoneHint": "Enter your registered phone; we find your institution.",
+    "passwordHint": "Enter your phone and password.",
+    "usePassword": "Sign in with a password",
+    "usePhone": "Sign in with a code to my phone",
+    "otherPhone": "Change the phone number",
+    "chooseAccount": "Your number is registered in several places. Choose where to go.",
+    "offline": "The server is not available",
+    "offlineHint": "Check that the server is running and that you are online, then try again.",
+    "tryAgain": "Try again",
+    "next": "Continue"
   },
   "errors": {
     "already-booked": "This learner already has a seat in the session",
@@ -69,7 +73,6 @@
     "mfa-required": "Enter your two-factor code",
     "mfa-invalid": "The two-factor code is not correct",
     "rate-limited": "Too many requests; try again shortly",
-    "tenant-not-found": "No institution has this code",
     "network": "Could not reach the server",
     "unknown": "Something went wrong",
     "class-full": "The class is full",
@@ -320,7 +323,8 @@
     "unknown-field": "The template names a field this document does not have",
     "unsafe-css": "CSS may not use external links or imports",
     "invalid-css": "The braces of the CSS do not match",
-    "template-unsupported": "This document cannot have its own template"
+    "template-unsupported": "This document cannot have its own template",
+    "no-account": "No account has this number. Ask your institution to add it."
   },
   "home": {
     "welcome": "Welcome, {{name}}",
@@ -331,14 +335,47 @@
     "lastSeen": "Last active",
     "signOutDevice": "Sign out device",
     "logout": "Sign out",
-    "find": "What would you like to do?",
-    "daily": "Used most",
-    "everything": "All areas",
+    "daily": "What would you like to do?",
     "today": "Your day",
     "week": "Whole week",
-    "nothingToday": "Nothing on your schedule today",
     "more_one": "and 1 more",
-    "more_other": "and {{count}} more"
+    "more_other": "and {{count}} more",
+    "about": {
+      "students": "Student and guardian files",
+      "attendance": "Take attendance in one tap",
+      "levels": "A table per level, weekly or monthly",
+      "grades": "Enter marks and publish them",
+      "finance": "Fees and payments",
+      "calendar": "Today and this week",
+      "tutoring": "Groups, sessions and booking",
+      "university": "Courses and registration",
+      "nursery": "The child's day as it happens",
+      "pickup": "Hand children over safely",
+      "homework": "Homework and submissions",
+      "chat": "Conversations",
+      "platform": "Subscribed institutions",
+      "results": "Results and report cards",
+      "online-exams": "Exams on screen",
+      "exams": "Prepare and print exams",
+      "announcements": "Tell everyone",
+      "support-tickets": "Complaints and requests",
+      "support-plans": "Plans to improve",
+      "teaching": "Syllabus and plan",
+      "setup": "Stages, classes and subjects",
+      "imports": "Bring data from Excel",
+      "staff": "Teachers and staff",
+      "reports": "Reports ready to print",
+      "canteen": "Canteen sales",
+      "store": "Stock and sales",
+      "analytics": "Figures and charts",
+      "library": "Lessons and files"
+    },
+    "family": {
+      "attendance": "Days present and absent",
+      "levels": "The level by week or month",
+      "finance": "Paid and still due",
+      "chat": "Write to the teachers"
+    }
   },
   "roles": {
     "owner": "Owner",
@@ -435,7 +472,9 @@
     "privacy": "My personal data",
     "reports": "Reports and export",
     "templates": "Document templates",
-    "moderation": "Chat reports"
+    "moderation": "Chat reports",
+    "levels": "Levels",
+    "more": "More"
   },
   "gender": {
     "MALE": "Male",
@@ -1537,7 +1576,11 @@
     },
     "appealSettings": "Appeal settings",
     "appealWindow": "Appeal window (days)",
-    "appealFee": "Appeal fee ({{currency}})"
+    "appealFee": "Appeal fee ({{currency}})",
+    "view": {
+      "periods": "Months and terms",
+      "exams": "Tests"
+    }
   },
   "appeals": {
     "title": "Appeals",
@@ -2977,5 +3020,47 @@
     },
     "answer": "Answer",
     "sendAnswer": "Send the answer"
+  },
+  "levels": {
+    "title": "Level tables",
+    "about": {
+      "subjects": "How each student does in the subjects, from their marks.",
+      "attendance": "How regularly each student attends.",
+      "teachers": "Each teacher, from their students' marks (70%) and attendance (30%)."
+    },
+    "tabs": {
+      "subjects": "Students by subject",
+      "attendance": "Student attendance",
+      "teachers": "Teachers"
+    },
+    "by": "Period",
+    "WEEK": "Weekly",
+    "MONTH": "Monthly",
+    "class": "Class or group",
+    "subject": "Subject",
+    "allSubjects": "All subjects",
+    "student": "Student",
+    "teacher": "Teacher",
+    "child": "Child",
+    "backToClass": "Back to the class",
+    "none": "No marks or attendance in this period yet.",
+    "overall": "Overall",
+    "trend": "Trend",
+    "average": "Average",
+    "noData": "No data",
+    "marks": "Marks {{value}}",
+    "attendance": "Attendance {{value}}",
+    "level": {
+      "EXCELLENT": "Excellent",
+      "VERY_GOOD": "Very good",
+      "GOOD": "Good",
+      "ACCEPTABLE": "Acceptable",
+      "WEAK": "Weak"
+    },
+    "direction": {
+      "UP": "Improving",
+      "FLAT": "Steady",
+      "DOWN": "Falling"
+    }
   }
 }

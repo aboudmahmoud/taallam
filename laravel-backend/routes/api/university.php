@@ -10,6 +10,7 @@ Route::middleware('feature:university')->prefix('university')->group(function ()
     Route::get('courses', [UniversityController::class, 'courses'])->middleware('perm:university:course:view');
     Route::post('courses', [UniversityController::class, 'createCourse'])->middleware('perm:university:course:create');
     Route::put('courses/{id}', [UniversityController::class, 'updateCourse'])->middleware('perm:university:course:create');
+    Route::get('terms', [UniversityController::class, 'terms'])->middleware('perm:university:course:view');
     Route::get('sections', [UniversityController::class, 'sections'])->middleware('perm:university:course:view');
     Route::post('sections', [UniversityController::class, 'createSection'])->middleware('perm:university:course:create');
     Route::post('sections/{id}/grades', [UniversityController::class, 'grade'])->middleware('perm:university:grade:enter');

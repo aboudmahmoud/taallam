@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل مشروع تعلّم</title>
+<style>
+@font-face { font-family: Alex; src: url(../../web/node_modules/@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: Plex; src: url(../../web/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2); font-weight: 400; unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; src: url(../../web/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2); font-weight: 600; unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@page { size: A4; margin: 18mm 17mm 17mm; @bottom-center { content: counter(page); font: 9pt Tahoma; color: #667; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+:root { --green: #0f6e56; --ink: #16211f; --muted: #53625f; --line: #d5dfdc; --soft: #eef4f2; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.8pt/1.85 Plex, "Segoe UI", Tahoma, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3 { font-family: Alex, Plex, Tahoma, sans-serif; line-height: 1.45; break-after: avoid; margin: 0; }
+h1 { font-size: 20pt; font-weight: 600; color: var(--green); margin-bottom: 4mm; }
+h2 { font-size: 13pt; font-weight: 600; margin: 7mm 0 2mm; }
+p { margin: 0 0 3mm; }
+section { break-before: page; }
+section.flow { break-before: auto; margin-top: 11mm; }
+.cover { page: cover; break-before: auto; height: 297mm; padding: 32mm 22mm 24mm; color: #fff; background: #0c5946; display: grid; grid-template-rows: auto 1fr auto; }
+.cover .mark { font: 600 17pt Alex; }
+.cover h1 { color: #fff; font-size: 38pt; line-height: 1.4; align-self: center; margin: 0; }
+.cover h1 small { display: block; font: 400 14pt/1.9 Plex; opacity: .92; margin-top: 7mm; max-width: 135mm; }
+.cover p { margin: 0; opacity: .88; }
+.lead { font-size: 12.2pt; }
+ul, ol { margin: 0 0 3mm; padding-inline-start: 6mm; }
+li { margin-bottom: 1.1mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.8pt; line-height: 1.6; }
+th, td { text-align: start; vertical-align: top; padding: 2mm 2.4mm; border-bottom: .3mm solid var(--line); }
+thead th { background: var(--soft); font-weight: 600; border: 0; }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; }
+h2:has(+ p + figure), p:has(+ figure) { break-after: avoid; }
+h2:has(+ table) + table { break-inside: avoid; }
+figure { margin: 3mm 0 4mm; break-inside: avoid; }
+figure img { width: 94%; margin-inline: auto; display: block; border: .3mm solid var(--line); border-radius: 2.5mm; }
+figcaption { color: var(--muted); font-size: 9.3pt; margin-top: 1.5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+.note { background: var(--soft); border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.note p:last-child { margin: 0; }
+code { font: 9.2pt Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+pre { direction: ltr; text-align: left; background: #13201d; color: #e8f2ef; border-radius: 2.5mm; padding: 3.5mm 4.5mm; font: 9pt/1.65 Consolas, monospace; white-space: pre-wrap; break-inside: avoid; margin: 2mm 0 4mm; }
+.toc { list-style: none; padding: 0; columns: 2; column-gap: 10mm; }
+.toc li { padding: 1.4mm 0; border-bottom: .3mm solid var(--line); break-inside: avoid; }
+.toc a { color: inherit; text-decoration: none; }
+.lv { display: inline-block; min-width: 23mm; text-align: center; border-radius: 1.5mm; padding: .4mm 2mm; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="mark">تعلّم</div>
+  <h1>دليل المشروع كاملًا
+    <small>نظام واحد لإدارة المدرس الخصوصي ومركز الدروس والمدرسة والحضانة والجامعة: ما الذي يفعله، وكيف يستخدمه كل شخص، وكيف بُني، وكيف تشغّله وتعرضه للبيع.</small>
+  </h1>
+  <p>ديسمبر 2026</p>
+</section>
+
+<section>
+  <h1>المحتويات</h1>
+  <ol class="toc">
+    <li><a href="#what">ما هو تعلّم</a></li>
+    <li><a href="#who">لمن هذا النظام</a></li>
+    <li><a href="#enter">الدخول</a></li>
+    <li><a href="#home">الصفحة الرئيسية والقائمة</a></li>
+    <li><a href="#levels">جداول المستويات</a></li>
+    <li><a href="#day">يوم كامل داخل المدرسة</a></li>
+    <li><a href="#tutor">المدرس الخصوصي ومركز الدروس</a></li>
+    <li><a href="#uni">الجامعة</a></li>
+    <li><a href="#nursery">الحضانة</a></li>
+    <li><a href="#family">الطالب وولي الأمر</a></li>
+    <li><a href="#all">كل الأقسام</a></li>
+    <li><a href="#built">كيف بُني المشروع</a></li>
+    <li><a href="#safe">الحماية والخصوصية</a></li>
+    <li><a href="#run">التشغيل على جهازك</a></li>
+    <li><a href="#sell">طريقة العرض على العميل</a></li>
+    <li><a href="#left">ما ينقص قبل البيع الفعلي</a></li>
+  </ol>
+  <div class="note"><p>كل الأسماء والأرقام في الصور بيانات تجريبية مولّدة، ولا تخص أشخاصًا حقيقيين.</p></div>
+</section>
+
+<section id="what">
+  <h1>ما هو تعلّم</h1>
+  <p class="lead">تعلّم نظام إدارة تعليمي عربي. يجمع بيانات الطلاب والحضور والدرجات والمصروفات والتواصل مع أولياء الأمور في مكان واحد، بدل الدفاتر وملفات Excel ومجموعات الواتساب.</p>
+  <p>كل مؤسسة تشترك فيه لها مساحتها الخاصة: اسمها ولونها وبياناتها وحساباتها. لا ترى مؤسسة بيانات أخرى، مع أن الجميع على الخادم نفسه.</p>
+  <h2>المشكلات التي يحلها</h2>
+  <table>
+    <thead><tr><th>المشكلة</th><th>ماذا يفعل تعلّم</th></tr></thead>
+    <tbody>
+      <tr><td>لا أحد يعرف مستوى الطالب إلا آخر الشهر</td><td>جدول مستوى يتحدث مع كل درجة وكل حضور، أسبوعيًا أو شهريًا</td></tr>
+      <tr><td>تسجيل الحضور يأخذ وقت الحصة</td><td>الكل حاضر بضغطة واحدة، ثم تعدّل الغائبين فقط</td></tr>
+      <tr><td>مصروفات متأخرة بلا متابعة</td><td>أقساط بمواعيد، وإيصالات مرقّمة، وقائمة بالمتأخرات</td></tr>
+      <tr><td>ولي الأمر آخر من يعلم</td><td>يرى الحضور والدرجات والمصروفات من هاتفه، ويصله تنبيه عند الغياب</td></tr>
+      <tr><td>تقييم المدرس بالانطباع</td><td>جدول مستوى للمدرس محسوب من نتائج طلابه وحضورهم</td></tr>
+    </tbody>
+  </table>
+  <h2>البرامج التي يتكون منها</h2>
+  <table>
+    <thead><tr><th>البرنامج</th><th>لمن</th></tr></thead>
+    <tbody>
+      <tr><td>موقع الويب</td><td>كل الأدوار، من أي متصفح على الكمبيوتر أو الهاتف</td></tr>
+      <tr><td>تطبيق الطالب</td><td>الطالب على هاتف أندرويد</td></tr>
+      <tr><td>تطبيق ولي الأمر</td><td>ولي الأمر، ولكل أبنائه حتى لو كانوا في مؤسسات مختلفة</td></tr>
+      <tr><td>تطبيق عام للهاتف</td><td>المعلم وباقي الأدوار</td></tr>
+      <tr><td>برنامج سطح المكتب</td><td>الخزينة وبوابة الدخول وطباعة الامتحانات</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="who">
+  <h1>لمن هذا النظام</h1>
+  <p>النظام واحد، لكن القائمة والصفحة الرئيسية تتغيران حسب نوع المؤسسة ودور الشخص، فلا يرى المدرس الخصوصي شاشات الجامعة.</p>
+  <table>
+    <thead><tr><th>العميل</th><th>أهم ما يستخدمه</th><th>ما الذي يظهر له أولًا</th></tr></thead>
+    <tbody>
+      <tr><td>المدرس الخصوصي</td><td>المجموعات، الحضور، اختبار كل أسبوع، المستويات، الاشتراك الشهري</td><td>المجموعات والحصص</td></tr>
+      <tr><td>مركز الدروس</td><td>كل ما سبق مع عدة مدرسين، والحجز، ونصيب كل مدرس</td><td>المجموعات والحصص</td></tr>
+      <tr><td>المدرسة</td><td>الفصول، الجدول، الحضور، الدرجات والشهادات، المصروفات</td><td>الطلاب والحضور</td></tr>
+      <tr><td>الجامعة</td><td>المقررات، التسجيل بالساعات المعتمدة، المعدل التراكمي</td><td>المقررات والتسجيل</td></tr>
+      <tr><td>الحضانة</td><td>التقرير اليومي للطفل، الاستلام الآمن، التطور</td><td>يوم الطفل</td></tr>
+    </tbody>
+  </table>
+  <h2>الأدوار</h2>
+  <table>
+    <thead><tr><th>الدور</th><th>ماذا يرى</th></tr></thead>
+    <tbody>
+      <tr><td>المالك</td><td>كل المؤسسة، والمالية، والإعدادات</td></tr>
+      <tr><td>مدير الفرع</td><td>فرعه فقط</td></tr>
+      <tr><td>المشرف</td><td>مواد قسمه ومعلميه</td></tr>
+      <tr><td>المعلم</td><td>فصوله ومواده فقط، ومستواه هو دون زملائه</td></tr>
+      <tr><td>المحاسب</td><td>المصروفات والخزينة والرواتب</td></tr>
+      <tr><td>شؤون الطلاب</td><td>ملفات الطلاب والقبول والاستيراد من Excel</td></tr>
+      <tr><td>ولي الأمر</td><td>أبناؤه فقط</td></tr>
+      <tr><td>الطالب</td><td>بياناته هو فقط</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="enter">
+  <h1>الدخول</h1>
+  <p>يكتب المستخدم رقم هاتفه، فيصله رمز من ستة أرقام، ثم يدخل. <strong>لا يُطلب منه رمز للمؤسسة</strong>: النظام يعرفها من الرقم. إن كان الرقم مسجلًا في أكثر من مكان يختار أين يدخل. ويمكن الدخول بالهاتف وكلمة المرور.</p>
+  <figure><img src="images/login.jpg" alt="شاشة الدخول"><figcaption>شاشة العرض والتجربة: تختار المؤسسة وتضغط «دخول»، دون رقم أو كلمة مرور.</figcaption></figure>
+  <h2>أوضاع التشغيل الثلاثة</h2>
+  <table>
+    <thead><tr><th>الوضع</th><th>الدخول</th><th>متى تستخدمه</th></tr></thead>
+    <tbody>
+      <tr><td>stage</td><td>ضغطة واحدة، لحسابات التجربة فقط</td><td>العرض على العملاء</td></tr>
+      <tr><td>beta</td><td>الهاتف، والرمز يظهر على الشاشة</td><td>التجربة قبل الإطلاق</td></tr>
+      <tr><td>production</td><td>الهاتف ورمز SMS، بكل الحماية</td><td>المؤسسات الحقيقية</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p>لا تضع بيانات حقيقية على خادم في وضع stage أو beta، لأن من يصل إليه يستطيع الدخول.</p></div>
+</section>
+
+<section id="home">
+  <h1>الصفحة الرئيسية والقائمة</h1>
+  <p>الصفحة الرئيسية تجيب عن سؤال واحد: ماذا تريد أن تفعل؟ تعرض ما يستخدمه هذا الدور كل يوم، ومع كل زر سطر يشرحه، ثم أرقام المؤسسة.</p>
+  <figure><img src="images/home.jpg" alt="الصفحة الرئيسية"><figcaption>الصفحة الرئيسية لمالك مدرسة.</figcaption></figure>
+  <ul>
+    <li>القائمة الجانبية فيها الصفحات اليومية فقط، والباقي تحت «المزيد» مقسم حسب نوع العمل.</li>
+    <li>البحث في الأعلى، أو <code>Ctrl K</code>، يجد أي صفحة أو طالب أو درس مهما اختلفت كتابة الهمزة والتاء المربوطة.</li>
+    <li>من دائرة الحساب تغيّر اللغة بين العربية والإنجليزية، وتنتقل بين أدوارك، وترى أجهزتك المسجلة وتسجّل الخروج.</li>
+  </ul>
+</section>
+
+<section id="levels">
+  <h1>جداول المستويات</h1>
+  <p class="lead">لكل مستوى جدول مستقل، ويُعرض بالأسبوع أو بالشهر. لا يُدخل أحد المستوى بيده: يحسبه النظام من الدرجات المنشورة وكشوف الحضور.</p>
+  <h2>1. الطالب في المواد</h2>
+  <p>صف لكل طالب وعمود لكل أسبوع أو شهر. تختار مادة واحدة أو كل المواد. اضغط اسم الطالب ليظهر جدوله هو: صف لكل مادة.</p>
+  <figure><img src="images/levels-subjects.jpg" alt="جدول مستوى الطلاب في المواد"><figcaption>مستوى طلاب فصل واحد في كل المواد، بالأسبوع.</figcaption></figure>
+  <h2>2. الطالب في الحضور</h2>
+  <p>نسبة الأيام التي حضرها من الأيام المسجلة. التأخير يُحسب حضورًا، والغياب بعذر لا يُحسب عليه.</p>
+  <figure><img src="images/levels-attendance.jpg" alt="جدول مستوى الحضور"><figcaption>مستوى الحضور للفصل نفسه، بالشهر.</figcaption></figure>
+  <h2>3. المدرس</h2>
+  <p>المستوى مجموع جزأين: درجات طلابه في المواد التي يدرّسها بوزن 70٪، وحضور فصوله بوزن 30٪. المعلم يرى مستواه فقط، والإدارة ترى الجميع.</p>
+  <figure><img src="images/levels-teachers.jpg" alt="جدول مستوى المدرسين"><figcaption>مستوى المدرسين بالشهر، مع اتجاه كل واحد: يتحسن أو ثابت أو يتراجع.</figcaption></figure>
+  <h2>كيف يُحسب المستوى</h2>
+  <table>
+    <thead><tr><th>المستوى</th><th>من الدرجات (الطالب والمدرس)</th><th>من الحضور</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lv" style="background:#9ac7b2">ممتاز</span></td><td>85٪ فأكثر</td><td>95٪ فأكثر</td></tr>
+      <tr><td><span class="lv" style="background:#cde8d8">جيد جدًا</span></td><td>من 75٪ إلى أقل من 85٪</td><td>من 90٪ إلى أقل من 95٪</td></tr>
+      <tr><td><span class="lv" style="background:#d5e5f6">جيد</span></td><td>من 65٪ إلى أقل من 75٪</td><td>من 85٪ إلى أقل من 90٪</td></tr>
+      <tr><td><span class="lv" style="background:#f7e7bd">مقبول</span></td><td>من 50٪ إلى أقل من 65٪</td><td>من 75٪ إلى أقل من 85٪</td></tr>
+      <tr><td><span class="lv" style="background:#f3cbc8">ضعيف</span></td><td>أقل من 50٪</td><td>أقل من 75٪</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>درجة الأسبوع هي مجموع ما حصل عليه الطالب مقسومًا على مجموع الدرجات الممكنة، فالامتحان الكبير أثقل من الاختبار القصير.</li>
+    <li>الأسبوع يبدأ السبت. والخانة «—» تعني أنه لا توجد درجة أو حضور في هذه الفترة.</li>
+    <li>كل جدول يُنزَّل ملف Excel أو PDF للطباعة.</li>
+    <li>الطالب يرى جدوله، وولي الأمر جدول أبنائه، دون غيرهم.</li>
+  </ul>
+</section>
+
+<section id="day">
+  <h1>يوم كامل داخل المدرسة</h1>
+  <p>هكذا تنتقل المعلومة من شخص لآخر دون أن يعيد أحد كتابتها.</p>
+  <table>
+    <thead><tr><th>من</th><th>ماذا يفعل</th><th>ما الذي يحدث بعدها</th></tr></thead>
+    <tbody>
+      <tr><td>المعلم صباحًا</td><td>يفتح «الحضور»، يضغط «الكل حاضر»، ويعدّل الغائبين</td><td>يصل تنبيه لولي أمر الغائب، ويتغير جدول الحضور</td></tr>
+      <tr><td>المعلم في الحصة</td><td>يعلّم الدرس الذي شرحه، وينشر الواجب</td><td>يظهر الواجب في تطبيق الطالب، ويتقدم المنهج</td></tr>
+      <tr><td>المعلم بعد الاختبار</td><td>يرصد الدرجات في جدول الفصل ويرسلها</td><td>تراجعها الإدارة وتنشرها، فيراها الطالب وولي الأمر</td></tr>
+      <tr><td>المحاسب</td><td>يستلم القسط ويطبع الإيصال</td><td>يقل المتبقي على الطالب، وتُقفل الخزينة آخر اليوم بالجرد</td></tr>
+      <tr><td>المدير</td><td>يفتح «المستويات» والإنذار المبكر</td><td>يعرف من يتراجع، ويفتح له خطة تحسين</td></tr>
+      <tr><td>ولي الأمر مساءً</td><td>يرى حضور ابنه وواجبه ودرجته</td><td>يراسل المعلم أو يرسل عذرًا عن الغياب</td></tr>
+    </tbody>
+  </table>
+  <figure><img src="images/attendance.jpg" alt="شاشة الحضور"><figcaption>تسجيل حضور فصل.</figcaption></figure>
+  <figure><img src="images/grades.jpg" alt="شاشة الدرجات"><figcaption>رصد الدرجات.</figcaption></figure>
+  <figure><img src="images/finance.jpg" alt="شاشة المصروفات"><figcaption>المصروفات والمدفوعات.</figcaption></figure>
+</section>
+
+<section id="tutor">
+  <h1>المدرس الخصوصي ومركز الدروس</h1>
+  <p>المدرس الذي يعمل وحده هو المالك والمعلم والمحاسب في الوقت نفسه، ولذلك ينشر درجاته بنفسه دون موافقة شخص آخر.</p>
+  <figure><img src="images/tutor-home.jpg" alt="الصفحة الرئيسية للمدرس الخصوصي"><figcaption>ما يراه المدرس الخصوصي عند الدخول.</figcaption></figure>
+  <h2>خطوات البدء للمدرس</h2>
+  <ol>
+    <li>أضف مجموعاتك: المرحلة وأيام الحصة، مثل «ثالثة ثانوي — السبت والثلاثاء».</li>
+    <li>أضف الطلاب بأرقام أولياء الأمور، أو ارفعهم من ملف Excel.</li>
+    <li>في كل حصة سجّل الحضور، وبعد كل اختبار أدخل الدرجات.</li>
+    <li>حدد الاشتراك الشهري، وسجّل من دفع.</li>
+    <li>آخر كل أسبوع افتح «المستويات» وأرسل النتيجة لأولياء الأمور.</li>
+  </ol>
+  <figure><img src="images/tutor-levels.jpg" alt="مستويات مجموعة المدرس"><figcaption>مستوى مجموعة عند المدرس الخصوصي.</figcaption></figure>
+  <h2>ما يزيد عليه مركز الدروس</h2>
+  <ul>
+    <li>عدة مدرسين، لكل واحد مجموعاته، ولا يرى مجموعات غيره.</li>
+    <li>صفحة عروض عامة يحجز منها الطالب مكانه، مع قائمة انتظار عند اكتمال العدد.</li>
+    <li>حساب نصيب المدرس من كل مجموعة آخر الشهر.</li>
+  </ul>
+</section>
+
+<section id="uni">
+  <h1>الجامعة</h1>
+  <ul>
+    <li><strong>المقررات والشُّعب</strong> بالساعات المعتمدة والمتطلبات السابقة.</li>
+    <li><strong>التسجيل</strong> يفعله الطالب بنفسه، ويمنع النظام التعارض وتجاوز الساعات أو المقعد الممتلئ.</li>
+    <li><strong>المعدل</strong> يُحسب لكل فصل دراسي وتراكميًا، مع بيان الدرجات.</li>
+    <li>المستويات والحضور والمصروفات والامتحانات تعمل كما في المدرسة.</li>
+  </ul>
+  <figure><img src="images/university.jpg" alt="شاشة الجامعة"><figcaption>مقررات الجامعة.</figcaption></figure>
+</section>
+
+<section id="nursery">
+  <h1>الحضانة</h1>
+  <p>المعلمة تسجل يوم الطفل: الوجبات والنوم والنشاط والمزاج. تراه الأم وقتها من هاتفها. وعند الانصراف لا يُسلَّم الطفل إلا لشخص مصرح له برمز يُستخدم مرة واحدة.</p>
+  <figure><img src="images/nursery.jpg" alt="شاشة الحضانة"><figcaption>التقرير اليومي في الحضانة.</figcaption></figure>
+</section>
+
+<section id="family">
+  <h1>الطالب وولي الأمر</h1>
+  <div class="two">
+    <div>
+      <h2>الطالب</h2>
+      <ul><li>جدول اليوم والواجبات وتسليمها</li><li>الامتحان الإلكتروني بحفظ تلقائي</li><li>النتائج والتظلم منها</li><li>جدول مستواه وحضوره</li><li>الدروس والمحادثات</li></ul>
+    </div>
+    <div>
+      <h2>ولي الأمر</h2>
+      <ul><li>التبديل بين الأبناء</li><li>المستوى والحضور والنتائج</li><li>المصروفات والمتبقي</li><li>مراسلة المعلم وتقديم عذر</li><li>موقع الباص ومحفظة المقصف</li></ul>
+    </div>
+  </div>
+  <figure><img src="images/parent-levels.jpg" alt="ما يراه ولي الأمر"><figcaption>جدول مستوى الابن كما يراه ولي الأمر على الويب.</figcaption></figure>
+  <figure><img src="../images/phones.png" alt="تطبيق الطالب وتطبيق ولي الأمر"><figcaption>تطبيقا الهاتف للطالب وولي الأمر.</figcaption></figure>
+</section>
+
+<section id="all">
+  <h1>كل الأقسام</h1>
+  <p>بعض الأقسام إضافات تُفعَّل لمن يطلبها، ويمكن بيعها منفصلة. هي المكتوب بجانبها «إضافة».</p>
+  <table>
+    <thead><tr><th>المجال</th><th>الأقسام</th></tr></thead>
+    <tbody>
+      <tr><td>الأشخاص</td><td>الطلاب وأولياء الأمور، القبول، الحضور، العاملون، الإجازات (إضافة)، بطاقات QR</td></tr>
+      <tr><td>الدراسة</td><td>الجدول مع كشف التعارض، التقويم، المنهج وخطة الشرح، الواجبات، مكتبة الدروس، الحصص المباشرة (إضافة)</td></tr>
+      <tr><td>الامتحانات والدرجات</td><td>بنك الأسئلة، امتحان ورقي بعدة نماذج، امتحان إلكتروني، رصد الدرجات، النتائج والشهادات، التظلمات</td></tr>
+      <tr><td>المتابعة</td><td>جداول المستويات، لوحات الأرقام، تحليل المادة والأسئلة، تقييم المعلم، الإنذار المبكر، خطط التحسين، منشئ التقارير</td></tr>
+      <tr><td>التواصل</td><td>المحادثات بضوابط حماية للأطفال، الإعلانات، الشكاوى، الفعاليات (إضافة)، النماذج (إضافة)</td></tr>
+      <tr><td>المال</td><td>المصروفات والأقساط والخصومات، الخزينة والإيصالات، المرتبات، المقصف (إضافة)، المخزن ونقطة البيع (إضافة)</td></tr>
+      <tr><td>الخدمات</td><td>الباصات (إضافة)، مكتبة الكتب (إضافة)، شهادات التقدير برمز تحقق (إضافة)</td></tr>
+      <tr><td>الإدارة</td><td>المراحل والفصول والمواد، توزيع المعلمين، الاستيراد من Excel، قوالب المطبوعات، إدارة المؤسسات المشتركة</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="built">
+  <h1>كيف بُني المشروع</h1>
+  <p>خادم واحد يحفظ البيانات ويطبق القواعد، وكل البرامج تتحدث معه بلغة واحدة مكتوبة في ملف العقد. لذلك لا يختلف رقم بين الموقع والهاتف.</p>
+  <table>
+    <thead><tr><th>الجزء</th><th>التقنية</th><th>المجلد</th></tr></thead>
+    <tbody>
+      <tr><td>الخادم</td><td>PHP 8.3 وLaravel 13، مقسم إلى 26 وحدة</td><td><code>laravel-backend</code></td></tr>
+      <tr><td>قاعدة البيانات</td><td>MySQL 8.4 أو MariaDB 11.4</td><td>—</td></tr>
+      <tr><td>الموقع</td><td>React وTypeScript</td><td><code>web</code></td></tr>
+      <tr><td>الهاتف</td><td>Kotlin Multiplatform وCompose</td><td><code>mobile</code></td></tr>
+      <tr><td>سطح المكتب</td><td>‎.NET 10 وAvalonia</td><td><code>desktop</code></td></tr>
+      <tr><td>العقد</td><td>OpenAPI، وفيه 479 عملية</td><td><code>api/openapi</code></td></tr>
+      <tr><td>الوثائق</td><td>المتطلبات والصلاحيات والقرارات والتقدم</td><td><code>docs</code></td></tr>
+    </tbody>
+  </table>
+  <h2>رحلة درجة واحدة داخل النظام</h2>
+  <ol>
+    <li>يرصد المعلم الدرجة، فيتأكد الخادم أن الفصل والمادة له.</li>
+    <li>تُحفظ الدرجة ويُكتب في سجل التدقيق من رصدها ومتى.</li>
+    <li>بعد النشر يخرج حدث إلى باقي الوحدات.</li>
+    <li>وحدة التحليلات تأخذ الحدث وتحدّث المستويات.</li>
+    <li>وحدة التنبيهات تخبر الطالب وولي أمره.</li>
+  </ol>
+  <h2>ما الذي يعمل على الخادم</h2>
+  <table>
+    <thead><tr><th>البرنامج</th><th>وظيفته</th></tr></thead>
+    <tbody>
+      <tr><td>خادم الطلبات</td><td>يرد على الموقع والتطبيقات</td></tr>
+      <tr><td>عامل المهام</td><td>الأحداث بين الوحدات والاستيراد والتقارير الكبيرة</td></tr>
+      <tr><td>المجدول</td><td>التنبيهات والمهام اليومية</td></tr>
+      <tr><td>خادم اللحظة</td><td>المحادثات الفورية</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="safe">
+  <h1>الحماية والخصوصية</h1>
+  <ul>
+    <li><strong>عزل المؤسسات:</strong> كل استعلام مقيد بالمؤسسة، ومعه قيود في قاعدة البيانات واختبارات آلية تحاول تجاوزه.</li>
+    <li><strong>أقل صلاحية:</strong> المعلم يرى فصوله، وولي الأمر أبناءه. من يطلب غير ذلك يُرد عليه كأن السجل غير موجود.</li>
+    <li><strong>التشفير:</strong> الرقم القومي والملف الطبي مشفران في القاعدة، والاتصال مشفر على الخادم الحقيقي.</li>
+    <li><strong>سجل تدقيق:</strong> من فعل ماذا ومتى، ولا يُعدَّل ولا يُحذف من داخل النظام.</li>
+    <li><strong>حماية الأطفال:</strong> قواعد لمن يراسل من، ومراجعة للبلاغات، وموافقة ولي الأمر.</li>
+    <li><strong>حقوق صاحب البيانات:</strong> طلب نسخة أو تصحيح أو حذف، تماشيًا مع قانون حماية البيانات 151 لسنة 2020. المراجعة القانونية قبل الإطلاق مسؤولية صاحب المشروع.</li>
+    <li><strong>المال:</strong> المبلغ يُحفظ بالقرش، والإيصال مرقم بالتسلسل، والخطأ يُصحح بقيد عكسي لا بالحذف.</li>
+  </ul>
+</section>
+
+<section id="run" class="flow">
+  <h1>التشغيل على جهازك</h1>
+  <p>تحتاج PHP 8.3 وComposer وMySQL أو MariaDB وNode.js 22. التفاصيل الكاملة في ملف README. بعد إعداد <code>.env</code> بوضع <code>stage</code>:</p>
+<pre>cd laravel-backend
+composer install
+php artisan migrate
+php artisan demo:seed
+php artisan serve --port=8080</pre>
+  <p>وفي نافذة أخرى الموقع:</p>
+<pre>cd web
+npm ci
+npm run dev</pre>
+  <p>ثم افتح <code>http://localhost:5173</code> واضغط «دخول». للتجربة السريعة استخدم <code>demo:seed --small</code>، فهو ينشئ عددًا قليلًا من الفصول وثلاثة أسابيع فقط.</p>
+  <h2>البيانات التجريبية</h2>
+  <table>
+    <thead><tr><th>المؤسسة</th><th>هاتف المالك</th><th>ما فيها</th></tr></thead>
+    <tbody>
+      <tr><td>مدرسة النور الخاصة</td><td><code>01000000000</code></td><td>المراحل كلها، بحضور ودرجات ومصروفات من أول العام</td></tr>
+      <tr><td>أ. محمود حلمي، رياضيات</td><td><code>01000000400</code></td><td>مدرس خصوصي بخمس مجموعات واختبار كل أسبوع</td></tr>
+      <tr><td>مركز التفوق</td><td><code>01000000200</code></td><td>عدة مدرسين ومجموعات وحجز</td></tr>
+      <tr><td>جامعة المستقبل التجريبية</td><td><code>01000000300</code></td><td>مقررات وتسجيل ومعدلات</td></tr>
+      <tr><td>حضانة البراعم</td><td><code>01000000100</code></td><td>ثلاث مجموعات وتقارير يومية</td></tr>
+    </tbody>
+  </table>
+  
+</section>
+
+<section id="sell">
+  <h1>طريقة العرض على العميل</h1>
+  <p>افتح وضع stage قبل المقابلة، وابدأ بمؤسسة تشبه العميل. عشر دقائق تكفي.</p>
+  <table>
+    <thead><tr><th>الدقيقة</th><th>ماذا تعرض</th><th>ماذا تقول</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>الدخول بضغطة ثم الصفحة الرئيسية</td><td>هذا كل ما ستراه كل يوم، والباقي تحت «المزيد»</td></tr>
+      <tr><td>2 – 3</td><td>الحضور: الكل حاضر ثم غائب واحد</td><td>كشف الفصل أخذ ثواني، وولي الأمر عرف</td></tr>
+      <tr><td>4 – 6</td><td>المستويات: طالب، ثم الحضور، ثم المدرس</td><td>تعرف من يتراجع هذا الأسبوع، لا آخر الترم</td></tr>
+      <tr><td>7 – 8</td><td>المصروفات والمتأخرات والإيصال</td><td>تعرف من لم يدفع دون دفتر</td></tr>
+      <tr><td>9</td><td>الدخول كولي أمر</td><td>هذا ما يراه الأب: ابنه فقط</td></tr>
+      <tr><td>10</td><td>تنزيل جدول المستويات PDF</td><td>هذه ورقة تعطيها لولي الأمر في الاجتماع</td></tr>
+    </tbody>
+  </table>
+  <h2>ما الذي يهم كل عميل</h2>
+  <div class="two">
+    <div><h2>المدرس الخصوصي</h2><p>الوقت، ومتابعة من دفع، وتقرير يرسله لولي الأمر فيثق به.</p><h2>مركز الدروس</h2><p>المقاعد والحجز، وحساب نصيب كل مدرس دون خلاف.</p></div>
+    <div><h2>المدرسة</h2><p>صورة واحدة للحضور والدرجات والمصروفات، وتواصل منضبط مع الأهالي.</p><h2>الجامعة</h2><p>تسجيل بلا طوابير، ومعدل محسوب بقواعد واضحة.</p></div>
+  </div>
+  <h2>أفكار للتسعير</h2>
+  <p>يمكن أن يكون الاشتراك شهريًا بعدد الطلاب، بباقة صغيرة للمدرس وأكبر للمركز والمدرسة، مع بيع الإضافات (الباصات والمقصف والمكتبة) منفصلة. الأرقام قرارك بعد معرفة تكلفة الاستضافة والرسائل.</p>
+</section>
+
+<section id="left">
+  <h1>ما ينقص قبل البيع الفعلي</h1>
+  <p>العرض والتجربة جاهزان. أما استقبال مؤسسة حقيقية فيحتاج إلى ما يلي، وأغلبه حسابات وقرارات باسمك.</p>
+  <table>
+    <thead><tr><th>المطلوب</th><th>لماذا</th></tr></thead>
+    <tbody>
+      <tr><td>مزود رسائل SMS</td><td>دونه لا يصل رمز الدخول في وضع الإنتاج. هذا أول ما يجب حله</td></tr>
+      <tr><td>استضافة ونسخ احتياطي</td><td>خادم بنطاق وشهادة، ونسخة يومية مع تجربة استرجاعها</td></tr>
+      <tr><td>مراجعة قانونية</td><td>مكان حفظ بيانات الأطفال وصيغة الموافقات</td></tr>
+      <tr><td>حساب تاجر</td><td>للدفع الإلكتروني. الربط مع Paymob وFawry مكتوب، ولم يُجرَّب بحساب حقيقي</td></tr>
+      <tr><td>حساب Google Play</td><td>لنشر تطبيقي الطالب وولي الأمر. نسخة iPhone تحتاج جهاز Mac</td></tr>
+      <tr><td>اختبار الحمل</td><td>قبل مؤسسة كبيرة أو امتحان يدخله الآلاف</td></tr>
+      <tr><td>طبقة عزل ثانية</td><td>MySQL لا يعزل الصفوف بنفسه، والعزل الآن في كود الخادم</td></tr>
+    </tbody>
+  </table>
+  <p>اقتراح للبداية: مدرس أو مركز واحد تعرفه يستخدم النظام شهرًا مجانًا، وتُحل ملاحظاته قبل عرضه على مدرسة.</p>
+</section>
+</body>
+</html>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Platform\Time;
 
+use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -18,7 +19,7 @@ final class Instant
 {
     public static function now(): DateTimeImmutable
     {
-        return new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        return CarbonImmutable::now('UTC')->toDateTimeImmutable();
     }
 
     public static function toJson(DateTimeInterface $at): string
